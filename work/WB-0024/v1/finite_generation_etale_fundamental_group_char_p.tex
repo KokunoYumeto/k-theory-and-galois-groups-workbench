@@ -1,0 +1,623 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[margin=27mm]{geometry}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage{enumitem,xcolor,xurl,hyperref}
+\hypersetup{colorlinks=true,linkcolor=blue!45!black,citecolor=blue!45!black,urlcolor=blue!45!black}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\DeclareMathOperator{\Spec}{Spec}
+\DeclareMathOperator{\Gal}{Gal}
+\DeclareMathOperator{\im}{im}
+\DeclareMathOperator{\Aut}{Aut}
+\newcommand{\F}{\mathbf F}
+\newcommand{\Z}{\mathbf Z}
+\newcommand{\C}{\mathbf C}
+\newcommand{\Pj}{\mathbf P}
+\newcommand{\A}{\mathbf A}
+\newcommand{\et}{\mathrm{\acute et}}
+\newcommand{\workbenchurl}{https://github.com/KokunoYumeto/k-theory-and-galois-groups-workbench}
+\newcommand{\recordurl}{https://github.com/KokunoYumeto/mathematics-workbenches}
+\title{Finite generation of the \'etale fundamental group of open varieties in characteristic $p$\\\large Grothendieck's original-boundary question\thanks{AI-produced.
+The results were found, proved and written by a run of GPT-6 Astra (OpenAI, ChatGPT Pro
+mode) and checked before posting by Claude Opus~5.5 (Anthropic) at effort max; see the
+closing section for who proved, wrote and checked what. No human has checked this text.
+To the extent that any rights exist in it, they are dedicated to the public domain under
+CC0~1.0.}}
+\author{}
+\date{30 November 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Grothendieck's Montpellier notes assert finite generation of the prime-to-characteristic fundamental group and ask for a stronger statement that imposes tameness only at divisors of a fixed proper compactification.
+The first assertion follows from the theorem of Achinger, H\"ubner, Lara, and Stix on tame fundamental groups, and was already proved by Orgogozo.
+We give complete proofs of the original-boundary statement for projective compactifications and for boundaries contained in a quasi-projective open, and prove the criterion that finite exceptional wild inertia on one projective modification is sufficient.
+An explicit projective surface distinguishes this quotient from the valuation-tame fundamental group.
+We also give a normal affine surface for which the kernel of deleting one singular point is not finitely generated.
+The original-boundary assertion for arbitrary proper nonprojective compactifications is not proved or refuted here; the exceptional wild inertia obstruction remains.
+\end{abstract}
+
+\section{Grothendieck's two finite-generation assertions}
+
+This paper separates two groups whose distinction is essential in positive characteristic.
+Let $k$ be an algebraically closed field of characteristic $p>0$.
+For a connected $k$-scheme $U$ of finite type, write $\pi_1(U)$ for its \'etale fundamental group at a geometric base point.
+All generation assertions refer to topological generation of profinite groups.
+Changing a base point changes the homomorphisms only by inner automorphisms and does not change any assertion below.
+
+On scan 61 of cote 29 of his Montpellier notes \cite{Archive}, Grothendieck writes that the inverse limit of the finite quotients of $\pi_1(U)$ of order prime to $p$ is of finite type.
+His sketch reduces to a normal affine variety, then to a curve by a geometric generic linear section.
+The assertion is known in the literature: Orgogozo proves more, namely finite presentation of this prime-to-$p$ group, under the hypotheses of his Theorem 4.11 \cite{Orgogozo}.
+The following statement gives a second route to finite generation.
+
+\begin{theorem}[Achinger--H\"ubner--Lara--Stix]\label{thm:tame}
+For every connected scheme $U$ of finite type over an algebraically closed field, the valuation-tame fundamental group $\pi_1^t(U/k)$ is topologically finitely generated.
+Consequently $\pi_1(U)^{(p')}$ is topologically finitely generated.
+\end{theorem}
+
+Here the tame condition tests valuations over $k$ of the residue fields of points of $U$, as in Definitions 2.2.1--2.2.2 of \cite{AHLS}.
+The first assertion is their Theorem 2.6.1.
+For the second assertion, a finite Galois cover with group of order prime to $p$ has trivial wild inertia at every such valuation.
+Thus this cover belongs to the tame covering category, giving a continuous surjection
+\[
+\pi_1^t(U/k)\twoheadrightarrow\pi_1(U)^{(p')}.
+\]
+A quotient of a topologically finitely generated profinite group is topologically finitely generated.
+This proves exactly the prime-to-$p$ assertion of scan 61, including nonnormal and nonproper schemes.
+
+Grothendieck asks a stronger question in the last paragraph of the same scan.
+It is convenient to give its group a separate name.
+
+\begin{definition}\label{def:original}
+Let $X$ be a normal connected proper $k$-variety, let $Y\subsetneq X$ be closed, and put $U=X\setminus Y$.
+For each codimension-one point $\eta$ of $X$ contained in $Y$, the local ring $\mathcal O_{X,\eta}$ is a discrete valuation ring.
+Let $P_\eta$ be an absolute wild inertia subgroup of the function field at that valuation.
+Define
+\[
+Q(X,Y)=\pi_1(U)\big/\overline{\langle\!\langle
+\im(P_\eta\to\pi_1(U)):\eta\in Y,\ \operatorname{codim}_X\eta=1
+\rangle\!\rangle}.
+\]
+The bars denote closure, and the double brackets denote normal generation.
+\end{definition}
+
+The definition is independent of choices of prolongations of valuations, since those choices conjugate the subgroups.
+A finite cover classified by $Q(X,Y)$ is \'etale on $U$ and tame at the generic points of the divisorial components of $Y$.
+There is no condition at a valuation centred in a subset of $Y$ of codimension at least two.
+In particular,
+\begin{equation}\label{eq:quotients}
+\pi_1(U)\twoheadrightarrow Q(X,Y)\twoheadrightarrow\pi_1^t(U/k).
+\end{equation}
+When $Y$ has codimension at least two, the first map is an isomorphism.
+
+On scan 66 Grothendieck asserts that $\pi_1(Z\setminus Y)$ is of finite type for integral proper $Z$ and closed $Y$ of codimension at least two.
+He first reduces from schemes with several components, citing SGA~1, IX, 6.2 in the manuscript; the proper-descent finite-generation statement used below is IX, Corollary~5.2 in the printed French edition.
+The next step invokes Chow's lemma.
+An inverse image of a codimension-two set under a modification can contain divisors; this is the step that requires additional justification.
+The following are the positive statements proved in this paper.
+
+\begin{theorem}\label{thm:criteria}
+Let $X$ be a normal connected proper variety over an algebraically closed field, and let $Y\subsetneq X$ be closed.
+Then $Q(X,Y)$ is topologically finitely generated in each of the following situations:
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item $X$ is projective;
+\item the entire closed set $Y$ is contained in a quasi-projective open subset of $X$;
+\item there is a normal projective modification $q:X'\to X$ for which the image of wild inertia in $Q(X,Y)$ is finite at every exceptional divisor of $X'$ contained in $q^{-1}(Y)$.
+\end{enumerate}
+If $Y$ has codimension at least two, the conclusions apply to the full group $\pi_1(X\setminus Y)$.
+In particular, deleting one closed point from a normal proper variety of dimension at least two preserves finite generation.
+More generally, if a proper connected variety $Z$ has a closed subset $Y$ of codimension at least two on each irreducible component, and $Y$ has one quasi-projective open neighborhood, then the fundamental group of each connected component of $Z\setminus Y$ is topologically finitely generated; normality is not required for this assertion.
+\end{theorem}
+
+The projective argument is the curve argument of Drinfeld, Lemma C.2, extended to arbitrary base fields by Esnault--Kindler, Proposition 6.2, with its erratum \cite{Drinfeld,EK,EKerratum}.
+We include the proof in the form needed for arbitrary closed boundaries.
+The other two assertions combine that argument with Raynaud's relative Chow lemma and elementary profinite separation.
+They explain both the use and the limitation of projective modifications in the original question.
+These formulations and the two examples below already occur in the earlier research notes recorded with the workbench; the present paper reorganizes their complete proofs around the unresolved assertion of scan 66.
+
+Hua's study of the same cote proves the determinant criterion for integer matrices acting on tame inertia modules \cite[Section~64, Theorem~64.1]{Hua}.
+His accompanying discussion distinguishes this linear-algebra statement from the geometric identification of the inertia map.
+The root-stack description in that section likewise retains the divisor sections, in agreement with the Kummer charts used here.
+These comparisons concern tame covering categories; they do not supply a bound for exceptional wild inertia.
+
+Theorem~\ref{thm:criteria} does not identify the middle and last groups of \eqref{eq:quotients}.
+Indeed, Proposition~\ref{prop:hidden} gives an example where they are respectively $\Z/p\Z$ and the trivial group.
+Nor does it assert finite generation of the kernel of $\pi_1(X\setminus Y)\to\pi_1(X)$.
+The latter assertion is a separate margin question on scan 66 and is false, as Proposition~\ref{prop:kernel} shows.
+
+\section{Proof overview}
+
+The projective case is controlled by a single smooth complete-intersection curve.
+Choose that curve away from the singular locus and from every part of the boundary of codimension at least two, and transverse to each remaining boundary component.
+For every connected cover in the original-boundary category, its normalization over the compactification pulls back to a connected curve.
+Abhyankar's lemma makes this curve regular at the boundary.
+It follows that the same curve detects connectedness of every cover, so its finitely generated tame fundamental group surjects onto $Q(X,Y)$.
+
+For a nonprojective compactification, Raynaud's Chow lemma can preserve a specified quasi-projective open.
+When that open contains the whole boundary, no new boundary valuations appear and the projective result descends.
+More generally, finitely many finite wild inertia images can all be avoided by one open normal subgroup.
+The corresponding finite cover then has a projective model on which the relevant quotient has no wild ramification along any boundary divisor.
+The projective theorem applies to that open subgroup, and finite generation passes across the finite extension.
+
+The two examples explain why neither simpler replacement works.
+A wild quotient singularity has no divisorial boundary on its original compactification, but blowing up reveals nontrivial wild inertia.
+An affine complex quotient surface has a deletion kernel with elementary abelian quotients of unbounded rank, even though its whole fundamental group has two generators.
+
+\section{A fixed curve for a projective compactification}
+
+This section proves part~\textup{(i)} of Theorem~\ref{thm:criteria}, including closed boundaries that are not divisors.
+
+\begin{lemma}\label{lem:projective}
+If $X$ is normal, connected and projective over an algebraically closed field and $Y\subsetneq X$ is closed, then $Q(X,Y)$ is topologically finitely generated.
+\end{lemma}
+\begin{proof}
+There is nothing to prove in dimension zero.
+In dimension one, $X$ is a smooth projective curve and the assertion is the tame-curve theorem, SGA~1, XIII, Corollary~2.12.
+Suppose that $d=\dim X\geq2$ and fix a projective embedding $X\hookrightarrow\Pj^r$.
+
+Let $T$ be the union of the singular locus of $X$, the components of $Y$ of codimension at least two, and the singular loci and pairwise intersections of the reduced divisorial components of $Y$.
+Normality of $X$ and generic smoothness of its prime divisors over the perfect field $k$ show that $T$ has codimension at least two in $X$.
+Successive Bertini hyperplanes give a smooth connected complete-intersection curve
+\[
+C=X\cap L,
+\]
+where $L\subset\Pj^r$ has codimension $d-1$, such that $C$ avoids $T$ and meets all boundary divisors transversally.
+The avoidance and transversality conditions are nonempty open conditions on the Grassmannian.
+The curve can be fixed once and for all, independently of any cover.
+Put $C^\circ=C\setminus Y$.
+
+Consider a connected finite \'etale cover $V\to U=X\setminus Y$ belonging to the category defined by $Q(X,Y)$.
+The scheme $U$ is normal and integral, so $V$ is integral.
+Let $W$ be the normalization of $X$ in $k(V)$.
+Excellence makes $W\to X$ finite; $W$ is an integral normal projective variety.
+
+At a point of $C\cap Y$, the ambient scheme is regular and the boundary has a single smooth branch.
+Over the strict henselization at that point, write this branch as $x_1=0$.
+The cover is tamely ramified at its generic point.
+Abhyankar's lemma, SGA~1, XIII, Appendix~I, Proposition~5.2, says that after adjoining a root of $x_1$ of order prime to the characteristic it becomes unramified.
+The strict local Kummer description identifies each connected component of its normalization with a chart $z^e=x_1$, with $e$ prime to the characteristic.
+On the transverse curve the pullback is regular of dimension one.
+Away from $Y$ it is \'etale over the smooth curve $C^\circ$.
+Thus $W\times_X C$ is a regular projective curve, with a tame finite map to $C$.
+
+The connectedness theorem for inverse images of linear spaces applies to the composite $W\to X\hookrightarrow\Pj^r$.
+Indeed its image has dimension $d$, and $L$ has dimension $r-d+1$.
+Theorem~1.1 of Martinelli--Naranjo--Pirola \cite{MNP} therefore implies that $W\times_X C$ is connected.
+This is the connectedness input in Drinfeld's proof of Lemma~C.2.
+A connected regular curve is integral: distinct irreducible components of a regular curve cannot meet.
+Deleting the finitely many points above $C\cap Y$ consequently leaves a connected cover $V\times_U C^\circ$.
+
+We have proved that pullback to $C^\circ$ preserves connectedness of every connected finite $Q(X,Y)$-cover.
+The fundamental-group criterion for surjectivity now gives
+\[
+\pi_1^t(C^\circ)\twoheadrightarrow Q(X,Y).
+\]
+The source is topologically finitely generated by SGA~1, XIII, Corollary~2.12, completing the proof.
+\end{proof}
+
+\begin{remark}\label{rem:curvebound}
+If $g$ is the genus of $C$ and $r=\#(C\cap Y)$, the generators and relation in SGA~1, XIII, Corollary~2.12 give a generator bound $2g+r-1$ when $r>0$, and $2g$ when $r=0$.
+In particular, a codimension-two boundary has $r=0$.
+The genus and the chosen embedding may depend on $(X,Y)$; no uniform bound over all varieties is asserted.
+\end{remark}
+
+\section{Passing from a proper variety to a projective model}
+
+This section proves the two nonprojective criteria without imposing tameness at a valuation that the hypotheses do not control.
+
+\begin{lemma}\label{lem:birational}
+Let $f:V'\to V$ be a dominant birational morphism of normal integral schemes of finite type over a field.
+Then $\pi_1(V')\to\pi_1(V)$ is surjective.
+\end{lemma}
+\begin{proof}
+A connected finite \'etale cover of $V$ is normal and integral, and its generic fibre is the spectrum of a field extension of $k(V)$.
+After birational base change that generic fibre is unchanged.
+Every connected component of a finite \'etale cover of the integral scheme $V'$ dominates $V'$: its image is open and closed, hence all of $V'$.
+Since the generic fibre is connected, there can be only one component.
+Pullback therefore preserves connected covers, which is the required surjectivity criterion.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:criteria}\textup{(ii)}]
+Let $N\subset X$ be a quasi-projective open containing $Y$.
+Raynaud's form of Chow's lemma \cite[Chapter~4, \S4, Proposition~5, p.~30]{Raynaud} produces a blowup $X_1\to X$, with centre in $X\setminus N$, such that $X_1$ is quasi-projective over $k$.
+Since $X_1$ is proper, it is projective.
+Normalize $X_1$ to obtain a normal projective modification $q:X'\to X$.
+As $X$ is normal, this modification remains an isomorphism over $N$.
+
+Put $Y'=q^{-1}(Y)$ and $U'=X'\setminus Y'$.
+The map $U'\to U$ is birational, so Lemma~\ref{lem:birational} makes $\pi_1(U')\to\pi_1(U)$ surjective.
+Every divisor contained in $Y'$ lies in the region where $q$ is an isomorphism; its valuation is exactly an original boundary valuation.
+Hence pullback of a $Q(X,Y)$-cover is a $Q(X',Y')$-cover, and the surjection factors as
+\[
+Q(X',Y')\twoheadrightarrow Q(X,Y).
+\]
+Lemma~\ref{lem:projective} proves finite generation of the source and of its quotient.
+If $Y$ has codimension at least two then $Q(X,Y)=\pi_1(U)$.
+Every closed point has an affine neighborhood, giving the assertion about deleting one point in Theorem~\ref{thm:criteria}.
+
+For the assertion without normality, nilpotents do not change the finite \'etale covering category, so replace $Z$ by its reduction.
+Let $\widetilde Z$ be the disjoint union of the normalizations of its irreducible components.
+The morphism $\widetilde Z\to Z$ is finite, proper and surjective.
+The inverse image $\widetilde Y$ has codimension at least two on each component, and the inverse image of the specified neighborhood is quasi-projective.
+The normal case proves finite generation on each connected component of $\widetilde Z\setminus\widetilde Y$.
+SGA~1, IX, Corollary~5.2 applies to this finite proper surjection: the source and its fibre product have finitely many connected components, since they are of finite type over $k$.
+Applied to each connected component of $Z\setminus Y$, it gives the required finite generation.
+\end{proof}
+
+\begin{proposition}\label{prop:finitewild}
+Let $X$ be normal connected proper, let $Y\subsetneq X$ be closed, and set $G=Q(X,Y)$.
+Suppose that $q:X'\to X$ is a normal projective modification such that the wild inertia image in $G$ at every divisor in $q^{-1}(Y)$ is finite.
+Then $G$ is topologically finitely generated.
+It is enough to impose the hypothesis on exceptional divisors.
+\end{proposition}
+\begin{proof}
+There are finitely many divisorial components of $q^{-1}(Y)$.
+Let $I_1,\ldots,I_s$ be their finite wild inertia images in $G$, with one prolongation chosen for each valuation.
+For every nonidentity element in the finite union of these groups, choose an open normal subgroup of $G$ not containing that element.
+The intersection of these finitely many open normal subgroups is an open normal subgroup $H\subset G$ satisfying
+\[
+H\cap I_j=1\qquad(1\leq j\leq s).
+\]
+Normality ensures the same equality for every conjugate of $I_j$.
+
+Let $V\to U=X\setminus Y$ be the connected finite Galois cover with group $G/H$.
+Normalize $X'$ in $k(V)$ and denote the resulting normal projective variety by $T$.
+Writing $U'=q^{-1}(U)$ and $V'=T\times_{X'}U'$, we have $V'=V\times_U U'$.
+The finite \'etale cover $V'$ is connected by Lemma~\ref{lem:birational}.
+Moreover $V'\to V$ is birational, so there is a continuous surjection
+\[
+\pi_1(V')\twoheadrightarrow\pi_1(V)\twoheadrightarrow H.
+\]
+The second surjection is the subgroup correspondence for the quotient $\pi_1(U)\twoheadrightarrow G$.
+
+We verify that the displayed map kills wild inertia at every divisor of $T\setminus V'$.
+Such a divisor maps to a divisor of $X'\setminus U'$, since $T\to X'$ is finite and dominant.
+For a valuation $v$ of $k(X)$ and its prolongation $w$ to $k(V)$, choose compatible separable closures.
+Absolute inertia and wild inertia then satisfy
+\[
+I_w=I_v\cap G_{k(V)},\qquad P_w=P_v\cap G_{k(V)}.
+\]
+The second equality follows from the characterization of wild inertia as the pro-$p$ kernel of tame inertia; the tame quotient is pro-prime-to-$p$ \cite[Tag 0BUA, Lemma 58.13.5]{Stacks}.
+This formulation includes separability of the residue extension and remains valid for imperfect residue fields.
+The image of $P_w$ in $H$ is therefore contained in a conjugate of $I_j\cap H$, which is trivial.
+
+It follows that $\pi_1(V')\twoheadrightarrow H$ factors through
+\[
+Q(T,T\setminus V')\twoheadrightarrow H.
+\]
+By Lemma~\ref{lem:projective}, $H$ is topologically finitely generated.
+Adding finitely many lifts of generators of the finite group $G/H$ proves that $G$ is topologically finitely generated.
+
+The strict transform of an original boundary divisor defines the same valuation as that divisor, and its wild inertia is already killed in $G$.
+Thus only exceptional divisors require an additional hypothesis.
+This proves part~\textup{(iii)} of Theorem~\ref{thm:criteria}.
+\end{proof}
+
+\section{Wild inertia that is invisible on the original boundary}
+
+The following example proves that valuation tameness cannot replace original-boundary tameness in the remaining question.
+
+\begin{proposition}\label{prop:hidden}
+For every algebraically closed field $k$ of characteristic $p>0$, there is a normal projective surface $X$ and a closed point $q\in X$ such that
+\[
+\pi_1(X\setminus\{q\})=Q(X,\{q\})\simeq\Z/p\Z,
+\qquad
+\pi_1^t((X\setminus\{q\})/k)=1.
+\]
+On a projective modification, a divisor above $q$ has wild inertia image equal to the whole group $\Z/p\Z$.
+\end{proposition}
+\begin{proof}
+Let the constant group $G=(\F_p,+)$ act on $S=\Pj^1_k\times\Pj^1_k$ by
+\[
+a(x,y)=(x+a,y+a).
+\]
+Every nonidentity element fixes exactly $P=(\infty,\infty)$.
+The action is therefore free on $S^\circ=S\setminus\{P\}$.
+Let $X=S/G$ be the finite quotient and $q$ the image of $P$.
+The quotient is projective, and it is normal because invariant subrings of normal domains under finite groups are normal.
+The map
+\[
+S^\circ\longrightarrow U=X\setminus\{q\}
+\]
+is a connected finite \'etale $G$-torsor.
+
+The projective line has no nontrivial connected finite \'etale cover, by the Riemann--Hurwitz formula.
+The proper homotopy exact sequence for $S\to\Pj^1$ consequently gives $\pi_1(S)=1$.
+Purity for the regular surface $S$, SGA~1, X, Corollary~3.3, gives $\pi_1(S^\circ)=\pi_1(S)=1$.
+The exact sequence of the $G$-torsor now gives $\pi_1(U)=G$.
+There are no divisorial components in $\{q\}$, so $Q(X,\{q\})=G$ as well.
+
+Blow up $P$ in $S$, and denote the exceptional divisor by $E$.
+In local parameters $u=1/x$, $v=1/y$, the action is
+\[
+u\longmapsto\frac{u}{1+au},\qquad
+v\longmapsto\frac{v}{1+av}.
+\]
+On the blowup chart $v=ut$ it is
+\[
+u\longmapsto\frac{u}{1+au},\qquad
+t\longmapsto t\frac{1+au}{1+aut}.
+\]
+Modulo $u$, every element of $G$ acts identically on $t$.
+Thus every element fixes the valuation of $E$ and acts trivially on its residue field.
+The decomposition group and inertia group of this valuation in $k(S)/k(X)$ are both $G$.
+As $G$ is a $p$-group, its wild inertia is also $G$.
+
+The quotient $\operatorname{Bl}_P(S)/G\to X$ is a normal projective modification, and the image of $E$ is a divisor lying over $q$.
+The valuation-tame quotient must kill its entire wild inertia image.
+Since $\pi_1(U)=G$, this quotient is trivial.
+The computation uses the inertia group, not merely the ramification index, and so does not overlook a possible inseparable residue extension.
+\end{proof}
+
+A finer example of the same phenomenon is given in \cite{G7}: in characteristic two, a Gorenstein surface singularity whose minimal resolution has a single exceptional curve, of genus two, has a connected Galois double cover, \'etale away from the singular point, whose ramification along that curve is fierce (ramification index one and a purely inseparable residue extension).
+
+\section{The separate question about the deletion kernel}
+
+Finite generation of a whole group does not imply finite generation of a closed normal subgroup, and the margin question on scan 66 encounters exactly this distinction.
+
+\begin{proposition}\label{prop:kernel}
+There is a normal connected affine complex surface $X$ with a closed point $q$ such that
+\[
+K=\ker\bigl(\pi_1(X\setminus\{q\})\to\pi_1(X)\bigr)
+\]
+is not topologically finitely generated.
+It is nevertheless topologically normally generated by one element of order two.
+\end{proposition}
+\begin{proof}
+Set
+\[
+X=\Spec\bigl(\C[a,b,c,(a+1)^{-1}]/(ac-b^2)\bigr),
+\qquad q=(0,0,0).
+\]
+This is the quotient of
+\[
+(\A^1\setminus\{i,-i\})\times\A^1
+\]
+by the involution $(y,z)\mapsto(-y,-z)$, with $a=y^2$, $b=yz$, $c=z^2$.
+Indeed, an invariant monomial has even total degree and is a product of $y^2,yz,z^2$; their relation is $ac=b^2$.
+Localization at $y^2+1$ gives the displayed ring.
+It is a normal domain as an invariant ring of a normal domain.
+It has dimension two, and differentiation of $ac-b^2$ shows that its only singular point is $q$.
+
+Let $B=\C\setminus\{i,-i\}$ and
+\[
+W=(B\times\C)\setminus\{(0,0)\}.
+\]
+The involution acts freely on $W$, so $W\to U=X\setminus\{q\}$ is a connected double cover.
+Removing a point from a complex surface manifold does not change its topological fundamental group: a sufficiently small real four-ball has simply connected punctured boundary $S^3$, and the assertion follows from van Kampen.
+Thus $\pi_1^{\mathrm{top}}(W)$ is free on loops $x_+,x_-$ about $i,-i$ in $B$.
+
+Choose the base point $(0,1/4)$ in $W$.
+The path $s\mapsto(0,\tfrac14e^{\pi i s})$ joins this point to its image under the involution and determines an element $q_0$ of $\pi_1^{\mathrm{top}}(U)$.
+Its square lifts to a circle that contracts in a punctured real four-ball about $(0,0)$, so $q_0^2=1$.
+Symmetric choices of $x_+,x_-$ make conjugation by $q_0$ exchange them.
+Write $C_n$ for the cyclic group of order $n$. The covering exact sequence consequently gives
+\[
+\pi_1^{\mathrm{top}}(U)
+=\langle q_0,x_+,x_-\mid q_0^2=1,\ q_0x_+q_0^{-1}=x_-\rangle
+\simeq C_2*\Z.
+\]
+There is no additional relation: this is the split extension of the free kernel on $x_+,x_-$ by the displayed order-two lift.
+
+The homotopy $(y,z)\mapsto(y,sz)$, for $0\leq s\leq1$, is equivariant on $B\times\C$.
+It descends to a deformation retraction of $X(\C)$ onto
+\[
+B/\{\pm1\}=\A^1_a(\C)\setminus\{-1\}.
+\]
+Hence $\pi_1^{\mathrm{top}}(X)=\Z$.
+The map from $C_2*\Z$ kills $q_0$ and takes $x_+$ to a generator, because $y^2+1$ has a simple zero at $i$.
+The complex Riemann existence theorem, SGA~1, XII, Theorem~5.1, identifies the \'etale map with its profinite completion.
+
+For each integer $m\geq1$, let
+\[
+W_m=(C_2)^m\rtimes C_m,
+\]
+where $C_m$ permutes the $m$ coordinates cyclically.
+Map $q_0$ to the involution in the first coordinate and $x_+$ to the cyclic shift.
+This defines a surjection $\widehat{C_2*\Z}\twoheadrightarrow W_m$.
+The conjugates $x_+^jq_0x_+^{-j}$ lie in $K$ and map to all $m$ coordinate involutions.
+Conversely, the composite map to $C_m$ factors through $\widehat\Z$, so the image of $K$ is contained in $(C_2)^m$.
+Its image is therefore exactly $(C_2)^m$.
+These finite quotients require $m$ generators, which proves that $K$ is not topologically finitely generated.
+Quotienting $\widehat{C_2*\Z}$ by the closed normal subgroup generated by $q_0$ leaves $\widehat\Z$, proving the last assertion.
+\end{proof}
+
+\begin{corollary}\label{cor:regular}
+If $X$ is regular and connected, of finite type over an algebraically closed field, and $Y\subset X$ has codimension at least two, then $\pi_1(X\setminus Y)\to\pi_1(X)$ is an isomorphism.
+\end{corollary}
+\begin{proof}
+Normalize $X$ in a connected finite \'etale cover of $X\setminus Y$.
+The normalization is finite by excellence.
+Purity, SGA~1, X, Corollary~3.3, says that a nonempty branch locus over a regular target has a codimension-one component.
+It is contained in $Y$, which has no such component, so the cover extends \'etale over all of $X$.
+Normality makes restriction fully faithful.
+The resulting equivalence of finite \'etale covering categories gives the claimed isomorphism.
+\end{proof}
+
+\section{A further known nonprojective case}
+
+Strongly $F$-regular singularities illustrate that a nonprojective compactification alone is not the obstruction.
+The following consequence is included to specify a class already excluded from any counterexample.
+
+\begin{proposition}\label{prop:fregular}
+Let $X$ be a connected proper strongly $F$-regular variety over an algebraically closed field of characteristic $p>0$.
+For every closed $Y\subset X$ of codimension at least two, $\pi_1(X\setminus Y)$ is topologically finitely generated.
+\end{proposition}
+\begin{proof}
+A finite-type scheme over the perfect field $k$ is $F$-finite.
+Corollary~4.2 of Bhatt--Carvajal-Rojas--Graf--Schwede--Tucker \cite{BCGST} gives a finite quasi-\'etale generically Galois cover $f:X'\to X$, with $X'$ normal, for which every further finite quasi-\'etale cover is \'etale.
+Their theorem imposes no quasi-projectivity assumption.
+
+Set $Y'=f^{-1}(Y)$ and $U'=X'\setminus Y'$.
+Finiteness of $f$ preserves the codimension bound.
+The normalization of $X'$ in a finite \'etale cover of $U'$ is quasi-\'etale, and is thus \'etale by the defining property of $X'$.
+Restriction is fully faithful by normality, so
+\[
+\pi_1(U')\simeq\pi_1(X').
+\]
+Properness of $X'$ and SGA~1, X, Theorem~2.9 imply finite generation of this group.
+Finally $U'\to X\setminus Y$ is finite, proper and surjective.
+The finite-generation form of proper descent, SGA~1, IX, Corollary~5.2, gives finite generation downstairs: a finite set of generators for the groups of the finitely many components upstairs, together with finitely many generators associated to components of the descent relation, generates the downstairs group.
+This argument does not require the map $U'\to X\setminus Y$ itself to be \'etale.
+\end{proof}
+
+\section{Why proper curves do not replace the projective argument}
+
+One might try to prove finite generation on a proper nonprojective compactification by finding finitely many proper curves in its smooth open whose fundamental groups generate the group of that open.
+The following consequence of Schr\"oer's construction rules out this mechanism in general.
+It concerns the proposed mechanism, and does not give a counterexample to finite generation.
+
+\begin{proposition}\label{prop:nocurves}
+Let $k$ be an uncountable algebraically closed field of characteristic $p>0$.
+There exist a normal proper surface $S$ and a finite set $Y\subset S$ such that $U=S\setminus Y$ is smooth, every morphism from a proper integral curve to $U$ is constant, and $\pi_1(U)$ has an infinite quotient.
+\end{proposition}
+\begin{proof}
+We use the Picard-zero surface of Schr\"oer \cite[Section~3]{Schroer}.
+Here is the precise geometric input from that construction.
+Choose a smooth projective curve $C$ of positive genus.
+For suitable distinct $b_0,b_1,b_2\in\Pj^1(k)$ and distinct $c_1,c_2\in C(k)$, set
+\[
+X=\operatorname{Bl}_{(b_0,c_1),(b_1,c_1),(b_2,c_2)}(\Pj^1\times C).
+\]
+Let $R_i$ be the strict transform of $\{b_i\}\times C$, and let $A$ be the strict transform of $\Pj^1\times\{c_1\}$.
+Schr\"oer contracts the three disjoint connected configurations $R_0$, $R_1$, and $A\cup R_2$ to three points $Y$ of a normal proper surface $S$ with $\operatorname{Pic}(S)=0$.
+Their complement is the smooth open
+\[
+U=X\setminus(R_0\cup R_1\cup A\cup R_2)=S\setminus Y.
+\]
+
+Suppose that an integral proper curve $D$ lies in $U$.
+Its image is closed in $S$ by properness.
+It is an effective Cartier divisor on $S$: it is Cartier on the smooth open containing its support, and its ideal is the unit ideal near $Y$.
+As $\operatorname{Pic}(S)=0$, this divisor is principal.
+A rational function with this effective principal divisor has no codimension-one poles, hence is regular on the normal surface $S$.
+It is constant because $S$ is proper and integral over $k$.
+This contradicts the nonzero divisor $D$.
+The reduced image of any nonconstant morphism from a proper integral curve to $U$ would be such a curve, proving the first assertion.
+
+The second projection $X\to C$ restricts to a morphism $U\to C$ with geometrically integral generic fibre
+\[
+\Pj^1_{k(C)}\setminus\{b_0,b_1,b_2\}.
+\]
+For a connected finite \'etale cover $C'\to C$, each connected component of $U\times_C C'$ is finite \'etale and surjective over $U$, and therefore dominates $C'$.
+The whole pullback has geometrically integral generic fibre over $C'$, so there can be only one component.
+The connected-cover criterion gives a surjection $\pi_1(U)\twoheadrightarrow\pi_1(C)$.
+The latter group is infinite: its prime-to-$p$ abelian quotient has rank $2g(C)>0$.
+\end{proof}
+
+This proposition is an elementary consequence of the cited surface construction; no new construction or priority claim is intended.
+It shows that proper curves inside the open can all carry trivial information while the open has an infinite fundamental-group quotient.
+The main questions still require control of covers beyond that proposed curve argument.
+
+\section{What remains open}
+
+The assertions about arbitrary proper nonprojective varieties have not been decided by these arguments.
+Precisely, the first remaining problem is whether
+\[
+\pi_1(Z\setminus Y)\quad\text{is topologically finitely generated}
+\]
+for every integral proper variety $Z$ over an algebraically closed field of positive characteristic and every closed $Y$ of codimension at least two.
+The second is whether $Q(X,Y)$ is topologically finitely generated for every normal proper $X$ and arbitrary proper closed $Y$.
+
+Proposition~\ref{prop:finitewild} gives the following sufficient condition for either question: there is a normal projective modification on which every exceptional boundary divisor has finite wild inertia image in the original group.
+The existence of such a modification has not been proved, and a group with infinite such image has not been shown to violate finite generation.
+Consequently this criterion is not asserted to be equivalent to the desired conclusion.
+
+Three failed inferences deserve precise separation.
+First, finite generation of $\pi_1^t(U/k)$ proves finite generation only of the last quotient in \eqref{eq:quotients}; Proposition~\ref{prop:hidden} shows that this quotient can discard original-boundary information.
+Second, the pullback of a codimension-two boundary to a projective modification can contain divisors, so an application of the projective theorem needs control of their wild inertia.
+Third, killing finitely many normal generators need not imply finite generation of the kernel or of an arbitrary profinite extension; Proposition~\ref{prop:kernel} exhibits the distinction in a geometric deletion map.
+
+The related local question, for the punctured spectrum of a complete normal local ring of dimension at least two with algebraically closed residue field, is recorded in SGA~2, XIII, Conjecture~3.1 \cite{SGA2}.
+Suzuki proves finite generation of its maximal pronilpotent quotient \cite[Theorem~1.2]{Suzuki}; that conclusion does not imply finite generation of the full profinite group.
+No equivalence between that local conjecture and the two global questions is claimed here.
+
+\section*{Method and records}
+
+This paper is AI-produced. The mathematics and text were produced by a run of GPT-6 Astra (OpenAI, ChatGPT Pro mode) on 26 and 27 November 2026.
+The records distinguish direct source checks, targeted proof checks, and statement-only reconstructions by separate instances of the same model.
+An earlier check is not represented as a check made for this version.
+No human has checked the mathematics or text.
+Before posting, on 30 November 2026, Claude Opus~5.5 (Anthropic) at effort max read every proof and every page and searched the literature, and added the comparison with \cite{G7} after Proposition~\ref{prop:hidden}.
+This text and its mathematical exposition are dedicated to the public domain under CC0~1.0.
+The workbench is \url{\workbenchurl}; the permanent record registry is \url{\recordurl}.
+
+\begin{thebibliography}{99}
+\bibitem{AHLS} Achinger, P., H\"ubner, K., Lara, M., \& Stix, J. (2026).
+\emph{Tame fundamental groups of rigid spaces}. arXiv:2608.12601v1.
+Definitions 2.2.1--2.2.2 and Theorem 2.6.1.
+\url{https://arxiv.org/abs/2608.12601}.
+\bibitem{BCGST} Bhatt, B., Carvajal-Rojas, J., Graf, P., Schwede, K., \& Tucker, K. (2019).
+\'Etale fundamental groups of strongly $F$-regular schemes.
+\emph{International Mathematics Research Notices, 2019}(14), 4325--4343.
+Corollary 4.2. \url{https://doi.org/10.1093/imrn/rnx253}.
+\bibitem{Drinfeld} Drinfeld, V. (2012).
+On a conjecture of Deligne.
+\emph{Moscow Mathematical Journal, 12}(3), 515--542.
+Lemma C.2. \url{https://arxiv.org/abs/1007.4004}.
+\bibitem{EK} Esnault, H., \& Kindler, L. (2016).
+Lefschetz theorems for tamely ramified coverings.
+\emph{Proceedings of the American Mathematical Society, 144}(12), 5071--5080.
+Proposition 6.2. \url{https://arxiv.org/abs/1509.08160}.
+\bibitem{EKerratum} Esnault, H., \& Kindler, L. (2016).
+\emph{Erratum to the published version of ``Lefschetz theorems for tamely ramified coverings.''}
+Corrected statement of Theorem 6.1, the input to Proposition 6.2.
+\url{https://page.mi.fu-berlin.de/esnault/preprints/helene/118b-EK.pdf}.
+\bibitem{Archive} Grothendieck, A. (n.d.).
+\emph{Montpellier manuscripts, cote 29}, scans 61 and 66--67.
+\url{https://grothendieck.umontpellier.fr/29.pdf}.
+\bibitem{SGA1} Grothendieck, A. (Ed.). (2003).
+\emph{Rev\^etements \'etales et groupe fondamental (SGA 1)}.
+Documents math\'ematiques 3. Soci\'et\'e Math\'ematique de France.
+French expos\'e and statement numbering.
+\url{https://arxiv.org/abs/math/0206203}.
+\bibitem{SGA2} Grothendieck, A. (2005).
+\emph{Cohomologie locale des faisceaux coh\'erents et th\'eor\`emes de Lefschetz locaux et globaux (SGA 2)}.
+Documents math\'ematiques 4. Soci\'et\'e Math\'ematique de France.
+Expos\'e XIII, Conjecture 3.1.
+\url{https://arxiv.org/abs/math/0511279}.
+\bibitem{MNP} Martinelli, D., Naranjo, J. C., \& Pirola, G. P. (2017).
+Connectedness Bertini theorem via numerical equivalence.
+\emph{Advances in Geometry, 17}(1), 31--38.
+Theorem 1.1. \url{https://doi.org/10.1515/advgeom-2016-0028}.
+\bibitem{Hua} Hua, M. (2026).
+\emph{Grothendieck Montpellier. \'Enonc\'es des lectures modernis\'ees d\'emontr\'es}.
+Hexagon 2611.00125v3, Section 64, pp.~327--331.
+Theorem 64.1 and the discussion of Kummer root stacks.
+\url{https://hexagonmath.org/2611.00125v3}.
+\bibitem{Orgogozo} Orgogozo, F. (2003).
+Alt\'erations et groupe fondamental premier \`a $p$.
+\emph{Bulletin de la Soci\'et\'e Math\'ematique de France, 131}(1), 123--147.
+Theorem 4.11. \url{https://doi.org/10.24033/bsmf.2438}.
+\bibitem{Raynaud} Raynaud, M. (1972).
+Flat modules in algebraic geometry.
+\emph{Compositio Mathematica, 24}(1), 11--31.
+Chapter 4, \S4, Proposition 5, p.~30.
+\url{https://www.numdam.org/item/CM_1972__24_1_11_0/}.
+\bibitem{Suzuki} Suzuki, T. (2023).
+Finite generation of nilpotent quotients of fundamental groups of punctured spectra.
+\emph{Journal of Algebra, 633}, 489--509.
+Theorem 1.2. \url{https://doi.org/10.1016/j.jalgebra.2023.07.005}.
+\bibitem{Schroer} Schr\"oer, S. (1999).
+On non-projective normal surfaces.
+\emph{Manuscripta Mathematica, 100}(3), 317--321.
+Section 3. \url{https://doi.org/10.1007/s002290050203}.
+Primary source: \url{https://arxiv.org/abs/math/9911004}.
+\bibitem{Stacks} The Stacks Project Authors. (2026).
+\emph{The Stacks Project}.
+Tag 0BUA, Lemma 58.13.5, on absolute inertia and wild inertia for discrete valuation rings.
+\url{https://stacks.math.columbia.edu/tag/0BUA}.
+\bibitem{G7} \emph{A wild quasi-\'etale double cover over a single smooth genus-two exceptional curve in characteristic two}. (2026).
+Hexagon 2611.01072v1. Theorem 2.
+\url{https://hexagonmath.org/2611.01072v1}.
+\end{thebibliography}
+\end{document}

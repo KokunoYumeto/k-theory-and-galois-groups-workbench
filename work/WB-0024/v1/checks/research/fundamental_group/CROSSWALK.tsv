@@ -1,0 +1,11 @@
+paper_statement	earlier_ids	source_file	proof	check
+lem:projective	E:POLISH_ALGEBRAIC_GEOMETRY:lem:projective	workbench/papers/fundamental_group/main.tex:155-157	workbench/papers/fundamental_group/main.tex:158-201	research/fundamental_group/CHECK_EVENTS.tsv
+prop:finitewild	E:POLISH_ALGEBRAIC_GEOMETRY:prop:finite-wild	workbench/papers/fundamental_group/main.tex:252-257	workbench/papers/fundamental_group/main.tex:258-299	research/fundamental_group/CHECK_EVENTS.tsv
+prop:hidden	E:POLISH_ALGEBRAIC_GEOMETRY:ex:hidden-wild	workbench/papers/fundamental_group/main.tex:305-313	workbench/papers/fundamental_group/main.tex:314-355	research/fundamental_group/CHECK_EVENTS.tsv
+prop:kernel	E:RESEARCH_SA12:D:kernel-counterexample	workbench/papers/fundamental_group/main.tex:361-368	workbench/papers/fundamental_group/main.tex:369-426	research/fundamental_group/CHECK_EVENTS.tsv
+cor:regular	E:RESEARCH_SA12:D:kernel-regular	workbench/papers/fundamental_group/main.tex:428-430	workbench/papers/fundamental_group/main.tex:431-438	research/fundamental_group/CHECK_EVENTS.tsv
+lem:birational	E:ARCHIVE_SA_REMAINDERS:fg-birational-surjection	workbench/papers/fundamental_group/main.tex:213-216	workbench/papers/fundamental_group/main.tex:217-223	research/fundamental_group/CHECK_EVENTS.tsv
+prop:fregular	E:ARCHIVE_SA_REMAINDERS:fg-fregular-specialization	workbench/papers/fundamental_group/main.tex:445-448	workbench/papers/fundamental_group/main.tex:449-465	research/fundamental_group/CHECK_EVENTS.tsv
+thm:criteria	E:POLISH_ALGEBRAIC_GEOMETRY:thm:boundary ; E:POLISH_ALGEBRAIC_GEOMETRY:lem:projective ; E:POLISH_ALGEBRAIC_GEOMETRY:prop:finite-wild	workbench/papers/fundamental_group/main.tex:104-115	Sections3–4	Author checks and four root statement-only reconstructions; root boundary reconstruction covers normal part only.
+thm:tame	E:achinger-huebner-lara-stix-2026:theorem-2.6.1 ; E:RESEARCH_SA12:D:prime-to-p	workbench/papers/fundamental_group/main.tex:58-61	First assertion externally cited; prime-to-p consequence proved immediately following.	Exact external source statement read; corollary derivation rechecked.
+prop:nocurves	E:ARCHIVE_SA_REMAINDERS:fg-proper-curves-obstruction	workbench/papers/fundamental_group/main.tex:473-476	workbench/papers/fundamental_group/main.tex:477-509	Author whole proof checked; primary Schroer source scope in PROPER_CURVES_OBSTRUCTION.md.

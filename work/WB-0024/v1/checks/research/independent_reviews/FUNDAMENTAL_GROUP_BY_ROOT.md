@@ -1,0 +1,45 @@
+# Statement-only reconstruction of four fundamental-group results
+
+Date: 2026-11-27. Reviewer: GPT-6 Astra, ChatGPT Pro mode, root; inherited effort not separately exposed. The reviewer received the four theorem statements and did not open the author's new paper or the older Polish proofs. The attached primary Drinfeld Lemma C.2 was subsequently read in full. This is a separate re-proof by the same model, not a human check. The standard connectedness, tame-curve, purity and relative Chow inputs are distinguished below from the reconstructed implications.
+
+## 1. Normal projective varieties
+
+Existing id: E:POLISH_ALGEBRAIC_GEOMETRY:lem:projective.
+
+Let X be normal connected projective over an algebraically closed field of characteristic p>0, let Y be a proper closed subset, and let U=X minus Y. Define Q(X,Y) by killing the wild inertia groups at the codimension-one components of Y. Remove a closed set of codimension at least two that contains the singular locus of X, the nondivisorial part of Y, the singular points of its reduced divisorial part, and all their pairwise intersections. On what remains the pair consists of a smooth variety and disjoint smooth boundary divisors. Choose a sufficiently ample complete-intersection smooth curve C avoiding that closed set and meeting those divisors transversally.
+
+For each finite connected cover of U represented by a quotient of Q, normalize X in the cover. The finite inverse image of C is connected by the ample complete-intersection connectedness theorem. The local tame Kummer description (after the relevant etale localization) and transversality make this inverse-image curve smooth. Removing its finitely many boundary points therefore leaves it connected. Thus the tame fundamental group of C minus its boundary maps onto Q. The tame curve group is topologically finitely generated, so Q is too.
+
+Drinfeld's attached Lemma C.2 states and proves exactly the geometric connectedness step in a finite-field presentation. Its proof uses finite normalization, the Fulton–Lazarsfeld connectedness theorem, and tame transversality; over an algebraically closed base the constants reduction is unnecessary. The corrected Esnault–Kindler formulation requires an ample complete-intersection curve, which is precisely the curve chosen above. The derivation is conditional only on those standard stated inputs, not on finite generation of the full fundamental group of an affine curve.
+
+## 2. A quasi-projective neighbourhood of the whole boundary
+
+Existing id: E:POLISH_ALGEBRAIC_GEOMETRY:thm:boundary, normal part (a).
+
+Assume X is normal connected proper and Y is contained in a quasi-projective open N. The relative form of Chow's lemma gives a normal projective modification X'->X that is an isomorphism over N. Let U'=X' minus the inverse image of Y. The proper birational map U'->U induces a surjection on etale fundamental groups: a connected finite etale cover of normal integral U has a field as its generic algebra, and its pullback remains connected. Every boundary divisor above Y lies in the region where the modification is an isomorphism. Consequently the map factors through Q(X',Y') onto Q(X,Y). Section 1 gives finite generation upstairs, hence downstairs. No assertion is needed that the proper birational map induces an isomorphism on fundamental groups.
+
+This reconstructs the normal assertion. The additional nonnormal codimension-two extension uses the separate finite-normalization/proper-descent theorem and is not included in this blind reconstruction.
+
+## 3. Finite images of exceptional wild inertia
+
+Existing id: E:POLISH_ALGEBRAIC_GEOMETRY:prop:finite-wild.
+
+Suppose a normal projective modification X'->X has finite wild-inertia image in G=Q(X,Y) at every exceptional boundary divisor above Y. There are only finitely many such divisors. Choose an open normal subgroup H of G whose intersection with each of the finitely many finite inertia images is trivial; residual finiteness of a profinite group allows this by excluding every nonidentity element in their union.
+
+The inverse image of H in pi1(U) defines a finite connected etale cover U_H->U. Normalize X and X' in its function field, obtaining a proper model X_H and a normal projective model X'_H. The latter contains a proper birational pullback of U_H, whose fundamental group maps onto H. At a divisor above an original boundary divisor the wild image is already trivial by the definition of G. At a divisor lying over one of the exceptional divisors, the wild image in H lies in a conjugate of the corresponding finite inertia image intersected with H, hence is trivial. The induced map therefore factors through the projective divisorial-wild quotient of X'_H. Section 1 makes H finitely generated; a finite set of coset representatives then makes G finitely generated.
+
+The argument uses an open subgroup avoiding the finite inertia images. Merely observing that their normal closure is generated by finitely many finite groups would not suffice, and no such inference is used.
+
+## 4. A codimension-two wild cover with trivial tame quotient
+
+Existing source id: E:POLISH_ALGEBRAIC_GEOMETRY:ex:hidden-wild; the source label exists even if the mechanical index omitted it.
+
+Let k be algebraically closed of characteristic p, let S=P1 times P1, and let Cp=Fp act by simultaneous translations (x,y)->(x+a,y+a). Every nonidentity element has exactly the fixed point (infinity,infinity). The quotient X=S/Cp is a normal projective surface. Put q=image(infinity,infinity), V=S minus that point, and U=X minus q. Then V->U is a connected etale Cp torsor. Purity for the regular surface S gives pi1(V)=pi1(S)=1, so pi1(U)=Cp. Since Y={q} has no divisorial component, Q(X,Y)=pi1(U).
+
+The diagonal affine line in V is invariant. Its quotient is an affine line mapped to U, and pullback of V->U along that curve contains the connected torsor t->t^p−t. This cover is wildly ramified at infinity. Therefore the only nontrivial quotient of Cp does not define a curve-tame cover, and pi1^t(U)=1.
+
+For the exceptional valuation, put u=1/x and v=1/y near the fixed point and blow up the point. On the chart v=u t, the action is u->u/(1+a u) and t->t(1+a u)/(1+a u t). It is the identity on the residue field of the exceptional divisor u=0, so its inertia group is all of Cp and is wild. This explicitly distinguishes the original-boundary quotient from a quotient killing wild inertia at every divisorial valuation.
+
+## Outcome
+
+All four statements reconstruct with the exact hypotheses above. The arguments do not prove the existence of a projective modification with finite exceptional wild images for every normal proper X. No new counterexample to the general proper codimension-two assertion is produced. The standard primary theorem inputs still have their separately recorded source-check scope; this note does not claim to reconstruct their original complete proofs.
