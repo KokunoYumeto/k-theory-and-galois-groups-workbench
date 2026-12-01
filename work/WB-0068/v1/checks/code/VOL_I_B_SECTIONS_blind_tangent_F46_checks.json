@@ -1,0 +1,79 @@
+{
+  "status": "passed",
+  "arithmetic": "exact rational and polynomial arithmetic",
+  "maps": {
+    "f": {
+      "expression": "4*t/(t + 1)**2",
+      "degree": 2,
+      "boundary_fibers": {
+        "0": {
+          "0": 1,
+          "infinity": 1
+        },
+        "1": {
+          "1": 2
+        },
+        "infinity": {
+          "-1": 2
+        }
+      },
+      "boundary_ramification_total": 2,
+      "zero_cusp_degree": 1,
+      "zero_leading_coefficient": "4",
+      "derivative": "-4*(t - 1)/(t + 1)**3"
+    },
+    "g_plus": {
+      "expression": "t**2",
+      "degree": 2,
+      "boundary_fibers": {
+        "0": {
+          "0": 2
+        },
+        "1": {
+          "-1": 1,
+          "1": 1
+        },
+        "infinity": {
+          "infinity": 2
+        }
+      },
+      "boundary_ramification_total": 2,
+      "zero_cusp_degree": 2,
+      "zero_leading_coefficient": "1",
+      "derivative": "2*t"
+    },
+    "g_minus": {
+      "expression": "t**2/(t**2 - 1)",
+      "degree": 2,
+      "boundary_fibers": {
+        "0": {
+          "0": 2
+        },
+        "1": {
+          "infinity": 2
+        },
+        "infinity": {
+          "-1": 1,
+          "1": 1
+        }
+      },
+      "boundary_ramification_total": 2,
+      "zero_cusp_degree": 2,
+      "zero_leading_coefficient": "-1",
+      "derivative": "-2*t/((t - 1)**2*(t + 1)**2)"
+    }
+  },
+  "witnesses": [
+    {
+      "source_tangent": 4,
+      "common_target_tangent": 16,
+      "second_map": "g_plus"
+    },
+    {
+      "source_tangent": -4,
+      "common_target_tangent": -16,
+      "second_map": "g_minus"
+    }
+  ],
+  "scope": "Checks explicit degree-two witnesses only. The commensurator, Kummer and all-degree containment arguments are proved in the written reproof."
+}

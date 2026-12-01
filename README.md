@@ -15,6 +15,7 @@ Grothendieck-Teichmüller group, much of it in answer to questions of Grothendie
 | [WB-0024](https://github.com/KokunoYumeto/mathematics-workbenches/blob/main/works/WB-0024.md) | [Finite generation of the étale fundamental group of open varieties in characteristic p: Grothendieck's original-boundary question](https://hexagonmath.org/2611.01432) | deposited, version 2 | [`work/WB-0024/v2`](work/WB-0024/v2/README.md) |
 | [WB-0093](https://github.com/KokunoYumeto/mathematics-workbenches/blob/main/works/WB-0093.md) | [Quadratic quotients separating the profinite Grothendieck--Teichmüller group from its gentle version, on Guillot's question, after Ihara](https://hexagonmath.org/2612.00010) | deposited, version 1 | [`work/WB-0093/v1`](work/WB-0093/v1/README.md) |
 | [WB-0069](https://github.com/KokunoYumeto/mathematics-workbenches/blob/main/works/WB-0069.md) | [Prime-to-characteristic point separation, after Grothendieck](https://hexagonmath.org/2612.00014) | deposited, version 1 | [`work/WB-0069/v1`](work/WB-0069/v1/README.md) |
+| [WB-0068](https://github.com/KokunoYumeto/mathematics-workbenches/blob/main/works/WB-0068.md) | [Rational tangents from arithmetic correspondences: Grothendieck's geometric splitting question](https://hexagonmath.org/2612.00025) | deposited, version 1 | [`work/WB-0068/v1`](work/WB-0068/v1/README.md) |
 
 ## How this repository works
 

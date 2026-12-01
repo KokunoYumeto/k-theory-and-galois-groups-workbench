@@ -1,0 +1,44 @@
+{
+  "completed_utc": "2026-11-30 03:48:40 UTC",
+  "statement_id": "E:LM6_POINTS_AS_SECTIONS:st:F.46",
+  "status": "reproved at supplied scope",
+  "original_F46_proof_read": false,
+  "artifacts": [
+    {
+      "path": "audits/VOL_I_B_SECTIONS_blind_tangent_F46_check_events.tsv",
+      "bytes": 814,
+      "sha256": "12c207ab00c9b70472099aad929679c2482c3a2e165c71424fca15799abbd0b0"
+    },
+    {
+      "path": "audits/VOL_I_B_SECTIONS_blind_tangent_F46_reproof.md",
+      "bytes": 21339,
+      "sha256": "38f8b16fa9c3ed0984fbe03393469cfeee2c48d7f6370582d7bc7dcd26650821"
+    },
+    {
+      "path": "audits/VOL_I_B_SECTIONS_blind_tangent_F46_sources.tsv",
+      "bytes": 3989,
+      "sha256": "adc74f23d664a5c84a2d35fe53101757fca9aa1aed03b2ddb5bba2ba7acb3814"
+    },
+    {
+      "path": "code/VOL_I_B_SECTIONS_blind_tangent_F46_checks.json",
+      "bytes": 1752,
+      "sha256": "5f8f7df6e6bb052e984ac5f1d0a4352f871dc32f8a70f627c720c6d26a0fb103"
+    },
+    {
+      "path": "code/VOL_I_B_SECTIONS_blind_tangent_F46_checks.py",
+      "bytes": 2317,
+      "sha256": "35dcb1d4b197df21dbd9ded1f576c44da5a477cc32cc90cb2451078bfb58bd98"
+    },
+    {
+      "path": "code/VOL_I_B_SECTIONS_blind_tangent_F46_record.py",
+      "bytes": 2513,
+      "sha256": "eb6a0b3d0b674ba032e9e5828b2a253e602c587532e64553ef40bcf24727f3bc"
+    },
+    {
+      "path": "code/VOL_I_B_SECTIONS_blind_tangent_F46_sources.py",
+      "bytes": 4009,
+      "sha256": "ce34ae33a5eda185f0da510ab85cb1bae5ee0bd4af4d76508538e93f5b1e4585"
+    }
+  ],
+  "foreign_source_bytes_included": false
+}

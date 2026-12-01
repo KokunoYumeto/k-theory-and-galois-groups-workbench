@@ -1,0 +1,1766 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype}
+\usepackage[margin=27mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[authoryear,round]{natbib}
+\usepackage{enumitem,booktabs,longtable}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!45!black,citecolor=blue!45!black,urlcolor=blue!45!black]{hyperref}
+\usepackage{url}
+\emergencystretch=1.5em
+\setlength{\parskip}{3pt}
+\setlength{\parindent}{1.2em}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\A}{\mathbb A}
+\newcommand{\G}{\mathbb G}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\HH}{\mathbb H}
+\newcommand{\Zhat}{\widehat{\Z}}
+\newcommand{\Tate}{\widehat{\Z}(1)}
+\newcommand{\kbar}{\overline{k}}
+\newcommand{\Kbar}{\overline{K}}
+\newcommand{\et}{\mathrm{\acute et}}
+\newcommand{\etale}{\'etale}
+\newcommand{\cont}{\mathrm{cont}}
+\newcommand{\wh}[1]{\widehat{#1}}
+\DeclareMathOperator{\Gal}{Gal}
+\DeclareMathOperator{\Spec}{Spec}
+\DeclareMathOperator{\Pic}{Pic}
+\DeclareMathOperator{\Hom}{Hom}
+\DeclareMathOperator{\Sec}{Sec}
+\DeclareMathOperator{\im}{im}
+\DeclareMathOperator{\ord}{ord}
+\DeclareMathOperator{\sgn}{sgn}
+\DeclareMathOperator{\PGL}{PGL}
+\DeclareMathOperator{\PSL}{PSL}
+\DeclareMathOperator{\Cl}{Cl}
+\newcommand{\workbenchurl}{https://github.com/KokunoYumeto/k-theory-and-galois-groups-workbench}
+\newcommand{\recordurl}{https://github.com/KokunoYumeto/mathematics-workbenches}
+\theoremstyle{plain}
+\newtheorem{maintheorem}{Theorem}
+\renewcommand{\themaintheorem}{\Alph{maintheorem}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{example}[theorem]{Example}
+\title{Rational tangents from arithmetic correspondences\\[4pt]
+\large Grothendieck's geometric splitting question\thanks{AI-produced. The results were found, proved and written by a run of GPT-6 Astra (OpenAI, ChatGPT Pro
+mode) and checked before posting by Claude Opus~5.5 (Anthropic) at effort max; see the closing paragraph for
+who proved, wrote and checked what. No human has checked this text. To the extent that any rights exist in it,
+they are dedicated to the public domain under CC0~1.0.}}
+\author{}
+\date{30 November 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Grothendieck asked how the splittings induced by ordinary tangent vectors
+can be distinguished inside a completed Kummer packet. For the projective
+line minus three points over a number field, we recognize precisely those
+splittings as common images under two open homomorphisms from one finite
+cover, with local inertia degrees one and two. The proof uses Mochizuki's
+Hom theorem, marked Belyi maps, and the cusp-packet theorem of Stix.
+If both homomorphisms are required to be injective, the answer over the
+rationals is exactly the two tangents with parameters sixteen and minus
+sixteen. More generally, unequal local degrees force the parameter to
+be sixteen times a root of unity. For relative curves we identify the
+cusp normalizer with the punctured normal-line group under an explicit
+homotopy hypothesis. A generic rational tangent then extends uniquely
+whenever its section extends. The full generic arithmetic marking
+determines the geometric subset, whereas a concrete automorphism of an
+unmarked relative curve diagram does not preserve it. Finally we compute
+the unit defect in a local test and the exact idelic gluing obstruction
+over the rationals.
+\end{abstract}
+
+\section{Grothendieck's question and the results}
+\label{sec-tangents-intro}
+
+This paper, in the series \emph{The Galois theory of the tower, II:
+sections and points}, concerns the distinction between a rational tangent
+vector and a section at a rational cusp. Grothendieck makes that
+distinction in \emph{La Longue Marche \`a travers la th\'eorie de Galois},
+cote~149, manuscript p.~42, scan~85, after discussing the relative
+normalizer extension and its generic arithmetic marking in scans~79--84
+\citep{grothendieck}. He asks for a description of the geometric
+splittings in terms of the profinite description of the geometry.
+The existence of a splitting and the recognition of a geometric
+splitting are different problems.
+
+Here is the distinction over a number field $K$. At a rational cusp of a
+hyperbolic curve, nonzero tangent vectors form a torsor under $K^\times$.
+All conjugacy classes of cusp sections form a torsor under
+\[
+ \wh{K^\times}:=\varprojlim_{n\geq1}K^\times/(K^\times)^n
+       \simeq H^1(G_K,\Tate),
+ \qquad G_K=\Gal(\Kbar/K).
+\]
+The transition maps are the natural quotient maps, and the index set is
+ordered by divisibility. The Kummer map
+$\kappa_K:K^\times\to\wh{K^\times}$ is injective. Its image is
+proper. The word \emph{geometric} below means that the parameter lies
+in this ordinary multiplicative group. It does not mean every section
+of a cusp normalizer. We use the full profinite fundamental group
+throughout.
+
+Put $U_K=\PP^1_K\setminus\{0,1,\infty\}$, with its standard
+coordinate $z$, and let
+\[
+ E_K=\pi_1(U_K),\qquad
+ \Delta_K=\pi_1(U_{\Kbar}),\qquad
+ 1\longrightarrow\Delta_K\longrightarrow E_K
+       \longrightarrow G_K\longrightarrow1.
+\]
+Base points are chosen compatibly; changing them has the usual
+geometric inner ambiguity. Fix a lift of the cusp $0$ and its inertia
+subgroup $I_0\subset\Delta_K$. The normalizer $N_{E_K}(I_0)$ maps
+onto $G_K$ with kernel $I_0\simeq\Tate$. Write $s_t$ for the
+section induced by the tangent vector $v$ with $dz(v)=t\in K^\times$.
+Its coordinate, relative to $s_1$, is $\kappa_K(t)$.
+
+If $H\subset E_K$ is an open subgroup mapping onto $G_K$, its
+corresponding finite \etale{} cover is geometrically connected.
+A \emph{cusp inertia subgroup} of $H$ is an intersection
+$H\cap aI_i a^{-1}$, where $I_i$ is one of the three peripheral
+inertia subgroups and $a\in\Delta_K$. Thus the term refers to a
+closed subgroup, not merely its conjugacy class. The peripheral
+classes can also be recognized by the established cyclotomic-normalizer
+criterion, recalled in Section~\ref{sec-tangents-packets}.
+
+\begin{maintheorem}[Two open homomorphisms]
+\label{thm-tangents-twohom}
+Let $K$ be a number field and let
+$s:G_K\to N_{E_K}(I_0)$ be a continuous section. Its geometric
+conjugacy class is $[s_t]$ for some $t\in K^\times$ if and only if
+there are an open subgroup $H\subset E_K$ mapping onto $G_K$,
+a cusp inertia subgroup $J\subset H$, a continuous section
+$\sigma:G_K\to N_H(J)$, and continuous open homomorphisms
+$p,q:H\to E_K$ over $G_K$, such that
+\begin{equation}\label{eq-tangents-twohom}
+ \begin{gathered}
+ p|_J:J\xrightarrow{\sim}I_0,\qquad
+ q(j)=p(j)^2\quad(j\in J),\\
+ [p\sigma]=[q\sigma]=[s]
+       \quad\text{modulo conjugation by }\Delta_K.
+ \end{gathered}
+\end{equation}
+No geometricity condition is imposed on $\sigma$.
+The same test after restriction to some finite extension of $K$
+is equivalent to the test over $K$.
+For every prescribed $t\in K^\times$, the data $H,J,p,q$ can be
+chosen so that the common image in \eqref{eq-tangents-twohom}, as
+$\sigma$ varies in that cusp packet, is uniquely $[s_t]$.
+
+The inputs are the open Hom theorem for hyperbolic curves over number
+fields, the marked Belyi theorem, and the injectivity of cusp packets.
+No surjectivity assertion in the section conjecture is assumed.
+\end{maintheorem}
+
+Theorem~\ref{thm-tangents-twohom} gives a relation entirely in the
+arithmetic tripod and its open subgroups. It recognizes the ordinary
+tangents even though the source section ranges over a whole completed
+packet. Allowing open maps is essential for this particular relation.
+
+\begin{maintheorem}[The finite \etale{} restriction]
+\label{thm-tangents-finite}
+In Theorem~\ref{thm-tangents-twohom}, over $\Q$, require in addition
+that $p$ and $q$ be injective. The selected classes are exactly
+$[s_{16}]$ and $[s_{-16}]$.
+
+Over an arbitrary number field $K$, every common image selected by
+this restricted test has parameter in $16\mu(K)$, where $\mu(K)$
+denotes the roots of unity in $K$. The same inclusion holds if the
+local inertia degrees $1,2$ are replaced by any unequal positive
+integers $d,e$, with both maps injective and open and with the same
+common-image equation. In particular the union of all these tests
+over $\Q$ still gives exactly $[s_{16}]$ and $[s_{-16}]$.
+
+The injectivity condition is equivalent to the two reconstructed
+maps of curves being finite \etale. The normalization of the number
+$16$ is the coordinate $z$ on $U_K$ fixed above.
+\end{maintheorem}
+
+There is no claim here that every element of $16\mu(K)$ occurs over
+every number field. Nor does an equal-degree test have this conclusion:
+taking $p=q$ makes every section in the chosen packet a common image.
+Section~\ref{sec-tangents-finite} proves the unequal-degree statement
+without dividing by $e-d$ in a completed multiplicative group.
+
+The relative question asks whether the analogous geometric subset is
+preserved by automorphisms of a diagram of profinite groups. A boundary
+section of a smooth relative curve has a normal line $V$; a nowhere-zero
+section of $V$ gives a section of its punctured-line fundamental group.
+Theorem~\ref{thm-tangents-relative} identifies that group with a cusp
+normalizer under a stated homotopy hypothesis. The following example
+shows why the precise marking of the diagram matters.
+
+\begin{maintheorem}[An unmarked relative diagram]
+\label{thm-tangents-unmarked}
+Let
+\[
+ S=\Spec\Q[t,t^{-1}],\qquad
+ U=S\times_{\Q}U_{\Q},
+\]
+and mark the relative cusp $0$, its inertia $I$, and the constant
+normal basis $b_0$. Set $\Pi=\pi_1(U)$, $G=\pi_1(S)$ and
+$N=N_\Pi(I)$. The diagram
+\[
+ I\subset N\subset\Pi\longrightarrow G\longrightarrow G_{\Q},
+\]
+together with the section $G\to N$ from $b_0$ and the section
+$G_{\Q}\to G$ from $t=1$, has an automorphism which fixes $I$ and
+$G_{\Q}$ pointwise but sends the class induced by $t b_0$ to a
+class induced by no nowhere-zero global normal vector.
+The automorphism is permitted to act nontrivially on $G$.
+\end{maintheorem}
+
+Consequently these data do not support an isomorphism-invariant rule
+selecting exactly the global geometric tangents. In contrast,
+Proposition~\ref{prop-tangents-marked} proves functorial recognition
+when the diagram includes the generic Galois group, its map to $G$,
+and its restriction to the Galois group of an identified number field.
+Its principal geometric step is
+Theorem~\ref{thm-tangents-generic}: a generic rational vector whose
+section extends to a normal base extends uniquely as a nowhere-zero
+global vector. That step needs no finite-generation assumption on
+the Picard group.
+
+\subsection{Earlier work and the division of credit}
+
+Deligne constructs tangential base points and their relative
+specialization functor \citep[\S\S15.19 and 15.26]{deligne}.
+Hoshi, Matsumoto and Nakayama give a recent log-geometric formulation
+of tangential morphisms, their composition and their dependence on a
+first-order conormal basis \citep[Propositions~1--4 and Remark~1]{hmn}.
+That construction starts from geometric tangential data; the question
+here is how to recognize their image among all cusp sections.
+Stix develops Nakamura's description of inertia and cusp sections:
+the packet is a Kummer torsor, its map to the full section set is
+injective under the applicable arithmetic hypotheses, and peripheral
+inertia is group-theoretically recognizable
+\citep[Propositions~11 and 16; Theorems~17 and 30]{stix}.
+These results describe the whole packet. They do not identify its
+ordinary tangent subset by the relation of
+Theorem~\ref{thm-tangents-twohom}.
+
+Mochizuki's Hom theorems reconstruct dominant maps of hyperbolic curves
+from open homomorphisms, and reconstruct regular function fields from
+their marked Galois groups \citep[Theorems~A and B; Theorems~16.5
+and 17.1]{mochizuki}. We use these theorems as established inputs.
+Scherr and Zieve's marked Belyi theorem places a suitable source curve
+inside a finite \etale{} cover of the tripod
+\citep[Theorem~1.1]{scherrzieve}. The new recognition relation results
+from combining those inputs with an exact comparison of two local
+Kummer maps. The finite \etale{} calculation uses the classical
+uniformization of the tripod and its lambda expansion, in the
+normalization of \citet[\S1, equation~(1.0.2)]{cdt}; it does not use
+their unbounded-denominators theorem.
+Filom classifies pairs of Belyi functions with a common boundary which
+generate the source function field \citep[Theorem~3.1 and proof,
+pp.~415--417]{filom}. His proof uses the rational commensurator of
+the level-two group. Our coefficient calculation uses that classical
+commensurator but needs no function-field generation assumption; it
+extracts an arithmetic condition on a common section image.
+
+Wickelgren computes lower-central-series obstructions to sections and
+the Kummer coordinates of rational tangential points
+\citep[\S\S3.3--3.5, Corollary~3.12 and Lemma~3.16]{wickelgren}.
+Those obstructions concern images in nilpotent quotients. The present
+recognition theorem instead tests a given full cusp section by
+homomorphisms of full arithmetic curve groups.
+The relative marked statement below is a consequence of the known
+Hom theorems together with a generic-to-global argument; it is not
+a new field reconstruction theorem. The unmarked example shows a
+specific failure of functorial recognition after the generic marking
+is omitted.
+
+The cohomological facts needed to pass from ordinary units to their
+power completion are standard Kummer theory and Jannsen's
+continuous-cohomology comparison. We state the relevant limit
+hypotheses in Section~\ref{sec-tangents-lines}. Section~\ref{sec-tangents-local}
+computes the resulting local arithmetic tests explicitly, including
+the unit ambiguity over a general number field and the restriction
+on valuation support in idelic gluing over $\Q$.
+
+\subsection{Proof overview}
+
+The main difficulty in Theorem~\ref{thm-tangents-twohom} is that the
+unknown source section is allowed a completed Kummer parameter.
+The Hom theorem turns the group maps into two maps of curves.
+Near the selected cusp they have the forms $a u+\cdots$ and
+$b u^2+\cdots$. A source parameter $\beta$ therefore has images
+$\kappa_K(a)+\beta$ and $\kappa_K(b)+2\beta$. Equality forces
+$\beta=\kappa_K(a/b)$ and common image $\kappa_K(a^2/b)$.
+Conversely, the maps $u$ and $u^2/t$ have unique common tangent
+image $t$. A marked Belyi map embeds their domain into the one
+arithmetic tripod. The complete argument is in
+Section~\ref{sec-tangents-twohom}.
+
+For Theorem~\ref{thm-tangents-finite}, injectivity first forces the
+maps to be finite \etale, by Euler characteristic and
+Riemann--Hurwitz. Their complex uniformizations differ by a rational
+projective transformation commensurating the level-two modular group.
+At a common cusp the leading coefficient of lambda is $16$.
+Eliminating the source parameter leaves a torsion class after
+subtracting $\kappa_K(16)$. The torsion in $\wh{K^\times}$ is
+exactly $\mu(K)$, so every common image lies in $16\mu(K)$.
+Two degree-two maps give each sign over $\Q$; see
+Section~\ref{sec-tangents-finite}.
+
+For Theorem~\ref{thm-tangents-unmarked}, the product curve group has
+two separate geometric factors. Scaling the base inertia by a
+profinite unit preserves the diagram and its constant splittings.
+It changes the slope of the tangent $t b_0$ from an integer to a
+nonintegral profinite integer. Global units of $\Q[t,t^{-1}]$ have
+integer slopes, so none realizes the new section. In the marked
+setting, all-exponent Kummer ramification makes the orders of a
+generic tangent coefficient vanish at every prime divisor of the
+base. Normality then extends the coefficient and its inverse.
+Sections~\ref{sec-tangents-relative} and~\ref{sec-tangents-marking}
+give these arguments.
+
+\section{Cusp packets and tangent coordinates}
+\label{sec-tangents-packets}
+
+This section fixes the local conventions and the arithmetic facts used
+to interpret the correspondence relation.
+For a field $F$ of characteristic zero write $T=\Tate$ with its
+cyclotomic $G_F$-action. Cohomology of profinite groups with this
+coefficient means continuous cohomology. Multiplication in a field is
+written additively after applying $\kappa_F$.
+
+\begin{proposition}[Known cusp-packet facts]
+\label{prop-tangents-packet}
+Let $X/F$ be a smooth hyperbolic curve, with $F$ finitely generated
+over $\Q$, and let $c$ be an $F$-rational point of its boundary.
+For a lift of $c$, let $I_c$ denote its inertia. Then
+\[
+ 1\longrightarrow I_c\simeq T\longrightarrow N_{\pi_1(X)}(I_c)
+       \longrightarrow G_F\longrightarrow1
+\]
+is the cusp decomposition extension. A nonzero $F$-rational tangent
+splits it. Its $I_c$-conjugacy classes of sections form a torsor under
+$H^1(G_F,T)$ and inject into the geometric conjugacy classes of
+sections of $\pi_1(X)\to G_F$. Distinct rational cusps have disjoint
+packets. In the geometric group, $I_c$ is self-normalizing; the
+normalizer of any nontrivial closed subgroup of $I_c$ is the same
+cusp normalizer in the corresponding arithmetic group.
+\end{proposition}
+
+These are the normalizer and packet results of
+\citet[Proposition~11, p.~7; Proposition~16, Theorem~17 and
+Remark~18, p.~8]{stix}, with the finitely generated characteristic-zero
+hypotheses in force. We shall also use the recognition of peripheral
+inertia from the cyclotomic action in an open normalizer
+\citep[Theorem~30 and Corollaries~31--32, pp.~11--12]{stix}.
+Thus the peripheral subgroups in the main theorem may be specified
+by these intrinsic properties. Their orientation is the Kummer
+orientation arising from a local parameter.
+
+\begin{lemma}[Kummer injectivity and torsion]
+\label{lem-tangents-kummer}
+If $F$ is finitely generated over $\Q$, then
+$\kappa_F:F^\times\to\wh{F^\times}$ is injective and
+$T^{G_F}=0$. If $K$ is a number field, the torsion subgroup of
+$\wh{K^\times}$ is exactly $\kappa_K(\mu(K))$.
+\end{lemma}
+\begin{proof}
+Let $k$ be the algebraic closure of $\Q$ in $F$; it is a number
+field. Choose a normal projective $k$-model of $F$. If
+$x\in\bigcap_n(F^\times)^n$, its order at every prime divisor is
+divisible by every positive integer and hence is zero. A normal
+noetherian domain is the intersection of its height-one localizations
+inside its fraction field \citep[Tag~031T]{stacks}. Applying this
+fact on affine opens to $x$ and $x^{-1}$ shows that they are global
+regular functions on the projective model. They therefore lie in
+$k$; the constant field is algebraically closed in $F$. Every
+$n$th root of $x$ lying in $F$ is algebraic over $k$ and hence
+also lies in $k$. Its finite-prime orders vanish. Dirichlet's unit
+theorem \citep[Theorem~5.1]{milneant} now places $x$ in the
+intersection of all power subgroups of the finitely generated group
+$\mathcal O_k^\times$, which is $\{1\}$. This proves injectivity.
+The roots of unity of $F$ belong to $k$ and form a finite group.
+There is consequently no nonzero compatible system of roots of unity
+fixed by $G_F$, which proves $T^{G_F}=0$.
+
+For the torsion assertion, the valuation sequence identifies
+$K^\times/\mu(K)$ as an extension of the free abelian group of
+principal fractional ideals by the free abelian group
+$\mathcal O_K^\times/\mu(K)$. The extension splits because its
+quotient is free. Thus $K^\times=\mu(K)\times B$ for a free
+abelian group $B$, possibly of infinite rank. If $(e_i)$ is a basis,
+the coordinate maps embed
+\[
+ \wh B=\varprojlim_n B/nB\ \longrightarrow\prod_i\Zhat.
+\]
+Indeed zero in every coordinate implies zero in the direct sum
+$B/nB$ for each $n$. The target is torsion-free. Since
+$\wh{K^\times}=\mu(K)\times\wh B$, all its torsion is in
+$\mu(K)$, independently of the chosen splitting.
+\end{proof}
+
+\begin{lemma}[The local map on a packet]
+\label{lem-tangents-localmap}
+Let $f:X\to Y$ be a dominant morphism of smooth curves over a
+characteristic-zero field $F$, and suppose a rational boundary point
+$c$ maps to a rational boundary point $d$. For parameters $u$ at $c$
+and $z$ at $d$, write
+\[
+ f^*z=a u^m(1+uA(u)),\qquad a\in F^\times,\quad m>0.
+\]
+On Kummer packet coordinates the induced map is
+\begin{equation}\label{eq-tangents-localmap}
+ \beta\longmapsto\kappa_F(a)+m\beta.
+\end{equation}
+Inertia maps by multiplication by $m$. A tangent with $du(v)=t$
+has parameter $\kappa_F(t)$; a conormal parameter changed from $u$
+to $a u$ changes its reference section by $-\kappa_F(a)$.
+\end{lemma}
+\begin{proof}
+Orient inertia by $\zeta:u^{1/n}\mapsto\zeta_nu^{1/n}$ and
+use $\kappa_F(a)(g)=g(a^{1/n})/a^{1/n}$. In $F[[u]]$ the unit
+$1+uA(u)$ has a unique $n$th root with constant term one.
+Its coefficients are determined successively, since at each step
+the new coefficient is multiplied by the invertible integer $n$.
+The tower of roots of $f^*z$ is therefore, up to this uniquely
+normalized factor, the product of roots of $a$ and the $m$th powers
+of roots of $u$. Galois action on this product gives
+\eqref{eq-tangents-localmap} at every level and in the inverse limit.
+The geometric action gives multiplication by $m$ on inertia.
+
+The section fixing roots of $a u$ differs from the section fixing
+roots of $u$ by $-\kappa_F(a)$. A tangent $du(v)=t$ uses the
+normalized coordinate $u/t$ and hence has class $+\kappa_F(t)$.
+This also shows that higher terms in a change of parameter do not
+affect the tangent class. The construction is the local form of
+Deligne's tangential specialization \citep[\S15]{deligne}.
+\end{proof}
+
+\begin{proposition}[The isolated extension]
+\label{prop-tangents-bare}
+For a number field $K$, automorphisms of $T\rtimes G_K$ inducing
+the identity on both $T$ and $G_K$ act transitively on its
+$T$-conjugacy classes of sections. In particular this isolated
+extension does not determine its ordinary tangent subset invariantly.
+\end{proposition}
+\begin{proof}
+If $b:G_K\to T$ is a continuous cocycle, the formula
+\[
+ (a,g)\longmapsto(a+b(g),g)
+\]
+defines a continuous group automorphism, with inverse obtained by
+replacing $b$ by $-b$. The cocycle identity is exactly the condition
+that it preserve multiplication. It sends the zero section to the
+class of $b$. Thus the action is transitive.
+The ordinary subset is proper. For example, a nonintegral
+$\alpha\in\Zhat$ defines $2^\alpha\in\wh{\Q^\times}$,
+whose $2$-adic prime valuation in $\Zhat$ is $\alpha$, so it is not
+the class of a rational number. For any number field one can use a
+nonintegral profinite exponent on an element with nonzero valuation;
+choose the exponent so that this valuation is not an ordinary integer.
+The same transitivity therefore moves an ordinary parameter outside
+the ordinary subset. This concerns the isolated extension; the full
+curve group in Theorem~\ref{thm-tangents-twohom} supplies more data.
+\end{proof}
+
+\section{The two-map recognition theorem}
+\label{sec-tangents-twohom}
+
+We prove Theorem~\ref{thm-tangents-twohom} by translating its group
+relation into a comparison of two local coefficients.
+
+\begin{proof}[Proof of Theorem~\ref{thm-tangents-twohom}]
+The open subgroup $H$ corresponds to a connected finite \etale{}
+cover $V\to U_K$. Since $H\to G_K$ is onto, $V$ is
+geometrically connected. Its chosen cusp inertia $J$ is the inertia
+of a boundary point $c$ of the smooth completion $\overline V$.
+The section $\sigma$ normalizes $J$ and maps onto $G_K$, so $c$
+is $K$-rational by the decomposition-group description in
+Proposition~\ref{prop-tangents-packet}.
+
+Mochizuki's open Hom theorem realizes $p$ and $q$, up to their
+geometric inner ambiguity, as dominant $K$-morphisms
+\[
+ P,Q:V\longrightarrow U_K
+\]
+\citep[Theorem~A, p.~3; Theorem~16.5 and the following full
+profinite statement, p.~86]{mochizuki}.
+They extend to the smooth proper completions. Their nontrivial
+inertia images imply $P(c)=Q(c)=0$: a map extending to an interior
+point kills the corresponding local inertia. Their inertia indices
+are the positive local degrees. A $K$-rational parameter $u$ at $c$
+therefore gives
+\[
+ P=a u(1+uA(u)),\qquad Q=b u^2(1+uB(u)),
+       \qquad a,b\in K^\times.
+\]
+
+Let $\beta\in\wh{K^\times}$ be the parameter of $\sigma$ relative
+to the tangent $du=1$. Both image sections belong to the packet at
+$0$, because they normalize a nontrivial subgroup of $I_0$.
+Lemma~\ref{lem-tangents-localmap} gives their parameters as
+$\kappa_K(a)+\beta$ and $\kappa_K(b)+2\beta$.
+Packet injectivity in Proposition~\ref{prop-tangents-packet} turns
+the equality of geometric conjugacy classes into equality of these
+parameters. Thus
+\begin{equation}\label{eq-tangents-elimination}
+ \beta=\kappa_K(a/b),\qquad [s]=[s_{a^2/b}].
+\end{equation}
+This proves the implication from the relation to an ordinary tangent.
+In particular the source parameter is forced to be ordinary; it was
+not an assumption on $\sigma$.
+
+Conversely fix $t\in K^\times$ and put
+\[
+ W=\PP^1_K\setminus
+    \bigl(\{0,1,\infty\}\cup\{u:u^2=t\}\bigr).
+\]
+The functions $P(u)=u$ and $Q(u)=u^2/t$ define dominant maps
+$W\to U_K$. At $u=0$ their local degrees are one and two, and
+the tangent of value $t$ has common image of value $t$.
+The finite complement of $W$ is Galois-stable, including when the
+roots of $u^2=t$ are not rational. By the marked Belyi theorem
+\citep[Theorem~1.1]{scherrzieve}, there is a finite map
+$b:\PP^1_K\to\PP^1_K$ whose branch values lie in
+$\{0,1,\infty\}$ and which sends every point of this complement
+into that set. Consequently
+\[
+ V=b^{-1}(U_K)\subset W,
+       \qquad b:V\longrightarrow U_K
+\]
+is a geometrically connected finite \etale{} cover. It places
+$\pi_1(V)$ inside $E_K$ as an open subgroup $H$ mapping onto
+$G_K$. The cusp at $u=0$, its inertia $J$, and its tangent of
+value $t$ give the required section $\sigma$.
+
+The induced maps $p,q:H\to E_K$ are open. For $P$, the map is
+the open immersion $V\subset U_K$, which is surjective on
+fundamental groups. For $Q$, it factors as the open immersion
+\[
+ V\subset\PP^1_K\setminus\{0,\infty,u^2=t\}
+\]
+followed by the finite \etale{} degree-two map $u\mapsto u^2/t$.
+An open immersion of normal curves is surjective on fundamental
+groups because every connected finite \etale{} cover remains connected
+on a nonempty open subset. A finite \etale{} map has open image.
+Both maps are therefore open over $G_K$.
+Their inertia maps are exactly those in
+\eqref{eq-tangents-twohom}. The ramification of $b$ at $0$ does
+not enter these two inertia degrees; those are the degrees of
+$P,Q$.
+
+For these fixed maps, the common-image equation is
+$\beta=\kappa_K(1/t)+2\beta$, so its only source parameter is
+$\kappa_K(t)$ and its only image is $[s_t]$. This proves the
+prescribed-image assertion as well as the converse. Geometric
+changes of paths conjugate the subgroups and maps and do not
+alter the relation. After two inertia representatives have been
+aligned, a remaining geometric conjugator preserving their cusp
+lies in $I_0$, by Proposition~\ref{prop-tangents-packet}; it acts
+trivially on $I_0$ and preserves the displayed inertia equations.
+
+It remains to prove descent. Suppose the relation holds after a
+finite extension, and enlarge it to a finite Galois extension
+$L/K$. The implication already proved over $L$ gives
+\[
+ \operatorname{res}_{L/K}(\alpha)=\kappa_L(v),
+       \qquad v\in L^\times,
+\]
+where $\alpha$ is the coordinate of $s$. The left-hand side is
+$\Gal(L/K)$-invariant. Lemma~\ref{lem-tangents-kummer} implies
+$\gamma(v)=v$ for every $\gamma\in\Gal(L/K)$, so $v\in K^\times$.
+Restriction $H^1(G_K,T)\to H^1(G_L,T)$ is injective. To see
+this directly, adjust a cocycle by a coboundary so that it vanishes
+on $G_L$. The cocycle identity then makes each of its values fixed
+by $G_L$. Those fixed values vanish by
+Lemma~\ref{lem-tangents-kummer}. Thus $\alpha=\kappa_K(v)$,
+and the construction over $K$ gives the required relation.
+Restriction of a relation over $K$ gives one over every finite
+extension by base change, which proves the other implication.
+\end{proof}
+
+\begin{example}[A witness for the tangent two]
+\label{ex-tangents-two}
+Over $\Q$ take
+\[
+ b(u)=2u^2-u^4,\qquad P(u)=u,\qquad Q(u)=u^2/2.
+\]
+The derivative $b'(u)=4u(1-u^2)$ shows that its finite branch
+values are $0,1$; infinity supplies the third. Moreover
+\[
+ b^{-1}\{0,1,\infty\}
+   =\{0,1,-1,\sqrt2,-\sqrt2,\infty\}.
+\]
+Deleting these six points gives a finite \etale{} cover of $U_\Q$
+and a common domain for $P,Q$. At zero the leading coefficients
+are $1$ and $1/2$, so \eqref{eq-tangents-elimination} gives the
+unique common image $s_2$. All these assertions follow directly
+from the displayed polynomial identities.
+\end{example}
+
+\section{What finite \etale{} correspondences can recognize}
+\label{sec-tangents-finite}
+
+The restriction in Theorem~\ref{thm-tangents-finite} is governed by
+the complex uniformization of the tripod. We first justify the
+translation from an injective group map to a covering of curves.
+
+\begin{lemma}[Injective open Hom maps]
+\label{lem-tangents-injective}
+Let $V,W$ be smooth affine hyperbolic curves over a number field $K$.
+A dominant morphism $f:V\to W$ inducing an injective open map on
+arithmetic fundamental groups is finite \etale. Conversely every
+finite \etale{} morphism induces such a map.
+\end{lemma}
+\begin{proof}
+The open image of $\pi_1(V)$ defines a connected finite \etale{} cover
+$W'\to W$. Since $f_*$ has that image, the finite-cover lifting
+criterion gives a lift $r:V\to W'$. Its map on arithmetic
+fundamental groups, and therefore on geometric fundamental groups,
+is an isomorphism. The latter groups are free profinite of ranks
+$1-\chi(V)$ and $1-\chi(W')$, by the presentation of affine
+curve groups \citep[Expos\'e~XIII, Corollaire~2.12]{sgaone}.
+Their ranks agree, so $\chi(V)=\chi(W')<0$.
+
+Extend $r$ to the smooth proper completions, with degree $a\geq1$.
+The inverse image of the boundary of $W'$ is contained in the
+boundary of $V$. Let $R_{\mathrm{int}}$ be the total ramification
+degree over interior points of $W'$, including ramification at any
+deleted source point, and let $m$ count the additional deleted source
+points mapping to that interior. Riemann--Hurwitz
+\citep[Tag~0C1D]{stacks}, followed by subtraction of the boundary
+cardinalities, gives
+\begin{equation}\label{eq-tangents-euler}
+ \chi(V)=a\chi(W')-R_{\mathrm{int}}-m.
+\end{equation}
+For completeness, if $r'$ is the number of target boundary points,
+the sum of ramification indices over them is $a r'$; subtracting
+their number of preimages cancels exactly the boundary part of
+Riemann--Hurwitz. The $m$ further deletions account for the remaining
+term. All quantities other than $\chi(W')$ on the right of
+\eqref{eq-tangents-euler} are nonnegative. Equality of the two Euler
+characteristics implies
+$R_{\mathrm{int}}+m=(a-1)\chi(W')$, hence $a=1$ and
+$R_{\mathrm{int}}=m=0$. The proper map is then an isomorphism and
+the open boundaries agree. Thus $r$ is an isomorphism and $f$ is
+finite \etale. The converse is the finite-cover correspondence.
+\end{proof}
+
+\begin{lemma}[The coefficient relation at a common cusp]
+\label{lem-tangents-coefficients}
+Let $P,Q:V\to U_K$ be finite \etale{} maps, and suppose a
+$K$-rational cusp $c$ maps to $0$ under both. If a $K$-rational
+parameter $u$ at $c$ gives
+\[
+ P=A u^d+O(u^{d+1}),\qquad Q=B u^e+O(u^{e+1}),
+       \qquad A,B\in K^\times,
+\]
+then
+\begin{equation}\label{eq-tangents-coefficients}
+ A^e/B^d=16^{e-d}\xi\quad\text{for some }\xi\in\mu(K).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Fix an embedding $K\hookrightarrow\C$. Let
+$\Gamma=\overline\Gamma(2)\subset\PSL_2(\R)$ denote the image
+of the principal congruence group of level two. In the standard
+uniformization,
+\begin{equation}\label{eq-tangents-lambda}
+ U_K(\C)=\Gamma\backslash\HH,\qquad
+ z=\lambda(\tau)=16q+O(q^2),\qquad q=e^{\pi i\tau}.
+\end{equation}
+The product expansion and normalization appear in
+\citet[\S1, equation~(1.0.2)]{cdt}. The covering $P$ identifies the
+universal cover of $V(\C)$ with $\HH$ and its deck group with
+a finite-index subgroup $\Lambda\subset\Gamma$. A lift of the
+second covering is an automorphism of $\HH$, so
+\[
+ Q(\tau)=\lambda(\alpha\tau),\qquad
+       \alpha\in\PSL_2(\R),
+\]
+and $\alpha\Lambda\alpha^{-1}$ is also of finite index in
+$\Gamma$. Thus $\alpha$ commensurates $\Gamma$.
+
+We give the commensurator calculation needed here. The fixed points
+of parabolic elements of $\Gamma$ are exactly $\PP^1(\Q)$.
+An integral parabolic matrix has a rational eigenline. Conversely
+every rational point is the image of infinity under an element of
+$\PSL_2(\Z)$, and a positive power of the conjugate of an integral
+translation lies in $\Gamma$. Passing to a finite-index subgroup
+does not change this set of parabolic fixed points, since a positive
+power of each group element belongs to that subgroup. A commensurator
+therefore permutes $\PP^1(\Q)$. In particular its images of
+$0,1,\infty$ are three distinct rational projective points. The
+unique projective transformation with those images has rational
+coefficients, so
+\[
+ \alpha\in\PGL_2^+(\Q).
+\]
+Conversely a positive-determinant rational matrix commensurates
+$\PSL_2(\Z)$: the lattices $\Z^2$ and its image are
+commensurable, and their simultaneous stabilizer has finite index
+in both lattice stabilizers. Intersecting with the finite-index
+subgroup $\Gamma$ proves that the commensurator is precisely
+$\PGL_2^+(\Q)$.
+
+The cusp $0$ of $U_K$ is represented by infinity in
+\eqref{eq-tangents-lambda}. Since $P(c)=Q(c)=0$, change the two
+covering lifts by elements of $\Gamma$ so that the chosen lift of
+$c$ is infinity and $\alpha(\infty)=\infty$. We may thus write
+\[
+ \alpha\tau=a\tau+b,\qquad a\in\Q_{>0},\quad b\in\Q.
+\]
+The width of the source cusp is $2d$, so its analytic parameter is
+$q_c=e^{\pi i\tau/d}$. The local degree of $Q$ implies $a=e/d$.
+With $\zeta=e^{\pi i b}$ we obtain
+\[
+ P=16q_c^d+O(q_c^{2d}),\qquad
+ Q=16\zeta q_c^e+O(q_c^{2e}).
+\]
+Here $\zeta$ is a root of unity. Write
+$q_c=\gamma u+O(u^2)$, where $\gamma\in\C^\times$ need
+not be algebraic. Then $A=16\gamma^d$ and
+$B=16\zeta\gamma^e$, so the change of parameter cancels from
+\[
+ A^e/B^d=16^{e-d}\zeta^{-d}.
+\]
+The left side and $16^{e-d}$ lie in $K$, hence
+$\xi=\zeta^{-d}$ belongs to $\mu(K)$. This proves
+\eqref{eq-tangents-coefficients}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm-tangents-finite}]
+The Hom theorem gives maps $P,Q:V\to U_K$ as in the proof of
+Theorem~\ref{thm-tangents-twohom}. Lemma~\ref{lem-tangents-injective}
+proves that the additional group hypothesis is exactly that both
+maps be finite \etale. It also makes
+$q\circ p^{-1}:p(H)\to q(H)$ an isomorphism of open arithmetic
+subgroups.
+
+Allow local degrees $d,e>0$ with $d\ne e$. Let $\beta$ be the
+source packet parameter and $\alpha$ the common target parameter.
+By Lemma~\ref{lem-tangents-localmap},
+\[
+ \alpha=\kappa_K(A)+d\beta=\kappa_K(B)+e\beta.
+\]
+Multiplying the first equality by $e$ and the second by $d$ and
+subtracting, Lemma~\ref{lem-tangents-coefficients} gives
+\begin{equation}\label{eq-tangents-torsion}
+ (e-d)\bigl(\alpha-\kappa_K(16)\bigr)=\kappa_K(\xi),
+       \qquad\xi\in\mu(K).
+\end{equation}
+The right-hand side has finite order. Since $e-d\ne0$, the element
+$\alpha-\kappa_K(16)$ has finite order as well. By
+Lemma~\ref{lem-tangents-kummer}, it belongs to
+$\kappa_K(\mu(K))$. Hence every common image is an ordinary
+tangent of parameter in $16\mu(K)$. No cancellation of an integer
+in the completion has been used.
+
+Over $\Q$, the only possible parameters are $16$ and $-16$.
+Both occur on
+\[
+ V=\PP^1_{\Q}\setminus\{0,1,-1,\infty\},\qquad
+ P(u)=\frac{4u}{(1+u)^2},\quad
+ Q_+(u)=u^2,\quad Q_-(u)=\frac{u^2}{u^2-1}.
+\]
+For $P$, the inverse images of $0,1,\infty$ are respectively
+$\{0,\infty\}$, $\{1\}$, $\{-1\}$, with the latter two
+points double. For $Q_+$ they are $\{0\}$, $\{1,-1\}$,
+$\{\infty\}$, with zero and infinity double. The map $Q_-$
+is $Q_+$ followed by the automorphism $x\mapsto x/(x-1)$
+of the tripod, so it has the same complete boundary preimage and
+the same ramification support. Each restriction is therefore finite
+\etale{} of degree two.
+
+At $u=0$ the leading coefficients of $P,Q_+,Q_-$ are
+$4,1,-1$, with local degrees $1,2,2$. The source tangent $4$
+has common image $16$ for $P,Q_+$, and the source tangent $-4$
+has common image $-16$ for $P,Q_-$. The finite \etale{} map $P$
+identifies $\pi_1(V)$ with the required open subgroup of $E_\Q$.
+Thus both parameters satisfy the original degrees-one-and-two test,
+as well as its union over unequal degrees.
+
+Finally, Example~\ref{ex-tangents-two} selects $s_2$ using open
+maps, while $2\notin\{16,-16\}$. This proves strictness of the
+finite \etale{} restriction. When $d=e$, the left side of
+\eqref{eq-tangents-torsion} is zero; the example $p=q$ confirms
+that no conclusion of this form follows.
+\end{proof}
+
+\section{Normal lines and completed splitting torsors}
+\label{sec-tangents-lines}
+
+We now pass from a cusp over a field to a boundary section over a
+base. This section separates the line-bundle obstruction from the
+subset of splittings given by its ordinary global frames.
+
+For an abelian group $M$ write
+$\wh M=\varprojlim_n M/nM$ and
+$TM=\varprojlim_n M[n]$, with multiplication by $m/n$ as transition
+from level $m$ to level $n$ in the second system. For unit groups
+the first quotient is written multiplicatively. We use continuous
+\etale{} cohomology of inverse systems, not the cohomology of the
+inverse-limit sheaf on the small \etale{} site.
+
+\begin{lemma}[The limiting Kummer calculation]
+\label{lem-tangents-limits}
+Let $S$ be a connected normal noetherian $\Q$-scheme. Set
+$A_S=\Gamma(S,\mathcal O_S)^\times$, $P_S=\Pic(S)$ and
+$B_S=H^2_{\et}(S,\G_m)$. There are exact sequences
+\begin{align}
+ 0&\longrightarrow\wh{A_S}\longrightarrow
+ H^1_{\cont}(S,T)\longrightarrow TP_S\longrightarrow0,
+       \label{eq-tangents-limitone}\\
+ 0&\longrightarrow\wh{P_S}\longrightarrow
+ \varprojlim_n H^2_{\et}(S,\mu_n)
+       \longrightarrow TB_S\longrightarrow0.
+       \label{eq-tangents-limittwo}
+\end{align}
+If the torsion subgroup of $P_S$ has bounded exponent, then
+$TP_S=0$ and
+\[
+ H^1_{\cont}(S,T)=\wh{A_S},\qquad
+ H^2_{\cont}(S,T)=\varprojlim_n H^2_{\et}(S,\mu_n).
+\]
+The one-prime assertions hold on any connected normal noetherian
+scheme $S$ on which a fixed prime $\ell$ is invertible, with the
+$\ell$-power inverse systems and bounded $\ell$-primary Picard torsion.
+\end{lemma}
+\begin{proof}
+The finite \etale{} Kummer sequence gives
+\begin{align*}
+ 0&\longrightarrow A_S/A_S^n\longrightarrow H^1(S,\mu_n)
+          \longrightarrow P_S[n]\longrightarrow0,\\
+ 0&\longrightarrow P_S/nP_S\longrightarrow H^2(S,\mu_n)
+          \longrightarrow B_S[n]\longrightarrow0.
+\end{align*}
+For $n\mid m$, the left transitions are quotient maps and the
+right transitions are multiplication by $m/n$. The left systems
+are surjective; their first derived inverse limits vanish.
+Taking limits therefore gives the two exact sequences, with the
+degree-one middle term initially written as
+$\varprojlim_nH^1(S,\mu_n)$.
+
+Use the cofinal sequence $n=r!$. Jannsen's comparison
+\citep[equation~(3.1), p.~216; Kummer system~(3.27), p.~222]{jannsen}
+is
+\[
+ 0\longrightarrow\varprojlim{}^1 H^{j-1}(S,\mu_n)
+ \longrightarrow H^j_{\cont}(S,T)
+ \longrightarrow\varprojlim H^j(S,\mu_n)\longrightarrow0.
+\]
+The groups $H^0(S,\mu_n)$ are finite: a section is determined
+at the generic point of the normal connected scheme and satisfies
+a polynomial of degree $n$. Their inverse system is
+Mittag--Leffler, so the degree-one derived limit vanishes.
+
+Suppose the torsion of $P_S$ is killed by $h$. For fixed $n$,
+the transition $P_S[m]\to P_S[n]$ is zero whenever $m/n$ is
+divisible by $h$. For all sufficiently large such levels, the image
+of $H^1(S,\mu_m)$ in $H^1(S,\mu_n)$ is therefore contained in
+$A_S/A_S^n$, and it contains all of that group by surjectivity of
+the unit transitions. These stabilized images prove the
+Mittag--Leffler property in degree one and $TP_S=0$. This removes
+the degree-two derived-limit term and proves the remaining
+assertions. The $\ell$-power proof uses the cofinal transitions
+with $m/n$ a sufficiently large power of $\ell$ and is identical.
+\end{proof}
+
+The finite Kummer sequence itself is a known input
+\citep[Tag~03PL]{stacks}. Lemma~\ref{lem-tangents-limits} records
+the limit hypotheses needed for this application. An \etale{}
+$K(\pi,1)$ is a scheme whose cohomology with finite locally constant
+coefficients is computed by its fundamental group. That hypothesis
+alone does not remove every derived-limit term. The power completion
+$\wh{A_S}$ need not be compact when its power quotients are infinite.
+
+\begin{lemma}[Frames and section classes]
+\label{lem-tangents-frames}
+For a split extension $1\to T\to E\to G\to1$ with $T$
+abelian, the $T$-conjugacy classes of continuous splittings form a
+torsor under $H^1(G,T)$. If a trivial line bundle on $S$ supplies
+such an extension through its punctured-line group, its global normal
+frames act by the unit Kummer map
+$A_S\to H^1(S,T)$. This action is injective when the function
+field of $S$ is finitely generated over $\Q$.
+\end{lemma}
+\begin{proof}
+Choose a splitting $s_0$. Every other splitting is uniquely
+$s(g)=a(g)s_0(g)$, and the homomorphism condition is precisely
+the continuous cocycle identity for $a:G\to T$. Conjugating by
+$T$ changes $a$ by a coboundary. This gives the torsor of classes;
+the raw splittings are described by cocycles, not by their cohomology
+classes. Two normal frames have a unique ratio in $A_S$. At every
+level their root towers differ by the Kummer cocycle of that ratio,
+as in Lemma~\ref{lem-tangents-localmap}. Finite $\mu_n$-torsors
+identify group and \etale{} cohomology in degree one; the finite
+degree-zero invariant groups remove the inverse-limit obstruction.
+Finally, embedding $A_S$ in the function field and applying
+Lemma~\ref{lem-tangents-kummer} proves injectivity.
+\end{proof}
+
+\begin{example}[A one-prime local class outside the unit image]
+\label{ex-tangents-oneprime}
+Let $S_\ell=\Spec\Z[1/\ell]$ for a prime $\ell$. Its Picard
+group is zero and its units are $\{\pm1\}\ell^{\Z}$. The
+$\ell$-power form of Lemma~\ref{lem-tangents-limits} gives
+\[
+ H^1_{\cont}(S_\ell,\Z_\ell(1))\simeq
+ \begin{cases}
+ \Z_\ell,&\ell\ne2,\\
+ \Z/2\Z\oplus\Z_2,&\ell=2.
+ \end{cases}
+\]
+The valuation coordinate
+$\alpha_\ell=(1-\ell^2)^{-1}\in\Z_\ell\setminus\Z$
+is realized by the compatible Kummer classes of $\ell^{a_r}$,
+where $a_r\equiv\alpha_\ell\pmod{\ell^r}$. It is not the
+class of a global unit, whose valuation would be an integer.
+Thus even when the line is trivial, its full local splitting torsor
+is larger than its frame torsor. This is an $\ell$-primary statement
+on $S_\ell$; it does not apply \etale{} Kummer theory to the
+noninvertible primes on that scheme.
+\end{example}
+
+\section{The relative normalizer and the generic tangent}
+\label{sec-tangents-relative}
+
+This section identifies the relative group which carries the frame
+torsor and proves that its geometric subset can be tested generically.
+All normal and conormal conventions are fixed explicitly.
+
+\begin{theorem}[Relative normal-line comparison]
+\label{thm-tangents-relative}
+Let $S$ be a connected smooth scheme of finite type over a field of
+characteristic zero, let $X\to S$ be a smooth proper relative curve,
+and let $D\subset X$ be finite \etale{} over $S$. Suppose the
+geometric fibres of $U=X\setminus D$ are hyperbolic. Fix a boundary
+section $g:S\to D$ and assume the exact sequence
+\begin{equation}\label{eq-tangents-homotopy}
+ 1\longrightarrow\pi_1(U_{\bar s})\longrightarrow\pi_1(U)
+       \longrightarrow\pi_1(S)\longrightarrow1.
+\end{equation}
+Let $V$ be the normal line of $g(S)$ in $X$, and let $V^\times$
+be its complement of the zero section. With compatible tangential
+base points, geometric cusp inertia $I\simeq T$ has an extension
+\begin{equation}\label{eq-tangents-normalextension}
+ 1\longrightarrow I\longrightarrow\pi_1(V^\times)
+       \longrightarrow\pi_1(S)\longrightarrow1,
+\end{equation}
+and tangential specialization induces an isomorphism
+\[
+ \pi_1(V^\times)\xrightarrow{\sim}N_{\pi_1(U)}(I)
+\]
+over $\pi_1(S)$ and on $I$. The tame formal-tube extension is
+identified with these extensions as well.
+
+At each level $n$, the image in $H^2_{\et}(S,\mu_n)$ of the
+pushed-out extension class is the Kummer Chern class
+$\delta_n(V)$, with the root-cover orientation specified in the proof.
+Using the conormal line $V^\vee$ negates the class. If $S$ is an
+\etale{} $K(\pi,1)$ and the torsion of $\Pic(S)$ has bounded
+exponent, the same comparison holds in $H^2_{\cont}(S,T)$.
+If $\Pic(S)$ is finitely generated, the extension splits exactly
+when $V$ is trivial. A global normal frame then supplies a splitting,
+and its change by a unit acts by the uncompleted unit Kummer map.
+\end{theorem}
+\begin{proof}
+Deligne's relative tangential construction is an exact functor from
+tame covers of $U$ to covers of the punctured normal line
+\citep[\S15.19, p.~239; \S15.26, p.~242]{deligne}.
+Every finite \etale{} cover of $U$ is tame along $D$ here: $X$ is
+regular, $D$ is a relative normal-crossings divisor, and all residue
+characteristics are zero. The local Kummer description and its
+descent are the generalized Abhyankar lemma
+\citep[Expos\'e~XIII, Propositions~5.2 and 5.5,
+Corollaires~5.3 and 5.6]{sgaone}. The resulting map
+\[
+ \phi:\pi_1(V^\times)\longrightarrow\pi_1(U)
+\]
+is over $G=\pi_1(S)$ and on a geometric fibre is the cusp-inertia
+map $I\to\pi_1(U_{\bar s})$.
+
+The line bundle compactifies as a projective-line bundle with the
+disjoint zero and infinity sections. The relative homotopy theorem
+\citep[Expos\'e~XIII, Proposition~4.1 and second example~4.4]{sgaone}
+therefore gives the right-exact sequence
+\[
+ I\longrightarrow\pi_1(V^\times)\longrightarrow G
+       \longrightarrow1.
+\]
+Its allowed prime set is all primes in characteristic zero. The
+first map is injective: its composite with $\phi$ is the cusp
+injection into $\pi_1(U_{\bar s})$, followed by the injection
+in \eqref{eq-tangents-homotopy}. This proves
+\eqref{eq-tangents-normalextension}. In particular left injectivity
+has been deduced using the explicitly assumed homotopy sequence,
+not from right exactness alone.
+
+The boundary section preserves the geometric conjugacy class of $I$.
+For $h\in G$, choose a lift $e\in\pi_1(U)$. There is
+$a\in\pi_1(U_{\bar s})$ with $eIe^{-1}=aIa^{-1}$, so
+$a^{-1}e$ is in the normalizer. It follows that the normalizer
+surjects onto $G$. Its geometric kernel is exactly $I$, by
+geometric self-normalization in
+Proposition~\ref{prop-tangents-packet}. This geometric assertion
+holds over every algebraically closed field of characteristic zero:
+descend the curve and its marked cusp to a finitely generated field
+over $\Q$ and use invariance of the geometric fundamental group
+under extension of algebraically closed fields
+\citep[Expos\'e~XIII, Proposition~4.6]{sgaone}.
+Since $I$ is normal in
+$\pi_1(V^\times)$, the map $\phi$ takes values in this normalizer.
+It induces the identity on their common kernel and quotient. Its
+kernel is consequently zero; to lift a normalizer element, lift its
+image in $G$ and correct by an element of $I$. Thus $\phi$ is
+surjective as well. A continuous bijection of profinite groups is
+a homeomorphism, proving the claimed isomorphism. Deligne's
+relative formal-coordinate equivalence identifies the tame formal
+tube with the same group.
+
+We specify the Chern-class convention. Let normal frames $b_i$
+have transitions $b_j=g_{ij}b_i$; if $v=x_i b_i=x_jb_j$,
+then $x_i=g_{ij}x_j$. On \etale{} refinements choose
+$h_{ij}^n=g_{ij}$. The standard fibre root covers $y_i^n=x_i$
+are identified by $y_i=h_{ij}y_j$. Their defect on triples is
+$h_{ij}h_{jk}h_{ki}\in\mu_n$. We use this root-cover action
+as the identification $I/nI=\mu_n$ and the usual obstruction
+class for the extension. The defect is precisely the Kummer
+boundary of $V$.
+
+Equivalently, the gerbe of lifts of $V$ through the $n$th-power
+map on line bundles is the gerbe of fibrewise standard root
+covers of $V^\times$. Its group-extension obstruction is the
+pushout of \eqref{eq-tangents-normalextension}, and the preceding
+calculation gives its image in \etale{} cohomology. An \etale{}
+refinement or its associated hypercover computes this boundary;
+no single Zariski cover is assumed to compute all of $H^2$.
+Higher formal-coordinate terms have unique normalized roots by
+Lemma~\ref{lem-tangents-localmap}. Dualizing the line inverts the
+transitions and negates the class, as does reversing the inertia
+orientation.
+
+For an \etale{} $K(\pi,1)$, finite locally constant cohomology
+agrees with group cohomology. Apply this to each $\mu_n$ and
+use Lemma~\ref{lem-tangents-limits}; bounded Picard torsion removes
+the degree-two derived limit. This proves the continuous comparison.
+
+Finally suppose $\Pic(S)$ is finitely generated. A group splitting
+kills each pushed-out extension class, and hence each
+$\delta_n(V)$. The finite Kummer sequence implies
+$[V]\in n\Pic(S)$ for every $n$. The intersection of these
+subgroups in a finitely generated abelian group is zero, so $V$
+is trivial. Conversely a normal frame is a section of
+$V^\times\to S$ and induces a fundamental-group splitting.
+Lemma~\ref{lem-tangents-frames} gives the stated unit action.
+\end{proof}
+
+\begin{corollary}[Arithmetic bases]
+\label{cor-tangents-arithmeticbase}
+In Theorem~\ref{thm-tangents-relative}, if $S$ is a connected smooth
+scheme of finite type over $\Q$, the extension splits if and only
+if $V$ is trivial. When it splits, its classes form a torsor under
+$\wh{\Gamma(S,\mathcal O_S)^\times}$, and the global normal
+frames give an injective subtorsor under
+$\Gamma(S,\mathcal O_S)^\times$.
+\end{corollary}
+\begin{proof}
+The Picard group of a normal scheme of finite type over an absolutely
+finitely generated field is finitely generated
+\citep[Proposition~6.1]{gjrw}. Apply
+Theorem~\ref{thm-tangents-relative},
+Lemma~\ref{lem-tangents-limits}, and
+Lemma~\ref{lem-tangents-frames}. A connected smooth scheme over
+$\Q$ is integral, so its function field is finitely generated over
+$\Q$ and the required unit injectivity applies.
+\end{proof}
+
+\begin{theorem}[A generic tangent extends uniquely]
+\label{thm-tangents-generic}
+Keep the hypotheses of Theorem~\ref{thm-tangents-relative} and
+suppose $S$ is integral and normal, with function field $K$
+finitely generated over $\Q$. An $I$-conjugacy class $s$ of
+sections of $\pi_1(V^\times)\to\pi_1(S)$ is induced by a
+nowhere-zero global normal vector if and only if its pullback to
+$G_K$ is induced by a vector in $V_K^\times(K)$. That global
+vector is unique. No finite-generation hypothesis on $\Pic(S)$
+is required for this equivalence.
+\end{theorem}
+\begin{proof}
+The map $G_K\to G=\pi_1(S)$ is onto: a connected finite
+\etale{} cover of a normal integral scheme has connected generic
+fibre. The natural map of the generic and relative line extensions
+induces the identity on $I$ and $G_K$, hence identifies
+\begin{equation}\label{eq-tangents-genericpullback}
+ \pi_1(V_K^\times)=\pi_1(V^\times)\times_GG_K.
+\end{equation}
+The same argument, using \eqref{eq-tangents-homotopy}, gives
+$\pi_1(U_K)=\pi_1(U)\times_GG_K$.
+
+A global vector clearly gives its generic vector. Conversely
+suppose $s_K$ is induced by $v\in V_K^\times(K)$. On an affine
+open $W$ trivializing $V$, choose a frame $b$ and write $v=xb$
+with $x\in K^\times$. The difference between $s|_W$ and the
+section from $b$ is a class in $H^1(\pi_1(W),T)$. At level $n$
+it gives a class in $H^1(W,\mu_n)$ whose generic restriction is
+$\kappa_{K,n}(x)$.
+
+For a codimension-one point $w\in W$, the local ring
+$A=\mathcal O_{S,w}$ is a discrete valuation ring. Its Picard
+group is zero. Restricting the class to $\Spec A$ and applying
+finite Kummer theory gives
+\[
+ x=a_n y_n^n,\qquad a_n\in A^\times,\quad y_n\in K^\times.
+\]
+Consequently $\ord_w(x)$ is divisible by every positive integer
+and is zero. The normal-domain intersection theorem
+\citep[Tag~031T]{stacks} shows that both $x$ and $x^{-1}$ belong
+to $\mathcal O(W)$. Thus $v$ extends to a nowhere-zero section
+on $W$. These extensions agree on overlaps because they agree in
+the function field, and they give a global vector.
+
+Its section class agrees with $s$ after restriction to $G_K$.
+Inflation $H^1(G,I)\to H^1(G_K,I)$ is injective: if an inflated
+cocycle becomes the coboundary of $a\in I$ on $G_K$, its value
+on every lift of an element of $G$ is that same coboundary, so the
+original cocycle already is a coboundary on $G$. The new global
+vector therefore induces exactly $s$.
+
+If two global vectors induce the same section, their ratio is a
+unit in $\mathcal O(S)^\times\subset K^\times$ whose full
+Kummer class is zero. Lemma~\ref{lem-tangents-kummer} forces the
+ratio to be one. This proves uniqueness and the theorem.
+\end{proof}
+
+\section{Marked and unmarked relative diagrams}
+\label{sec-tangents-marking}
+
+We first explain how a generic arithmetic marking determines the
+geometric subset, and then prove the failure after that marking is
+omitted in Theorem~\ref{thm-tangents-unmarked}.
+
+\begin{proposition}[Recognition from the generic arithmetic marking]
+\label{prop-tangents-marked}
+In Theorem~\ref{thm-tangents-generic}, suppose the profinite data
+include the marked cusp inertia and the diagram
+\begin{equation}\label{eq-tangents-marked}
+ \pi_1(U)\longrightarrow G=\pi_1(S)
+       \longleftarrow G_K\longrightarrow G_k,
+\end{equation}
+where $k$ is an identified number field, $K/k$ is a regular finitely
+generated extension, and the last map is restriction. Within the
+class of diagrams arising from this geometric situation, every
+isomorphism of the marked data preserves the subset of splitting
+classes induced by global nowhere-zero normal vectors. This gives
+functorial determination of that subset.
+\end{proposition}
+\begin{proof}
+We use only the isomorphism consequences of Mochizuki's full
+profinite Hom theorems. The field theorem reconstructs $K$ from
+$G_K\to G_k$ in the category of regular finitely generated
+extensions of the identified field $k$
+\citep[Theorem~B, p.~4; Theorem~17.1, p.~87]{mochizuki}.
+For transcendence degree zero, $K=k$. These fields are sub-$p$-adic,
+as required by the theorem. Its uniqueness statement means that
+isomorphisms of the marked Galois groups come from the corresponding
+field isomorphisms, with the stated inner ambiguity.
+
+Form from \eqref{eq-tangents-marked} the fibre product
+\[
+ \Pi_K=\pi_1(U)\times_GG_K.
+\]
+The curve version of \eqref{eq-tangents-genericpullback} identifies
+this with the arithmetic fundamental group of the generic
+hyperbolic curve $U_K$. The curve Hom theorem
+\citep[Theorem~A, p.~3; Theorem~16.5 and its full profinite
+extension, p.~86]{mochizuki} reconstructs that curve over $K$.
+The marked inertia determines its cusp in the smooth proper
+completion. Consequently the normal line $V_K$ at that cusp and
+the functorial tangential specialization of its rational vectors
+are determined as well.
+
+This yields the following concrete membership test. Choose any
+$b\in V_K^\times(K)$ and let $s_b$ denote its section. Then
+\begin{equation}\label{eq-tangents-genericcriterion}
+ s\text{ is induced by a global normal vector}\quad
+ \Longleftrightarrow\quad
+ [s_K]-[s_b]\in\kappa_K(K^\times)\subset H^1(G_K,I).
+\end{equation}
+The forward implication is restriction. For the reverse implication,
+a representative $a\in K^\times$ supplies the vector $ab$ at the
+generic point, and Theorem~\ref{thm-tangents-generic} extends it
+uniquely over $S$. Changing $b$ by an element of $K^\times$
+translates the difference by an element of the same Kummer subgroup,
+so the condition is independent of the choice.
+
+Finally, an isomorphism of two realizations of
+\eqref{eq-tangents-marked} first gives the field isomorphism and
+then the curve isomorphism just described. The latter extends to
+the smooth proper completions and carries the marked cusp to the
+marked cusp. Its derivative bijects the nonzero normal vectors.
+Naturality of tangential specialization identifies their section
+classes. After the inertia representatives are aligned, the remaining
+geometric inner ambiguity belongs to $I$, by
+Proposition~\ref{prop-tangents-packet}, and disappears in
+$I$-conjugacy classes. Thus it preserves
+\eqref{eq-tangents-genericcriterion}, proving functoriality.
+\end{proof}
+
+The proposition assumes realizability in the stated geometric category.
+It neither recognizes arbitrary profinite diagrams as realizable nor
+gives a decision procedure using finitely many finite quotients. Its
+field and curve reconstructions are the cited anabelian theorems;
+the extension of a generic tangent is the additional argument of
+Theorem~\ref{thm-tangents-generic}.
+
+\begin{proof}[Proof of Theorem~\ref{thm-tangents-unmarked}]
+Set $\Gamma=G_\Q$ and use $t=1$ to split the arithmetic sequence
+of $S$. Its geometric group and arithmetic group are
+\[
+ A=\pi_1(S_{\overline\Q})=\Tate,\qquad G=A\rtimes\Gamma.
+\]
+The Kummer covers $v^n=t$, with the compatible points $v=1$
+above $t=1$, identify the action of $\Gamma$ on $A$ with the
+cyclotomic action. The geometric presentation is
+\citet[Expos\'e~XIII, Corollaire~2.12]{sgaone}.
+The constant tangent $b_0$ likewise gives
+\[
+ \pi_1(U_\Q)=\Delta\rtimes\Gamma,
+       \qquad I\subset\Delta,
+\]
+with the cyclotomic action on $I$ and cusp normalizer
+$I\rtimes\Gamma$.
+
+The geometric K\"unneth theorem
+\citep[Expos\'e~XIII, Proposition~4.6]{sgaone} gives a product
+for the two smooth curves over $\overline\Q$. Here characteristic
+zero allows all primes, and the dimension-one resolution hypothesis
+of that statement holds. The arithmetic fundamental exact sequences
+then identify
+\[
+ \Pi=\pi_1(S\times U_\Q)
+      =\pi_1(S)\times_\Gamma\pi_1(U_\Q)
+      =(A\times\Delta)\rtimes\Gamma.
+\]
+Since $A$ centralizes $\Delta$ and $N_\Delta(I)=I$,
+\begin{equation}\label{eq-tangents-productnormalizer}
+ N=N_\Pi(I)=(A\times I)\rtimes\Gamma=I\rtimes G.
+\end{equation}
+The $G$-action on $I$ factors through the cyclotomic action of
+$\Gamma$. The reference section $s_0:G\to N$ has zero
+$I$-coordinate.
+
+Choose a profinite unit $\lambda\in\Zhat^\times$ with
+\[
+ \lambda_2=3\in\Z_2^\times,\qquad
+ \lambda_\ell=1\quad(\ell\ne2).
+\]
+Multiplication by $\lambda$ on $A$ commutes with the cyclotomic
+action. Hence
+\[
+ \begin{split}
+ \Phi_G(a,g)&=(\lambda a,g),\\
+ \Phi_\Pi(a,\delta,g)&=(\lambda a,\delta,g)
+ \end{split}
+\]
+are continuous automorphisms, with inverses using $\lambda^{-1}$.
+They commute with the projections and fix both $I$ and $\Gamma$
+pointwise. They preserve the normalizer, either directly from
+\eqref{eq-tangents-productnormalizer} or because they fix $I$.
+They preserve the section from $t=1$ and satisfy
+$\Phi_Ns_0=s_0\Phi_G$, so the reference tangent section is
+preserved as a map of the diagram.
+
+Identify $A$ and $I$ by their Kummer normalizations. Relative to
+$s_0$, the vector $t b_0$ has cocycle
+\[
+ c_t(a,g)=a.
+\]
+At level $n$ this follows from the covers $v^n=t$: base inertia
+acts through its tautological quotient $\mu_n$, and the chosen
+section $t=1$ fixes $v=1$. The same formula also satisfies the
+cocycle identity directly, since the two Tate modules have the
+same action. Transport by the diagram automorphism sends a section
+$s$ to $\Phi_Ns\Phi_G^{-1}$ and therefore sends $c_t$ to
+\begin{equation}\label{eq-tangents-profinite-slope}
+ c'_t(a,g)=\lambda^{-1}a.
+\end{equation}
+
+Every global nowhere-zero normal vector is $f b_0$ for
+\[
+ f\in\Q[t,t^{-1}]^\times=\Q^\times t^{\Z}.
+\]
+Indeed the difference between the highest and lowest powers of a
+nonzero Laurent polynomial is additive under multiplication.
+A unit and its inverse must both have difference zero.
+Thus $f=c t^m$, with $c\in\Q^\times$ and $m\in\Z$.
+Its Kummer cocycle restricts to $A$ as multiplication by $m$;
+the constant factor restricts to zero there.
+
+Restriction to $A$ is unchanged by $I$-conjugacy of sections,
+because $A$ acts trivially on the abelian group $I$, so every
+coboundary restricts to zero. If
+\eqref{eq-tangents-profinite-slope} came from such an $f$, we
+would have $m=\lambda^{-1}$ in $\Zhat$. Its $2$-adic component
+would imply $3m=1$ in $\Z_2$ and hence in $\Z$, which is
+impossible. The transported section is therefore not geometric.
+This proves all the assertions of
+Theorem~\ref{thm-tangents-unmarked}.
+\end{proof}
+
+\begin{corollary}[No functorial recovery of the missing marking]
+\label{cor-tangents-no-unmarking}
+On the class of diagrams in Theorem~\ref{thm-tangents-unmarked},
+one cannot functorially recover a generic marking as in
+Proposition~\ref{prop-tangents-marked} in a way that recovers the
+geometric realization and lifts every isomorphism of the smaller
+diagram. In particular those smaller data admit no
+isomorphism-invariant rule selecting exactly the geometric tangents.
+\end{corollary}
+\begin{proof}
+Such a recovery would lift $\Phi$ to an isomorphism of marked
+generic diagrams. Proposition~\ref{prop-tangents-marked} would
+then make its induced action preserve the geometric tangent subset,
+contrary to Theorem~\ref{thm-tangents-unmarked}.
+\end{proof}
+
+The counterexample allows $G$ to move. It makes no assertion with
+$G$ fixed pointwise, with its scheme realization fixed, or with
+the generic arithmetic marking present. These are different inputs
+to a recognition problem.
+
+\section{Local arithmetic tests and their exact defects}
+\label{sec-tangents-local}
+
+This section computes two alternatives to the correspondence test:
+local geometricity of a global Kummer class and gluing a family of
+local classes. Their answers differ, and each needs its own support
+condition.
+
+\subsection{Everywhere locally geometric global classes}
+
+\begin{proposition}[The completed unit defect]
+\label{prop-tangents-unitdefect}
+Let $K$ be a number field, and put $E=\mathcal O_K^\times$.
+Let $\mathcal L_K\subset\wh{K^\times}$ consist of the classes
+whose image in $\wh{K_v^\times}$ is in the ordinary group
+$K_v^\times$ at each finite place and is in $\mathcal O_v^\times$
+at all but finitely many finite places. Then
+\begin{equation}\label{eq-tangents-unitdefect}
+ \mathcal L_K=K^\times\wh E,
+       \qquad\mathcal L_K/K^\times\simeq\wh E/E.
+\end{equation}
+In particular $\mathcal L_\Q=\Q^\times$.
+If $\varepsilon\in E$ has infinite order and
+$\alpha\in\Zhat\setminus\Z$, then
+$\varepsilon^\alpha\in\mathcal L_K\setminus K^\times$.
+\end{proposition}
+\begin{proof}
+At a finite place choose a uniformizer. Then
+\[
+ K_v^\times\simeq\Z\times\mathcal O_v^\times,
+       \qquad
+ \wh{K_v^\times}\simeq\Zhat\times\mathcal O_v^\times.
+\]
+The unit group is complete for its power quotients. Indeed a compact
+abelian group maps onto the inverse limit of its power quotients by
+compactness of compatible closed cosets. If it is profinite the
+map is injective, because finite quotients separate points and each
+finite quotient has finite exponent. Thus a completed local class
+is ordinary exactly when its valuation is an ordinary integer;
+the almost-all-unit condition says that those integers have finite
+support.
+
+Let $D_K=\bigoplus_{v\text{ finite}}\Z[v]$, and let
+$P_K\subset D_K$ be its subgroup of principal divisors. The exact
+sequence
+\[
+ 1\longrightarrow E\longrightarrow K^\times
+       \longrightarrow P_K\longrightarrow0
+\]
+splits as an abelian-group sequence because $P_K$ is free. It
+therefore gives $\wh{K^\times}\simeq\wh E\times\wh{P_K}$
+after a choice of splitting. The class group $D_K/P_K$ is finite
+\citep[Theorem~4.4]{milneant}. If $h$ is its exponent, then
+\[
+ (hn)D_K\cap P_K\subset nP_K.
+\]
+It follows that the inclusion induces an injection
+$\wh{P_K}\to\wh{D_K}$: an element trivial at every level of
+$D_K$ is already trivial at level $n$ of $P_K$ by examining
+level $hn$.
+
+For $x\in\mathcal L_K$, its completed valuations form an
+ordinary finite divisor $d\in D_K$. The image of $d$ in the finite
+class group is zero, since the class-group map factors through
+$D_K/hD_K$ and is zero on the completed principal divisors.
+Hence $d$ is the divisor of some $a\in K^\times$.
+The quotient $x/a$ has zero image in $\wh{D_K}$ and hence,
+by the preceding injection and splitting, belongs to $\wh E$.
+This proves one inclusion in \eqref{eq-tangents-unitdefect}.
+Conversely the map from $E$ to each profinite unit group extends
+to $\wh E$, because $E$ is finitely generated and its finite
+quotients factor through power quotients. Thus every element of
+$K^\times\wh E$ has the stated local properties. The intersection
+$K^\times\cap\wh E$ is exactly $E$, by valuations, proving the
+quotient formula.
+
+Dirichlet's theorem gives $E\simeq\mu(K)\times\Z^r$.
+The infinite-order unit $\varepsilon$ has a nonzero integral
+coordinate vector $m$. If $\alpha m$ were an ordinary integral
+vector, one nonzero coordinate would express $\alpha$ as a
+rational number in $\Zhat$. But $\Q\cap\Zhat=\Z$: a
+rational number with a denominator divisible by a prime is not
+integral in that prime-adic component. Hence
+$\alpha\notin\Z$ makes $\varepsilon^\alpha$ nonglobal, while
+\eqref{eq-tangents-unitdefect} proves its local properties.
+For $\Q$ the unit group is the finite group $\{1,-1\}$ and
+is already complete, giving $\mathcal L_\Q=\Q^\times$.
+\end{proof}
+
+\begin{example}[More than one unit direction]
+\label{ex-tangents-unitdirections}
+Let $K=\Q(\sqrt2,\sqrt3)$, put
+$\varepsilon=1+\sqrt2$ and $\eta=2+\sqrt3$, and let
+$e_2\in\Zhat$ have $2$-adic component one and all other
+components zero. Proposition~\ref{prop-tangents-unitdefect} makes
+$\eta^{e_2}$ everywhere locally geometric with the stated support
+condition, but nonglobal. It cannot equal
+$\varepsilon^\alpha$ for any $\alpha\in\Zhat$.
+Indeed the norm to $\Q(\sqrt3)$ sends $\varepsilon$ to $-1$
+and $\eta$ to $\eta^2$. Such an equality would make
+$\eta^{2e_2}$ torsion in the completed unit group. Its nonzero
+$2$-adic coordinate in the free unit lattice gives it infinite
+order, a contradiction. Thus powers of one fixed unit do not
+exhaust the defect. Formula~\eqref{eq-tangents-unitdefect}
+includes every unit direction and the ordinary $K^\times$ factor.
+\end{example}
+
+\begin{proposition}[The associated idele component]
+\label{prop-tangents-connectedcomponent}
+Let $x\in\mathcal L_K$. Use its ordinary local representatives
+at finite places, and choose archimedean representatives with its
+Kummer signs at the real places. The resulting idele class belongs
+to the connected identity component of the idele class group.
+\end{proposition}
+\begin{proof}
+By Proposition~\ref{prop-tangents-unitdefect}, multiply by a
+principal idele to reduce to $x\in\wh E$. Ordinary units are
+dense in $\wh E$, and their images converge to those of $x$
+in the product of all finite-place unit groups and the finite
+real-sign group. Take a net of such units $\varepsilon_i$; it
+eventually has the chosen signs at every real place. Form ideles
+whose finite components are $\varepsilon_i$ and whose
+archimedean components are the fixed chosen representatives for
+$x$. They converge to the desired idele, since all finite
+components lie in the compact product of the unit groups.
+After division by the principal idele of $\varepsilon_i$, their
+classes are represented by positive real components and nonzero
+complex components alone. This archimedean group is connected,
+so these classes lie in the connected identity component. That
+component is closed, and the limiting class lies there also.
+Changing positive archimedean magnitudes or multiplying by an
+ordinary principal idele does not affect the conclusion.
+\end{proof}
+
+No canonical positive archimedean magnitudes are assigned to a
+completed Kummer class in this proposition. Only its finite local
+representatives and real signs have been prescribed.
+
+\subsection{Gluing local classes over the rationals}
+
+Let $\mathbb I_\Q=\A_\Q^\times$ denote the idele group.
+Its power completion is an inverse limit of abelian groups; the
+following statement does not identify different possible topologies
+on an infinite power quotient.
+
+\begin{proposition}[The rational idelic obstruction]
+\label{prop-tangents-ideles}
+There is a canonical isomorphism of abelian groups, using the real sign,
+\begin{equation}\label{eq-tangents-ideles}
+ \varprojlim_n\mathbb I_\Q/(\mathbb I_\Q)^n
+       \simeq\wh{\Q^\times}\times\Zhat^\times.
+\end{equation}
+A family of local completed Kummer classes $(b_v)_v$ is in its
+image in $\prod_v\wh{\Q_v^\times}$ if and only if, for every
+$n$, only finitely many finite primes have nonzero valuation modulo
+$n$. For such a family, let $a\in\wh{\Q^\times}$ have its
+real sign and completed valuations. Its second coordinate is
+\begin{equation}\label{eq-tangents-idelicunit}
+ u=(u_p)_p\in\prod_p\Z_p^\times=\Zhat^\times,
+       \qquad u_p=b_p\operatorname{res}_p(a)^{-1}.
+\end{equation}
+For local cusp-section classes at one fixed rational cusp, with one
+common rational tangent as origin, these classes are restrictions
+of a global cusp-section class if and only if $u=1$.
+That global class is unique.
+\end{proposition}
+\begin{proof}
+For an idele $b$, set
+\[
+ q=\sgn(b_\infty)\prod_p p^{v_p(b_p)}\in\Q^\times.
+\]
+The product is finite. There is then a unique expression
+\[
+ b=q\,u\,r,\qquad
+ u\in\prod_p\Z_p^\times,\quad r\in\R_{>0},
+\]
+where $u$ has archimedean component one and $r$ has all finite
+components one. Namely $u_p=b_p/q$ and $r=b_\infty/q>0$.
+This is a product decomposition of abelian groups, and also of the
+usual topological groups when $\Q^\times$ has the discrete
+topology. The positive real factor is divisible. The compact
+profinite unit factor equals its power completion by the closed-coset
+argument used in Proposition~\ref{prop-tangents-unitdefect}.
+Taking power quotients and their inverse limit gives
+\eqref{eq-tangents-ideles} as an isomorphism of abelian groups.
+
+At level $n$ an idele has finitely supported valuations modulo $n$.
+Conversely any family of local classes with that property has an
+idele representative: at the other primes choose unit representatives,
+and choose the required real sign when $n$ is even. If an idele
+is an $n$th power at every place, choose a local root at each
+place. At almost every finite prime the idele is a unit, so every
+chosen root is a unit. These roots form an idele. Thus the local
+map on $n$th-power quotients is injective, and its image is
+exactly the stated set. Taking inverse limits proves the criterion;
+compatibility of the local classes gives compatibility of the unique
+global idele classes at each level.
+
+The first coordinate $a$ is determined by its sign and its prime
+valuations. Explicitly
+$\Q^\times=\{\pm1\}\times\bigoplus_p\Z$, so completed
+exponents form families in $\Zhat$ which are finitely supported
+modulo each $n$. These are exactly the valuation families just
+described. Dividing $b_p$ by $\operatorname{res}_p(a)$ leaves
+valuation zero, hence an element of $\Z_p^\times$, giving
+\eqref{eq-tangents-idelicunit}. This proves uniqueness of both
+coordinates.
+
+Under a common rational tangent origin, cusp-packet restriction is
+the Kummer restriction map. A global class has idele coordinate
+$(a,1)$, and every such coordinate supplies the required global
+class. Proposition~\ref{prop-tangents-packet} makes the same
+criterion valid after passing to full arithmetic section classes.
+Changing the common tangent origin by $q\in\Q^\times$ changes
+$a$ by $q$ and leaves $u$ unchanged. This proves the gluing
+criterion and its uniqueness.
+\end{proof}
+
+\begin{example}[The support condition and the real sign]
+\label{ex-tangents-idelicfailures}
+At each finite prime $p$, take the ordinary local class $b_p=p$
+and take real sign $+1$. These give compatible Kummer classes for
+all moduli. Their valuations are one at every prime, so already
+modulo two the support is infinite. They do not belong to the
+completed idele group in Proposition~\ref{prop-tangents-ideles}.
+Thus compatibility at each place does not imply the required global
+support condition. If one instead omits the real place, the pairs
+$(a,u)$ and $(-a,-u)$ give the same finite local products. The
+real sign is what distinguishes them and makes the two factors
+unique.
+\end{example}
+
+\subsection{Specialization of a point towards a cusp}
+
+\begin{proposition}[The leading coefficient of specialization]
+\label{prop-tangents-specialization}
+Let $K$ be finitely generated over $\Q$, and let a smooth proper
+marked curve over $K[[\pi]]$ have a boundary section. Suppose a
+point over $K((\pi))$ extends to the boundary with local expression
+\[
+ z=a\pi^d(1+h),\qquad
+       a\in K^\times,\quad d>0,\quad h\in\pi K[[\pi]].
+\]
+Specialization using the splitting of $G_{K((\pi))}\to G_K$
+which fixes compatible roots of $\pi$ gives the cusp class
+$\kappa_K(a)$. Replacing $\pi$ by
+$b\pi(1+h')$, where $b\in K^\times$ and
+$h'\in\pi K[[\pi]]$, replaces it by
+$\kappa_K(ab^{-d})$. Every ordinary tangent class occurs in
+this manner in a constant smooth marked family.
+\end{proposition}
+\begin{proof}
+The uniformizer splitting acts on coefficients through $G_K$ and
+fixes compatible roots of $\pi$. The factor $1+h$ has a unique
+$n$th root with residue one for every $n$, by the coefficient
+recursion in Lemma~\ref{lem-tangents-localmap}. In the root tower
+of $z$, only the roots of $a$ therefore contribute a Kummer
+cocycle. The tangential specialization functor and tame
+specialization of the marked smooth pair identify this with the
+cusp packet of the special fibre
+(\citealp[\S15.26]{deligne};
+\citealp[Expos\'e~XIII, \S\S4--5]{sgaone}).
+For the new uniformizer the leading coefficient is $ab^{-d}$;
+the remaining formal units still have their normalized roots.
+Finally, in a constant family choose a formal parameter at the
+cusp and the point $z=a\pi$. This formal local map gives a
+$K[[\pi]]$-point on a sufficiently small affine neighbourhood;
+its generic point is off the boundary. It realizes the tangent
+parameter $a$ and proves the last assertion.
+\end{proof}
+
+\section{Scope and remaining questions}
+\label{sec-tangents-open}
+
+The correspondence criterion answers Grothendieck's geometric
+splitting question for the arithmetic tripod over a number field,
+using the full group and two open homomorphisms. It does not give
+a formula involving only automorphisms of the tripod, or only the
+two entries of a Grothendieck--Teichm\"uller pair. The precise
+finite \etale{} replacement in
+Theorem~\ref{thm-tangents-finite} is too restrictive, but a
+different automorphism-only characterization is not excluded by
+that theorem. Over a general number field, the proof establishes
+the necessary set $16\mu(K)$; the subset realized by finite
+\etale{} correspondences over that field is a further question.
+
+For relative curves the positive result uses an injective geometric
+homotopy sequence and, for functorial recognition, a generic
+arithmetic marking over an identified number field. Theorem~\ref{thm-tangents-unmarked}
+shows that this marking cannot be recovered functorially from the
+specified smaller diagram with arbitrary base-group automorphisms.
+It leaves open recognition problems with other additional base data.
+Neither relative result asserts the corresponding statement for an
+arbitrary fibration or for wild boundary covers in positive
+characteristic.
+
+All results proved in the body use established cited inputs at their
+stated scope. There is no local or global section-surjectivity
+conjecture among those inputs. The ordinary tangent subset is only
+part of the cusp packet and, in turn, cusp packets are only part of
+the full section set.
+
+\subsection*{Method and records}
+
+The mathematics and text are AI-produced by GPT-6 Astra
+(OpenAI, ChatGPT Pro mode; 30 November 2026).
+The printed proofs were checked with their stated dependencies,
+and the exact primary-source statements and versions used were
+matched. Separate instances of the same model reconstructed
+Theorems~\ref{thm-tangents-twohom}, \ref{thm-tangents-finite},
+and~\ref{thm-tangents-unmarked} from their formal statements before
+reading the corresponding proofs. The reconstruction of
+Theorem~\ref{thm-tangents-finite} was permitted to use
+Theorem~\ref{thm-tangents-twohom} as a stated input. These are
+same-model checks, not independent model families or formal
+proof-assistant verification. The deep Hom and cusp-packet theorems
+are established literature inputs and were not re-proved. Before posting, on 30 November 2026, Claude Opus~5.5 (Anthropic) at effort
+max read every proof and every page, compared the question with the
+transcription of the manuscript page, opened the marked Belyi theorem,
+and recomputed the rational functions and the expansion of lambda. No human
+has checked this paper.
+
+The original text, arguments and programs are dedicated to the public
+domain under \href{https://creativecommons.org/publicdomain/zero/1.0/}{CC0~1.0}.
+The program \emph{Tangent correspondence checks} gives exact symbolic
+checks of the displayed rational functions, their boundary fibres,
+ramification and local coefficients. It and the detailed proof and
+source records are available through the
+\href{\workbenchurl}{workbench}. All mathematical proofs used here
+are in the paper; the computations only check its explicit examples.
+The index of the records is at \url{\recordurl}.
+
+\begin{thebibliography}{99}
+
+\bibitem[Calegari et~al.(2025)]{cdt}
+Calegari, F., Dimitrov, V., \& Tang, Y. (2025).
+The unbounded denominators conjecture.
+\emph{Journal of the American Mathematical Society, 38}(3), 627--702.
+\url{https://doi.org/10.1090/jams/1053}.
+Source version: \url{https://arxiv.org/abs/2109.09040v4}.
+
+\bibitem[Deligne(1989)]{deligne}
+Deligne, P. (1989).
+Le groupe fondamental de la droite projective moins trois points.
+In \emph{Galois groups over $\Q$}, Mathematical Sciences Research
+Institute \mbox{Publications}, 16, 79--297. Springer.
+\url{https://publications.ias.edu/sites/default/files/61_LeGroupeFondamentalDroite.pdf}.
+
+\bibitem[Filom(2018)]{filom}
+Filom, K. (2018). The Belyi characterization of a class of modular curves.
+\emph{Journal de Th\'eorie des Nombres de Bordeaux, 30}(2), 409--429.
+\url{https://doi.org/10.5802/jtnb.1031}.
+
+\bibitem[Grothendieck(n.d.)]{grothendieck}
+Grothendieck, A. (n.d.). \emph{La Longue Marche \`a travers la th\'eorie
+de Galois}. Manuscript, Archives Grothendieck, Universit\'e de Montpellier,
+cote~149, scans~79--95, especially scan~85, manuscript p.~42.
+\url{https://grothendieck.umontpellier.fr/149.pdf}.
+
+\bibitem[Grothendieck and Raynaud(1971)]{sgaone}
+Grothendieck, A., \& Raynaud, M. (1971).
+\emph{Rev\^etements \'etales et groupe fondamental (SGA~1)}.
+Lecture Notes in Mathematics, 224. Springer.
+Recomposed edition, \url{https://arxiv.org/abs/math/0206203v2}.
+Expos\'e~XIII, Corollaire~2.12, Propositions~4.1, 4.6, 5.2 and 5.5,
+Corollaires~5.3 and 5.6.
+
+\bibitem[Guralnick et~al.(1996)]{gjrw}
+Guralnick, R.~M., Jaffe, D.~B., Raskind, W., \& Wiegand, R. (1996).
+On the Picard group: Torsion and the kernel induced by a faithfully flat map.
+\emph{Journal of Algebra, 183}, 420--455.
+Proposition~6.1; preprint p.~24.
+\url{https://arxiv.org/abs/alg-geom/9410031v1}.
+
+\bibitem[Hoshi et~al.(2026)]{hmn}
+Hoshi, Y., Matsumoto, M., \& Nakayama, C. (2026, June).
+\emph{Tangential morphisms via log arithmetic geometry}.
+RIMS Preprint 1995.
+\url{https://www.kurims.kyoto-u.ac.jp/preprint/file/RIMS1995.pdf}.
+
+\bibitem[Jannsen(1988)]{jannsen}
+Jannsen, U. (1988). Continuous \etale{} cohomology.
+\emph{Mathematische Annalen, 280}, 207--245.
+\url{https://doi.org/10.1007/BF01456052}.
+Author-hosted copy:
+\url{https://epub.uni-regensburg.de/26684/1/jannsen12.pdf}.
+
+\bibitem[Milne(2020)]{milneant}
+Milne, J.~S. (2020, July 19). \emph{Algebraic number theory}
+(Version 3.08). Theorems~4.4 and 5.1.
+\url{https://www.jmilne.org/math/CourseNotes/ANT.pdf}.
+
+\bibitem[Mochizuki(1999)]{mochizuki}
+Mochizuki, S. (1999). The local pro-$p$ anabelian geometry of curves.
+\emph{Inventiones Mathematicae, 138}, 319--423.
+\url{https://doi.org/10.1007/s002220050381}.
+Author version, Theorems~A and B, pp.~3--4;
+Theorems~16.5 and 17.1, pp.~86--87:
+\url{https://www.kurims.kyoto-u.ac.jp/~motizuki/The%20Local%20Pro-p%20Anabelian%20Geometry%20of%20Curves.pdf}.
+
+\bibitem[Scherr and Zieve(2014)]{scherrzieve}
+Scherr, Z., \& Zieve, M.~E. (2014). Separated Belyi maps.
+\emph{Mathematical Research Letters, 21}(6), 1389--1406.
+\url{https://doi.org/10.4310/MRL.2014.v21.n6.a10}.
+Source: \url{https://arxiv.org/abs/1310.2555}.
+
+\bibitem[Stix(2012)]{stix}
+Stix, J. (2012). \emph{On cuspidal sections of algebraic fundamental
+groups}. Author version dated 24 February 2012.
+Proposition and theorem numbers in this paper refer to that version.
+\url{https://www.math.uni-frankfurt.de/~stix/research/preprints/STIXcuspsec20120802homepage.pdf}.
+
+\bibitem[The Stacks Project Authors(2026)]{stacks}
+The Stacks Project Authors. (2026). \emph{The Stacks Project}.
+Tags 031T, 03PL and 0C1D.
+\url{https://stacks.math.columbia.edu}.
+
+\bibitem[Wickelgren(2012)]{wickelgren}
+Wickelgren, K. (2012).
+\emph{$n$-Nilpotent obstructions to $\pi_1$ sections of
+$\PP^1-\{0,1,\infty\}$ and Massey products}.
+Author version revised 3 February 2012, \S\S3.3--3.5,
+Corollary~3.12 and Lemma~3.16.
+\url{https://sites.math.duke.edu/~kgw/papers/Kyoto.pdf}.
+Source: \url{https://arxiv.org/abs/1107.1790v1}.
+
+\end{thebibliography}
+\end{document}
