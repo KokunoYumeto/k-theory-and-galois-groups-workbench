@@ -1,0 +1,292 @@
+{
+  "checks": {
+    "A_B_C_product_identity": true,
+    "A_B_generate_SL2_F5": true,
+    "A_B_inverse_squared_lower_unipotent": true,
+    "A_inverse_B_squared_upper_unipotent": true,
+    "B_fifth_power_negative_identity": true,
+    "C_is_inverse_AB": true,
+    "D_N_commutator_subgroup_is_D": true,
+    "D_normal_in_G": true,
+    "D_order_120": true,
+    "N_N_commutator_subgroup_is_D": true,
+    "N_normal_in_G": true,
+    "N_order_480": true,
+    "Q8_closed_subgroup": true,
+    "Q8_normal_in_SL2_F3": true,
+    "Q8_order_8": true,
+    "SL2_F3_derived_subgroup_is_Q8": true,
+    "SL2_F3_order_24": true,
+    "SL2_F3_solvable": true,
+    "SL2_F5_is_perfect": true,
+    "SL2_F5_order_120": true,
+    "S_class_product_contains_identity": true,
+    "S_class_product_excludes_negative_identity": true,
+    "S_class_product_is_exactly_S_minus_negative_identity": true,
+    "S_embedding_into_D_injective": true,
+    "a1_image_centralizes_g1_image": true,
+    "a1_image_mod_D_is_nonidentity_involution": true,
+    "a2_a3_are_identity": true,
+    "all_three_h_and_g_images_equal_mod_D": true,
+    "central_product_identity_and_inverses": true,
+    "central_product_order_1440": true,
+    "diagonal_pair_central_in_direct_product": true,
+    "diagonal_quotient_kernel_exactly_two_specified_pairs": true,
+    "h1_has_A_negative_i_representative": true,
+    "h1_has_negative_A_i_representative": true,
+    "h2_equals_g2_and_h3_equals_g3": true,
+    "i_squared_negative_identity": true,
+    "i_t_generate_SL2_F3": true,
+    "j_i_equals_negative_i_j": true,
+    "j_squared_negative_identity": true,
+    "new_D_class_product_has_no_identity": true,
+    "new_D_class_product_is_exactly_D_minus_identity": true,
+    "new_D_class_triples_tested_4800": true,
+    "new_pair_generates_G": true,
+    "nilpotent_residual_N_is_D": true,
+    "old_D_class_product_is_D_minus_center_sign": true,
+    "old_pair_generates_G": true,
+    "old_peripheral_product_is_identity": true,
+    "projective_image_is_A4": true,
+    "projective_kernel_exactly_plus_minus_identity": true,
+    "quotient_G_D_is_A4": true,
+    "quotient_N_D_is_V4": true,
+    "t_preserves_Q8": true
+  },
+  "conjugacy_products": {
+    "S_class_sizes_A_B_C": [
+      20,
+      12,
+      20
+    ],
+    "S_distinct_class_triples": 4800,
+    "S_product_set_size": 119,
+    "S_triples_with_product_identity": 60,
+    "S_triples_with_product_negative_identity": 0,
+    "all_ordered_D_conjugator_triples_covered": 1728000,
+    "new_D_conjugacy_class_sizes": [
+      20,
+      12,
+      20
+    ],
+    "new_D_distinct_class_triples": 4800,
+    "new_D_product_set_size": 119,
+    "new_D_triples_with_product_center_sign": 60,
+    "new_D_triples_with_product_identity": 0,
+    "old_D_conjugacy_class_sizes": [
+      20,
+      12,
+      20
+    ],
+    "old_D_distinct_class_triples": 4800,
+    "old_D_product_set_size": 119,
+    "old_D_triples_with_product_identity": 60,
+    "reduction_to_distinct_class_triples": "each D-conjugacy class is fully enumerated before testing its Cartesian product",
+    "stronger_exact_result": "h1^D h2^D h3^D = D minus {identity}"
+  },
+  "derived_and_lower_central_calculations": {
+    "D_N_distinct_commutators": 120,
+    "N_N_distinct_commutators": 120,
+    "N_lower_central_series_orders_until_stability": [
+      480,
+      120,
+      120
+    ],
+    "SL2_F3_derived_series_orders": [
+      24,
+      8,
+      2,
+      1
+    ],
+    "SL2_F3_distinct_first_commutators": 8,
+    "SL2_F5_derived_order": 120,
+    "SL2_F5_distinct_commutators": 120,
+    "method": "enumerate every pairwise commutator and generate its subgroup",
+    "nilpotent_residual_equals_D": true,
+    "nilpotent_residual_order": 120
+  },
+  "generation": {
+    "A_B_generated_order": 120,
+    "g1_g2_generated_order": 1440,
+    "h1_h2_generated_order": 1440,
+    "i_t_generated_order": 24,
+    "method": "exhaustive Cayley closure using generators and inverses"
+  },
+  "groups": {
+    "D_order": 120,
+    "G_order": 1440,
+    "G_over_D_identification": "action on P1(F3), image equals the 12 even permutations of four points",
+    "G_over_D_order_by_cosets": 12,
+    "N_order": 480,
+    "N_over_D_order_by_cosets": 4,
+    "Q8_element_order_histogram": {
+      "1": 1,
+      "2": 1,
+      "4": 6
+    },
+    "Q8_order": 8,
+    "SL2_F3_order": 24,
+    "SL2_F5_order": 120,
+    "diagonal_kernel_order": 2,
+    "direct_product_order": 2880,
+    "projective_lines": [
+      [
+        1,
+        0
+      ],
+      [
+        0,
+        1
+      ],
+      [
+        1,
+        1
+      ],
+      [
+        1,
+        2
+      ]
+    ]
+  },
+  "provenance": {
+    "blind_reproof": false,
+    "check_type": "targeted exact finite enumeration",
+    "commutator_convention": "[a,b] = a b a^-1 b^-1",
+    "conjugation_convention": "g a g^-1",
+    "dependencies": "Python standard library only",
+    "mathematical_source_read": "peripheral_finite_obstruction.tex",
+    "model": "GPT-6 Astra Pro",
+    "quotient_convention": "(a,b) identified with (-a,-b)",
+    "reasoning_effort": "not exposed",
+    "supplied_verification_program_read_or_copied": false
+  },
+  "specified_data": {
+    "A": [
+      [
+        0,
+        1
+      ],
+      [
+        4,
+        1
+      ]
+    ],
+    "B": [
+      [
+        0,
+        1
+      ],
+      [
+        4,
+        3
+      ]
+    ],
+    "C": [
+      [
+        2,
+        2
+      ],
+      [
+        1,
+        4
+      ]
+    ],
+    "conjugator_images_in_A4": [
+      [
+        2,
+        3,
+        0,
+        1
+      ],
+      [
+        0,
+        1,
+        2,
+        3
+      ],
+      [
+        0,
+        1,
+        2,
+        3
+      ]
+    ],
+    "g_images_in_A4": [
+      [
+        1,
+        0,
+        3,
+        2
+      ],
+      [
+        0,
+        2,
+        3,
+        1
+      ],
+      [
+        3,
+        0,
+        2,
+        1
+      ]
+    ],
+    "h_images_in_A4": [
+      [
+        1,
+        0,
+        3,
+        2
+      ],
+      [
+        0,
+        2,
+        3,
+        1
+      ],
+      [
+        3,
+        0,
+        2,
+        1
+      ]
+    ],
+    "i": [
+      [
+        0,
+        1
+      ],
+      [
+        2,
+        0
+      ]
+    ],
+    "j": [
+      [
+        1,
+        1
+      ],
+      [
+        1,
+        2
+      ]
+    ],
+    "permutation_notation": "zero-based image lists on the displayed projective lines",
+    "t": [
+      [
+        1,
+        1
+      ],
+      [
+        0,
+        1
+      ]
+    ]
+  },
+  "summary": {
+    "all_checks_passed": true,
+    "checks_passed": 52,
+    "checks_total": 52,
+    "failed_checks": []
+  }
+}

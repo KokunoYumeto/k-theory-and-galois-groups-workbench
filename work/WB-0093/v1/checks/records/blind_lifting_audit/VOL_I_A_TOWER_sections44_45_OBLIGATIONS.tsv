@@ -1,0 +1,20 @@
+obligation_id	source_locator	disposition	proof_aware_evidence	audit_file	current_check_not_historical
+BLA001	44.1 arithmetic	PASS	Order of five modulo m0 is 2t; m0 odd and greater than120; t prime gives only divisors 1,2,t,2t.	VOL_I_A_TOWER_sections44_45_audit.md	true
+BLA002	44.1 Fermat identification;21.1 conventions	PASS	a maps to (12), b to x0(123); (ab)^2=x0^-1; F maps onto deck group with kernel L_n.	VOL_I_A_TOWER_sections44_45_audit.md	true
+BLA003	44.1 compact character lines	PASS	Covering chain map and three boundary fillings give one line exactly when all three character entries are nonzero.	VOL_I_A_TOWER_sections44_45_audit.md	true
+BLA004	44.1 transposition sign and reduction	PASS	Swapping the explicit regular differentials gives minus the exchanged differential; prime-to-five idempotents preserve ranks and sign.	VOL_I_A_TOWER_sections44_45_audit.md	true
+BLA005	44.1 annihilator and beta0	PASS	Nonzero D0-map forces alpha|A0 to have fourth power one; beta0=4alpha has order m0 and Frobenius length 2t.	VOL_I_A_TOWER_sections44_45_audit.md	true
+BLA006	44.1 free line orbits and quotient homology	PASS	Actual B0 action descends through A0; transport supplies permutation basis; averaging/quotient-chain map gives invariant genus.	VOL_I_A_TOWER_sections44_45_audit.md	true
+BLA007	44.2 trivial or moving position	PASS	The beta triple4(4,-5,1) has distinct nonzero entries and full Frobenius length; free orbits give g>=t/6.	VOL_I_A_TOWER_sections44_45_audit.md	true
+BLA008	44.3 lift over the repeated-coordinate swap	PASS	g=ds, eigenvalue-alpha(d) lies in F5*, so beta0(d)=1; g^2 lies in A0.	VOL_I_A_TOWER_sections44_45_audit.md	true
+BLA009	44.3 six-character exclusion	PASS	At most3 coordinate-zero exclusions and at most 1 orbit-length<=2 exclusion; the latter would force m0 to divide nonzero 24(k-l) of absolute value<=120.	VOL_I_A_TOWER_sections44_45_audit.md	true
+BLA010	44.3 fixed annihilator alternatives	PASS	For T fixed by s, psi(d)=+-1; a negative value supplies many invariant lines, while all positive values give zero invariants.	VOL_I_A_TOWER_sections44_45_audit.md	true
+BLA011	44.4 cyclic outer map and threshold	PASS	rho(V)=C5 yields the exact D0-character and quotient map; gap gives genus0 or at leastD.	VOL_I_A_TOWER_sections44_45_audit.md	true
+BLA012	38.1 and Nikolov-Segal input	PASS	Exact positive commutator expansion is the cited twisted-commutator form; absoluteD corrects every simple-kernel defect while fixing peripheral lifts.	VOL_I_A_TOWER_sections44_45_audit.md	true
+BLA013	42-43 framed genus-zero dependency	PASS	Cocycle matrices, primitive normal transvection action, field-size dimension bound, powered twists and independent inactive-path adjustments give exact framed transport.	VOL_I_A_TOWER_sections44_45_audit.md	true
+BLA014	45.1 outer classification input	PASS	Normal diagonal quotient map places the derived group in a cyclic subgroup for linear/unitary type, and makes its order prime to five otherwise.	VOL_I_A_TOWER_sections44_45_audit.md	true
+BLA015	45 three factor-stabilizer cases	PASS	rho(V)=1, nonzero image in Aab, or nonzero image inside A' are exhaustive; A' embeds in Out(S)' and exponent five makes the cyclic image C5.	VOL_I_A_TOWER_sections44_45_audit.md	true
+BLA016	34 and39 centralizer case	PASS	Canonical V0 centralizer maps isomorphically to V, gives the automorphism lift, fixes q, and supplies the required elliptic centralizer adjustments.	VOL_I_A_TOWER_sections44_45_audit.md	true
+BLA017	38.2 and42.5 induction	PASS	Transversal embedding is the full pullback over Q; induced coordinates have the correct outer image and kernel-conjugate cycle products.	VOL_I_A_TOWER_sections44_45_audit.md	true
+BLA018	39.2 and 45 final assembly	PASS	Independent orbit discrepancies prove the fibre-product isomorphism; common quotient elliptic conjugators and kernel cusp corrections assemble.	VOL_I_A_TOWER_sections44_45_audit.md	true
+BLA019	45 scope	PASS_at_single_extension_scope	No generation or compatible later-layer induction is inferred; no cofinal lift, actual H1 sign value, or Main A completion is certified.	VOL_I_A_TOWER_sections44_45_audit.md	true

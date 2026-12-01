@@ -1,0 +1,7 @@
+Finite matrix verification only; no full-profinite realization claim.
+p=3: 4 multiplier classes; 24 symmetric SL2 matrices checked; exactly 3 solutions for every multiplier; affine identity verified
+p=5: 8 multiplier classes; 240 symmetric SL2 matrices checked; exactly 5 solutions for every multiplier; affine identity verified
+p=7: 12 multiplier classes; 504 symmetric SL2 matrices checked; exactly 7 solutions for every multiplier; affine identity verified
+p=11: 20 multiplier classes; 2200 symmetric SL2 matrices checked; exactly 11 solutions for every multiplier; affine identity verified
+p=17: 32 multiplier classes; 9792 symmetric SL2 matrices checked; exactly 17 solutions for every multiplier; affine identity verified
+p=29: 56 multiplier classes; 48720 symmetric SL2 matrices checked; exactly 29 solutions for every multiplier; affine identity verified

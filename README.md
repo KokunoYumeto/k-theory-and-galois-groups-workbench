@@ -13,6 +13,7 @@ Grothendieck-Teichmüller group, much of it in answer to questions of Grothendie
 | [WB-0007](https://github.com/KokunoYumeto/mathematics-workbenches/blob/main/works/WB-0007.md) | [Relation (IV) of Nakamura and Schneps holds on the profinite Grothendieck-Teichmüller group, with an application to the two elliptic points of the modular curve](https://hexagonmath.org/2611.00940) | deposited, version 1 | [`work/WB-0007/v1`](work/WB-0007/v1/README.md) |
 | [WB-0010](https://github.com/KokunoYumeto/mathematics-workbenches/blob/main/works/WB-0010.md) | [The profinite Grothendieck-Teichmüller monoid is a group, on a question of Lochak and Schneps](https://hexagonmath.org/2611.01024) | deposited, version 1 | [`work/WB-0010/v1`](work/WB-0010/v1/README.md) |
 | [WB-0024](https://github.com/KokunoYumeto/mathematics-workbenches/blob/main/works/WB-0024.md) | [Finite generation of the étale fundamental group of open varieties in characteristic p: Grothendieck's original-boundary question](https://hexagonmath.org/2611.01432) | deposited, version 2 | [`work/WB-0024/v2`](work/WB-0024/v2/README.md) |
+| [WB-0093](https://github.com/KokunoYumeto/mathematics-workbenches/blob/main/works/WB-0093.md) | [Quadratic quotients separating the profinite Grothendieck--Teichmüller group from its gentle version, on Guillot's question, after Ihara](https://hexagonmath.org/2612.00010) | deposited, version 1 | [`work/WB-0093/v1`](work/WB-0093/v1/README.md) |
 
 ## How this repository works
 

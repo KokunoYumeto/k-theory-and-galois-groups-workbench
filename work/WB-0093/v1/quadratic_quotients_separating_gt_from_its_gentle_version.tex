@@ -1,0 +1,3007 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,mathtools,booktabs,array,longtable}
+\usepackage[margin=27mm]{geometry}
+\PassOptionsToPackage{hyphens}{url}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Quadratic quotients separating the profinite Grothendieck--Teichmuller group from its gentle version},pdfauthor={},pdfsubject={The Galois theory of the tower, I},pdfkeywords={Grothendieck--Teichmuller group, quadratic characters, peripheral automorphisms}}
+\usepackage{fancyhdr}
+\setlength{\headheight}{14pt}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small The Galois theory of the tower, I}
+\fancyhead[R]{\small Quadratic characters}
+\fancyfoot[C]{\thepage}
+\emergencystretch=2em
+\newcommand{\GT}{\widehat{\mathrm{GT}}}
+\newcommand{\GTz}{\widehat{\mathrm{GT}}_0}
+\newcommand{\Z}{\mathbf Z}\newcommand{\Q}{\mathbf Q}
+\newcommand{\F}{\mathbf F}\newcommand{\Zh}{\widehat{\mathbf Z}}
+\DeclareMathOperator{\Hom}{Hom}
+\DeclareMathOperator{\Aut}{Aut}
+\DeclareMathOperator{\GL}{GL}
+\DeclareMathOperator{\SL}{SL}
+\newcommand{\cts}{\mathrm{cts}}
+\newcommand{\workbenchurl}{https://github.com/KokunoYumeto/k-theory-and-galois-groups-workbench}
+\newcommand{\recordurl}{https://github.com/KokunoYumeto/mathematics-workbenches}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{maintheorem}{Theorem}
+\renewcommand{\themaintheorem}{\Alph{maintheorem}}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}\newtheorem{remark}[theorem]{Remark}
+\title{Quadratic quotients separating the profinite\\
+Grothendieck--Teichm\"uller group from its gentle version\\[4pt]
+\large On Guillot's question, after Ihara\thanks{AI-produced. The results were found, proved and written by a run of GPT-6 Astra (OpenAI, ChatGPT Pro
+mode) and checked before posting by Claude Opus~5.5 (Anthropic) at effort max; see the closing paragraph for
+who proved, wrote and checked what. No human has checked this text. To the extent that any rights exist in it,
+they are dedicated to the public domain under CC0~1.0.}}
+\author{}
+\date{30 November 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Ihara proved that the profinite pentagon relation gives a gamma
+factorization of the adelic beta function. We use the resulting beta
+cocycle identity to construct countably many independent quadratic
+characters of the gentle Grothendieck--Teichm\"uller group, each zero
+on the group satisfying the pentagon. Their joint map is onto a
+countable product of groups of order two, already on elements with
+multiplier one. In particular the inclusion of the Grothendieck--Teichm\"uller group in its
+gentle version is proper, of index $2^{\aleph_0}$: in the profinite group the two-
+and three-cycle relations do not imply the pentagon.
+This answers Guillot's question about nonzero quadratic
+characters of the gentle group that vanish on the absolute Galois group
+of the rationals. The witnesses come from the cubic character pair in
+the homology of a thirty-six-sheeted cover of the three-punctured
+sphere. A finite central-refinement argument lifts the required signs
+to automorphisms of the full profinite modular group. The same argument
+proves a peripheral lifting theorem with prescribed conjugators.
+We also extend the finite torsion-frame character to every multiplier
+and construct a nonzero value on an element acting identically on
+the third derived quotient of the free group. This character is
+independent of the entire beta-function family.
+An explicit central product of order 1440 explains why a single
+nilpotent quotient cannot replace all central refinements.
+\end{abstract}
+
+\section{The groups and the results}
+This paper belongs to the series \emph{The Galois theory of the tower, I}.
+It studies the inclusion obtained by imposing Drinfeld's pentagon on
+the two cycle relations. The construction uses Ihara's beta function,
+with the full profinite factorization stated in
+\cite[opening paragraph, p.~1]{IharaBetaII} and in the completed-ring
+normalization of \cite[\S2.3, p.~101]{Furusho2003}.
+
+\subsection{Definitions and multiplication}
+Let $\widehat F_2$ be the free profinite group with ordered generators
+$x,y$, and put $z=(xy)^{-1}$. For an element $f$ of this group and
+elements $a,b$ of a profinite group, $f(a,b)$ is its image under the
+unique continuous homomorphism $x\mapsto a$, $y\mapsto b$.
+All subgroups generated below are closed unless a finite group is
+specified. The commutator convention is $[a,b]=aba^{-1}b^{-1}$.
+
+\begin{definition}\label{def-qc-groups}
+The group $\GTz$ consists of pairs $g=(\lambda_g,f_g)$ with
+$\lambda_g\in\Zh^\times$ and $f_g\in\widehat F_2'$, such that
+\[
+ \phi_g(x)=x^{\lambda_g},\qquad
+ \phi_g(y)=f_g^{-1}y^{\lambda_g}f_g
+\]
+is an automorphism and, with $d_g=(\lambda_g-1)/2$,
+\begin{align}
+ f_g(y,x)f_g(x,y)&=1,\label{eq-qc-two-cycle}\\
+ f_g(z,x)z^{d_g}f_g(y,z)y^{d_g}f_g(x,y)x^{d_g}&=1.
+ \label{eq-qc-three-cycle}
+\end{align}
+The subgroup $\GT$ additionally satisfies
+\begin{align}
+ &f_g(A_{23},A_{34})f_g(A_{12}A_{13},A_{24}A_{34})f_g(A_{12},A_{23})
+ \notag\\[-2pt]
+ &\hspace{8mm}=f_g(A_{12},A_{23}A_{24})f_g(A_{13}A_{23},A_{34})
+ \label{eq-qc-pentagon}
+\end{align}
+in the profinite pure braid group on four strands. With Artin braid
+generators $\sigma_1,\sigma_2,\sigma_3$, we use
+\[
+A_{ij}=\sigma_{j-1}\cdots\sigma_{i+1}\sigma_i^2
+       \sigma_{i+1}^{-1}\cdots\sigma_{j-1}^{-1}\qquad(i<j).
+\]
+These are the conventions of
+\cite[\S0.1, p.~3118]{HS} and \cite[Remark~1.2, pp.~98--99]{Furusho2003}.
+Write $\GT_{0,1}=\ker(\lambda:\GTz\to\Zh^\times)$ and
+$N=\overline{\langle\!\langle\GT\rangle\!\rangle}_{\GTz}$.
+\end{definition}
+
+Multiplication is composition $\phi_{gh}=\phi_g\circ\phi_h$.
+Its conjugator is
+$f_{gh}=f_g\,\phi_g(f_h)$: applying the composition to $y$ gives
+$(f_g\phi_g(f_h))^{-1}y^{\lambda_g\lambda_h}
+(f_g\phi_g(f_h))$. Thus the multiplier is a continuous homomorphism.
+The Galois embedding $G_{\Q}\hookrightarrow\GT$ has cyclotomic
+multiplier \cite[\S1, p.~99]{Furusho2003}. In particular the multiplier
+on $\GT$ is onto. The character construction uses this surjectivity.
+The later extension and abelianization results also use the cyclotomic
+identification of $G_{\Q}^{\mathrm{ab}}$ stated in Kronecker--Weber.
+
+\begin{maintheorem}\label{thm-qc-main-quadratic}
+For each prime $p\equiv5\pmod{12}$ there is a continuous homomorphism
+$\vartheta_p:\GTz\to\F_2$ whose restriction to $\GT$ is zero.
+The joint map restricts to a continuous surjection
+\[
+ \GT_{0,1}\longrightarrow\prod_{p\equiv5\ (12)}\F_2.
+\]
+Consequently it induces a continuous surjection
+\[
+ (\GTz/N)^{\mathrm{ab}}\longrightarrow(\mathbf Z/2\mathbf Z)^{\mathbb N}.
+\]
+The space of continuous quadratic characters of $\GTz$ vanishing on
+$\GT$ has dimension $\aleph_0$, as does the space of those vanishing
+on $G_{\Q}$. In particular the inclusion $\GT\hookrightarrow\GTz$
+is proper.
+\end{maintheorem}
+
+For each finite set of primes the proof constructs elements whose
+character values are the standard basis vectors. Hence the quotient
+assertion includes witnesses that satisfy both cycle equations in the
+full free profinite group. The morphism distinguishing the two groups
+is the displayed continuous character map: it annihilates $\GT$ and
+has a nonzero value on one of these witnesses.
+
+\subsection{A lifting result with marked conjugators}
+The lifting argument also has the following independent formulation.
+A positive peripheral automorphism sends each of the three named
+peripheral elements to a conjugate of itself, with exponent one.
+
+\begin{maintheorem}\label{thm-qc-main-lifting}
+Let $\Lambda$ be either $\widehat F_2=\langle x_1,x_2\rangle$ or
+$\widehat{C_2*C_3}=\langle x_1,x_2\mid x_1^2=x_2^3=1\rangle$,
+and put $x_3=(x_1x_2)^{-1}$. Let $U$ be any closed normal subgroup,
+$R=\bigcap_{n\ge1}\gamma_n(U)$, and
+$\pi:\Lambda\to\overline\Lambda=\Lambda/R$.
+For every continuous automorphism $\alpha$ of $\overline\Lambda$
+and specified elements $\bar c_i$ with
+\[
+ \alpha(\pi(x_i))=\bar c_i\pi(x_i)\bar c_i^{-1}\qquad(1\le i\le3),
+\]
+there are an automorphism $\Phi$ of $\Lambda$ and elements $c_i$ with
+\[
+ \pi\Phi=\alpha\pi,\qquad \pi(c_i)=\bar c_i,
+ \qquad \Phi(x_i)=c_ix_ic_i^{-1}.
+\]
+One specified identity conjugator $\bar c_i=1$ can be lifted with $c_i=1$.
+\end{maintheorem}
+
+The kernel $R$ and the quotient map $\pi$ are part of the statement.
+Section~\ref{sec-qc-peripheral-finite-obstruction} exhibits a finite
+central product where correction inside a single nilpotent residual
+fails. Its explicit map to $\SL_2(\F_3)$ records the extra central sign
+and shows exactly why that datum cannot come from $\overline\Lambda$.
+
+\subsection{Credit and scope}
+Harbater and Schneps identify the gentle and full groups with
+automorphisms of the respective genus-zero configuration groups
+\cite[Main Theorem, p.~3118]{HS}. Ihara's beta factorization gives
+the identity that every pentagon element must satisfy
+\cite[opening paragraph, p.~1]{IharaBetaII},
+\cite[\S2.3, p.~101]{Furusho2003}. Our results are the independent
+quadratic characters, the full peripheral lifts realizing their
+values, the extension and nonzero value of the finite torsion-frame
+character, and the central-product obstruction. The normalization
+of pentagon elements and the vanishing of the normalized finite
+character are the published Theorems~2 and~3 of
+\cite{Hexagon940}; the extension through arbitrary multipliers and
+the witness in the third derived subgroup are proved below.
+The homological inputs are the central-extension classification and
+universal coefficient sequence \cite[\S1, Theorem~2 and equation~(4),
+pp.~1--2]{Prasad}, the coprime splitting theorem
+\cite[Theorem~24.1, pp.~81--82]{Lassueur}, and the
+Lyndon--Hochschild--Serre spectral sequence
+\cite[6.8.2, p.~195]{Weibel}.
+
+Guillot asks whether restriction of continuous quadratic characters
+from the gentle group to $G_{\Q}$ is injective
+\cite[\S7, final paragraph]{GuillotFinite}.
+His inverse-limit group is related to the present coordinates by
+\[
+ (\lambda,f)\longmapsto
+ \bigl([\phi_{(\lambda,f)}\bmod K]\bigr)_K,
+\]
+where $K$ ranges over the characteristic kernels defining his finite
+quotients. The inverse chooses the unique representative
+$x\mapsto x^\lambda$, $y\mapsto f^{-1}y^\lambda f$ with $f\in\widehat F_2'$;
+the existence, uniqueness, and cycle relations are
+\cite[Proposition~5.17, Lemma~5.19 and Proposition~5.20]{GuillotElementary}.
+Theorem~\ref{thm-qc-main-quadratic} gives a countably infinite-dimensional
+subspace of the kernel of that restriction, all of whose members
+already vanish on $\GT$.
+
+Dolgushev and Guynee express the gentle group as an inverse limit
+of finite braid-group shadows and characterize the finite shadows
+arising from full profinite elements
+\cite[Theorem~5.2 and Corollary~5.4]{DG}.
+Their coordinate map from ours is
+$(\lambda,f)\mapsto((\lambda-1)/2,f)$, with inverse
+$(m,f)\mapsto(2m+1,f)$ \cite[Proposition~5.5]{DG}.
+Both coordinates give the same automorphism of $\widehat F_2$;
+their product multiplier $2m_1m_2+m_1+m_2$ maps to
+$(2m_1+1)(2m_2+1)$. The central refinements constructed here
+give the compatible full elements needed for the prescribed signs.
+
+Recent work on the infinitesimal equations gives another precise
+comparison. OpenAI proves that the rational Grothendieck--Teichm\"uller
+Lie algebra, with the Ihara bracket, is free on one generator in each
+odd weight at least three \cite[Theorem~1.1]{OpenAI2026}.
+Willwacher gives a further proof and an explicit characteristic-two
+generation theorem \cite[Theorems~1.1 and~1.3]{Willwacher2026}.
+The map from the group used here starts with its pro-$\ell$ and rational
+unipotent completions:
+\[
+ \widehat F_2\longrightarrow F_2^{(\ell)}
+ \longrightarrow \exp\bigl(\widehat{\operatorname{Lie}}_{\Q_\ell}(X,Y)\bigr),
+ \qquad x\longmapsto e^X,\quad y\longmapsto e^Y .
+\]
+Writing $f_\ell$ for the image of $f$, a multiplier-one element acts
+there by $e^X\mapsto e^X$ and $e^Y\mapsto f_\ell^{-1}e^Yf_\ell$.
+For a tangent word $f_\ell=1+\epsilon\psi$, $\epsilon^2=0$, its
+derivation is $D_\psi X=0$, $D_\psi Y=[Y,\psi]$.
+Expanding the group commutator, using the pair multiplication, to
+the coefficient of $\epsilon\delta$ gives
+$[\psi,\varphi]+D_\psi\varphi-D_\varphi\psi$, exactly the Ihara bracket
+in the cited theorems. These completion and tangent maps specify the
+comparison with their infinitesimal equations. Theorem~A computes
+continuous quadratic characters of the profinite group itself.
+
+The surjection in Theorem~\ref{thm-qc-main-quadratic} describes a
+quotient of a relative abelianization. It leaves the structure of its
+kernel open. Each constructed character is zero on $\GT$, and its
+restriction along $G_{\Q}\hookrightarrow\GT$ is therefore zero as
+well. Thus this particular map has the same zero restriction on
+both of those subgroups. No conclusion about the equality
+$G_{\Q}=\GT$ is deduced from it.
+
+\section{Proof overview}
+The difficulty is to produce compatible profinite witnesses for the
+character values. The proof resolves it through finite central
+extensions and compactness.
+
+First take the cover corresponding to the kernel of abelianization
+modulo six in $\widehat F_2$. It has degree thirty-six and first
+homology of dimension thirty-seven. Each nontrivial character of its
+deck group occurs once. At a prime $p\equiv5\pmod{12}$, the two
+cubic characters $(\omega,\omega)$ and $(\omega^2,\omega^2)$ form
+one two-dimensional $\F_p$-space. The automorphism acting by minus
+one there and by one on its complement preserves the peripheral
+conjugacy classes.
+
+Second, the sign acts trivially on the Schur multiplier of the finite
+quotient. The mixed exterior-square summand has no deck-group
+coinvariants, which is the reason this assertion holds. The universal
+coefficient sequence then lifts the sign through every finite central
+extension. An involutivity calculation removes the possible peripheral
+central error.
+
+Third, for an arbitrary finite quotient, representation theory builds
+a central refinement that preserves the number of peripheral lifts
+into every subgroup. Induction over the subgroup lattice preserves the
+number of surjective lifts. Compactness gives conjugators satisfying
+all finite requirements at once, and the resulting endomorphism is
+surjective and therefore an automorphism. Two explicit inner
+conjugations put its modular action in the displayed GT coordinates.
+This proves the full witnesses and also
+Theorem~\ref{thm-qc-main-lifting}.
+
+Finally, four evaluations of the beta coefficient give a crossed
+homomorphism $E_p$ into the norm-one subgroup of $\F_{p^2}^{\times}$.
+Ihara's identity makes $E_p$ equal to one on $\GT$. Taking the
+$(p+1)/2$ power turns it into an ordinary sign character. The finite
+witnesses give independent signs because $(p+1)/2$ is odd. Compactness
+then proves surjectivity onto the infinite product.
+
+The finite torsion frames supply a further character. For arbitrary
+multipliers their two signed matrix laws have the same central defect;
+an explicit parity correction cancels it. Kronecker--Weber then removes
+the restriction to the arithmetic subgroup, giving the global character
+$\Delta$. To prove its independence from all beta coordinates, apply
+Theorem~\ref{thm-qc-main-lifting} to the closed subgroup $F''$ and prescribe
+a cubic frame with value $5I$ modulo twelve. The resulting element acts
+identically on $F/F^{\prime\prime\prime}$ while its frame character has value one.
+
+Two consequences keep track of the full quotients. The arithmetic
+embedding splits the multiplier on the abelianization, identifying its
+remaining character space by an explicit projection. Images of directed
+intersections commute with finite quotients, which identifies the
+congruence inverse limit with the quotient by the nilpotent residual of
+the congruence kernel. Finally the complete sewing word is multiplied in
+a finite affine group; the displayed translation formula proves its
+vanishing at modulus twelve.
+
+\section{Peripheral automorphisms and the pronilpotent quotient}
+\label{sec-qc-peripheral-lifting}
+
+We prove a lifting theorem with prescribed peripheral conjugators.
+Keeping these conjugators is necessary when a peripheral element must
+remain fixed after lifting. The finite argument uses central extensions
+to retain the character values which control the relevant lifting fibres.
+
+There are two source groups. In the free case set
+\[
+ \Lambda=\widehat F_2=\langle x_1,x_2\rangle,
+ \qquad x_3=(x_1x_2)^{-1},\qquad U=\Lambda.
+\]
+In the modular case set
+\[
+ \Lambda=\widehat{C_2*C_3}
+     =\langle x_1,x_2\mid x_1^2=x_2^3=1\rangle,
+ \qquad x_3=(x_1x_2)^{-1},
+\]
+and let $U$ be the kernel of the standard quotient $\Lambda\to S_3$.
+Theorem~\ref{thm-qc-main-lifting} holds for any closed normal subgroup $U$ of
+either source; these two choices are its initial applications.
+For such a subgroup, let $\gamma_n(U)$ be its closed lower central series,
+and put
+\[
+ R=\bigcap_{n\geq1}\gamma_n(U),\qquad
+ \overline\Lambda=\Lambda/R,
+ \qquad \pi:\Lambda\longrightarrow\overline\Lambda.
+\]
+A positive peripheral automorphism sends each $x_i$ to a conjugate of
+$x_i$, with no change of exponent.
+
+For a selected $i$, postcomposition by $\operatorname{Int}(c_i^{-1})$
+changes the whole conjugator tuple to $(c_i^{-1}c_j)_{j=1}^3$.
+The proof checks that this map preserves the prescribed quotient data
+and makes its $i$th coordinate the identity.
+
+\subsection{A finite central refinement}
+
+\begin{lemma}\label{lem-qc-finite-peripheral-refinement}
+Let $q:\Lambda\twoheadrightarrow E$ be a finite quotient, let
+$A\triangleleft E$, and write $D=E/A$ and $q_D=q\bmod A$.
+There are a finite central extension
+$\beta:D^\dagger\twoheadrightarrow D$ and an epimorphism
+$q^\dagger:\Lambda\twoheadrightarrow D^\dagger$ such that
+$\beta q^\dagger=q_D$, with the following property.
+
+Suppose $q_1^\dagger:\Lambda\twoheadrightarrow D^\dagger$ is an
+epimorphism and $r_i\in D^\dagger$ satisfy
+\[
+ q_1^\dagger(x_i)=r_iq^\dagger(x_i)r_i^{-1}
+       \qquad(1\leq i\leq3).
+\]
+There is an epimorphism $q_1:\Lambda\twoheadrightarrow E$ and
+elements $C_i\in E$ with
+\[
+ q_1(x_i)=C_iq(x_i)C_i^{-1},\qquad
+ C_i\bmod A=\beta(r_i),\qquad
+ q_1\bmod A=\beta q_1^\dagger.
+\]
+\end{lemma}
+
+\begin{proof}
+Put $X_i=q(x_i)$ and let
+\[
+ T_i=\{aX_ia^{-1}:a\in A\}
+\]
+be its $A$-conjugacy class. We shall retain enough information to
+compare homomorphism counts into every subgroup of $E$, and then
+recover the number of epimorphisms.
+
+Fix a subgroup $J\leq E$ mapping onto $D$ such that each $T_i\cap J$
+is nonempty, and put $M=J\cap A$. Let
+$\rho:M\to\operatorname{GL}(V_\rho)$ be an irreducible complex
+representation whose isomorphism class is fixed by conjugation by $J$.
+Write $d_\rho=\dim V_\rho$ and $e=\exp J$. Define
+\[
+ \widetilde J_\rho=
+ \left\{(j,B)\in J\times\operatorname{GL}(V_\rho):
+ \begin{array}{l}
+ B\rho(m)B^{-1}=\rho(jmj^{-1})\quad(m\in M),\\
+ \det B\in\mu_e
+ \end{array}\right\}.
+\]
+The invariance of $\rho$ gives an implementing matrix above every $j$.
+By Schur's lemma \cite[Corollary~2.3.10, p.~12]{EGH} all such matrices form one scalar coset. In that
+coset the determinant condition has exactly $d_\rho e$ solutions:
+if $B_0$ is one implementing matrix, it is the equation
+$t^{d_\rho e}=(\det B_0)^{-e}$ for $B=tB_0$. Matrix multiplication
+and inversion preserve the defining conditions. Thus
+$\widetilde J_\rho$ is a finite group, and its kernel over $J$ is
+the central scalar group $\mu_{d_\rho e}$.
+
+The map
+\[
+ M\longrightarrow\widetilde J_\rho,
+ \qquad m\longmapsto(m,\rho(m))
+\]
+is a normal embedding. Its matrices satisfy the determinant condition
+because $m^e=1$, and normality is exactly the intertwining identity.
+This copy of $M$ intersects the scalar kernel trivially. Consequently
+\[
+ Q_\rho=\widetilde J_\rho/M
+\]
+is a finite central extension of $J/M=D$. The natural map gives an
+isomorphism
+\begin{equation}
+ \widetilde J_\rho\simeq J\times_DQ_\rho.
+ \label{eq-qc-representation-fibre-product}
+\end{equation}
+Indeed it is injective, and any pair with matching images in $D$ is
+obtained by multiplying a representative in $\widetilde J_\rho$ by
+an element of the embedded $M$. The matrix coordinate therefore gives
+a representation
+\[
+ \Psi_\rho:J\times_DQ_\rho
+        \longrightarrow\operatorname{GL}(V_\rho)
+\]
+whose restriction to $M\times\{1\}$ is $\rho$.
+
+We next choose a source homomorphism
+$R_\rho^0:\Lambda\to Q_\rho$ lifting $q_D$. For the free source,
+choose arbitrary lifts of $q_D(x_1)$ and $q_D(x_2)$. For the modular
+source choose $j_i\in J\cap T_i$ for $i=1,2$. The orders of $j_1$
+and $j_2$ divide two and three, respectively. If $j_i$ has order
+$h>1$, an implementing matrix has its $h$th power scalar by Schur's
+lemma. Rescaling makes that power the identity. Its determinant then
+has order dividing $h$, and hence lies in $\mu_e$. If $j_i=1$, use
+the identity matrix. The resulting elements of $Q_\rho$ have orders
+dividing two and three, respectively, and define the required
+homomorphism from the modular source.
+
+Perform this construction for all the finitely many relevant $J$ and
+all their invariant irreducible representations. Take the joint image
+of the maps $q_D$ and $R_\rho^0$ in their fibre product over $D$.
+Call it $D^\dagger$, and call the resulting source epimorphism
+$q^\dagger$. Its kernel over $D$ is a subgroup of a product of central
+scalar groups, so $D^\dagger\to D$ is a finite central extension.
+
+We now establish the counting identity used to transport this data.
+Fix a subgroup $J\leq E$ mapping onto $D$ with $T_i\cap J$ nonempty for each $i$. Let $\chi:\Lambda\to D$ be
+an epimorphism. Suppose $V_i\subset J$ is invariant under conjugation
+by $M$ and lies in the fibre over $\chi(x_i)$. For each invariant
+$\rho$ suppose $R_\rho:\Lambda\to Q_\rho$ is a homomorphism lifting
+$\chi$. Then the number of triples with product one is
+\begin{equation}
+ \begin{split}
+ &\#\{(a_1,a_2,a_3)\in V_1\times V_2\times V_3:
+                   a_1a_2a_3=1\}\\
+ &\qquad=\frac1{|M|}
+  \sum_{\rho\in\operatorname{Irr}(M)^J}\frac1{d_\rho}
+  \prod_{i=1}^3
+    \left(\sum_{a\in V_i}
+       \operatorname{tr}\Psi_\rho(a,R_\rho(x_i))\right).
+ \end{split}
+ \label{eq-qc-relative-peripheral-count}
+\end{equation}
+To prove this, put $B_i=\sum_{a\in V_i}a$ in $\mathbb C[J]$.
+Each $B_i$ commutes with $\mathbb C[M]$. Let $e_\tau$ be the
+primitive central idempotent of $\mathbb C[M]$ belonging to an
+irreducible representation $\tau$. Since every term of $B_i$ has
+the same image in $D$, multiplication by $B_i$ takes the $\tau$
+block to the block obtained by conjugating $\tau$ by that image.
+But $e_\tau B_i=e_\tau B_ie_\tau$, by commutation. Hence this
+product is zero unless $\chi(x_i)$ fixes $\tau$. The images of
+$x_1,x_2$ generate $D$, so only $J$-invariant representations can
+contribute to $B_1B_2B_3$.
+
+This product lies in $\mathbb C[M]$, because the three quotient
+values multiply to one. The coefficient of the identity in an
+element $B\in\mathbb C[M]$ is
+\[
+ \frac1{|M|}\sum_{\tau\in\operatorname{Irr}(M)}
+                  (\dim\tau)\operatorname{tr}\tau(B),
+\]
+by the regular representation of $M$ \cite[Theorem~4.1.1, p.~61]{EGH}. For an invariant $\rho$, set
+\[
+ S_{i,\rho}=\sum_{a\in V_i}\Psi_\rho(a,R_\rho(x_i)).
+\]
+Conjugating by $\rho(m)$ permutes this sum, so Schur's lemma makes
+it a scalar matrix, namely
+$d_\rho^{-1}\operatorname{tr}(S_{i,\rho})I$.
+Since $R_\rho(x_1)R_\rho(x_2)R_\rho(x_3)=1$, multiplication in
+the fibre product gives
+\[
+ \rho(B_1B_2B_3)=S_{1,\rho}S_{2,\rho}S_{3,\rho}.
+\]
+The three scalar denominators and the two dimension factors in the
+regular-character calculation give the factor $1/d_\rho$ in
+\eqref{eq-qc-relative-peripheral-count}. This proves the identity.
+For the modular source, when $V_1,V_2$ are subsets of the prescribed
+conjugacy classes, their elements already satisfy the square and cube
+relations. In that case the same triple count is the number of source
+homomorphisms with these conditions.
+
+Return now to $q_1^\dagger$ and its specified conjugators $r_i$.
+Choose $H_i\in E$ mapping to $\beta(r_i)$ and put
+$T_i^1=H_iT_iH_i^{-1}$. For every $J\leq E$ mapping onto $D$,
+choose $j_i\in J$ with the same image as $H_i$ in $D$.
+Writing $H_i=j_ia_i$ with $a_i\in A$ gives the exact equality
+\begin{equation}
+ T_i^1\cap J=j_i(T_i\cap J)j_i^{-1}.
+ \label{eq-qc-relative-class-intersection}
+\end{equation}
+Here we use that $T_i$ is an entire $A$-conjugacy class; conjugation
+by $a_i$ preserves it, and conjugation by $j_i$ preserves $J$.
+
+For a relevant $J$ and $\rho$, let $r_{i,\rho}$ be the projection
+of $r_i$ to $Q_\rho$, and let $R_\rho^1$ be the corresponding
+projection of $q_1^\dagger$. The pair $(j_i,r_{i,\rho})$ belongs
+to $J\times_DQ_\rho$. It conjugates the old pairs
+\[
+ (a,R_\rho^0(x_i)),\quad a\in T_i\cap J,
+\]
+to the new pairs
+\[
+ (j_iaj_i^{-1},R_\rho^1(x_i)),\quad
+       j_iaj_i^{-1}\in T_i^1\cap J.
+\]
+The trace sums in \eqref{eq-qc-relative-peripheral-count} are therefore
+equal term by term. The number of homomorphisms $\Lambda\to J$
+with reduction $q_D$ and values in $T_i$ equals the number with
+reduction $\beta q_1^\dagger$ and values in $T_i^1$.
+If some $T_i\cap J$ is empty, both counts are zero by
+\eqref{eq-qc-relative-class-intersection}. If $J$ does not map onto $D$,
+both counts are zero because both specified quotient maps are onto.
+Thus the equality holds for every subgroup $J\leq E$.
+
+Each homomorphism into $J$ has a unique image subgroup. M\"obius
+inversion on the finite subgroup lattice, or induction on subgroup
+order, recovers the number of epimorphisms to $E$ from these counts.
+The two epimorphism counts agree. The old count is positive because
+it contains $q$. Hence a new epimorphism $q_1$ exists. For each $i$,
+membership $q_1(x_i)\in T_i^1$ gives an element $a_i'\in A$ such
+that
+\[
+ q_1(x_i)=H_ia_i'X_i(a_i')^{-1}H_i^{-1}.
+\]
+Taking $C_i=H_ia_i'$ gives the prescribed conjugator image in $D$.
+The quotient identity follows on the two generators, proving the lemma.
+\end{proof}
+
+\subsection{Nilpotence and compactness}
+
+\begin{proof}[Proof of Theorem~\ref{thm-qc-main-lifting}]
+First observe that a continuous map from $\overline\Lambda$ to a
+finite group has nilpotent image of $U$. Indeed its kernel on $U$
+is an open subgroup containing $R=\bigcap_n\gamma_n(U)$.
+Compactness of $U$ and the descending closed family $\gamma_n(U)$
+imply that this kernel contains some $\gamma_n(U)$. Conversely,
+any finite source homomorphism whose image of $U$ is nilpotent kills
+$R$ and factors through $\overline\Lambda$.
+
+Let $q:\Lambda\twoheadrightarrow E$ be a finite quotient. In the
+finite group $q(U)$ the lower central series stabilizes. Put
+\[
+ A=\gamma_\infty(q(U))
+       =\bigcap_{n\geq1}\gamma_n(q(U)).
+\]
+The subgroup $A$ is normal in $E$, and $q(U)/A$ is nilpotent.
+Apply Lemma~\ref{lem-qc-finite-peripheral-refinement} to obtain
+$q^\dagger:\Lambda\twoheadrightarrow D^\dagger$.
+The subgroup $q^\dagger(U)$ is a central extension of $q(U)/A$,
+so it is nilpotent as well: a central extension of a group of class
+$c$ has class at most $c+1$. It follows that $q^\dagger$ factors
+as $\overline q^\dagger\pi$. Define
+\[
+ q_1^\dagger=\overline q^\dagger\alpha\pi,
+ \qquad r_i=\overline q^\dagger(\overline c_i).
+\]
+This is an epimorphism with the required three conjugacies. The
+finite lemma supplies an epimorphism $q_1:\Lambda\to E$ and
+conjugators $C_i\in E$ whose images modulo $A$ are the prescribed
+images of $\overline c_i$.
+
+We use these finite lifts simultaneously. In the compact space
+$\Lambda^3$, impose the following closed conditions on $(c_1,c_2,c_3)$:
+\begin{enumerate}
+ \item the elements $c_ix_ic_i^{-1}$ have product one;
+ \item their first two images generate every finite quotient of $\Lambda$;
+ \item the image of each $c_i$ in every finite quotient of
+       $\overline\Lambda$ agrees with the image of $\overline c_i$.
+\end{enumerate}
+For the first condition it is enough to impose its images in finite
+quotients. Each finite list of conditions is controlled by one finite
+quotient $q:\Lambda\to E$: take the joint image of all source
+quotients in the list, including the quotients that factor through
+$\overline\Lambda$.
+
+For this joint quotient, $A=\gamma_\infty(q(U))$ maps trivially to
+each quotient in the finite list of $\overline\Lambda$, because every finite image of $U/R$ is nilpotent. Thus the conjugators $C_i\in E$ from the finite
+lemma have all the prescribed images. Arbitrary lifts of the
+$C_i$ to $\Lambda$ satisfy the finite list: their peripheral images
+have product one in $E$, generate $E$, and have the prescribed
+conjugator values in each quotient in the finite list. The family of closed
+conditions therefore has the finite intersection property.
+Compactness gives a triple satisfying every condition.
+
+The source presentation now defines a continuous endomorphism
+$\Phi$ taking $x_i$ to $c_ix_ic_i^{-1}$. In the modular case the
+square and cube relations hold because these are conjugates of the
+original generators; the product condition gives the required third
+image in both cases. Its image maps onto every finite quotient of
+$\Lambda$ by the generation conditions. The image is compact and
+therefore closed, so $\Phi$ is surjective.
+
+A finitely generated profinite group is Hopfian, by the theorem
+of Ribes--Zalesskii recalled in \cite[\S1, pp.~553--554]{Reid2014}.
+Consequently the surjective endomorphism $\Phi$ is an automorphism.
+
+The prescribed conjugator conditions imply
+$\pi\Phi(x_i)=\alpha\pi(x_i)$ for the two generators, and therefore
+$\pi\Phi=\alpha\pi$. If a selected $\overline c_i=1$, then
+$c_i\in R$. Replace $\Phi$ by its composite with conjugation by
+$c_i^{-1}$ and replace every conjugator $c_j$ by $c_i^{-1}c_j$.
+This leaves their images in the quotient and the quotient automorphism
+unchanged and makes the selected conjugator equal to one.
+\end{proof}
+
+
+\subsection{The central quotient criterion}
+The same finite refinement identifies the exact intermediate quotient
+needed for a closed normal kernel.
+
+\begin{proposition}\label{prop-qc-central-quotient-criterion}
+Let $\Lambda$ be either source group of Theorem~\ref{thm-qc-main-lifting},
+let $N$ be a closed normal subgroup, and put
+\[
+ C=\overline{[N,\Lambda]},\qquad
+ \Lambda_c=\Lambda/C,\qquad \Lambda_0=\Lambda/N.
+\]
+Fix a positive peripheral automorphism $\alpha_0$ of $\Lambda_0$
+and specified conjugators $\bar c_i\in\Lambda_0$.
+There is an automorphism $\Phi$ of $\Lambda$ lifting $\alpha_0$
+with conjugators mapping to these $\bar c_i$ if and only if there is
+a positive peripheral automorphism $\alpha_c$ of $\Lambda_c$
+lifting $\alpha_0$ with conjugators mapping to the same $\bar c_i$.
+One specified identity conjugator in $\Lambda_0$ can be made the
+identity in $\Lambda$.
+\end{proposition}
+\begin{proof}
+For the forward implication, the equality
+$\pi\Phi=\alpha_0\pi$ implies $\Phi(N)=N$, since both
+$\Phi$ and $\alpha_0$ are automorphisms. Hence $\Phi(C)=C$,
+and $\Phi$ and its conjugators descend to $\Lambda_c$.
+
+For the converse, take a finite quotient $q:\Lambda\twoheadrightarrow E$,
+put $A=q(N)$ and $D=E/A$, and apply
+Lemma~\ref{lem-qc-finite-peripheral-refinement}. Its auxiliary
+epimorphism $q^\dagger:\Lambda\twoheadrightarrow D^\dagger$
+sends $N$ into the central kernel of $D^\dagger\to D$.
+It therefore kills $C$ and factors through an epimorphism
+$\bar q^\dagger:\Lambda_c\twoheadrightarrow D^\dagger$.
+Composing with $\alpha_c$ and applying $\bar q^\dagger$ to its
+three conjugators gives the epimorphism and conjugators required by
+the finite-refinement lemma. That lemma produces an epimorphism
+$q_1:\Lambda\twoheadrightarrow E$ with the specified conjugator
+images modulo $A$.
+
+Impose in the compact space $\Lambda^3$ the product-one relation,
+generation in every finite quotient, and the prescribed conjugator
+images in every finite quotient of $\Lambda_0$. A finite list is
+controlled by one joint finite quotient $E$. For every quotient in
+that list factoring through $\Lambda_0$, the image of $A=q(N)$ is
+trivial. The finite epimorphism just constructed thus satisfies the
+entire list. Compactness gives a triple satisfying all conditions.
+The presentation of $\Lambda$ gives an endomorphism $\Phi$;
+generation makes it surjective, and Hopficity
+\cite[\S1, pp.~553--554]{Reid2014} makes it an automorphism.
+The quotient images give $\pi\Phi=\alpha_0\pi$.
+For a selected $\bar c_i=1$, the chosen lift $c_i$ belongs to $N$.
+Composing with $\operatorname{Int}(c_i^{-1})$ replaces every
+conjugator $c_j$ by $c_i^{-1}c_j$, preserves their quotient images,
+and makes the selected conjugator the identity.
+\end{proof}
+
+
+\begin{corollary}[Prosolvable peripheral lifting]\label{cor-qc-prosolvable-lifting}
+Let $\Lambda,U,x_i$ be as in Theorem~\ref{thm-qc-main-lifting}.
+Put $U^{(0)}=U$, $U^{(n+1)}=\overline{[U^{(n)},U^{(n)}]}$,
+$R_s=\bigcap_{n\ge0}U^{(n)}$, and $\pi_s:\Lambda\to\Lambda/R_s$.
+Every continuous automorphism $\alpha_s$ of $\Lambda/R_s$ with
+specified conjugators
+$\alpha_s(\pi_s(x_i))=\bar c_i\pi_s(x_i)\bar c_i^{-1}$
+lifts to an automorphism $\Phi$ of $\Lambda$ and elements $c_i$ with
+\[
+ \pi_s\Phi=\alpha_s\pi_s,\qquad
+ \pi_s(c_i)=\bar c_i,\qquad \Phi(x_i)=c_ix_ic_i^{-1}.
+\]
+One specified identity conjugator can be lifted as the identity.
+\end{corollary}
+\begin{proof}
+For every finite quotient $q:\Lambda\to E$, compactness of the
+descending closed derived terms gives
+$q(R_s)=\bigcap_n q(U)^{(n)}$. The finite derived series stabilizes
+at a perfect subgroup. Consequently
+$q(\overline{[R_s,R_s]})=[q(R_s),q(R_s)]=q(R_s)$
+for every such quotient. Closed subgroups are separated by finite
+quotients, so $\overline{[R_s,R_s]}=R_s$.
+Since $R_s$ is normal in $\Lambda$, this gives
+$\overline{[R_s,\Lambda]}=R_s$.
+The two quotients $\Lambda_c$ and $\Lambda_0$ of
+Proposition~\ref{prop-qc-central-quotient-criterion}, with $N=R_s$,
+are therefore the identical quotient $\Lambda/R_s$.
+Take $\alpha_c=\alpha_s$ and the same three conjugators.
+The proposition gives all the asserted conclusions.
+
+This quotient has the stated prosolvable meaning: every finite
+homomorphism from $U$ to a solvable group kills a derived term
+and hence $R_s$. Conversely an element outside $R_s$ survives in
+some $U/U^{(n)}$ and then in a finite quotient of that solvable
+profinite group. Thus $R_s$ is exactly the intersection of the
+kernels of all finite solvable quotients of $U$.
+\end{proof}
+
+\section{Quadratic characters from a finite cover}
+\label{sec-qc-quadratic-beta-characters}
+
+The quadratic construction uses a cover of degree thirty-six of the
+three-punctured sphere. Its homology separates the cubic character pair
+from the other sixth-root characters. An involution on that pair lifts
+through every finite central extension, which is the additional fact
+needed to pass from the finite homology calculation to a full peripheral
+automorphism.
+
+Use the modular marking
+\[
+ \Gamma=\widehat{C_2*C_3}=\langle s,r\mid s^2=r^3=1\rangle,
+ \qquad \tau=sr,
+ \qquad F=\ker(\Gamma\to S_3),
+\]
+where the quotient sends $s$ to $(12)$ and $r$ to $(123)$.
+Put $x=\tau^{-2}$, $y=sxs$, and $z=(xy)^{-1}$.
+
+\begin{lemma}[The modular marking]\label{lem-qc-modular-marking}
+The group $F$ is free profinite on $x,y$. Conjugation by $s$
+interchanges $x,y$, and conjugation by $r$ cyclically permutes $x,y,z$.
+\end{lemma}
+\begin{proof}
+In the discrete free product, use the six coset representatives
+$1,r,r^2,s,sr,sr^2$ for the kernel of the quotient to $S_3$.
+For a representative $t$ and a letter $a\in\{s,r\}$, the kernel
+generator is $ta\overline{ta}^{-1}$, where the bar chooses the
+representative of its image in $S_3$. After using $s^2=r^3=1$,
+the rewriting table is
+\[
+\begin{array}{c|rrrrrr}
+t&1&r&r^2&s&sr&sr^2\\\hline
+a=s&1&y^{-1}&x&1&x^{-1}&y\\
+a=r&1&1&1&1&1&1
+\end{array}
+\]
+Rewriting the relators $s^2,r^3$ identifies the displayed inverse
+pairs and imposes no relation on $x,y$. Thus the discrete kernel
+is free on these two elements. Its full profinite topology is
+induced from the free product: every finite-index normal subgroup
+of the kernel contains its core in the whole group, which still
+has finite index. Passing to completions gives the asserted basis
+of $F$. Finally the reduced words
+\[
+x=r^{-1}sr^{-1}s,\qquad y=sr^{-1}sr^{-1},\qquad
+z=rsr^{-1}sr
+\]
+give $sxs=y$, $sys=x$, $rxr^{-1}=y$, $ryr^{-1}=z$, and
+$rzr^{-1}=x$ by direct multiplication.
+\end{proof}
+
+
+\begin{corollary}[Lifting a specified pro-prime pair]\label{cor-qc-pro-prime-pair}
+Let $\ell\ge5$ be prime and let $F^{(\ell)}$ be the free pro-$\ell$
+quotient of $F$ with the images of the marked generators $x,y$.
+Let $f_\ell\in F^{(\ell)\prime}$ satisfy the two cycle equations
+of Definition~\ref{def-qc-groups} at multiplier one, and assume
+that $x\mapsto x$, $y\mapsto f_\ell^{-1}yf_\ell$ is an automorphism
+of $F^{(\ell)}$. There is $g=(1,f)\in\GT_{0,1}$ whose image of $f$
+in $F^{(\ell)}$ is exactly $f_\ell$. The outer class of $\phi_g$
+centralizes the action of $\Gamma/F=S_3$ on $F$.
+\end{corollary}
+\begin{proof}
+For every prime $p$, put $R_p=\ker(F\to F^{(p)})$ and
+$\Gamma_p=\Gamma/R_p$. The subgroup $R_p$ is characteristic in $F$
+and normal in $\Gamma$. Write $R_{\rm nil}=\bigcap_n\gamma_n(F)$.
+There is a natural isomorphism
+\[
+ F/R_{\rm nil}\ \xrightarrow{\ \sim\ }\prod_p F^{(p)}.
+\]
+Its kernel is trivial because finite nilpotent groups are products
+of their Sylow subgroups. For finitely many finite $p$-group
+quotients at different primes, the joint image is their full
+product: powers with exponents chosen modulo the coprime group
+orders isolate each factor. Compactness gives surjectivity onto
+the displayed product. It follows that the map
+\[
+ \Gamma/R_{\rm nil}\longrightarrow
+ \left\{(e_p)_p\in\prod_p \Gamma_p:
+       \text{all }e_p\text{ have the same image in }S_3\right\}
+\]
+is an isomorphism. Indeed its kernel is trivial by the first
+isomorphism; choose a lift in $\Gamma$ of the common permutation
+and then correct all its components by an element of $F/R_{\rm nil}$
+to prove surjectivity.
+
+Consider the assignments from the modular source to $\Gamma_\ell$ given by
+$\Psi_\ell(s)=sf_\ell$ and $\Psi_\ell(r)=f_\ell^{-1}r$.
+The cycle equations give the square and cube relations and their
+product is $\tau$, so they define a homomorphism $\Gamma\to \Gamma_\ell$.
+On $F$ this is the given pro-$\ell$ automorphism composed with
+$F\to F^{(\ell)}$. It therefore kills $R_\ell$ and descends
+to an endomorphism of $\Gamma_\ell$. Its restriction to $F^{(\ell)}$
+is the given automorphism, and the quotient on $S_3$ is the identity, so
+$\Psi_\ell$ is an automorphism. Its images of $s$ and $r$ are
+conjugate to $s$ and $r$ by elements of $F^{(\ell)}$.
+To verify this last assertion, pass to any finite quotient of
+$F^{(\ell)}\langle s\rangle$, respectively
+$F^{(\ell)}\langle r\rangle$. The two cyclic subgroups are
+complements to the normal $\ell$-group $P$. Their conjugacy by
+$P$ follows by induction on $|P|$ from the abelian-kernel case
+\cite[Theorem~24.1(b), pp.~81--82]{Lassueur}.
+For $P\ne1$, its centre $Z$ is nontrivial and normal in the
+extension. Induction in the quotient by $Z$ first makes the two
+complements equal modulo $Z$ by a conjugation from $P$.
+Both then lie in $ZH$, where $H$ is one complement, and
+the cited abelian-kernel case conjugates them in $ZH$.
+Writing that conjugator as $zh$ with $z\in Z$ and $h\in H$
+removes the factor $h$, which normalizes $H$, so the conjugation
+can be made by $z\in P$. The common quotient generator fixes
+the image of the chosen generator.
+A degenerate quotient has both peripheral images
+equal to one. Joint finite quotients and compactness of
+$F^{(\ell)}$ give the required full conjugators.
+The hypothesis $\ell\ge5$ ensures coprimality for both orders
+two and three. The third conjugator is the identity since
+$\Psi_\ell(\tau)=\tau$.
+
+Use $\Psi_\ell$ in the $\ell$-component and the identity in
+every other component of the displayed fibre product.
+This gives an automorphism of $\Gamma/R_{\rm nil}$ with pure
+conjugators supported in the $\ell$-component and with identity
+cusp conjugator. Theorem~\ref{thm-qc-main-lifting}, applied with
+$U=F$, lifts it to an automorphism $\Phi$ of $\Gamma$ fixing $\tau$.
+Write $\Phi(s)=sf$, so $\Phi(r)=f^{-1}r$ and $f\in F$.
+Its image in $F^{(\ell)}$ is exactly $f_\ell$ and its image
+in every $F^{(p)}$ with $p\ne\ell$ is the identity.
+All coordinates of $f^{\rm ab}$ therefore vanish under
+$F^{\rm ab}\simeq\widehat{\mathbf Z}^{\,2}
+ =\prod_p\mathbf Z_p^{\,2}$, so $f\in F'$.
+The restriction is already the asserted normalized full gentle pair.
+Finally the resulting modular automorphism
+$\Psi$ induces the identity on $S_3$. For $\gamma\in\Gamma$,
+$\Psi(\gamma)\gamma^{-1}\in F$, and
+\[
+ \phi_g\operatorname{Int}(\gamma)\phi_g^{-1}
+       =\operatorname{Int}(\Psi(\gamma))
+\]
+on $F$. Their classes in $\operatorname{Out}(F)$ therefore agree,
+which proves the centralizing assertion.
+\end{proof}
+
+For the cover construction put
+\[
+ U_6=\overline{F'F^6},\qquad
+ C=F/U_6\simeq(\mathbb Z/6\mathbb Z)^2,
+ \qquad \Gamma_6=\Gamma/U_6.
+\]
+Here $F'$ denotes the closed commutator subgroup and $F^6$ the closed
+subgroup generated by sixth powers. The group $\Gamma_6$ has order
+$216$ and abelianization $C_6$: the inclusion $U_6\subset\Gamma'$
+follows because $x,y$ have order dividing three in $\Gamma^{\mathrm{ab}}$.
+
+\subsection{The homology of the cover}
+
+For a prime $p\geq5$, write
+\[
+ M_p=U_6/\overline{U_6'U_6^p}=H_1(U_6,\mathbb F_p).
+\]
+It is a $37$-dimensional $\mathbb F_p$-representation of $\Gamma_6$.
+To see its restriction to $C$, use the cellular chain complex of the
+degree-thirty-six cover of the two-loop graph. Over a field containing
+the sixth roots of unity it is
+\[
+ 0\longrightarrow H_1(U_6)\longrightarrow k[C]^2
+   \xrightarrow{\ (X-1,\,Y-1)\ }k[C]
+   \longrightarrow k\longrightarrow0.
+\]
+Consequently the trivial character occurs twice, and each nontrivial
+character of $C$ occurs exactly once. At a character $(a,b)\ne(1,1)$,
+the commutator $[x,y]$ gives a nonzero vector in this one-dimensional
+space: its two edge coordinates are, up to the chosen commutator sign,
+$(1-b,a-1)$.
+
+Suppose now that $p\equiv5\pmod{12}$, and let
+$\omega\in\mathbb F_{p^2}$ be a primitive cube root. The two
+characters
+\[
+ \chi=(\omega,\omega),\qquad
+ \chi^{-1}=(\omega^2,\omega^2)
+\]
+give a two-dimensional $\mathbb F_p$-summand $V_p\subset M_p$.
+It is stable under $\Gamma_6$: both characters are fixed by the
+permutations of $x,y,z$, and they are interchanged by Frobenius.
+Let $W_p$ be its complementary sum of character spaces, so
+$M_p=V_p\oplus W_p$.
+
+On the $\chi$ line, conjugation by $s$ acts by $-1$, while
+conjugation by $r$ acts by $\omega$. Indeed
+\[
+ s[x,y]s^{-1}=[y,x],\qquad
+ r[x,y]r^{-1}=[y,(xy)^{-1}],
+\]
+and the second commutator has coefficient $(XY)^{-1}$ times that
+of $[x,y]$ in the metabelian commutator module. Its value at
+$(\omega,\omega)$ is $\omega$. Thus the eigenvalues of $s,r,\tau$
+on this line are $-1,\omega,-\omega$, respectively; none is one.
+The conjugate eigenvalues occur on the $\chi^{-1}$ line.
+
+\begin{example}[The prime five]\label{ex-qc-prime-five}
+Take $\mathbb F_{25}=\mathbb F_5[\omega]/(\omega^2+\omega+1)$.
+On the basis $1,\omega$ of $V_5$, the modular generators act by
+\[
+ s=-I_2,\qquad
+ r=\begin{pmatrix}0&4\\1&4\end{pmatrix},\qquad \tau=-r.
+\]
+The relation $r^2+r+I_2=0$ gives $r^3=I_2$. Moreover
+$\det(1-s)=4$, $\det(1-r)=3$, and $\det(1-\tau)=1$ in $\mathbb F_5$.
+These three nonzero determinants give the unique peripheral corrections
+used in Lemma~\ref{lem-qc-sign-central-extensions}. Frobenius sends
+$\omega$ to $\omega^5=\omega^2$. The norm-one subgroup of
+$\mathbb F_{25}^{\times}$ has order six, and its cubic power is
+the sign used in Theorem~\ref{thm-qc-main-quadratic}.
+\end{example}
+
+\begin{lemma}\label{lem-qc-cover-sign-homology}
+Let $\mathcal P$ be a finite set of primes congruent to five modulo
+twelve, and let
+\[
+ Q=\Gamma\Big/
+       \bigcap_{p\in\mathcal P}\overline{U_6'U_6^p}.
+\]
+Then $Q$ fits into a split exact sequence
+\[
+ 1\longrightarrow\prod_{p\in\mathcal P}M_p
+   \longrightarrow Q\longrightarrow\Gamma_6\longrightarrow1,
+\]
+and $Q^{\mathrm{ab}}=C_6$. Choose a complement to its kernel.
+For $p\in\mathcal P$, let $\alpha_p$ act as $-1$ on $V_p$, and
+as the identity on $W_p$, on all $M_q$ with $q\ne p$, and on this
+complement. Then $\alpha_p$ is an involutive automorphism of $Q$.
+It acts trivially on $H_2(Q,\mathbb Z)$.
+\end{lemma}
+
+\begin{proof}
+The simultaneous elementary abelian quotients of $U_6$ have product
+image because their orders are pairwise coprime. Their kernel is the
+displayed intersection, proving the exact sequence. The kernel order
+is coprime to $216$, so the extension splits by the coprime splitting
+theorem \cite[Theorem~24.1, pp.~81--82]{Lassueur}. The summand $V_p$ is invariant, hence its sign commutes with
+the complement action and defines the asserted automorphism.
+The source epimorphism gives a surjection $C_6=\Gamma^{\mathrm{ab}}
+\to Q^{\mathrm{ab}}$, and the quotient to $\Gamma_6$ gives the
+inverse lower bound, proving equality.
+
+For a prime $\ell\notin\mathcal P$, the positive homology of the
+kernel with $\mathbb Z_\ell$ coefficients vanishes by averaging,
+so $H_2(Q,\mathbb Z)_\ell$ is identified with
+$H_2(\Gamma_6,\mathbb Z)_\ell$. For $q\in\mathcal P$, remove
+all other primary factors first. Since the quotient by $M_q$ has
+order prime to $q$, the homology spectral sequence \cite[6.8.2, p.~195]{Weibel} collapses to
+\[
+ H_2(Q,\mathbb Z)_q
+      \simeq\bigl(H_2(M_q,\mathbb Z)\bigr)_{\Gamma_6}
+      \simeq\bigl(\textstyle\bigwedge^2M_q\bigr)_{\Gamma_6}.
+\]
+Here the Schur multiplier of an abelian group is its exterior square
+\cite[equation~(4), p.~2]{Prasad};
+the averaging contraction gives the spectral-sequence collapse.
+The automorphism $\alpha_p$ is the identity on all terms with
+$q\ne p$. For $q=p$, decompose
+\[
+ \bigwedge^2M_p=
+   \bigwedge^2V_p\ \oplus\ (V_p\otimes W_p)\ \oplus\ \bigwedge^2W_p.
+\]
+It acts by $+1$ on the two exterior-square summands and by $-1$ on
+the middle summand. That middle summand has zero $C$-coinvariants:
+after adjoining the sixth roots, its character could be trivial
+only if $W_p$ contained $\chi$ or $\chi^{-1}$, and both are in
+$V_p$. Since $|C|=36$ is invertible modulo $p$, invariants and
+coinvariants are exact and give the same vanishing. The middle
+summand therefore contributes nothing after taking $\Gamma_6$
+coinvariants. This proves the assertion about $H_2$.
+\end{proof}
+
+\subsection{Lifting the sign through central extensions}
+
+\begin{lemma}\label{lem-qc-sign-central-extensions}
+Let $Q$ and $\alpha_p$ be as in
+Lemma~\ref{lem-qc-cover-sign-homology}, and let $q:\Gamma\to Q$ be the
+natural quotient. Every finite central extension
+\[
+ 1\longrightarrow Z\longrightarrow D\longrightarrow Q
+       \longrightarrow1
+\]
+admits an involutive automorphism $\widetilde\alpha_p$ which lifts
+$\alpha_p$ and fixes $Z$ pointwise.
+For each $t\in\{s,r,\tau\}$, choose $b_t\in V_p$ such that
+\[
+ \alpha_p(q(t))=b_tq(t)b_t^{-1}.
+\]
+Such an element exists. For every lift $\widetilde t\in D$ of
+$q(t)$, there is a lift $\widetilde b_t\in D$ of $b_t$ with
+\[
+ \widetilde\alpha_p(\widetilde t)
+      =\widetilde b_t\widetilde t\widetilde b_t^{-1}.
+\]
+The same assertions hold with $\tau^{-1}$ as the third peripheral.
+\end{lemma}
+
+\begin{proof}
+Write $Z=Z_p\times Z_{p'}$. First quotient by $Z_{p'}$.
+The universal coefficient exact sequence for trivial coefficients
+\cite[Theorem~2, pp.~1--2]{Prasad} is
+\[
+ 0\longrightarrow
+ \operatorname{Ext}^1_{\mathbb Z}(Q^{\mathrm{ab}},Z_p)
+ \longrightarrow H^2(Q,Z_p)
+ \longrightarrow\operatorname{Hom}(H_2(Q,\mathbb Z),Z_p)
+ \longrightarrow0.
+\]
+The first term is zero because $Q^{\mathrm{ab}}=C_6$ and $p\geq5$.
+Lemma~\ref{lem-qc-cover-sign-homology} therefore shows that
+$\alpha_p$ fixes every class in $H^2(Q,Z_p)$. It lifts to the
+given central extension with identity action on its kernel.
+Such a lift is unique: two lifts differ by a homomorphism
+$Q\to Z_p$, and $\operatorname{Hom}(C_6,Z_p)=0$.
+Its square is consequently the identity.
+
+For the $Z_{p'}$ extension, put $Q_0=Q/M_p$. Its order is prime to
+$p$. Positive cohomology of the normal $p$-group $M_p$ with
+coefficients in $Z_{p'}$ vanishes by averaging, so inflation gives
+\[
+ H^2(Q_0,Z_{p'})\xrightarrow{\ \sim\ }H^2(Q,Z_{p'}).
+\]
+The extension is therefore a pullback $Q\times_{Q_0}D_0$ of a
+central extension of $Q_0$. Since $\alpha_p$ is the identity on
+$Q_0$, the map $(a,d)\mapsto(\alpha_p(a),d)$ is an involutive
+lift fixing $Z_{p'}$. Combining the two primary extensions over
+$Q$ gives the required involution of $D$.
+
+To construct $b_t$, use the chosen semidirect-product coordinates
+of $Q$. The difference between $\alpha_p(q(t))$ and $q(t)$ lies
+in $V_p$ and is minus twice the $V_p$-coordinate of $q(t)$.
+Conjugation by $b\in V_p$ changes that coordinate by $(1-t)b$.
+The operators $1-s,1-r,1-\tau$ are invertible on $V_p$ by the
+eigenvalues $-1,\omega,-\omega$ and their Frobenius conjugates, so each equation has a unique solution.
+
+Choose a lift $\widetilde b_t$ whose image in the pullback
+$Q\times_{Q_0}D_0$ is $(b_t,1)$. Comparing the two lifts of
+$\alpha_p(q(t))$ gives
+\[
+ \widetilde\alpha_p(\widetilde t)
+   =\widetilde b_t\widetilde t\widetilde b_t^{-1}z
+       \qquad(z\in Z).
+\]
+Its image in the $Z_{p'}$ extension shows that $z\in Z_p$.
+Furthermore $\widetilde\alpha_p(\widetilde b_t)\widetilde b_t$
+lies in the central kernel, because its image in $Q$ is $-b_t+b_t=0$.
+Applying $\widetilde\alpha_p$ to the displayed equation and using
+its involutivity and its identity action on $Z$ yields
+$\widetilde t=\widetilde t z^2$. Squaring is injective on the
+finite $p$-group $Z_p$, so $z=1$. The assertion for the inverse
+peripheral follows by inversion.
+\end{proof}
+
+\begin{theorem}[Full lifts of the finite signs]
+\label{thm-qc-quadratic-sign-lifts}
+For every finite set $\mathcal P$ of primes congruent to five modulo
+twelve and each $p\in\mathcal P$, there is a full multiplier-one
+gentle element whose action on the sixth-root homology characters
+modulo each $q\in\mathcal P$ is $-1$ on
+$(\omega,\omega),(\omega^2,\omega^2)$ when $q=p$, and is the
+identity on all other nontrivial characters.
+One may at the same time prescribe identity conjugator values in
+any fixed finite quotient of $\Gamma$ of order divisible only by
+two and three. The same conclusion holds for a finite quotient $T$ of
+$F$ of such order: the three modular peripheral conjugators can be
+chosen in $F$ with identity image in $T$.
+\end{theorem}
+
+\begin{proof}
+Use the finite quotient $Q$ of Lemma~\ref{lem-qc-cover-sign-homology}. Consider any finite quotient
+$E$ of $\Gamma$ equipped with its quotient to $Q$, and put
+$A=\ker(E\to Q)$. Lemma~\ref{lem-qc-finite-peripheral-refinement}
+constructs a finite central extension $D^\dagger\to Q$ and a
+source epimorphism $q^\dagger$. Apply
+Lemma~\ref{lem-qc-sign-central-extensions} to obtain
+$\widetilde\alpha_p$ and three peripheral conjugators over the
+fixed $b_s,b_r,b_{\tau^{-1}}\in V_p$. Postcomposing $q^\dagger$
+with this automorphism gives the new epimorphism and conjugators
+required by the finite-refinement lemma. It supplies an epimorphism
+to $E$ with the prescribed conjugator images in $Q$.
+
+Now impose the peripheral product relation, generation in all finite
+quotients of $\Gamma$, and the three prescribed conjugator values in
+$Q$. Apply the closed conditions and finite intersection argument of
+Theorem~\ref{thm-qc-main-lifting}: every finite
+list is controlled by one joint quotient $E$ as just considered.
+We obtain a full peripheral automorphism $\Phi$ of $\Gamma$
+inducing $\alpha_p$ on $Q$.
+
+An inner correction by the third full conjugator makes $\Phi(\tau)=\tau$.
+That conjugator has image in $V_p$, so this correction acts trivially
+on every $M_q$ and on $\Gamma_6$; it preserves all the homology
+actions under discussion. Since the resulting automorphism is the
+identity modulo $U_6$, write
+\[
+ \Phi(s)=sf,\qquad \Phi(r)=f^{-1}r,
+       \qquad f\in U_6.
+\]
+The square relation says that conjugation by $s$ takes $f$ to $f^{-1}$.
+Thus its image in $F^{\mathrm{ab}}$ has the form $(a,-a)$, with
+$a\in6\widehat{\mathbb Z}$. Composing with conjugation by $x^a$
+replaces $f$ by $y^af x^{-a}$, whose abelianization is zero.
+This correction still fixes $\tau$. It acts trivially on every
+$M_q$ because the deck image of $x^a$ in $C$ is the identity.
+We have therefore reached $f\in F'$. The relations
+$(sf)^2=(f^{-1}r)^3=1$ are exactly the normalized multiplier-one
+two- and three-cycle equations. The restriction to $F$ is
+\[
+ x\longmapsto x,\qquad y\longmapsto f^{-1}yf,
+\]
+and gives the required gentle element.
+
+First prove the final assertion for a quotient $T$ of $\Gamma$.
+Choose a positive integer $m$ divisible by
+six and by the exponent of $T$, with no prime factors other than two
+and three. Replace $U_6$ by $U_m=\overline{F'F^m}$ in the finite
+construction. The deck group is now $(\mathbb Z/m\mathbb Z)^2$,
+the base has order $6m^2$, and its homology still has multiplicity
+one at every nontrivial character. Thus the same two cubic character
+spaces define $V_p$. The proofs of Lemmas~\ref{lem-qc-cover-sign-homology}
+and~\ref{lem-qc-sign-central-extensions} apply: $6m^2$ is prime to
+every $q\in\mathcal P$, and the inverse of each cubic character
+is again in $V_p$, so the mixed exterior-square term has no deck
+coinvariants. Take the joint image of this quotient and $T$.
+Its normal kernel is still the full product of the $M_q$, because
+the common quotient with $T$ kills this kernel of coprime order.
+The new base is a group of order divisible only by two and three,
+and its action on the homology factors through $\Gamma/U_m$.
+Choose the $b_t$ in $V_p$, so their images in $T$ are the identity.
+The first inner normalization has trivial image in $T$. The second
+uses $a\in m\widehat{\mathbb Z}$, so $x^a$ also has trivial image
+in $T$. Both therefore preserve the identity frame values.
+To compare this construction with the cover in the statement, use
+$U_m\subset U_6$ and the inclusion-induced homology map. For every
+$q\in\mathcal P$, the finite quotient $U_6/U_m$ has order
+$(m/6)^2$, which is prime to $q$. The homology spectral sequence
+\cite[6.8.2, p.~195]{Weibel} and the coprime vanishing
+\cite[Proposition~6.1.10, p.~163]{Weibel} give the natural isomorphism
+\[
+ H_1(U_m,\mathbb F_q)_{U_6/U_m}
+       \xrightarrow{\ \sim\ }H_1(U_6,\mathbb F_q).
+\]
+Both groups are preserved by the normalized automorphism. The displayed
+map is equivariant for that automorphism and for $F/U_6$.
+On deck-character summands it keeps precisely the characters that
+factor through $F/U_6$, including both cubic characters. Thus the
+signs just constructed have exactly the asserted actions on
+$H_1(U_6,\mathbb F_q)$.
+
+Now let $T$ be a quotient of $F$, with kernel $K$. The subgroup $F$
+is normal of index six in $\Gamma$, and $K$ is normal in $F$.
+Put $L=\bigcap_{t\in\Gamma/F}tKt^{-1}$. It is normal and open
+in $\Gamma$. The map
+\[
+ F/L\longrightarrow\prod_{t\in\Gamma/F}F/K,\qquad
+ fL\longmapsto(t^{-1}ftK)_t
+\]
+is an injective homomorphism. Thus $F/L$ and $\Gamma/L$ have order
+divisible only by two and three. Apply the proved $\Gamma$-quotient
+case to $\Gamma/L$. The chosen conjugators then lie in $L\subset K$
+and have identity image in $T$, as asserted.
+\end{proof}
+
+\subsection{The alternating form and the norm-one relation}
+
+We record the finite-cover argument which supplies the norm-one
+condition. It uses only positive peripheral preservation.
+
+\begin{lemma}\label{lem-qc-cover-unitarity}
+Let $\phi$ be a continuous automorphism of $F$ inducing the identity
+on $F^{\mathrm{ab}}$ and preserving the three positive peripheral
+classes. On a nontrivial sixth-root character $(a,b)$ with
+\[
+ a\ne1,\qquad b\ne1,\qquad ab\ne1,
+\]
+let $B_\phi(a,b)$ be the scalar by which it acts on the corresponding
+one-dimensional summand of $H_1(U_6,\overline{\mathbb F}_p)$,
+where $p\geq5$. Then
+\[
+ B_\phi(a,b)B_\phi(a^{-1},b^{-1})=1.
+\]
+\end{lemma}
+
+\begin{proof}
+The degree-thirty-six cover of the three-punctured sphere has six
+boundary components over each of its three boundaries, since the
+three deck elements $X,Y,XY$ have order six. It has eighteen
+boundaries. Euler characteristic gives genus ten. Its profinite
+fundamental group is $U_6$, and it has a surface presentation
+\[
+ \prod_{j=1}^{10}[a_j,b_j]\prod_{i=1}^{18}c_i=1,
+\]
+where the $c_i$ are positively oriented boundary elements.
+Let $H=H_1(U_6,\mathbb F_p)$ and let $R$ be the span of the
+boundary classes. It has dimension seventeen, their only relation
+being $\sum_i[c_i]=0$.
+
+The alternating form on $H/R$ can be seen directly in the class-two,
+exponent-$p$ quotient of $U_6$. Write this quotient in logarithmic
+coordinates, which are valid because $p$ is odd, and project its
+degree-two commutators from $\bigwedge^2H$ to
+$\bigwedge^2(H/R)$. The boundary relation gives the nondegenerate
+bivector
+\[
+ \Omega=\sum_{j=1}^{10}[a_j]\wedge[b_j].
+\]
+An automorphism preserving the positive boundary conjugacy classes
+permutes the $c_i$ up to conjugation. Conjugating a boundary element
+changes its degree-two coordinate by a wedge involving its boundary
+class, which is zero after this projection. The boundary factors'
+pairwise multiplication terms are zero there for the same reason.
+Applying the automorphism to the displayed surface relation therefore
+gives $(\bigwedge^2\phi)\Omega=\Omega$. This is precisely preservation
+of the associated nondegenerate alternating form on $H/R$.
+
+The automorphism $\phi$ preserves $U_6$ and its positive boundary
+classes, possibly permuting the components over each original
+boundary. It commutes with the deck group on homology, because it
+induces the identity on $F/U_6$. The boundary representation over
+each original boundary is induced from the corresponding cyclic
+deck subgroup. Thus a character $(a,b)$ occurs in $R$ only when
+$a=1$, $b=1$, or $ab=1$; conversely each nontrivial character with
+one of these equalities occurs there. The trivial representation
+occurs twice in $R$. This also accounts for its dimension seventeen.
+
+The two one-dimensional spaces at $(a,b)$ and $(a^{-1},b^{-1})$
+in the statement consequently survive in $H/R$ and pair perfectly.
+Deck invariance of the form pairs a character only with its inverse.
+Preservation of the form forces the product of the two scalar actions
+to be one, as asserted.
+\end{proof}
+
+\subsection{The quadratic characters and their independence}
+
+Let $\mathcal R=\widehat{\mathbb Z}[[\widehat{\mathbb Z}^{\,2}]]$
+be the completed group ring, the inverse limit of the finite rings
+$(\mathbb Z/n\mathbb Z)[\widehat{\mathbb Z}^{\,2}/K]$ over positive
+integers $n$ and open subgroups $K$. Write $X,Y$ for the images of
+the two abelian generators. The module $F'/F''$ is free of rank one
+over $\mathcal R$, with generator $c=[x,y]$
+\cite[\S2.3, p.~101]{Furusho2003}.
+For $g$ in the gentle group, define $\mathcal A_g\in\mathcal R$ by
+$\phi_g(c)=\mathcal A_g c$ in additive module notation. The action is semilinear
+for $X\mapsto X^{\lambda_g},Y\mapsto Y^{\lambda_g}$.
+Reduction of coefficients modulo $p$, followed by the deck quotient
+$(\mathbb Z/6)^2$ and its character $(a,b)$, is the precise evaluation
+map $\mathcal R\to\mathbb F_{p^2}$ used here.
+The normalization of \cite[\S2.3, p.~101]{Furusho2003} is
+\[
+ \mathcal A_g(X,Y)=S_{\lambda_g}(X)S_{\lambda_g}(Y)B_g(X,Y),
+ \qquad S_a(T)=\frac{T^a-1}{T-1}.
+\]
+The divided power is the continuous geometric sum. At each sixth-root
+pair used here we define $B_g(a,b)$ by the displayed quotient of
+$\mathcal A_g(a,b)$ by $S_{\lambda_g}(a)S_{\lambda_g}(b)$. Its denominator
+is nonzero: the roots $a,b$ differ from one, and raising them to the
+unit power $\lambda_g$ preserves their order. At multiplier one the
+two geometric sums are one. The nonzero image of $c$ in each
+nontrivial deck-character line then shows that $B_g$ is exactly the
+homology scalar of Lemma~\ref{lem-qc-cover-unitarity}. Its identity
+$S_{ab}(T)=S_a(T)S_b(T^a)$, together with composition of the
+actions, gives
+\begin{equation}
+ B_{gh}(X,Y)=B_g(X,Y)
+                  B_h(X^{\lambda_g},Y^{\lambda_g}).
+ \label{eq-qc-beta-crossed-law}
+\end{equation}
+For pentagon elements, Ihara's beta factorization gives
+\begin{equation}
+ B_g(a,b)B_g(ab,c)=B_g(b,c)B_g(a,bc).
+ \label{eq-qc-beta-associativity}
+\end{equation}
+We use here its full profinite scope, as recalled in
+\cite[\S2.3, p.~101]{Furusho2003}, where Ihara's Proposition~1.6.1 is stated with this scope.
+
+\begin{proof}[Proof of Theorem~\ref{thm-qc-main-quadratic}]
+Fix $p$ and a primitive cube root $\omega\in\mathbb F_{p^2}$.
+All the following values mean reduction modulo $p$ of the continuous
+sixth-root evaluations. Put
+\[
+ E_p(g)=
+ \frac{B_g(\omega,\omega)B_g(\omega^2,-1)}
+      {B_g(\omega,-1)B_g(\omega,-\omega)}
+        \in\mathbb F_{p^2}^{\times}.
+\]
+Every denominator is nonzero because these coefficients describe
+invertible semilinear actions on the one-dimensional character spaces.
+Equation~\eqref{eq-qc-beta-crossed-law} gives
+\[
+ E_p(gh)=E_p(g)\,\sigma_{\lambda_g}(E_p(h)),
+\]
+where $\sigma_\lambda$ is the identity if $\lambda\equiv1\pmod3$
+and Frobenius if $\lambda\equiv-1\pmod3$. Indeed every multiplier
+is odd, so it fixes $-1$ and either fixes or interchanges the two
+cube roots. Equation~\eqref{eq-qc-beta-associativity}, with
+$(a,b,c)=(\omega,\omega,-1)$, gives $E_p(g)=1$ for every pentagon
+element.
+
+All four character pairs in the definition satisfy the nonboundary
+conditions of Lemma~\ref{lem-qc-cover-unitarity}. For multiplier one,
+that lemma says $E_p(g)E_p(g)^p=1$, since Frobenius is simultaneous
+inversion on these sixth roots. For an arbitrary $g$, choose a Galois
+element $h$ with the same multiplier and write $g=uh$, where
+$\lambda_u=1$. The crossed law and $E_p(h)=1$ give $E_p(g)=E_p(u)$.
+Thus every $E_p(g)$ lies in the norm-one subgroup, of order $p+1$.
+Define
+\[
+ (-1)^{\vartheta_p(g)}=E_p(g)^{(p+1)/2}.
+\]
+This is a sign. Frobenius acts by inversion on the norm-one subgroup,
+which fixes its quadratic sign, so the crossed law makes
+$\vartheta_p$ an ordinary continuous homomorphism. It vanishes on
+the pentagon group. Replacing $\omega$ by $\omega^2$ inverts $E_p$
+and leaves the sign unchanged.
+
+For a finite set $\mathcal P$ of these primes, the witness of
+Theorem~\ref{thm-qc-quadratic-sign-lifts} has at its selected prime $p$
+the four coefficient values $(-1,1,1,1)$, and at every other prime
+in $\mathcal P$ the four values $(1,1,1,1)$. Hence its $E_p$ value
+is $-1$ and all the other $E_q$ values are one. Since
+$p\equiv5\pmod{12}$, the integer $(p+1)/2$ is odd. The character
+values on these witnesses form the identity matrix. Every finite
+projection of the joint map is therefore onto; its image is compact
+and hence closed, proving surjectivity onto the full product.
+
+There are infinitely many primes congruent to five modulo twelve:
+the Chebotarev theorem applied to the class $5$ in
+$\operatorname{Gal}(\Q(\zeta_{12})/\Q)$ gives density $1/4$
+\cite[Chapter V, Theorem 3.23, p.~164]{MilneCFT}.
+The family therefore has countably infinite
+rank. Conversely the marked gentle group is a compact metrizable
+subspace of $\widehat{\mathbb Z}^{\times}\times\widehat F_2$.
+It has countably many clopen sets, and consequently only countably
+many continuous maps to $\mathbb F_2$. For completeness, a countable clopen basis exists for this compact
+metrizable profinite space. Every clopen set is a finite union of basic
+clopen sets by compactness. There are countably many such finite unions,
+so there are countably many continuous maps to $\F_2$. This proves the
+upper bound for both character spaces. The Galois assertion uses
+$G_{\mathbb Q}\subset\widehat{\mathrm{GT}}$.
+Each character annihilates the closed normal closure $N$ of $\GT$.
+The abelian target also kills the closed commutator subgroup of
+$\GTz/N$, so the joint map factors through $(\GTz/N)^{\mathrm{ab}}$.
+The same finite-coordinate witnesses prove that this factor is onto.
+\end{proof}
+
+
+
+\subsection{Character kernels and the full elementary quotient}
+The character family also determines the size of the full elementary
+two-quotient and gives witnesses inside every finite intersection of
+quadratic-character kernels.
+
+\begin{corollary}\label{cor-qc-finite-character-kernels}
+For every finite family of continuous homomorphisms
+$\psi_1,\ldots,\psi_r:\GTz\to\F_2$, the group
+$\GT_{0,1}\cap\bigcap_{j=1}^r\ker\psi_j$ contains an element
+outside $\GT$.
+\end{corollary}
+\begin{proof}
+Choose $r+1$ distinct primes from Theorem~\ref{thm-qc-main-quadratic}
+and elements $g_1,\ldots,g_{r+1}$ of $\GT_{0,1}$ whose values under
+these characters are the standard basis vectors. The linear map
+\[
+ \F_2^{r+1}\longrightarrow\F_2^r,\qquad
+ (a_i)_i\longmapsto\left(\sum_i a_i\psi_j(g_i)\right)_{j=1}^r
+\]
+has a nonzero kernel vector $a$. The ordered product
+$g=g_1^{a_1}\cdots g_{r+1}^{a_{r+1}}$ has multiplier one and
+$\psi_j(g)=0$ for every $j$. Its values under the chosen quadratic
+characters form the nonzero vector $a$. All those characters vanish
+on $\GT$, so $g\notin\GT$.
+\end{proof}
+
+\begin{corollary}\label{cor-qc-maximal-elementary-quotient}
+Let $J$ be either $\GT$ or its subgroup $G_{\Q}$. Define
+\[
+ E_J=\GTz/\overline{\langle\GTz',\ g^2\ (g\in\GTz),\ J\rangle}.
+\]
+This maximal elementary abelian two-quotient annihilating $J$ is
+topologically isomorphic to $\F_2^{\mathbb N}$. Its quotient map
+is already surjective on $\GT_{0,1}$.
+\end{corollary}
+\begin{proof}
+The continuous characters of $E_J$ identify, by pullback, with
+the continuous characters of $\GTz$ vanishing on $J$.
+Theorem~\ref{thm-qc-main-quadratic} gives this vector space dimension
+$\aleph_0$. Choose a basis $(\chi_n)_{n\ge1}$. Evaluation defines
+a continuous homomorphism
+\[
+ e:E_J\longrightarrow\F_2^{\mathbb N},\qquad
+ h\longmapsto(\chi_n(h))_{n\ge1}.
+\]
+Characters separate points of $E_J$: a nonidentity point survives
+in a finite elementary abelian quotient, where a linear functional
+detects it. Thus $e$ is injective. Every finite coordinate projection
+of $e$ is onto, since a proper image would be annihilated by a
+nonzero linear functional, contradicting independence of the
+corresponding $\chi_n$. Compactness makes the image closed, so
+$e$ is onto the whole product and is a homeomorphism.
+Finally the multiplier on $J$ is onto $\Zh^\times$
+\cite[\S1, p.~99]{Furusho2003}. For $g\in\GTz$, choose $j\in J$
+with $\lambda_j=\lambda_g$. Then $gj^{-1}\in\GT_{0,1}$ and has
+the same image as $g$ in $E_J$. This proves the last assertion.
+\end{proof}
+
+
+\subsection{The finite frame character on the multiplier-one subgroup}
+
+Retain $\Gamma=\widehat{C_2*C_3}$, $\tau=sr$,
+$F=\ker(\Gamma\to S_3)$, $x=\tau^{-2}$ and $y=sxs$.
+
+\begin{lemma}\label{lem-qc-pure-frame-uniqueness}
+Every $g=(1,f_g)\in\GT_{0,1}$ has a modular automorphism
+\[
+ \Psi_g(s)=sf_g,\qquad \Psi_g(r)=f_g^{-1}r,
+ \qquad \Psi_g(\tau)=\tau,
+\]
+whose restriction to $F$ is $\phi_g$. There are unique
+$\beta_g,A_g\in F$ such that
+\[
+ sf_g=\beta_gs\beta_g^{-1},\qquad
+ f_g^{-1}r=A_grA_g^{-1}.
+\]
+The frame maps are continuous, $A_g\in F'$, and there is a unique
+$\rho_g\in\widehat{\mathbf Z}$ with
+\[
+                 (\beta_g^{-1})^{\rm ab}=(\rho_g,\rho_g).
+\]
+\end{lemma}
+\begin{proof}
+The two-cycle identity gives $(sf_g)^2=1$. Conjugation by $r$
+cycles $x,y,z$, so the three-cycle identity gives
+$(f_g^{-1}r)^3=1$. Their product is $sr$. These assignments
+therefore define an endomorphism of $\Gamma$ fixing $\tau$.
+It fixes $x$, and sends $y=sxs$ to $f_g^{-1}yf_g$ by the
+two-cycle identity. Its restriction to $F$ is thus the
+automorphism $\phi_g$, and its quotient on $S_3$ is the identity.
+Its kernel lies in $F$ and is trivial there; its image contains
+$F$ and maps onto $S_3$. Hence it is an automorphism.
+
+The torsion and centralizer theorems for a free profinite product
+\cite[Theorems A and B, p.~155; Theorem B$'$, p.~159]{HerfortRibes1985}
+show that $sf_g$ is conjugate to $s$, while $f_g^{-1}r$ is
+conjugate to $r$ or $r^{-1}$. The latter alternative is excluded
+in $\Gamma^{\rm ab}=C_6$: $f_g\in F'\subseteq\Gamma'$, and
+$r,r^{-1}$ have distinct images there. The image in $S_3$ of a
+conjugator centralizes the corresponding $s$ or $r$. These
+centralizers in $S_3$ are their respective cyclic factors.
+Right multiplication of the conjugator by a suitable element
+of that factor puts it in $F$ without changing its conjugation.
+
+The cited centralizer theorem gives
+$C_\Gamma(s)=\langle s\rangle$ and
+$C_\Gamma(r)=\langle r\rangle$. Both meet $F$ trivially,
+proving uniqueness of the pure frames. The map
+$b\mapsto bsb^{-1}$ from the compact group $F$ is injective
+and is therefore a homeomorphism onto its image; the same holds
+for $r$. This proves continuity of both frame maps.
+
+From $f_g=s\beta_gs\beta_g^{-1}$ and $f_g\in F'$, the
+abelian image of $\beta_g$ is fixed by the transposition of
+the two coordinates. It therefore has the form
+$(-\rho_g,-\rho_g)$. Similarly,
+$f_g^{-1}=A_grA_g^{-1}r^{-1}$ gives
+$(1-r)A_g^{\rm ab}=0$. Conjugation by $r$ on the ordered
+abelian basis has matrix
+$\left(\begin{smallmatrix}0&-1\\1&-1\end{smallmatrix}\right)$;
+the determinant of one minus this matrix is three.
+Multiplication by three is injective on
+$\widehat{\mathbf Z}^{2}$, so $A_g^{\rm ab}=0$.
+\end{proof}
+
+For the following calculations all matrices are over $\mathbf F_3$.
+Put
+\[
+ U=\begin{pmatrix}1&1\\0&1\end{pmatrix},\quad
+ L=\begin{pmatrix}1&0\\-1&1\end{pmatrix},\quad
+ S=ULU=\begin{pmatrix}0&1\\-1&0\end{pmatrix},\quad
+ R=-UL=\begin{pmatrix}0&-1\\1&-1\end{pmatrix}.
+\]
+Then $S^2=-I$, $R^3=I$, and $SR=U^{-1}$.
+Define the signed homomorphism on the free group by
+\[
+ q_3:F\longrightarrow\mathrm{SL}_2(\mathbf F_3),\qquad
+ q_3(x)=U^2,\quad q_3(y)=L^2.
+\]
+For the frames of Lemma~\ref{lem-qc-pure-frame-uniqueness}, write
+\[
+ a_g=q_3(A_g),\qquad b_g=q_3(\beta_g),\qquad
+ v_g=U^{2\rho_g},\qquad
+ T_g=a_g^{-1}v_g,\quad W_g=b_g^{-1}v_g.
+\]
+
+\begin{proposition}\label{prop-qc-cm-parity-one}
+For every $g\in\GT_{0,1}$ one has
+\[
+ T_g\in\langle-I,R\rangle\simeq C_6,
+ \qquad W_g\in\langle S\rangle\simeq C_4.
+\]
+Both maps are continuous homomorphisms. Define
+$\epsilon_3:\langle-I,R\rangle\to\mathbf F_2$ and
+$\epsilon_2:\langle S\rangle\to\mathbf F_2$ by
+\[
+ T\binom{1}{-1}=(-1)^{\epsilon_3(T)}\binom{1}{-1},
+ \qquad \epsilon_2(S^j)=j\bmod2.
+\]
+Then
+\[
+ \delta_1:\GT_{0,1}\longrightarrow\mathbf F_2,
+ \qquad \delta_1(g)=\epsilon_3(T_g)+\epsilon_2(W_g)
+\]
+is a continuous homomorphism.
+\end{proposition}
+\begin{proof}
+Let $e_y:F\to\widehat{\mathbf Z}$ be the second abelian
+coordinate. Checking the following two homomorphism identities
+on the free generators proves them on all of $F$:
+\begin{equation}
+ \begin{split}
+ q_3(sws)&=S q_3(w)S^{-1},\\
+ q_3(rwr^{-1})&=(-I)^{e_y(w)\bmod2}
+                       R q_3(w)R^{-1}.
+ \end{split}
+ \label{eq-qc-cm-signed-action}
+\end{equation}
+For the second identity, $r$ sends $x$ to $y$ and $y$ to
+$(xy)^{-1}$; matrix multiplication gives
+$RU^2R^{-1}=L^2$ and
+$RL^2R^{-1}=-q_3((xy)^{-1})$. The central sign in \eqref{eq-qc-cm-signed-action} is
+therefore essential. It is one on $A_g$, because
+$A_g\in F'$.
+
+The two frame equations now give exact signed equalities
+\[
+ S q_3(f_g)=b_g S b_g^{-1},\qquad
+ q_3(f_g)^{-1}R=a_g R a_g^{-1}.
+\]
+In the first equality one uses $S^2=-I$; in the second one
+uses \eqref{eq-qc-cm-signed-action} and $A_g^{\rm ab}=0$. Multiplication yields
+\begin{equation}
+ b_g S b_g^{-1}a_g R a_g^{-1}=SR=U^{-1}.
+ \label{eq-qc-cm-signed-product}
+\end{equation}
+Thus the sign of the product has been fixed in
+$\mathrm{SL}_2(\mathbf F_3)$ itself.
+
+For an explicit finite calculation put
+\[
+ J=\begin{pmatrix}1&1\\1&-1\end{pmatrix},\qquad
+ Q_8=\{\pm I,\pm S,\pm J,\pm SJ\}.
+\]
+One has $S^2=J^2=-I$, $SJ=-JS$, and
+\[
+ RSR^{-1}=-SJ,\quad RJR^{-1}=-S,\quad R(SJ)R^{-1}=J.
+\]
+The group $\langle S,R\rangle$ contains $U=(SR)^{-1}$ and
+$L=SUS^{-1}$, hence all elementary generators of
+$\mathrm{SL}_2(\mathbf F_3)$. The displayed equations show
+that $Q_8$ is normal, of index three. They also give
+\[
+ C_{Q_8}(S)=\langle S\rangle,\qquad
+ C_{Q_8}(R)=\{I,-I\}.
+\]
+
+The image of $A_g\in F'$ lies in $Q_8$, since the quotient by
+$Q_8$ is abelian. In that quotient $q_3(x)$ and $q_3(y)$ both
+have the class of $U^2$. Since
+$\beta_g^{\rm ab}=(-\rho_g,-\rho_g)$, the class of $b_g$ is
+$U^{-4\rho_g}=U^{2\rho_g}=v_g$. Also $R$ has the class of $U^2$,
+because $SR=U^{-1}$ and $S\in Q_8$.
+Consequently
+\[
+       a'=v_g^{-1}a_gR^{\rho_g}\in Q_8,\qquad
+       b'=v_g^{-1}b_g\in Q_8.
+\]
+The matrix $v_g$ commutes with $SR=U^{-1}$. Equation~\eqref{eq-qc-cm-signed-product}
+therefore becomes
+\[
+                         b'S(b')^{-1}a'R(a')^{-1}=SR.
+\]
+Conjugation in $Q_8$ sends $S$ to $S$ or $-S$. The second
+value would force $a'R(a')^{-1}=-R$, whose order is six,
+whereas the left side has order three. Thus $b'$ centralizes
+$S$ and $a'$ centralizes $R$. The displayed centralizers give
+\[
+               T_g=\pm R^{\rho_g},\qquad W_g\in\langle S\rangle,
+\]
+which proves the asserted domains of both sign maps.
+
+The same calculation gives the covariance identity
+\begin{equation}
+ q_3\phi_g(w)=v_gq_3(w)v_g^{-1}\qquad(w\in F).
+ \label{eq-qc-cm-covariance}
+\end{equation}
+For $x$ this holds because $v_g$ is a power of $U$.
+For $y$, the formula $b_g=v_gb'$ with $b'$ commuting with $S$
+gives $q_3(f_g)=Sv_gS^{-1}v_g^{-1}$. Thus, entirely inside $F$,
+\[
+ \begin{split}
+ q_3(\phi_g(y))
+ &=q_3(f_g)^{-1}(SU^2S^{-1})q_3(f_g)\\
+ &=v_g(SU^2S^{-1})v_g^{-1},
+ \end{split}
+\]
+where the cancellation uses $[v_g,U^2]=1$.
+Equality on the free generators proves
+\eqref{eq-qc-cm-covariance} on $F$.
+
+Finally normalized multiplication and uniqueness of the frames give
+\[
+ \Psi_{gh}=\Psi_g\Psi_h,\qquad
+ \beta_{gh}=\Psi_g(\beta_h)\beta_g,\qquad
+ A_{gh}=\Psi_g(A_h)A_g.
+\]
+The first equality follows on $s$ from
+$f_{gh}=f_g\phi_g(f_h)$ and then on $r$, since both maps fix
+$\tau$. On abelianization the frame formula yields
+$\rho_{gh}=\rho_g+\rho_h$, hence $v_{gh}=v_gv_h$.
+Applying \eqref{eq-qc-cm-covariance} to the frame formulas gives
+\[
+ \begin{split}
+ T_{gh}&=(v_ga_hv_g^{-1}a_g)^{-1}v_gv_h
+                  =a_g^{-1}v_ga_h^{-1}v_h=T_gT_h,\\
+ W_{gh}&=(v_gb_hv_g^{-1}b_g)^{-1}v_gv_h=W_gW_h.
+ \end{split}
+\]
+The frame maps and all finite evaluations are continuous.
+The matrix $R$ fixes $(1,-1)$, while $-I$ negates it;
+thus $\epsilon_3$ is a homomorphism, as is $\epsilon_2$.
+Their sum gives the claimed continuous character.
+\end{proof}
+
+\begin{proposition}\label{prop-qc-published-cm-parity}
+The character $\delta_1$ restricts to the character $\delta$ of
+\cite[Definition~14 and Lemma~13]{Hexagon940} on its domain
+\[
+ H_0=\{g\in\GT_{0,1}:\rho_g\equiv0\pmod3\}.
+\]
+\end{proposition}
+\begin{proof}
+The published marking, with braid generators $u,v$ and central quotient $(uv)^3=1$, has $s=uvu$, $r=uv$, $sr=u^{-1}$,
+$x=u^2$ and $y=v^2$. Thus its $x=(sr)^{-2}$ and $y=sxs$
+are the generators used here. Uniqueness of the pure frames
+identifies both of its frames with $A_g,\beta_g$, and its
+abelian frame coordinate $\rho_2(g)$ is $\rho_g$.
+The cited lemma defines a shear $t_g\in\mathbf Z/12$ with
+$t_g\equiv0\pmod4$ and $t_g\equiv-\rho_g\pmod3$.
+Its domain $t_g=0$ is therefore exactly the displayed $H_0$.
+On this subgroup $v_g=I$, so $T_g=a_g^{-1}$ and $W_g=b_g^{-1}$.
+The published signed representation reduces to $q_3$ on $F$,
+and its two characters are the signs of $a_g$ and $b_g$ in
+$\langle-I,R\rangle$ and $\langle S\rangle$.
+Inversion leaves a homomorphism to $\mathbf F_2$ unchanged.
+Consequently $\delta_1|_{H_0}=\epsilon_3(a_g)+\epsilon_2(b_g)=\delta$.
+\end{proof}
+
+\begin{corollary}\label{cor-qc-trivial-finite-frames}
+Let $q:\Gamma\twoheadrightarrow D$ be a finite quotient whose order
+has no prime divisors other than two and three. The set
+\[
+ K(q)=\{g\in\GT_{0,1}:q(\beta_g)=q(A_g)=1\}
+\]
+is a closed subgroup, and the joint character map gives a surjection
+\[
+       (\vartheta_p)_{p\equiv5\ (12)}:
+                  K(q)\twoheadrightarrow\prod_{p\equiv5\ (12)}\mathbf F_2.
+\]
+\end{corollary}
+\begin{proof}
+For $g\in K(q)$, the frame equations give $q\Psi_g=q$ on $s,r$,
+and hence on $\Gamma$. The ordered frame formulas in the proof of
+Proposition~\ref{prop-qc-cm-parity-one} therefore preserve their
+identity values under multiplication. The inverse frames are
+$\Psi_g^{-1}(\beta_g^{-1})$ and $\Psi_g^{-1}(A_g^{-1})$, and
+$q\Psi_g^{-1}=q$. Thus $K(q)$ is a subgroup. Continuity of the
+frame maps makes it closed in the compact group $\GT_{0,1}$.
+
+To check its witnesses after every normalization in
+Theorem~\ref{thm-qc-quadratic-sign-lifts}, choose $m$ divisible by
+six and by $\exp D$. The chosen finite conjugators have identity
+image in $D$, and the central-refinement and compactness construction
+retains all three values in the full conjugators. Their images in
+the simultaneous homology quotient lie in its elementary kernel,
+which maps trivially to $S_3$; thus the full conjugators lie in $F$.
+Conjugating by the inverse of the third conjugator multiplies the
+other conjugators by an element with identity $D$-value. They still
+have identity $D$-values and the map now fixes $\tau$.
+
+The resulting map has $\Phi(s)=sf$, with
+$f^{\rm ab}=(a,-a)$ and $a\in m\widehat{\mathbf Z}$.
+The second correction is conjugation by $x^a$, whose image in $D$
+is one because $\exp D$ divides $m$. It replaces $f$ by
+$y^af x^{-a}\in F'$ and multiplies both pure frames by $x^a$.
+Their $D$-values remain one. The final map is exactly $\Psi_g$,
+and uniqueness identifies its retained conjugators with
+$\beta_g,A_g$.
+
+For every finite set $\mathcal P$ of the specified primes,
+Theorem~\ref{thm-qc-quadratic-sign-lifts} therefore supplies
+elements of $K(q)$ whose theta values on $\mathcal P$ are its
+standard basis vectors. Products in $K(q)$ give every vector in
+that finite target. The compact joint image is closed and its
+finite projections are all onto, so it is the whole product.
+\end{proof}
+
+\begin{corollary}\label{cor-qc-cm-parity-kernel}
+The characters of Theorem~\ref{thm-qc-main-quadratic} are jointly
+surjective on the kernel of the finite frame character:
+\[
+ (\vartheta_p)_p:\ker\delta_1
+                \twoheadrightarrow\prod_{p\equiv5\ (12)}\mathbf F_2.
+\]
+\end{corollary}
+\begin{proof}
+Let $a_3:F\to(\mathbf Z/3)^2$ be abelianization modulo three in
+the ordered basis $x,y$. Set
+\[
+ K_0=\ker(q_3,a_3),\qquad
+ L_0=\bigcap_{t\in\Gamma/F}tK_0t^{-1},\qquad
+ q:\Gamma\to D=\Gamma/L_0.
+\]
+The group $F/K_0$ embeds in
+$\mathrm{SL}_2(\mathbf F_3)\times(\mathbf Z/3)^2$,
+whose order is $24\cdot9$. The core embedding
+$F/L_0\hookrightarrow(F/K_0)^6$ and the quotient
+$\Gamma/F=S_3$ show that $D$ is a finite group with prime
+divisors only two and three.
+
+For $g\in K(q)$ both frames belong to $L_0\subseteq K_0$.
+Hence $a_g=b_g=I$ and $\rho_g\equiv0\pmod3$.
+It follows that $v_g=I$, so $T_g=W_g=I$ and
+$\delta_1(g)=0$. The subgroup $K(q)$ is therefore contained in
+$\ker\delta_1$. Its joint theta image is already the whole product
+by Corollary~\ref{cor-qc-trivial-finite-frames}, proving the result.
+\end{proof}
+
+\subsection{An extension through every multiplier}
+
+We retain the modular marking, the character $\delta_1$ on
+$H_1=\GT_{0,1}$, and the matrices $U,L,S,R$ of
+Proposition~\ref{prop-qc-cm-parity-one}. All matrix calculations
+without another modulus in this subsection are over $\F_3$.
+The following construction retains the central signs when the
+multiplier is arbitrary.
+
+Write
+\[
+ \widehat B_3=\langle u,v\mid uvu=vuv\rangle,\qquad
+ \mathfrak s=uvu,\quad\mathfrak r=uv,\quad c=(uv)^3.
+\]
+Its quotient by $\overline{\langle c\rangle}$ is $\Gamma$;
+the images of $\mathfrak s,\mathfrak r$ are $s,r$, and
+$\tau=sr=u^{-1}$ in this quotient. The free subgroup on
+$u^2,v^2$ maps isomorphically to $F$: the homomorphism from
+the free profinite group on $x,y$ sending them to $u^2,v^2$
+is a section of this projection on $F$. We use this section
+when lifting pure words to $\widehat B_3$.
+The central kernel is $\widehat{\Z}$ generated by $c$.
+Indeed the quotient presentation identifies the kernel with
+its closed central cyclic subgroup, and the degree homomorphism
+$d(u)=d(v)=1$ sends $c$ to $6$, so its parametrization by
+$\widehat{\Z}$ is injective.
+
+For $g=(\lambda_g,f_g)\in\GTz$, the braid automorphism is
+\[
+ \widehat\Phi_g(u)=u^{\lambda_g},\qquad
+ \widehat\Phi_g(v)=f_g(u^2,v^2)^{-1}v^{\lambda_g}f_g(u^2,v^2),
+ \qquad \widehat\Phi_g(c)=c^{\lambda_g}.
+\]
+We use the braid action in
+\cite[\S1.3, Proposition~4, proof of (i)$\Rightarrow$(iii)]{HS},
+and the unique pure frame $\beta_g$ and its coordinate from
+\cite[Lemmas~5 and~7]{Hexagon940}.
+Denote its action on $\Gamma$ by $\Psi_g$. Thus
+\[
+ \Psi_g(s)=\beta_gs\beta_g^{-1},\qquad
+ (\beta_g^{-1})^{\rm ab}=(\rho_g,\rho_g),\qquad
+ \beta_{gh}=\Psi_g(\beta_h)\beta_g.
+\]
+This $\rho_g$ restricts to the coordinate already defined on $H_1$.
+In the braid group, comparison of degrees gives the signed lift
+\begin{equation}
+ \widehat\Phi_g(\mathfrak s)
+    =c^{M_g}\beta_g\mathfrak s\beta_g^{-1},
+ \qquad M_g=(\lambda_g-1)/2.
+ \label{eq-qc-all-multiplier-square-frame}
+\end{equation}
+
+\begin{lemma}\label{lem-qc-all-multiplier-matrices}
+For every prime $\ell$ there is a unique continuous matrix
+\[
+ D_{g,\ell}=\begin{pmatrix}\lambda_{g,\ell}&b_{g,\ell}\\0&1\end{pmatrix}
+\]
+such that $\widetilde q_\ell\widehat\Phi_g
+=\operatorname{Int}(D_{g,\ell})\widetilde q_\ell$, where
+$\widetilde q_\ell(u)=U$ and $\widetilde q_\ell(v)=L$;
+here $U,L$ are the same integer matrices viewed over $\Z_\ell$.
+Moreover $D_{gh,\ell}=D_{g,\ell}D_{h,\ell}$.
+Write $D_g$ for its reduction at three. For $g\in H_1$,
+$D_g=U^{2\rho_g}=v_g$. The combined reduction at four and
+three is $D_{g,12}=U^{8\rho_g}$ on $H_1$; in particular it
+is the identity on $N_0=\{g\in H_1:\rho_g=0\}$.
+\end{lemma}
+\begin{proof}
+The map $\widetilde q_\ell$ is onto: powers of $U,L$ give
+all upper and lower elementary unipotents over $\Z_\ell$,
+and elimination over this local ring generates $\mathrm{SL}_2(\Z_\ell)$.
+We apply Marin's braid-representation rigidity calculation
+\cite[\S4, Lemma~4.3, pp.~775--776]{Marin2008} over the integral
+ring $\Z_\ell$. Its hypotheses concern the braid relation and
+the two matrix images, so they apply to the braid automorphism
+of every $g\in\GTz$ used here.
+Put $a=\lambda_{g,\ell}$ and
+$M=\widetilde q_\ell\widehat\Phi_g(v)
+=\left(\begin{smallmatrix}\alpha&b\\d&2-\alpha\end{smallmatrix}\right)$.
+It is conjugate to $L^a$, hence has trace two and determinant one.
+The image of $\widetilde q_\ell\widehat\Phi_g$ is nonabelian
+by surjectivity, which excludes Marin's equal-generator case.
+His matrix formula gives $d=-a^{-1}$ and $b=a(\alpha-1)^2$.
+In our left-conjugation normalization, this is
+\[
+ M=D_{g,\ell}L D_{g,\ell}^{-1},\qquad
+ D_{g,\ell}=\begin{pmatrix}a&a(1-\alpha)\\0&1\end{pmatrix}.
+\]
+This also conjugates $U$ to $U^a$ and depends continuously on $g$.
+For the exact change from Marin's right-conjugation convention,
+put $r=a(\alpha-1)$ and
+$h=\left(\begin{smallmatrix}1&r\\0&a\end{smallmatrix}\right)$.
+Then $D_{g,\ell}=a h^{-1}$, so $D_{g,\ell}A D_{g,\ell}^{-1}
+=h^{-1}Ah$ for every matrix $A$.
+A matrix commuting with both $U$ and $L$ is scalar. The specified
+lower-right entry proves uniqueness, and then the composition law.
+On $H_1$, Proposition~\ref{prop-qc-cm-parity-one} gives the
+same action on $q_3(F)$ by conjugation with $v_g$.
+The matrices $U^2,L^2$ generate $\mathrm{SL}_2(\F_3)$;
+its centralizer in $\mathrm{GL}_2(\F_3)$ is scalar.
+The lower-right entries of $D_g,v_g$ are one, so $D_g=v_g$.
+Modulo four the pure images $U^2,L^2$ commute. Thus
+$q_4(f_g)=I$ on $H_1$, and the upper-unipotent reduction
+of $D_{g,2}$ commutes with $L$. Direct multiplication forces
+its upper-right entry to be zero. The Chinese remainder
+isomorphism combines $D_{g,4}=I$ and $D_g=U^{2\rho_g}$
+to give $D_{g,12}=U^{8\rho_g}$.
+\end{proof}
+
+For any $g$, define $\varepsilon_g\in\{1,-1\}$ by
+$\varepsilon_g\equiv\lambda_g\pmod3$, and put
+$e_g=(1-\varepsilon_g)/2\in\{0,1\}$ and
+$m_g=M_g\bmod2\in\{0,1\}$. Both $e_g$ and $m_g$ are
+additive modulo two under multiplication in $\GTz$.
+There is a unique $\eta_g\in F$ such that
+\begin{equation}
+ \Psi_g(r)=\gamma_g r^{\varepsilon_g}\gamma_g^{-1},
+ \qquad \gamma_g=\eta_gs^{e_g}.
+ \label{eq-qc-cubic-frame-all-multipliers}
+\end{equation}
+For existence, the torsion theorem
+\cite[Theorems~A and~B, p.~155]{HerfortRibes1985}
+puts the element of order three in a conjugate of the cubic
+factor. The action on $\Gamma^{\rm ab}=C_6$ fixes its exponent
+as $\varepsilon_g$. Since the action on $S_3$ is the identity,
+the conjugator has image in $s^{e_g}\langle r\rangle$.
+Multiplication on the right by a power of $r$ makes that image
+$s^{e_g}$. Two such conjugators differ by an element of
+$C_\Gamma(r)\cap F=1$, proving uniqueness. Their graphs are
+closed on the two clopen multiplier subsets, so $\eta_g$ is continuous.
+
+The exact abelianization of this frame is
+\begin{equation}
+ \eta_g^{\rm ab}=(h_g,-h_g),\qquad
+ h_g=(\lambda_g-\varepsilon_g)/6.
+ \label{eq-qc-cubic-frame-degree}
+\end{equation}
+To verify it, work in $\Gamma/F'$. The two coordinates of
+$\beta_g^{\rm ab}$ are equal, so $\Psi_g(s)=s$ in this quotient.
+As $\Psi_g(\tau)=\tau^{\lambda_g}$ and $\tau^2=x^{-1}$,
+it follows that $\Psi_g(r)=r x^{-M_g}$.
+Conjugation by $r$ on $F^{\rm ab}$ is
+$C=\left(\begin{smallmatrix}0&-1\\1&-1\end{smallmatrix}\right)$;
+also $sr^{-1}s=rx$. Thus the column $b=\eta_g^{\rm ab}$ satisfies
+\[
+ (I-C)b=-(M_g+e_g)C\binom10=\binom0{-M_g-e_g}.
+\]
+The unique solution is $(h_g,-h_g)$ with
+$h_g=(M_g+e_g)/3=(\lambda_g-\varepsilon_g)/6$.
+The divisions are defined because $\lambda_g$ is odd and
+has the specified residue modulo three. Injectivity of
+multiplication by three in $\widehat\Z$ proves uniqueness.
+
+Lift $\gamma_g$ to
+$\widetilde\gamma_g=\eta_g\mathfrak s^{e_g}\in\widehat B_3$.
+Equation~\eqref{eq-qc-cubic-frame-degree} gives
+$d(\widetilde\gamma_g)=3e_g$. Define
+\[
+ C_g=\widetilde q_3(\widetilde\gamma_g),\qquad
+ \mathsf T_g=C_g^{-1}D_g,\qquad
+ \mathsf W_g=q_3(\beta_g)^{-1}D_g.
+\]
+The lift of the cubic frame equation differs by
+$c^{(\lambda_g-\varepsilon_g)/3}$; this exponent is $2h_g$,
+so its signed image at three is one. As $R=-UL$, we obtain
+\begin{equation}
+ \mathsf T_gR\mathsf T_g^{-1}=R^{\varepsilon_g},\qquad
+ \mathsf W_gS\mathsf W_g^{-1}=(-1)^{m_g}S,
+ \qquad \det\mathsf T_g=\det\mathsf W_g=(-1)^{e_g}.
+ \label{eq-qc-global-normalizer-domains}
+\end{equation}
+The square-frame identity here follows from
+\eqref{eq-qc-all-multiplier-square-frame} and
+$\widetilde q_3(c)=-I$.
+
+Every matrix normalizing $\langle R\rangle$ preserves the line
+$\mathcal L=\F_3(1,-1)$; define $\epsilon_3(T)\in\F_2$
+by its scalar $(-1)^{\epsilon_3(T)}$ on this line.
+This is a homomorphism on that normalizer.
+Put $\alpha=I+S$ and $J=\operatorname{diag}(1,-1)$.
+The normalizer of $\langle S\rangle$ in $\mathrm{GL}_2(\F_3)$ is
+\[
+ \{\alpha^nJ^m:n\in\Z/8,\ m\in\Z/2\},\qquad
+ \alpha^2=-S,\quad J\alpha J=\alpha^3.
+\]
+Indeed $S^2=-I$ has irreducible polynomial $t^2+1$ over $\F_3$;
+its commuting algebra is $\F_9$, whose nonzero elements are
+generated by $I+S$. Conjugation by $J$ is its nontrivial field
+automorphism, and a normalizer either fixes $S$ or sends it to
+$-S$. This proves the displayed description and uniqueness.
+Thus write
+\[
+ \mathsf W_g=\alpha^{n_g}J^{m_g},\qquad
+ n_g\in\{0,\ldots,7\},\qquad n_g\equiv e_g+m_g\pmod2.
+\]
+The last equality follows from the determinant in
+\eqref{eq-qc-global-normalizer-domains}, since
+$\det\alpha=\det J=-1$.
+
+\begin{proposition}\label{prop-qc-global-signed-character}
+The formula
+\[
+ \delta_*(g)=\epsilon_3(\mathsf T_g)
+                  +\lfloor n_g/2\rfloor+e_gm_g\pmod2
+\]
+defines a continuous character $\GTz\to\F_2$ whose restriction
+to $H_1$ is $\delta_1$. The two characters
+$g\mapsto\epsilon_3(T_g)$ and $g\mapsto\epsilon_2(W_g)$ on
+$H_1$ are individually invariant under conjugation by $\GTz$.
+\end{proposition}
+\begin{proof}
+The pure square-frame composition law and
+Lemma~\ref{lem-qc-all-multiplier-matrices} give
+$\mathsf W_{gh}=\mathsf W_g\mathsf W_h$. Consequently
+\[
+ n_{gh}=n_g+3^{m_g}n_h\pmod8,\qquad
+ m_{gh}=m_g+m_h\pmod2.
+\]
+Uniqueness in \eqref{eq-qc-cubic-frame-all-multipliers} gives
+$\gamma_{gh}=\Psi_g(\gamma_h)\gamma_g$ in $\Gamma$.
+Their chosen braid lifts have the exact central discrepancy
+\[
+ \widehat\Phi_g(\widetilde\gamma_h)\widetilde\gamma_g
+       =c^{k(g,h)}\widetilde\gamma_{gh},\qquad
+ k(g,h)=\frac{\lambda_g e_h+e_g-e_{gh}}2
+       =e_h(M_g+e_g).
+\]
+Here $e_{gh}$ is represented by zero or one, so the last equality
+uses $e_{gh}=e_g+e_h-2e_ge_h$ as an integer.
+Degrees determine the discrepancy because the central kernel
+is parametrized injectively by $\widehat\Z$.
+Applying the signed representation and then taking inverses gives
+\[
+ \mathsf T_{gh}=(-I)^{e_h(m_g+e_g)}\mathsf T_g\mathsf T_h.
+\]
+Its line-sign therefore has additive defect $e_h(m_g+e_g)$.
+
+For completeness, the other defect can be computed without a
+choice of representatives modulo eight. Put
+$a_g=n_g\bmod2=e_g+m_g$. Since $3^{m_g}=1+2m_g$,
+\[
+ \lfloor n_{gh}/2\rfloor
+ -\lfloor n_g/2\rfloor-\lfloor n_h/2\rfloor
+ =a_ga_h+m_ga_h=e_g(e_h+m_h)\pmod2.
+\]
+Changing a representative by eight changes its half by four,
+which does not affect this equality. The additive defect of
+$e_gm_g$ is $e_gm_h+e_hm_g$. Adding these two defects gives
+$e_h(m_g+e_g)$, exactly the defect of the line-sign.
+Their sum has zero defect. All entries and finite coordinates
+are continuous, proving the character assertion.
+
+For $g\in H_1$, one has $e_g=m_g=0$, $\eta_g=A_g$ and
+$D_g=v_g$. Hence $\mathsf T_g=T_g$ and $\mathsf W_g=W_g$.
+Here $n_g$ is even and
+$\alpha^{n_g}=S^{-n_g/2}$, so
+$\epsilon_2(W_g)=n_g/2\pmod2$. The formula becomes exactly
+$\epsilon_3(T_g)+\epsilon_2(W_g)=\delta_1(g)$.
+For $h\in H_1$ and arbitrary $g$, the multiplier-dependent
+signs in the laws for $\mathsf T_{ghg^{-1}}$ and
+$\mathsf T_{gg^{-1}}$ cancel, giving
+\[
+ T_{ghg^{-1}}=\mathsf T_gT_h\mathsf T_g^{-1},\qquad
+ W_{ghg^{-1}}=\mathsf W_gW_h\mathsf W_g^{-1}.
+\]
+Conjugation in the cubic normalizer preserves the scalar on
+its fixed line. Conjugation in the square normalizer sends
+$S$ to $S$ or $S^{-1}$, which have the same class modulo
+$\langle-I\rangle$. Both asserted sign invariances follow.
+\end{proof}
+
+\begin{theorem}\label{thm-qc-global-cm-character}
+There is a unique continuous character $\Delta:\GTz\to\F_2$
+which restricts to $\delta_1$ on $H_1$ and is zero on $G_{\Q}$.
+For every $g\in\GTz$ and every $\sigma\in G_{\Q}$ with
+$\chi(\sigma)=\lambda_g$, its formula is
+\[
+                   \Delta(g)=\delta_1(g\sigma^{-1}).
+\]
+It is zero on $\GT$. Equivalently, it is the unique continuous
+character zero on $G_{\Q}$ and agreeing with $\delta_1$ on
+$N_0=\{g:\lambda_g=1,\ \rho_g=0\}$.
+\end{theorem}
+\begin{proof}
+By Kronecker--Weber, every continuous quadratic character of
+$G_{\Q}$ factors through its cyclotomic character
+\cite[Chapter~I, Theorem~4.16, pp.~49--50]{MilneCFT}.
+Apply this to the restriction of $\delta_*$ from
+Proposition~\ref{prop-qc-global-signed-character}. There is a
+unique continuous $\kappa:\widehat\Z^\times\to\F_2$ with
+$\delta_*(\sigma)=\kappa(\chi(\sigma))$ on $G_{\Q}$.
+Cyclotomic surjectivity gives uniqueness and continuity of the
+factored map. Define
+\[
+                    \Delta(g)=\delta_*(g)+\kappa(\lambda_g).
+\]
+This is a continuous character, zero on $G_{\Q}$, and it
+restricts to $\delta_1$ on $H_1$. Subtracting the value at any
+$\sigma$ with the same multiplier gives the stated formula,
+so the formula is independent of that choice.
+Every $g$ has such a decomposition $(g\sigma^{-1})\sigma$;
+the two required restrictions therefore also prove uniqueness.
+
+By \cite[Theorem~2]{Hexagon940}, each element of $\GT$ is
+a product $h\sigma$ with $\sigma\in G_{\Q}$ and
+$\lambda_h=1$, $\rho_h=0$. On this normalized subgroup,
+Proposition~\ref{prop-qc-published-cm-parity} identifies
+$\delta_1$ with the published $\delta$. Its value is zero
+by \cite[Theorem~3]{Hexagon940}. Thus $\Delta(h\sigma)=0$.
+
+To verify the last uniqueness formulation, we prove
+$\GTz=N_0G_{\Q}$. On $H_1$, the coordinate $\rho$ is even,
+and on $G_{\Q}$ it is the Kummer cocycle of the compatible
+positive roots of two \cite[Lemma~7(c),(d)]{Hexagon940}.
+Its image on $G_{\Q(\mu_\infty)}$ is exactly
+$2\widehat\Z$. Indeed this image is a closed additive subgroup
+$J\subset\widehat\Z$, hence an ideal, and
+\[
+ J\subset n\widehat\Z
+ \quad\Longleftrightarrow\quad
+ 2^{1/n}\in\Q(\mu_\infty).
+\]
+The radical belongs to this field for $n=1,2$, with
+$\sqrt2=\zeta_8+\zeta_8^{-1}$. For $n>2$, its polynomial
+$X^n-2$ is Eisenstein and its real root field omits a nonreal
+conjugate, so it is not normal over $\Q$ and cannot be a
+subfield of an abelian extension. These divisibility conditions
+give $J=2\widehat\Z$. For $h\in H_1$, choose
+$\sigma\in G_{\Q(\mu_\infty)}$ with $\rho_\sigma=\rho_h$.
+Then $h\sigma^{-1}\in N_0$. Combining this with cyclotomic
+surjectivity proves the asserted decomposition, and therefore
+uniqueness from the restrictions to $N_0$ and $G_{\Q}$.
+\end{proof}
+
+\subsection{A nonzero frame in the third derived subgroup}
+
+All derived subgroups and lower central terms in this subsection
+are closed. The relative form of the lifting theorem preserves a
+central frame even when the induced quotient automorphism is the identity.
+
+\begin{lemma}\label{lem-qc-relative-pronilpotent-product}
+Let $U$ be a closed normal subgroup of a profinite group $\Lambda$,
+put $R_U=\bigcap_n\gamma_n(U)$, and let $O^p(U)$ be the kernel
+of the maximal pro-$p$ quotient of $U$. The canonical maps give
+\[
+ U/R_U\simeq\prod_p U/O^p(U),\qquad
+ \Lambda/R_U\simeq
+ \left\{(a_p)_p\in\prod_p\Lambda/O^p(U):
+             a_p\bmod U\text{ is independent of }p\right\}.
+\]
+\end{lemma}
+\begin{proof}
+Every map to a finite nilpotent group kills a lower central term.
+Conversely an element outside some closed $\gamma_n(U)$ survives
+in a finite quotient of the nilpotent profinite group $U/\gamma_n(U)$.
+Thus $R_U$ is the intersection of all finite nilpotent kernels.
+A finite nilpotent group is the product of its Sylow subgroups,
+so $R_U=\bigcap_pO^p(U)$. This proves injectivity of the first map.
+For finitely many finite $p$-group quotients at distinct primes,
+the joint image is their full product: exponents with the prescribed
+residues modulo their coprime orders isolate each factor.
+Compactness therefore makes the first map onto.
+The subgroups $O^p(U)$ are characteristic in $U$ and normal in
+$\Lambda$. The second map has the same kernel. To lift a tuple,
+choose an element of $\Lambda$ above its common value in $\Lambda/U$;
+after dividing by that element in each coordinate, the first
+isomorphism lifts the remaining tuple in the kernel product.
+Both continuous bijections are homeomorphisms by compactness.
+\end{proof}
+
+\begin{lemma}\label{lem-qc-coprime-centralizer-value}
+Let a cyclic group $\langle r\rangle$ of order three act on a
+pro-two group $P$, and let $P\twoheadrightarrow C_2$ be an
+equivariant epimorphism with trivial action on the target.
+Then $C_P(r)\to C_2$ is onto.
+\end{lemma}
+\begin{proof}
+First let $P$ be finite, put $K=\ker(P\to C_2)$, and choose
+$c_0$ above a prescribed target value. In $K\rtimes\langle r\rangle$,
+the subgroups generated by $r$ and $c_0rc_0^{-1}$ are complements
+to $K$. Their conjugacy by $K$ follows from the finite-center
+induction in the proof of Corollary~\ref{cor-qc-pro-prime-pair},
+using the abelian-kernel theorem
+\cite[Theorem~24.1(b), pp.~81--82]{Lassueur}.
+Conjugacy of these complements identifies their specified generators,
+since both generators project to the same element of $C_3$.
+Thus a correction $k\in K$ makes $c=kc_0$ commute with $r$,
+without changing its target value.
+For profinite $P$, take the $r$-invariant open normal subgroups
+contained in the kernel of the target map. They form a cofinal
+system, by intersecting the three conjugates of an open normal
+subgroup. The finite argument gives a nonempty closed set of
+solutions modulo each one. A finite intersection of these solution
+sets contains the solution for the intersection subgroup.
+Compactness gives a solution commuting with $r$ in $P$ itself.
+\end{proof}
+
+Define the projective congruence representation
+\[
+ q:\Gamma\longrightarrow Q_{12}
+     =\mathrm{SL}_2(\Z/12)/\langle-I\rangle,
+ \qquad q(s)=[S],\quad q(r)=[R],\quad R=-UL,
+\]
+and let $q_{12}:F\to\mathrm{SL}_2(\Z/12)$ be its signed pure
+lift, with $x\mapsto U^2$, $y\mapsto L^2$.
+The pure image is
+$E_{12}=V_4\times\mathrm{SL}_2(\F_3)$, where
+$V_4=\{I,U^2,L^2,U^2L^2\}$ modulo four; it does not contain
+$-I$, so it embeds in $Q_{12}$
+\cite[Lemma~12(a)]{Hexagon940}.
+
+\begin{theorem}\label{thm-qc-deep-cm-witness}
+There is an element $e=(1,f)\in H_1$ with
+\[
+ f\in R_{\rm nil}(F'')\subset F''',\qquad \rho_e=0,
+ \qquad \delta_1(e)=\Delta(e)=1.
+\]
+Its modular automorphism fixes $\tau$, induces the identity
+modulo $R_{\rm nil}(F'')$, and satisfies $q\Psi_e=q$.
+Its unique pure torsion frames have
+\[
+ \beta_e\in R_{\rm nil}(F''),\qquad A_e\in F'',\qquad
+ q_{12}(\beta_e)=I,\quad q_{12}(A_e)=5I.
+\]
+In particular it acts identically on $F/F'''$ and on
+$\Gamma/\Gamma''$.
+\end{theorem}
+\begin{proof}
+Set $z=(xy)^{-1}$ and use the commutator convention
+$[a,b]=aba^{-1}b^{-1}$. The finite word
+\[
+ a=[x^2,y^2],\qquad b=[y^2,z^2],\qquad w=[a,b]\in F''
+\]
+has the following signed images, obtained by multiplication:
+\[
+\begin{array}{c|ccc}
+ &q_{12}(a)&q_{12}(b)&q_{12}(w)\\\hline
+ \bmod3&
+ \begin{pmatrix}1&1\\1&2\end{pmatrix}&
+ \begin{pmatrix}0&2\\1&0\end{pmatrix}&-I\\[3pt]
+ \bmod4&I&I&I\\[3pt]
+ \bmod12&
+ \begin{pmatrix}1&4\\4&5\end{pmatrix}&
+ \begin{pmatrix}9&8\\4&9\end{pmatrix}&5I
+\end{array}
+\]
+The first two matrices modulo three square to $-I$ and
+anticommute. They generate a quaternion group of order eight,
+normal in $\mathrm{SL}_2(\F_3)$: conjugation by its generators
+$U^2,L^2$ preserves this group, as direct multiplication verifies.
+The quotient has order three, so the derived subgroup is contained
+in this quaternion group; the two displayed commutators give the
+reverse inclusion. Its own derived subgroup is $\{I,-I\}$.
+Modulo four the pure image is abelian. It follows that
+\[
+ q_{12}(F'')\subset\{I,5I\},
+\]
+and $w$ gives equality. Write $\zeta=[5I]\in Q_{12}$; it is
+central of order two.
+
+Put $U_*=F''$ and $R_*=R_{\rm nil}(U_*)$.
+Lemma~\ref{lem-qc-relative-pronilpotent-product} decomposes
+$U_*/R_*$ into its pro-$p$ factors. The map $q$ kills $R_*$,
+since its image of $U_*$ is the nilpotent group
+$\langle\zeta\rangle$. Its restriction to the pro-two factor
+$P$ is onto this group: every odd-primary factor has trivial image.
+Conjugation by $r$ preserves $P$ and acts trivially on its
+target. Lemma~\ref{lem-qc-coprime-centralizer-value} therefore gives
+\[
+ a_*\in P\subset U_*/R_*,\qquad [a_*,r]=1,
+ \qquad q(a_*)=\zeta.
+\]
+All these equalities take place in the quotient $\Gamma/R_*$.
+
+Give its identity automorphism the specified peripheral
+conjugators $1,a_*,1$ at $s,r,\tau^{-1}$, respectively.
+Theorem~\ref{thm-qc-main-lifting}, with the closed normal subgroup
+$U_*=F''$, lifts that automorphism and these conjugator images.
+Choose the cusp's identity conjugator to lift literally to one.
+The result is an automorphism $\Psi$ with
+\[
+ \Psi(s)=\beta s\beta^{-1},\quad
+ \Psi(r)=ArA^{-1},\quad \Psi(\tau)=\tau,
+ \qquad \beta\in R_*,\quad A\in U_*.
+\]
+Only the cusp conjugator is required to be literally one;
+the square-frame conjugator retains its prescribed image one.
+The automorphism is the identity modulo $R_*$, and both frames
+are pure. Their uniqueness follows from
+Lemma~\ref{lem-qc-pure-frame-uniqueness}.
+
+Write $\Psi(s)=sf$, so $f=s\beta s\beta^{-1}\in R_*$.
+The fixed product $\Psi(s)\Psi(r)=sr$ then gives
+$\Psi(r)=f^{-1}r$. The square relation gives $sfs=f^{-1}$.
+The cube relation gives
+$f^{-1}f(y,z)^{-1}f(z,x)^{-1}=1$, whose inverse and cyclic
+rotation give the multiplier-one three-cycle relation.
+As $\Psi$ is the identity on $S_3$, it restricts to an
+automorphism of $F$; this restriction sends
+$x\mapsto x$ and $y\mapsto f^{-1}yf$.
+Moreover $R_*\subset\gamma_2(U_*)=U_*'=F'''$, so $f\in F'$.
+These are exactly the defining conditions for $e=(1,f)\in H_1$.
+No further normalization is needed.
+
+The frames of this element are $\beta_e=\beta$, $A_e=A$.
+Since $\beta\in R_*\subset F'''$, its abelianization is zero,
+giving $\rho_e=0$. The signed map $q_{12}$ kills $R_*$ too,
+because its image of $U_*$ is the same cyclic group of order two.
+Thus $q_{12}(\beta)=I$. The projective value of $A$ is
+$\zeta$; injectivity of the signed pure image into $Q_{12}$
+gives $q_{12}(A)=5I$.
+At three the normalized frames are consequently $T_e=-I$,
+$W_e=I$, giving $\delta_1(e)=1$ and then $\Delta(e)=1$.
+The identities of the induced quotient actions follow from
+$\Psi\equiv1\pmod{R_*}$ and
+$R_*\subset F'''\subset\Gamma''$.
+\end{proof}
+
+\begin{corollary}\label{cor-qc-global-cm-quadratic-independence}
+The character $\Delta$ is nonzero and lies outside the span of
+all continuous quadratic characters factoring through the action
+on $F/F''$, or through the modular action on $\Gamma/\Gamma''$.
+In particular $\Delta$ and the $\vartheta_p$, for
+$p\equiv5\pmod{12}$, are linearly independent, and
+\[
+ (\Delta,(\vartheta_p)_p):H_1\longrightarrow
+       \F_2\times\prod_{p\equiv5\ (12)}\F_2
+\]
+is onto. Its kernel is a closed subgroup, and
+\[
+ G_{\Q}\subseteq\GT\subsetneq\ker\Delta\subsetneq\GTz,
+ \qquad [\GTz:\ker\Delta]=2.
+\]
+Both fibres of $\Delta$ contain multiplier-one elements
+outside $\GT$.
+\end{corollary}
+\begin{proof}
+The element of Theorem~\ref{thm-qc-deep-cm-witness} acts
+identically on both displayed metabelian quotients. Every
+character factoring through either action therefore takes
+value zero on it, whereas $\Delta$ takes value one.
+For this element, the scalar $\mathcal A_e$ on $F'/F''$
+is one and the multiplier is one, so all the beta evaluations
+$B_e(a,b)$ and all their four-evaluation ratios are one.
+Thus $\vartheta_p(e)=0$ for every $p$.
+Evaluation at $e$ first removes the coefficient of $\Delta$
+in any finite linear relation, and Theorem~\ref{thm-qc-main-quadratic}
+removes the remaining coefficients.
+Corollary~\ref{cor-qc-cm-parity-kernel} realizes every theta
+tuple in $\ker\delta_1$. Multiplication by $e$ changes its
+$\Delta$ coordinate from zero to one without changing the tuple.
+This proves the joint surjectivity. Choose a theta tuple with
+its coordinate at five equal to one. Its preimages with either
+$\Delta$ value are outside $\GT$, since $\vartheta_5$ vanishes
+there. This proves both fibre assertions and the strict inclusion
+$\GT\subsetneq\ker\Delta$. Continuity gives the closed kernels,
+and the nonzero character has index-two kernel. The remaining
+containments follow from Theorem~\ref{thm-qc-global-cm-character}
+and the stated Galois embedding.
+\end{proof}
+
+\begin{corollary}\label{cor-qc-generators-and-indices}
+The minimal cardinality of a topological generating set of each of
+$\GTz$ and $H_1$ is $\aleph_0$. Moreover
+\[
+ [\GTz:\GT]=[\ker\Delta:\GT]=2^{\aleph_0}.
+\]
+The subgroup $\GT$ is closed and nowhere dense both in $\GTz$
+and in $\ker\Delta$.
+\end{corollary}
+\begin{proof}
+Corollary~\ref{cor-qc-global-cm-quadratic-independence} maps
+$H_1$ onto the product of the theta coordinates, and maps
+$H_1\cap\ker\Delta$ onto that same product. This product has
+finite elementary abelian two-quotients of arbitrarily large
+dimension. A group generated topologically by $d$ elements
+maps to a finite elementary abelian group generated by at most
+$d$ elements. Thus neither $H_1$ nor $\GTz$ is finitely
+generated.
+
+Both groups are compact and metrizable. Indeed a finitely
+generated free profinite group has only finitely many maps to
+each finite group, and the finite groups have countably many
+isomorphism classes. Its finite quotients therefore give a
+countable topological basis. The same holds for
+$\widehat\Z^\times$, and the two groups in question are closed
+subspaces of $\widehat\Z^\times\times\widehat F_2$.
+Choose one point in every nonempty member of a countable basis
+for either group. The resulting countable dense set generates
+a dense subgroup, proving the upper bound $\aleph_0$.
+
+Every theta coordinate vanishes on $\GT$. Hence the theta map
+induces surjections of the coset spaces
+\[
+ \GTz/\GT\longrightarrow\prod_{p\equiv5\ (12)}\F_2,
+ \qquad
+ (\ker\Delta)/\GT\longrightarrow\prod_{p\equiv5\ (12)}\F_2.
+\]
+The second map is onto by the multiplier-one kernel
+surjectivity already cited. These targets have cardinality
+$2^{\aleph_0}$. On the other hand, the countable finite-quotient
+description embeds $\GTz$ into a countable product of finite
+sets, so $|\GTz|\le2^{\aleph_0}$. The two indices follow.
+
+The pentagon equation is a continuous word equation, so $\GT$
+is closed. A subgroup with nonempty interior is open; an open
+subgroup of a compact group has finite index. The two proved
+indices exclude this in each ambient group. Since $\GT$ is
+closed, it is nowhere dense in both.
+\end{proof}
+
+
+
+\begin{corollary}\label{cor-qc-arithmetic-quadratic-summand}
+Let $G$ be either $\GT$ or $\GTz$, with the specified embedding
+of $G_{\Q}$, and put
+\[
+ G^{\rm ab}=G/\overline{[G,G]},\qquad
+ K_G=\ker\bigl(\bar\lambda:G^{\rm ab}\to\widehat\Z^\times\bigr).
+\]
+The Galois embedding and the cyclotomic character define a
+continuous section $s_G:\widehat\Z^\times\to G^{\rm ab}$
+of $\bar\lambda$. The exact isomorphism is
+\[
+ G^{\rm ab}\xrightarrow{\ \sim\ }\widehat\Z^\times\times K_G,
+ \qquad
+ a\longmapsto\bigl(\bar\lambda(a),
+                 a\,s_G(\bar\lambda(a))^{-1}\bigr).
+\]
+Let $\pi_K:G\to K_G$ be the second coordinate of this map.
+For every finite abelian group $A$, pullback gives a bijection
+\[
+ \pi_K^*:\Hom_{\rm cts}(K_G,A)
+   \xrightarrow{\ \sim\ }
+ \{\psi\in\Hom_{\rm cts}(G,A):\psi|_{G_{\Q}}=1\}.
+\]
+For $A=\F_2$ the trivial value in this notation is zero.
+For $G=\GTz$, this quadratic character space has dimension
+$\aleph_0$. The character induced by $\Delta$ on $K_G$ is
+nonzero and does not generate that space.
+\end{corollary}
+\begin{proof}
+Kronecker--Weber identifies $G_{\Q}^{\rm ab}$ with
+$\widehat\Z^\times$ by the cyclotomic character
+\cite[Chapter~I, Theorem~4.16, pp.~49--50]{MilneCFT}.
+The composite $G_{\Q}\to G\to G^{\rm ab}$ factors through
+this abelianization, defining $s_G$. Its composite with
+$\bar\lambda$ is the identity. Since $G^{\rm ab}$ is
+abelian, the displayed map is a homomorphism with continuous
+inverse $(u,k)\mapsto s_G(u)k$. This proves the stated
+topological splitting.
+
+The image of $G_{\Q}$ in $G^{\rm ab}$ is precisely
+$s_G(\widehat\Z^\times)$. Every homomorphism from $G$ to
+a finite abelian group factors through $G^{\rm ab}$.
+It is trivial on that image exactly when, under the displayed
+splitting, it is obtained by projecting onto $K_G$ and then
+applying a character of $K_G$. This proves the pullback
+bijection with its exact map.
+
+For completeness this also identifies the elementary
+quotient used earlier. The map $g\mapsto\pi_K(g)\bmod2K_G$
+induces an isomorphism
+\[
+ G/\overline{\langle [G,G],\{g^2:g\in G\},G_{\Q}\rangle}
+       \xrightarrow{\ \sim\ }K_G/2K_G.
+\]
+Indeed the first quotient first kills the commutators, then
+the arithmetic factor $s_G(\widehat\Z^\times)$ and the
+squares; the displayed splitting identifies the resulting
+kernel exactly with those three generated closed subgroups.
+The subgroup $2K_G$ is closed because it is the continuous
+image of the compact group $K_G$.
+For $G=\GTz$, Corollary~\ref{cor-qc-maximal-elementary-quotient}
+therefore gives the asserted dimension, or equivalently it
+follows from its character-space assertion and $\pi_K^*$.
+Theorem~\ref{thm-qc-global-cm-character} makes $\Delta$
+trivial on $G_{\Q}$, so it corresponds to a character of
+$K_G$. It is nonzero by
+Theorem~\ref{thm-qc-deep-cm-witness}. Its span has dimension
+one, whereas the whole space has dimension $\aleph_0$.
+\end{proof}
+
+\subsection{Directed residuals and the congruence limit}
+The finite-image characterization of the residual also determines the following inverse limit.
+
+\begin{lemma}\label{lem-qc-directed-residuals}
+For a closed subgroup $V$ of a profinite group, write
+$R_{\rm nil}(V)=\bigcap_{n\ge1}\gamma_n(V)$, with closed lower central
+terms. For every downward-directed family $(V_i)_i$ of closed
+subgroups of a profinite group $G$,
+\[
+ R_{\rm nil}\left(\bigcap_iV_i\right)=\bigcap_iR_{\rm nil}(V_i).
+\]
+For every closed normal subgroup $V\triangleleft G$, its
+residual $R=R_{\rm nil}(V)$ satisfies
+\[
+ R=\overline{[R,V]}=\overline{[R,G]}.
+\]
+\end{lemma}
+\begin{proof}
+Let $q:G\to E$ be a continuous finite quotient. Images commute
+with downward-directed intersections of closed subgroups:
+for an element lying in every image, the closed subsets of its
+compact fibre have the finite intersection property. Moreover
+$q(\gamma_n(V))=\gamma_n(q(V))$, by induction on $n$ using
+commutators and continuity. Therefore
+\[
+ q(R_{\rm nil}(V))=\bigcap_n\gamma_n(q(V))=R_{\rm nil}(q(V)).
+\]
+The finite downward-directed family $(q(V_i))_i$ has a least
+member. Choose a member of minimal order; a common lower
+member with any other one must equal that chosen member, so
+it is contained in every member. Thus this least member is
+$q(\bigcap_iV_i)$. The family $(R_{\rm nil}(V_i))_i$ is also downward
+directed, and consequently
+\[
+ q\left(\bigcap_iR_{\rm nil}(V_i)\right)
+ =\bigcap_iR_{\rm nil}(q(V_i))
+ =R_{\rm nil}\left(q\left(\bigcap_iV_i\right)\right)
+ =q\left(R_{\rm nil}\left(\bigcap_iV_i\right)\right).
+\]
+Closed subgroups with the same images in all finite quotients
+are equal: an element outside a closed subgroup has an open
+coset disjoint from it, and the open normal core gives a finite
+quotient separating them. This proves the first equality.
+
+In a finite group the lower central series stabilizes, so
+$R_{\rm nil}(q(V))=[R_{\rm nil}(q(V)),q(V)]$. Applying the image formula just
+proved gives
+\[
+ q(R)=q\bigl(\overline{[R,V]}\bigr)
+\]
+for every finite quotient. The same separation argument proves
+$R=\overline{[R,V]}$. When $V$ is normal in $G$, its
+characteristic subgroup $R$ is normal in $G$. Hence
+\[
+ R=\overline{[R,V]}\subseteq\overline{[R,G]}\subseteq R,
+\]
+which proves the second assertion.
+\end{proof}
+
+\begin{corollary}\label{cor-qc-congruence-residual-limit}
+For the modular group $\Gamma=\widehat{C_2*C_3}$, use its
+integral matrices $S,R$ to define
+\[
+ q_N:\Gamma\longrightarrow
+ Q_N=\mathrm{SL}_2(\Z/N)/\langle-I\rangle,
+ \qquad s\longmapsto[S],\quad r\longmapsto[R],
+ \qquad 12\mid N.
+\]
+Put $U_N=\ker q_N$, $K_{\rm cong}=\bigcap_{12\mid N}U_N$
+and $T=\bigcap_{12\mid N}R_{\rm nil}(U_N)$. Then
+\[
+ T=R_{\rm nil}(K_{\rm cong}),\qquad
+ \Gamma/T\xrightarrow{\ \sim\ }
+       \varprojlim_{12\mid N}\Gamma/R_{\rm nil}(U_N),
+ \quad
+ \gamma T\longmapsto(\gamma R_{\rm nil}(U_N))_N.
+\]
+Every positive peripheral automorphism of this inverse limit,
+with specified three conjugators there, lifts to an
+automorphism of $\Gamma$ with those conjugator images. One
+specified identity conjugator can be lifted literally to one.
+\end{corollary}
+\begin{proof}
+For $N\mid M$, reduction gives $U_M\subseteq U_N$ and
+$R_{\rm nil}(U_M)\subseteq R_{\rm nil}(U_N)$, defining the stated transition maps.
+Common multiples make the family downward directed, so
+Lemma~\ref{lem-qc-directed-residuals} gives $T=R_{\rm nil}(K_{\rm cong})$.
+The displayed coordinate map has kernel $T$. It is onto: a
+finite collection of coordinates of any inverse-limit point
+is dominated by their least common multiple, and that
+coordinate has a lift in $\Gamma$. The corresponding closed
+fibres in $\Gamma$ have the finite intersection property, so
+compactness gives a simultaneous lift of every coordinate.
+The induced continuous bijection from the compact group
+$\Gamma/T$ to the Hausdorff inverse limit is a homeomorphism.
+Finally $K_{\rm cong}$ is closed and normal in $\Gamma$.
+Theorem~\ref{thm-qc-main-lifting}, applied to this subgroup
+and the established identification, proves the lifting assertion
+with its specified conjugators.
+\end{proof}
+
+\subsection{The exact affine sewing projection}
+
+The same signed comparison determines a finite projection of the
+multiplier-one genus-one sewing word. The conclusion below concerns
+the displayed homomorphisms and retains the complete word.
+
+\begin{proposition}\label{prop-qc-mod-twelve-sewing}
+For every $g=(1,f)\in H_1$, put $t=8\rho_g$ and define
+$q_m:F\to\mathrm{SL}_2(\Z/m)$ by $x\mapsto U^2$, $y\mapsto L^2$.
+Then
+\[
+ q_{12}(f)=\begin{pmatrix}1&-t\\-t&1+t^2\end{pmatrix}\pmod{12}.
+\]
+The signed frames
+\[
+ \widetilde T_g=q_{12}(A_g)^{-1}U^{8\rho_g},\qquad
+ \widetilde W_g=q_{12}(\beta_g)^{-1}U^{8\rho_g}
+\]
+are the identity modulo four and reduce to $T_g,W_g$ modulo
+three. Thus they are continuous homomorphisms on $H_1$ into
+$\{I\}\times C_{\mathrm{SL}_2(\F_3)}(R)$ and
+$\{I\}\times C_{\mathrm{SL}_2(\F_3)}(S)$, respectively.
+In $\widehat B_4=\langle a,b,c\rangle$, set
+\[
+ E_1=(aba)^4,\qquad E_3=(cbc)^4,\qquad
+ E_2=cbab^{-1}c^{-1},
+\]
+and retain the word
+\[
+\begin{split}
+ \mathcal R_\rho(f)={}&f(E_3,a)c^{-8\rho}f(b^2,c^2)
+ f(E_2,E_3)f(E_1,E_2)\\
+ &\hspace{15mm}\cdot f(a^2,b^2)a^{8\rho}f(c,E_1).
+\end{split}
+\]
+For every positive integer $m$, there is a continuous homomorphism
+\[
+ \eta_m:\widehat B_4\longrightarrow
+ (\Z/m)^2\rtimes\mathrm{SL}_2(\Z/m),\qquad
+ a\longmapsto(0,U),\quad b\longmapsto(0,L),\quad
+ c\longmapsto(e_1,U),
+\]
+where $(v,M)(w,N)=(v+Mw,MN)$ and $e_1=(1,0)^T$.
+Writing $q_m(f)=\left(\begin{smallmatrix}A&B\\C&D\end{smallmatrix}\right)$,
+its exact value is
+\[
+ \eta_m(\mathcal R_\rho(f))
+       =\left(\binom{-B-8\rho A}{A-1},I\right).
+\]
+In particular $\eta_{12}(\mathcal R_\rho(f))=1$ for every
+$g\in H_1$, including the element of Theorem~\ref{thm-qc-deep-cm-witness}.
+\end{proposition}
+\begin{proof}
+Modulo four the pure images $U^2,L^2$ commute, so
+$q_4(f)=I$ because $f\in F'$. At three,
+Proposition~\ref{prop-qc-cm-parity-one} gives
+\[
+ q_3(f)=S U^{2\rho_g}S^{-1}U^{-2\rho_g}
+       =\begin{pmatrix}1&-2\rho_g\\-2\rho_g&1+4\rho_g^2\end{pmatrix}.
+\]
+The displayed matrix with $t=8\rho_g$ has these same reductions
+at four and three. The Chinese remainder isomorphism proves
+the signed identity modulo twelve.
+
+The cubic frame has abelianization zero by
+Lemma~\ref{lem-qc-pure-frame-uniqueness}, and the square frame
+has abelianization $(-\rho_g,-\rho_g)$ with $\rho_g$ even
+\cite[Lemma~7(c)]{Hexagon940}. Since the pure image modulo four
+is an elementary abelian two-group, both frames have image one
+there. Also $U^{8\rho_g}=I$ modulo four. Reduction modulo three
+identifies their signed frames with $T_g,W_g$, whose domains and
+homomorphism laws were proved in
+Proposition~\ref{prop-qc-cm-parity-one}. The Chinese remainder
+isomorphism proves the asserted signed homomorphism laws.
+
+All three braid relations hold for the proposed affine images.
+For $aba=bab$ this is $ULU=LUL$ with zero translation.
+For $bcb=cbc$, the translations are respectively
+$Le_1=(1,-1)^T$ and $e_1+ULe_1=(1,-1)^T$, and their
+linear parts agree by the same identity. The images of $a,c$
+commute because $Ue_1=e_1$. Thus the presentation gives a map
+to the finite affine group and hence a continuous map on the
+profinite completion.
+
+The images of $E_1,E_3$ are both the identity.
+Indeed $S=ULU$ has $S^2=-I$, and the image of $cbc$ is
+$((1,-1)^T,S)$; its fourth power is one because
+$I+S+S^2+S^3=0$.
+Since $f\in F'$, its evaluation is one whenever either
+argument is one. The four terms involving $E_1$ or $E_3$
+therefore disappear in this affine image.
+
+Put $v_0=(0,-1)^T$ and write $T_{v_0}=(v_0,I)$.
+It commutes with the image of $b$, since $Lv_0=v_0$, and
+conjugates the image of $a$ to the image of $c$, since
+$(I-U)v_0=e_1$. The two-cycle equation consequently gives,
+for $Q=q_m(f)$,
+\[
+ \eta_m(f(b^2,c^2))
+   =T_{v_0}(0,Q^{-1})T_{v_0}^{-1}
+   =((I-Q^{-1})v_0,Q^{-1}).
+\]
+Multiplying by $\eta_m(f(a^2,b^2))=(0,Q)$ leaves the
+translation $(I-Q^{-1})v_0=(-B,A-1)^T$.
+With $t=8\rho$ modulo $m$, the remaining factors have
+$\eta_m(c^{-t})=(-t e_1,U^{-t})$ and
+$\eta_m(a^t)=(0,U^t)$. Their product is
+\[
+ \left(-t e_1+U^{-t}\binom{-B}{A-1},I\right)
+   =\left(\binom{-B-tA}{A-1},I\right),
+\]
+as asserted. At modulus twelve, the first signed identity gives
+$A=1$ and $B=-t$, so the translation is zero.
+\end{proof}
+
+\section{Why one finite nilpotent quotient is insufficient}
+\label{sec-qc-peripheral-finite-obstruction}
+
+We exhibit a finite group generated by a product-one triple and a normal
+subgroup whose nilpotent residual does not suffice to correct prescribed
+conjugator cosets. The quotient automorphism in the example is the identity,
+and the conjugated first two elements still generate the whole group.
+The obstruction is an explicit central sign in a central product of
+$\operatorname{SL}_2(\F_5)$ and $\operatorname{SL}_2(\F_3)$. A quaternion quotient detects the same
+obstruction, explaining why the example cannot arise from the corresponding
+full pronilpotent quotient of a free profinite group.
+
+For a group $H$, write $\gamma_{\infty}(H)=\bigcap_{n\geq1}\gamma_n(H)$, with
+closed lower central terms when $H$ is profinite. If $D\leq G$, write
+$g^D=\{dgd^{-1}:d\in D\}$.
+
+\begin{theorem}\label{thm-qc-peripheral-finite-obstruction}
+There exist a finite group $G=\langle g_1,g_2\rangle$, a normal subgroup
+$N\trianglelefteq G$, and elements $a_1,a_2,a_3\in G$ with the following
+properties. Put $g_3=(g_1g_2)^{-1}$, $D=\gamma_{\infty}(N)$, and
+$h_i=a_ig_ia_i^{-1}$. Then
+\[
+|G|=1440,\qquad |N|=480,\qquad |D|=120,\qquad G/D\cong A_4,
+\]
+and
+\[
+h_iD=g_iD\quad(1\leq i\leq3),\qquad
+G=\langle h_1,h_2\rangle,\qquad
+1\notin h_1^D h_2^D h_3^D.
+\]
+One may take $a_2=a_3=1$. In particular, the finite quotient datum is an
+identity automorphism with specified peripheral conjugators, but those
+conjugator cosets cannot be corrected by $D$.
+\end{theorem}
+
+\begin{lemma}\label{lem-qc-peripheral-central-sign}
+In $S=\operatorname{SL}_2(\F_5)$, put
+\[
+A=\begin{pmatrix}0&1\\4&1\end{pmatrix},\qquad
+B=\begin{pmatrix}0&1\\4&3\end{pmatrix},\qquad
+C=\begin{pmatrix}2&2\\1&4\end{pmatrix}.
+\]
+Then $S=\langle A,B\rangle$, $ABC=I$, and
+\[
+I\in A^S B^S C^S,\qquad -I\notin A^S B^S C^S.
+\]
+\end{lemma}
+
+\begin{proof}
+We first establish generation, then exclude the opposite central sign.
+Direct multiplication gives $C=(AB)^{-1}$ and
+\[
+(A^{-1}B)^2=\begin{pmatrix}1&1\\0&1\end{pmatrix},\qquad
+(AB^{-1})^2=\begin{pmatrix}1&0\\1&1\end{pmatrix}.
+\]
+The elementary matrices on the right generate $\operatorname{SL}_2(\F_5)$ by row
+operations, proving generation and the first inclusion.
+
+Suppose $uvw=-I$, with $u\in A^S$, $v\in B^S$, and $w\in C^S$.
+Simultaneous conjugation permits $u=A$. Since
+$\operatorname{tr} A=\operatorname{tr} C=1$ and $\operatorname{tr} B=-2$, the equation forces
+$\operatorname{tr}(Av)=\operatorname{tr}(-w^{-1})=-1$. Write
+\[
+v=-I+\begin{pmatrix}r&s\\t&-r\end{pmatrix}.
+\]
+The determinant condition gives $r^2+st=0$, while the trace condition
+gives $t-s-r=0$. Hence $r^2+rs+s^2=0$. This quadratic form has no
+nonzero zero over $\F_5$, because its discriminant $-3=2$ is a
+nonsquare. Thus $r=s=t=0$ and $v=-I$, contradicting $v\in B^S$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm-qc-peripheral-finite-obstruction}]
+We place the sign obstruction in a central product whose nilpotent
+residual is the first factor. Let $S,A,B,C$ be as in Lemma~\ref{lem-qc-peripheral-central-sign}. The group $S$ is perfect:
+conjugation by $\operatorname{diag}(2,3)$ multiplies the parameter in
+each elementary unipotent subgroup by $4$, so the elementary matrix
+of parameter $1$ is the commutator with the elementary matrix of
+parameter $2$. Since these elementary matrices generate $S$, we have
+$[S,S]=S$.
+
+Over $\F_3$, put
+\[
+E=\operatorname{SL}_2(\F_3),\qquad
+i=\begin{pmatrix}0&1\\2&0\end{pmatrix},\qquad
+t=\begin{pmatrix}1&1\\0&1\end{pmatrix},\qquad
+j=\begin{pmatrix}1&1\\1&2\end{pmatrix}.
+\]
+The matrices satisfy $i^2=j^2=-I$ and $ji=-ij$. The subgroup
+\[
+Q=\{\pm I,\pm i,\pm j,\pm ij\}
+\]
+is quaternion of order eight and is preserved by conjugation by $t$.
+Moreover $i,t$ generate $E$: $t$ is an elementary upper unipotent, and
+conjugation by $i$ supplies a lower unipotent. Thus $Q$ is normal in
+$E$, and $E/Q$ has order three. In particular, $E$ is solvable. The
+quotients $E/\{\pm I\}$ and $Q/\{\pm I\}$ are $A_4$ and its normal
+Klein four subgroup.
+
+Form
+\[
+G=(S\times E)/\langle(-I,-I)\rangle.
+\]
+Use brackets for its elements. Let $D$ be the image of $S\times\{I\}$
+and $N$ the image of $S\times Q$. The embedding $S\to D$ is
+injective. Since $|S|=120$ and $|E|=24$, the displayed group orders
+follow. Also $G/D\cong A_4$ and $N/D\cong V_4$. The identities
+$[S,S]=S$ and $[Q,Q]=\{\pm I\}$ give
+\[
+[N,N]=D,\qquad [D,N]=D,
+\]
+so $\gamma_{\infty}(N)=D$.
+
+Define
+\[
+g_1=[(A,i)],\qquad g_2=[(B,t)],\qquad
+g_3=[(C,(it)^{-1})].
+\]
+Their product is one. The subgroup of $S\times E$ generated by
+$(A,i),(B,t)$ projects onto each factor. Any common quotient of the
+two factors is both perfect and solvable, hence trivial. The elementary
+subdirect-product argument therefore makes this subgroup all of
+$S\times E$, proving $G=\langle g_1,g_2\rangle$.
+
+Take $a_1=[(I,j)]$ and $a_2=a_3=1$. Then
+\[
+h_1=[(A,-i)]=[(-A,i)],\qquad h_2=g_2,\qquad h_3=g_3.
+\]
+The images of $i,j$ commute in $Q/\{\pm I\}$, so $h_iD=g_iD$ for
+each $i$. Moreover $B^5=-I$, so $-A,B$ generate $S$; the same
+subdirect-product argument proves $G=\langle h_1,h_2\rangle$.
+
+Every element $d_k\in D$ has a unique representative $(s_k,I)$.
+The product of the three resulting $D$-conjugates of the $h_k$ is
+\[
+[( -uvw,I)],\qquad u\in A^S,\quad v\in B^S,\quad w\in C^S.
+\]
+This is the identity in $G$ precisely when $uvw=-I$: its second
+coordinate is $I$, so it cannot represent the nonidentity element
+$(-I,-I)$ of the central subgroup being factored out. Lemma~\ref{lem-qc-peripheral-central-sign}
+excludes this possibility.
+\end{proof}
+
+The full pronilpotent quotient retains more information than the quotient
+$G/D$ in Theorem~\ref{thm-qc-peripheral-finite-obstruction}. The following observation makes the
+distinction explicit.
+
+\begin{proposition}\label{prop-qc-peripheral-full-quotient-excludes}
+Let $\Lambda=\widehat F_2=\langle x_1,x_2\rangle$, put
+$x_3=(x_1x_2)^{-1}$, and let $q:\Lambda\twoheadrightarrow G$ send
+$x_1,x_2$ to $g_1,g_2$. Set $U=q^{-1}(N)$, $R=\gamma_{\infty}(U)$, and
+$\bar\Lambda=\Lambda/R$, and write $\bar x_i$ for the image of $x_i$.
+There is no homomorphism
+$\alpha:\bar\Lambda\to\bar\Lambda$ and conjugators $\bar c_i$ such
+that
+\[
+\alpha(\bar x_i)=\bar c_i\bar x_i\bar c_i^{-1}
+\]
+and the images of the $\bar c_i$ in $G/D$ are $a_1D,1,1$.
+\end{proposition}
+
+\begin{proof}
+Continuous maps of profinite groups commute with the nilpotent residual
+when the target is finite: images commute with each lower central term,
+and compactness commutes the image with their descending intersection.
+Hence $q(R)=\gamma_{\infty}(N)=D$.
+
+There is also a homomorphism
+\[
+e:\Lambda\longrightarrow E,\qquad e(x_1)=i,\quad e(x_2)=t.
+\]
+Its composite to $E/\{\pm I\}$ agrees with the composite of $q$ to
+$G/D$. Therefore $e(U)=Q$, which is nilpotent, and $e(R)=1$. Write
+$\bar e:\bar\Lambda\to E$ for the resulting homomorphism.
+
+The asserted finite conjugator images would imply
+\[
+\bar e(\bar c_1)\in\{j,-j\},\qquad
+\bar e(\bar c_2),\bar e(\bar c_3)\in\{I,-I\}.
+\]
+Consequently the images under $\bar e\alpha$ of the three peripheral
+generators would be $-i$, $t$, and $(it)^{-1}$. Their product is $-I$,
+contradicting $x_1x_2x_3=1$.
+\end{proof}
+
+\section{Conclusion and remaining questions}
+Theorem~\ref{thm-qc-main-quadratic} constructs a specific quadratic
+quotient, and Corollary~\ref{cor-qc-maximal-elementary-quotient}
+identifies the full elementary abelian two-quotient annihilating
+$\GT$, or $G_{\Q}$. Further structural questions concern the
+kernel of the specific character map and abelian quotients of higher
+exponent. The restriction of every constructed coordinate to $\GT$
+is zero. Consequently the map on the relative abelianization of
+$\GT$ with respect to $G_{\Q}$ obtained by restricting these
+coordinates is also zero; its structure requires further input.
+The character $\Delta$ gives an additional coordinate: the element
+of Theorem~\ref{thm-qc-deep-cm-witness} has $\Delta=1$ and
+acts identically on both metabelian quotients considered there.
+Corollary~\ref{cor-qc-global-cm-quadratic-independence} gives
+the joint quotient with the beta-function characters.
+
+\subsection*{Method and availability}
+The mathematics is AI-produced. The underlying construction and the text
+were written by runs of GPT-6 Astra (OpenAI, ChatGPT Pro mode) in November
+2026, the last on 30 November 2026. Separate instances of the same model
+performed the checks described in the records: a complete reconstruction of
+Theorem~\ref{thm-qc-main-lifting} from its statement, attempts at
+Theorem~\ref{thm-qc-main-quadratic} from its statement that are not complete,
+and proof readings.
+Before posting, on 30 November 2026, Claude Opus~5.5 (Anthropic) at effort max
+followed every proof, read Guillot's question, Ihara's statement and Furusho's
+recollection of it at their places, and recomputed with a program of its own the
+modular marking, the homology of the cover and the eigenvalues on the cubic line,
+the lift of the sign and its peripheral conjugators in a Heisenberg extension
+($p=5$), formula~\eqref{eq-qc-relative-peripheral-count} for the quaternion subgroup
+of $\SL_2(\F_3)$, the matrices and the cocycle of the finite frame character,
+the word of Theorem~\ref{thm-qc-deep-cm-witness} modulo twelve, the affine sewing
+value for random words, and the group of order $1440$.
+The sentence of the abstract on the proper inclusion was added then; it restates
+Theorem~\ref{thm-qc-main-quadratic} and Corollary~\ref{cor-qc-generators-and-indices}.
+No human has checked the mathematics or text; nothing in it is formalized.
+This text is dedicated to the public domain under CC0 1.0 Universal.
+The records, with the program on peripheral central products, are in the
+\href{\workbenchurl}{workbench}; their index is at \url{\recordurl}.
+
+\begin{thebibliography}{99}
+\bibitem{DG} V.~A.~Dolgushev and J.~J.~Guynee,
+\emph{GT-shadows for the gentle version of the Grothendieck--Teichmueller group},
+arXiv:2401.06870v2, 29 January 2024.
+Theorem~5.2, Corollary~5.4 and Proposition~5.5.
+\url{https://arxiv.org/html/2401.06870v2}.
+
+\bibitem{EGH} P.~Etingof, O.~Golberg, S.~Hensel, T.~Liu,
+A.~Schwendner, D.~Vaintrob and E.~Yudovina,
+\emph{Introduction to representation theory},
+Corollary~2.3.10, p.~12, and Theorem~4.1.1, p.~61.
+\url{https://math.mit.edu/~etingof/reprbook.pdf}.
+
+\bibitem{GuillotFinite} P.~Guillot,
+\emph{The Grothendieck--Teichm\"uller group of a finite group and
+$G$-dessins d'enfants}, arXiv:1407.3112v3, 3 December 2015.
+\S2.3 and \S7, final paragraph.
+\url{https://arxiv.org/html/1407.3112v3}.
+
+\bibitem{GuillotElementary} P.~Guillot,
+\emph{An elementary approach to dessins d'enfants and the
+Grothendieck--Teichm\"uller group},
+L'Enseignement Math\'ematique \textbf{60} (2014), 293--375.
+Proposition~5.17, Lemma~5.19, Proposition~5.20 and Theorem~5.21.
+\url{https://irma.math.unistra.fr/~guillot/research/dessins.pdf}.
+
+\bibitem{HS} D.~Harbater and L.~Schneps,
+\emph{Fundamental groups of moduli and the Grothendieck--Teichm\"uller group},
+Trans. Amer. Math. Soc. \textbf{352} (2000), 3117--3148.
+Main Theorem and \S0.1, p.~3118; \S1.3, Proposition~4,
+proof of (i)$\Rightarrow$(iii).
+\url{https://webusers.imj-prg.fr/~leila.schneps/HS.pdf}.
+
+\bibitem{Furusho2003} H.~Furusho,
+\emph{Geometric and arithmetic subgroups of the Grothendieck--Teichm\"uller group},
+Math. Res. Lett. \textbf{10} (2003), 97--108.
+Remark~1.2, pp.~98--99; \S1, p.~99; \S2.3, p.~101.
+\url{https://www.math.nagoya-u.ac.jp/~furusho/paper/GTA-mrl.pdf}.
+The beta factorization cited here is credited there to Y.~Ihara,
+\emph{On beta and gamma functions associated with the
+Grothendieck--Teichm\"uller group}, Proposition~1.6.1 (1999).
+
+\bibitem{IharaBetaII} Y.~Ihara,
+\emph{On beta and gamma functions associated with the
+Grothendieck--Teichm\"uller group. II},
+J. reine angew. Math. \textbf{527} (2000), 1--11.
+RIMS preprint~1224 (1999), opening paragraph, p.~1,
+and \S1, opening paragraph, p.~3.
+\url{https://www.kurims.kyoto-u.ac.jp/preprint/file/RIMS1224.ps.gz}.
+
+\bibitem{Prasad} D.~Prasad, \emph{Notes on central extensions},
+lectures at Harish-Chandra Research Institute, March 2014,
+\S1, Theorem~2 and equation~(4), pp.~1--2.
+\url{https://www.math.iitb.ac.in/~dprasad/dp-lecture4.pdf}.
+
+\bibitem{Lassueur} C.~Lassueur, \emph{Cohomology of groups},
+lecture notes, version of 20 July 2018, Theorem~24.1, pp.~81--82.
+\url{https://kluedo.ub.rptu.de/frontdoor/deliver/index/docId/5992/file/COHOM_SS18.pdf}.
+
+\bibitem{Weibel} C.~A.~Weibel, \emph{An introduction to homological algebra},
+Cambridge Studies in Advanced Mathematics 38,
+Cambridge University Press, 1994. Proposition~6.1.10, p.~163,
+and Lyndon--Hochschild--Serre spectral sequence~6.8.2, p.~195.
+\url{https://math.mit.edu/~hrm/palestine/weibel/06-group_homology_and_cohomology.pdf}.
+
+\bibitem{MilneCFT} J.~S.~Milne, \emph{Class field theory},
+version 4.03, 6 August 2020,
+Chapter~I, Theorem~4.16, pp.~49--50; Chapter~V, Theorem~3.23, p.~164.
+\url{https://www.jmilne.org/math/CourseNotes/CFT.pdf}.
+
+\bibitem{Marin2008} I.~Marin,
+\emph{Characters of the Grothendieck--Teichm\"uller group through
+rigidity of the Burau representation},
+Ann. Fac. Sci. Toulouse Math. (6) \textbf{17} (2008), 765--780.
+\S4, Lemma~4.3, pp.~775--776.
+\url{https://doi.org/10.5802/afst.1202}.
+
+\bibitem{Reid2014} C.~D.~Reid, \emph{Endomorphisms of profinite groups},
+Groups Geom. Dyn. \textbf{8} (2014), 553--564.
+\S1, pp.~553--554, recalls the finite-generation and Hopficity
+results of Ribes--Zalesskii, Propositions~2.5.1--2.5.2.
+\url{https://doi.org/10.4171/GGD/238}.
+
+\bibitem{HerfortRibes1985} W.~Herfort and L.~Ribes,
+\emph{Torsion elements and centralizers in free products of profinite groups},
+J. reine angew. Math. \textbf{358} (1985), 155--161.
+Theorems~A and~B, p.~155, and Theorem~B$'$, p.~159.
+\url{https://doi.org/10.1515/crll.1985.358.155}.
+
+\bibitem{OpenAI2026} OpenAI, \emph{The Deligne--Drinfeld conjecture},
+23 September 2026, Theorem~1.1.
+\url{https://github.com/openai/math/tree/main/preprints/The-Deligne-Drinfeld-conjecture-September-23-2026}.
+
+\bibitem{Willwacher2026} T.~Willwacher,
+\emph{The Deligne--Drinfeld conjecture after OpenAI},
+arXiv:2610.15592v4 (2026), Theorems~1.1 and~1.3.
+\url{https://arxiv.org/abs/2610.15592v4}.
+
+\bibitem{Hexagon940}
+\emph{Relations (III$'$) and (IV) of Nakamura and Schneps hold on the
+profinite Grothendieck--Teichm\"uller group, with an application to the
+two elliptic points of the modular curve},
+hexagon:2611.00940v2, 24 November 2026; AI-produced.
+Theorems~2 and~3; Lemmas~5 and~7;
+Lemmas~12--13 and Definition~14.
+\url{https://hexagonmath.org/2611.00940v2}.
+\end{thebibliography}
+\end{document}

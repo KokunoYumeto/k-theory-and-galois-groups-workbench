@@ -1,0 +1,5 @@
+prime: 5
+normalizer order: 384
+character homomorphism checked on all ordered pairs
+nonzero character values in the algebraic normalizer: 192
+No claim is made that these elements lift to H or vanish on P.

@@ -1,0 +1,8 @@
+group order: 75
+positive-commutator word f: (1, 3, 0)
+two-cycle: (0, 0, 0)
+three-cycle at lambda=1: (0, 0, 0)
+induced translation matrix: 2*I
+determinant modulo 5: 4
+automorphism verified on all group elements and products
+full H_1 lifting is ruled out by the proved determinant identity

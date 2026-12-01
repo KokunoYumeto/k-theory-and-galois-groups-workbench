@@ -1,0 +1,4 @@
+UT_3(Z/3), lambda=1, admissible commutator exponents: [0, 1, 2]
+UT_3(Z/9), lambda=1, admissible commutator exponents: [0, 3, 6]
+Reductions from modulus 9 to modulus 3: [0]
+The finite pair with exponent 1 at modulus 3 has no lambda=1 lift to modulus 9.

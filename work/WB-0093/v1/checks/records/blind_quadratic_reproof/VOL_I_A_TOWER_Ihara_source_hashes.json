@@ -1,0 +1,26 @@
+[
+  {
+    "filename": "VOL_I_A_TOWER_external_Ihara_RIMS1224.txt",
+    "bytes": 28098,
+    "sha256": "e3c285036e4389694cdee9d1cb23fe37fa1b0160989e66a4a32c0c1aadc8115b",
+    "citation": "Y. Ihara, On beta and gamma functions associated with the Grothendieck\u2013Teichm\u00fcller group, RIMS 1224",
+    "source_material_only": true,
+    "archive_payload": false
+  },
+  {
+    "filename": "VOL_I_A_TOWER_external_Ihara_RIMS1224.pdf",
+    "bytes": 164912,
+    "sha256": "8c792e0815673be87df6662050d15db63cfd38e5d74e6200642db34fd0f83f9a",
+    "citation": "Y. Ihara, On beta and gamma functions associated with the Grothendieck\u2013Teichm\u00fcller group, RIMS 1224",
+    "source_material_only": true,
+    "archive_payload": false
+  },
+  {
+    "filename": "VOL_I_A_TOWER_external_Ihara_RIMS1224.ps",
+    "bytes": 210868,
+    "sha256": "1a4f582143babccec1f78adc505b585da42118d8e6b51152be345a22ac9e1aef",
+    "citation": "Y. Ihara, On beta and gamma functions associated with the Grothendieck\u2013Teichm\u00fcller group, RIMS 1224",
+    "source_material_only": true,
+    "archive_payload": false
+  }
+]

@@ -1,0 +1,6 @@
+Exact direct finite pair system; no identification with other shadow conventions.
+m=3: |Q_m|=27; s,r are automorphisms; s^2=r^3=1; A_m central exponents=[0, 1, 2]
+m=9: |Q_m|=729; s,r are automorphisms; s^2=r^3=1; A_m central exponents=[0, 3, 6]
+Q_9 -> Q_3 is a surjective homomorphism with fibers of size 27.
+A_9 -> A_3 has singleton image, the identity pair.
+The two nonidentity A_3 pairs have no A_9 lift, hence no H1 lift.

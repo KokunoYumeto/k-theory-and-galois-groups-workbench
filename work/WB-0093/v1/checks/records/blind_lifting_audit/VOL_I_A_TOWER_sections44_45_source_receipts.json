@@ -1,0 +1,36 @@
+{
+  "recorded_at_utc": "2026-11-30T19:26:14.455680+00:00",
+  "receipts": [
+    {
+      "url": "https://u.math.biu.ac.il/~kunyav/bogomolov-final.pdf",
+      "final_url": "https://u.math.biu.ac.il/~kunyav/bogomolov-final.pdf",
+      "path": "tmp/external/blind_lifting_audit/Kunyavskii_2010_Bogomolov.pdf",
+      "bytes": 184306,
+      "sha256": "2781c104f40ee6123be36060fdeef977b870a67076e1d9a055fdb62e460ccbb8",
+      "content_type": "application/pdf",
+      "status": "pdf_downloaded",
+      "retrieved_utc": "2026-11-30T19:13:04.601402+00:00"
+    },
+    {
+      "url": "https://www.mathnet.ru/links/13efd1d1502ac6f695b71e901052feee/im1762_eng.pdf",
+      "final_url": "https://www.mathnet.ru/",
+      "path": "tmp/external/blind_lifting_audit/Zalesskii_Serezhkin_1976_transvections.pdf.nonpdf",
+      "bytes": 131714,
+      "sha256": "68055e5eec10758b5e9a2201bcd7cce32834a11d52e895686b5cd6673dfa415f",
+      "content_type": "text/html; charset=Windows-1251",
+      "status": "non_pdf_response",
+      "retrieved_utc": "2026-11-30T19:13:16.242214+00:00"
+    },
+    {
+      "url": "https://www.mathnet.ru/links/a95c7c9f45d6ec3092f7b71e87bd3ba7/im1762_eng.pdf",
+      "final_url": "https://www.mathnet.ru/",
+      "path": "tmp/external/blind_lifting_audit/Zalesskii_Serezhkin_1976_current.nonpdf",
+      "bytes": 131714,
+      "sha256": "68055e5eec10758b5e9a2201bcd7cce32834a11d52e895686b5cd6673dfa415f",
+      "content_type": "text/html; charset=Windows-1251",
+      "status": "non_pdf_response",
+      "retrieved_utc": "2026-11-30T19:16:20.738799+00:00"
+    }
+  ],
+  "interpretation": "Only pdf_downloaded entries hash an article PDF. Non-PDF responses never identify article bytes."
+}
