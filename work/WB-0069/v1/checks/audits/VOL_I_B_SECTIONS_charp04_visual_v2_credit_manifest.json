@@ -1,0 +1,261 @@
+{
+  "frozen_at_utc": "2026-11-30T07:41:50Z",
+  "who": "GPT-6 Astra (OpenAI), ChatGPT Pro mode; effort not exposed; paper04 assembler",
+  "type": "Editorial all-page render comparison and personal inspection of every changed page.",
+  "source_sha256": "b91b1c9d40370a889e09406231c04c4a161764890e771c241cc04099c459212a",
+  "pdf_sha256": "ef15ad33e299c6f4b3d92b58889199791bee92fd2c335bb6e59eafd3fd88a4f2",
+  "baseline_pdf_sha256": "c3ae8901b267252ea798ffbe622857b0af800e08e8f90561e35f38350388956f",
+  "renderer": "pdftoppm version 26.05.0",
+  "dpi": 120,
+  "pages": [
+    {
+      "page": 1,
+      "path": "VOL_I_B_SECTIONS_tmp/charp_visual_v2_credit/page-01.png",
+      "sha256": "a31b916a893b01cd6708d19b348763206d6b06a8ab2a6335ad7b0d15ac74252f",
+      "bytes": 240121,
+      "dimensions": [
+        993,
+        1404
+      ],
+      "unchanged_from_v1": false
+    },
+    {
+      "page": 2,
+      "path": "VOL_I_B_SECTIONS_tmp/charp_visual_v2_credit/page-02.png",
+      "sha256": "1fc47999a7d310c53c10804e4754a19ac3cb36abffcbef83cb49d28fd022e49c",
+      "bytes": 331302,
+      "dimensions": [
+        993,
+        1404
+      ],
+      "unchanged_from_v1": false
+    },
+    {
+      "page": 3,
+      "path": "VOL_I_B_SECTIONS_tmp/charp_visual_v2_credit/page-03.png",
+      "sha256": "fb8351a53fadc16e4f5f469a06460a36e159d1fecbceccdf6a15429055fe1448",
+      "bytes": 360457,
+      "dimensions": [
+        993,
+        1404
+      ],
+      "unchanged_from_v1": false
+    },
+    {
+      "page": 4,
+      "path": "VOL_I_B_SECTIONS_tmp/charp_visual_v2_credit/page-04.png",
+      "sha256": "25465782ac14304899004d53a9369be846960d9f95d13e086cd061be2bee64ee",
+      "bytes": 336988,
+      "dimensions": [
+        993,
+        1404
+      ],
+      "unchanged_from_v1": false
+    },
+    {
+      "page": 5,
+      "path": "VOL_I_B_SECTIONS_tmp/charp_visual_v2_credit/page-05.png",
+      "sha256": "82d516bb19b0aec16c7d0120a03221bb57d41823cd7c4c54d03fc6672001f81e",
+      "bytes": 341960,
+      "dimensions": [
+        993,
+        1404
+      ],
+      "unchanged_from_v1": false
+    },
+    {
+      "page": 6,
+      "path": "VOL_I_B_SECTIONS_tmp/charp_visual_v2_credit/page-06.png",
+      "sha256": "7ea083e586ac8228225a7f0d9d59ad462443d00f5f2d214e03e7dd32ab4df2ba",
+      "bytes": 307616,
+      "dimensions": [
+        993,
+        1404
+      ],
+      "unchanged_from_v1": false
+    },
+    {
+      "page": 7,
+      "path": "VOL_I_B_SECTIONS_tmp/charp_visual_v2_credit/page-07.png",
+      "sha256": "8a928a2a62cf0e010c0c819a415cc582f1c6ddca7b9df4d0a1814dc0f2710b7d",
+      "bytes": 312167,
+      "dimensions": [
+        993,
+        1404
+      ],
+      "unchanged_from_v1": false
+    },
+    {
+      "page": 8,
+      "path": "VOL_I_B_SECTIONS_tmp/charp_visual_v2_credit/page-08.png",
+      "sha256": "4249f735ee67df2e82f9eba2359a752611a7de31afef696ec8a92a84898075a3",
+      "bytes": 341025,
+      "dimensions": [
+        993,
+        1404
+      ],
+      "unchanged_from_v1": false
+    },
+    {
+      "page": 9,
+      "path": "VOL_I_B_SECTIONS_tmp/charp_visual_v2_credit/page-09.png",
+      "sha256": "fbf71405a92c86dce294ae13986cdba589710aff52e9d34c3b3784bfd74f5a8a",
+      "bytes": 328581,
+      "dimensions": [
+        993,
+        1404
+      ],
+      "unchanged_from_v1": false
+    },
+    {
+      "page": 10,
+      "path": "VOL_I_B_SECTIONS_tmp/charp_visual_v2_credit/page-10.png",
+      "sha256": "3fe116246cad12a6cc1168635bbaf12ff82bf1bfd4066c9a83e3b34a9123d8e0",
+      "bytes": 326507,
+      "dimensions": [
+        993,
+        1404
+      ],
+      "unchanged_from_v1": false
+    },
+    {
+      "page": 11,
+      "path": "VOL_I_B_SECTIONS_tmp/charp_visual_v2_credit/page-11.png",
+      "sha256": "99622142b39cb4e008660ed085c663dab6014c378982820eee67d8e8cb57d385",
+      "bytes": 303202,
+      "dimensions": [
+        993,
+        1404
+      ],
+      "unchanged_from_v1": false
+    },
+    {
+      "page": 12,
+      "path": "VOL_I_B_SECTIONS_tmp/charp_visual_v2_credit/page-12.png",
+      "sha256": "3f14bfccf40cb2b41352b0c63ff32bfd73a29bbf5890174d45f0b4e147175bd7",
+      "bytes": 343517,
+      "dimensions": [
+        993,
+        1404
+      ],
+      "unchanged_from_v1": true
+    },
+    {
+      "page": 13,
+      "path": "VOL_I_B_SECTIONS_tmp/charp_visual_v2_credit/page-13.png",
+      "sha256": "4a6a3399abe2f40562c3bafd02e3113453a03f029314d7cc7fbc114536e479ea",
+      "bytes": 363009,
+      "dimensions": [
+        993,
+        1404
+      ],
+      "unchanged_from_v1": true
+    },
+    {
+      "page": 14,
+      "path": "VOL_I_B_SECTIONS_tmp/charp_visual_v2_credit/page-14.png",
+      "sha256": "ccc4e389f735710bc847ab55848a17007bb2152b625d6da6955a6e2576f596fb",
+      "bytes": 301130,
+      "dimensions": [
+        993,
+        1404
+      ],
+      "unchanged_from_v1": true
+    },
+    {
+      "page": 15,
+      "path": "VOL_I_B_SECTIONS_tmp/charp_visual_v2_credit/page-15.png",
+      "sha256": "d2eca257cb326b2e6fc5e3c01e499715c04cded7771016435adc44ff060b9317",
+      "bytes": 335976,
+      "dimensions": [
+        993,
+        1404
+      ],
+      "unchanged_from_v1": true
+    },
+    {
+      "page": 16,
+      "path": "VOL_I_B_SECTIONS_tmp/charp_visual_v2_credit/page-16.png",
+      "sha256": "78e0f965eda46dd861b29b2915cb3160549fa3784450bf3304d65d62cd5a07c9",
+      "bytes": 338988,
+      "dimensions": [
+        993,
+        1404
+      ],
+      "unchanged_from_v1": true
+    },
+    {
+      "page": 17,
+      "path": "VOL_I_B_SECTIONS_tmp/charp_visual_v2_credit/page-17.png",
+      "sha256": "efd6f7f270cf3f14a101c4f1da507d8bfe7189679526ab0ec110cfa7e07676d6",
+      "bytes": 352307,
+      "dimensions": [
+        993,
+        1404
+      ],
+      "unchanged_from_v1": true
+    },
+    {
+      "page": 18,
+      "path": "VOL_I_B_SECTIONS_tmp/charp_visual_v2_credit/page-18.png",
+      "sha256": "563c8aca562031c46e18e0f64abd16942c9847ee8cbc7dbc87f0ae2233caf7a3",
+      "bytes": 321524,
+      "dimensions": [
+        993,
+        1404
+      ],
+      "unchanged_from_v1": true
+    },
+    {
+      "page": 19,
+      "path": "VOL_I_B_SECTIONS_tmp/charp_visual_v2_credit/page-19.png",
+      "sha256": "581056f2055dea2695a98289117d381729f6a05f0bc9c0b7b1a64f0f1025645e",
+      "bytes": 304202,
+      "dimensions": [
+        993,
+        1404
+      ],
+      "unchanged_from_v1": true
+    },
+    {
+      "page": 20,
+      "path": "VOL_I_B_SECTIONS_tmp/charp_visual_v2_credit/page-20.png",
+      "sha256": "fb9199e170c0bbfb912a6b54121ab14c37b0e8b7a90adda0286730e2f4d2e298",
+      "bytes": 111755,
+      "dimensions": [
+        993,
+        1404
+      ],
+      "unchanged_from_v1": false
+    }
+  ],
+  "personally_displayed_current_pages": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    20
+  ],
+  "visually_identical_previously_personally_displayed_pages": [
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19
+  ],
+  "baseline_record": "audits/VOL_I_B_SECTIONS_charp04_visual_v1.md",
+  "baseline_record_sha256": "d734e020893dc95f3bfa290ebe16e683862af9b1ad5b050d03222bfcb45f25fd",
+  "outcome": "PASS: all 20 pages covered; all 12 changed final pages personally inspected; 8 unchanged pages carried forward by equal render SHA-256.",
+  "proof_credit": false,
+  "main_independent_gate": "OPEN"
+}

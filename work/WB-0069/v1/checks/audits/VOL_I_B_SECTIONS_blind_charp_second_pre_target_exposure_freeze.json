@@ -1,0 +1,32 @@
+{
+  "event": "Target-matching forbidden dataset displayed by web search despite negative domain terms. Mathematical derivation stopped; existing files frozen before editorial completion.",
+  "recorded_utc": "2026-11-30T07:22:48.050125+00:00",
+  "exposure_ref": "turn961558908search0",
+  "records": [
+    {
+      "file": "VOL_I_B_SECTIONS_blind_charp_second_pre_exposure.md",
+      "bytes": 2612,
+      "sha256": "c57a66267db7415b0b25e337423d91429e5fa5511a61fd692fc48376ea394968"
+    },
+    {
+      "file": "VOL_I_B_SECTIONS_blind_charp_second_configuration_checkpoint.md",
+      "bytes": 3813,
+      "sha256": "d57ef57746690750b088f2deb8246cd03fc9ecb47e442218c17e834df0bd2fb8"
+    },
+    {
+      "file": "VOL_I_B_SECTIONS_blind_charp_second_reconstruction.md",
+      "bytes": 23751,
+      "sha256": "11b740b69d78b4be7927c1dda5053574b82f4f67a4fa43b21f0cc07a548dc6a1"
+    },
+    {
+      "file": "VOL_I_B_SECTIONS_blind_charp_second_example_check.py",
+      "bytes": 2679,
+      "sha256": "e5e69fe2f2447a16e05fd745340a79998c134648c2c5c885930322ea0b982539"
+    },
+    {
+      "file": "VOL_I_B_SECTIONS_blind_charp_second_example_check.json",
+      "bytes": 1015,
+      "sha256": "88ade52cce30d85b0965ce94087e0a4bae54eecec561e62958f8d122b0c03646"
+    }
+  ]
+}

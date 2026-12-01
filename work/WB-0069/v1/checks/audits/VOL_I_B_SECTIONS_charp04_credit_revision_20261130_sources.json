@@ -1,0 +1,94 @@
+{
+  "recorded_at_utc": "2026-11-30T07:41:50Z",
+  "who": "GPT-6 Astra (OpenAI), ChatGPT Pro mode; effort not exposed; paper04 assembler",
+  "exposure": "Source-guided published-source comparison; not blind.",
+  "sources": [
+    {
+      "key": "Mochizuki2007",
+      "url": "https://www.kurims.kyoto-u.ac.jp/~motizuki/Absolute%20Anabelian%20Cuspidalizations.pdf",
+      "opened_locators": "June 2007 AMS-TeX author version: prime-set conventions pp.5–6; configuration-group definition p.11; Proposition1.8(ii) and its argument pp.14–15; diagonal boundary paragraph p.20 before Proposition1.12; pre-Proposition3.8 discussion p.63; complete Theorem3.10 statement pp.73–74.",
+      "used_for": "Known maximal cuspidally pro-r transport theorem; standard diagonal boundary model; exact scope comparison only for the conflicting full configuration-fibre assertion.",
+      "status": "Opened by this assembler, full cited statements/definitions read in local primary extraction; p.74 also personally displayed. No claim to re-prove or audit the whole deep reconstruction proof.",
+      "sha256": "2fe56b1e95fb5c56e8b0b82fd6be2a31167d4b3d17c359a1815406a6ee29c57c",
+      "bytes": 636169,
+      "representation_note": "Primary research copy remains outside the deliverable tree.",
+      "verification_record": "audits/VOL_I_B_SECTIONS_charp04_credit_revision_20261130.md",
+      "local_research_path": "VOL_I_B_SECTIONS_tmp/relative_cr_blind/Mochizuki_Absolute_Anabelian_Cuspidalizations_2007.pdf",
+      "web_references": [
+        "turn459092419view0"
+      ],
+      "text_read_spans": [
+        "240–267",
+        "510–550",
+        "665–790",
+        "1045–1105",
+        "3670–3723",
+        "4430–4540; complete theorem statement, only opening of proof"
+      ]
+    },
+    {
+      "key": "Mochizuki2007LaTeX",
+      "url": "https://www.kurims.kyoto-u.ac.jp/~motizuki/Absolute%20Anabelian%20Cuspidalizations%20(LaTeX%20version).pdf",
+      "opened_locators": "Complete Theorem3.1 statement, author LaTeX version pp.80–81; same theorem as AMS-TeX Theorem3.10.",
+      "used_for": "Independent primary version/numbering comparison; journal metadata also verified in Saidi–Tamagawa2009 reference [Mochizuki2], p.185.",
+      "status": "Opened by this assembler; complete theorem statement compared. This is not a new independent proof.",
+      "sha256": "884fbae92281d634b01c393d2b26aac138bb1f3754556b599592095dce5cd18d",
+      "bytes": 659403,
+      "representation_note": "Primary research copy remains outside the deliverable tree.",
+      "verification_record": "audits/VOL_I_B_SECTIONS_charp04_credit_revision_20261130.md",
+      "local_research_path": "VOL_I_B_SECTIONS_tmp/relative_cr_blind/Mochizuki_Absolute_Anabelian_Cuspidalizations_LaTeX.pdf",
+      "web_references": [
+        "turn231102260view0"
+      ],
+      "text_read_spans": [
+        "4750–4846; complete theorem statement, only opening of proof"
+      ]
+    },
+    {
+      "key": "Mochizuki2014",
+      "url": "https://www.kurims.kyoto-u.ac.jp/~motizuki/Absolute%20Anabelian%20Cuspidalizations%20(comments).pdf",
+      "opened_locators": "February 2014 correction note, all items(1)–(4), pp.1–2, read completely.",
+      "used_for": "Correction/version control: the note does not amend the cited configuration-fibre statements.",
+      "status": "Full note opened and read by this assembler. Its corrected quasi-point-theoretic argument is not substituted for an independent reconstruction of Theorem A.",
+      "sha256": "9ecb6d4f3c09e6e5152d431c5119f30634d2b2d9610766456dcd5222246a4a14",
+      "bytes": 56783,
+      "representation_note": "Primary research copy remains outside the deliverable tree.",
+      "verification_record": "audits/VOL_I_B_SECTIONS_charp04_credit_revision_20261130.md",
+      "local_research_path": "VOL_I_B_SECTIONS_tmp/relative_cr_blind/Mochizuki_Cuspidalizations_comments_2014-02-20.pdf",
+      "web_references": [
+        "turn459092419view1"
+      ],
+      "text_read_spans": [
+        "Entire comments_root_read.txt, 107 lines"
+      ]
+    },
+    {
+      "key": "SaidiTamagawa2009_credit_revision",
+      "url": "https://www.kurims.kyoto-u.ac.jp/~prims/pdf/45-1/45-1-5.pdf",
+      "opened_locators": "Published 2009 PDF: Definition2.1 and quotient conventions pp.158–159; complete Theorem2.6 including citation proof p.164; complete Remark3.14 pp.177–178; bibliography [Mochizuki2] p.185.",
+      "used_for": "Explicit restatement of known maximal cuspidally pro-r transport and its geometric inner ambiguity; full configuration-fibre scope comparison.",
+      "status": "Full cited statements/definitions read by this assembler; p.164 personally displayed. Deep Mochizuki proof is cited, not claimed re-proved.",
+      "sha256": "4f84bf22ebcfcfab3b9afbd154c74a82e7928e43f5bfca2abdc411b9024eb419",
+      "bytes": 414977,
+      "representation_note": "Primary research copy remains outside the deliverable tree.",
+      "verification_record": "audits/VOL_I_B_SECTIONS_charp04_credit_revision_20261130.md",
+      "local_research_path": "VOL_I_B_SECTIONS_tmp/charp_second/saidi_tamagawa_2009_published.pdf",
+      "web_references": [
+        "turn459092419view2"
+      ],
+      "text_read_spans": [
+        "1160–1215",
+        "1470–1523",
+        "2280–2349; complete remark and only opening of next section",
+        "2755–2770"
+      ]
+    }
+  ],
+  "failed_web_opens": [
+    {
+      "url": "https://doi.org/10.1215/kjm/1250281022",
+      "outcome": "Web tool internal error; no metadata or statement inferred from this failed open."
+    }
+  ],
+  "scope_limit": "No full mixed-prime configuration left exactness is credited as established or used."
+}

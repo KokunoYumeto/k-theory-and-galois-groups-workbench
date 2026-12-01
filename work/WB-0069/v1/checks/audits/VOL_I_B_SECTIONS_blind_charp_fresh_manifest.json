@@ -1,0 +1,58 @@
+{
+  "record_type": "frozen statement-first independent reconstruction, accurately partial",
+  "model": "GPT-6 Astra (OpenAI)",
+  "mode": "ChatGPT Pro mode",
+  "effort_setting": "not exposed",
+  "date": "2026-11-30",
+  "task_began_utc": "2026-11-30T06:22:31+00:00",
+  "frozen_utc": "2026-11-30T06:51:09+00:00",
+  "allowed_local_task_input": {
+    "path": "/workspace/scratch/fd3ec2d340f3/VOL_I_B_SECTIONS_work/audits/VOL_I_B_SECTIONS_charp_statement_for_fresh_reproof.md",
+    "sha256": "c00879616d78393dffc79dcd213ed6d70132adca1e5b92a881c969eb35f1a62e"
+  },
+  "main_outcomes": {
+    "E:ANABELIAN_A1:A.1": "partial; neither proved nor refuted",
+    "E:ANABELIAN_A1:A.33": "partial overall; characteristic-zero clause proved; equivalence proved; general characteristic-p clause conditional on A.1"
+  },
+  "completed_derivations": [
+    "Finite-coefficient Kummer necessary condition, including the residual p-primary torsion subgroup",
+    "Characteristic-zero full-group point injectivity over every finitely generated field",
+    "Visible finite covers with proper hyperbolic compactification and literal lifting to actual open subgroups",
+    "Preservation of equal point sections through proper specialization and arbitrary-dimensional finitely generated reduction",
+    "Universal finite-field proper A.1 if and only if the positive-characteristic A.33 family",
+    "Positive-characteristic p-rank-zero, torsion-exclusion, and genus-zero cases",
+    "Separate full/tame finite-field separation and full-group finitely generated extension"
+  ],
+  "remaining_gate": "Eliminate distinct proper hyperbolic rational points with a common geometrically prime-to-p section whose compatible lifts in every visible finite cover retain p-primary Abel-Jacobi differences.",
+  "proof_exposure": {
+    "supplied_A1_A33_proof_read": false,
+    "original_charp_local_sources_read": false,
+    "existing_charp_audits_or_previous_attempts_read": false,
+    "incidental_surrounding_archive_search_exposure": true,
+    "details": "At approximately 06:25 UTC a public search displayed statements and short proof descriptions for special characteristic-two subcases from a Hugging Face archive. The result was not opened or used. A later search re-emitted a similar snippet despite domain filtering. Subsequent result output suppressed those hosts. No supplied proof of A.1 or A.33 appeared. Root was informed immediately after first occurrence.",
+    "qualification": "Statement-first reconstruction of targets without their proof exposure, not an assertion that every surrounding characteristic-p item remained unseen."
+  },
+  "files": [
+    {
+      "role": "reconstruction",
+      "path": "/workspace/scratch/fd3ec2d340f3/VOL_I_B_SECTIONS_work/audits/VOL_I_B_SECTIONS_blind_charp_fresh_reconstruction.md",
+      "sha256": "d3047cfafc1fb1df2b3432683545563a874399ba2080cbb60553580e4fd3ca33",
+      "bytes": 36703
+    },
+    {
+      "role": "opened_sources_and_access_attempts",
+      "path": "/workspace/scratch/fd3ec2d340f3/VOL_I_B_SECTIONS_work/audits/VOL_I_B_SECTIONS_blind_charp_fresh_sources.tsv",
+      "sha256": "919719d11ec2426cc2a75f06c6bcb3810234b125b7201bc8265d4d18cfb5536c",
+      "bytes": 7566,
+      "entries": 23
+    },
+    {
+      "role": "canonical_check_events",
+      "path": "/workspace/scratch/fd3ec2d340f3/VOL_I_B_SECTIONS_work/audits/VOL_I_B_SECTIONS_blind_charp_fresh_check_events.tsv",
+      "sha256": "8ff29c7d57b09cfa77bfd4a83f5f66a6a64c956a80f6898c9884e41a1433ad99",
+      "bytes": 1424
+    }
+  ],
+  "immutability": "Freeze hashes preserve this attempt. Any subsequent proof exposure or mathematical repair must be recorded separately. All earlier nilpotent files left untouched.",
+  "publication_status": "No successful reconstruction of complete A.1 or complete A.33 is certified by these artifacts."
+}

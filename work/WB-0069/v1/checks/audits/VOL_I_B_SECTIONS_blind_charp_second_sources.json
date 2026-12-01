@@ -1,0 +1,318 @@
+{
+  "worker": "GPT-6 Astra (OpenAI), ChatGPT Pro mode",
+  "effort": "not exposed",
+  "date": "2026-11-30",
+  "source_files_in_deliverables": false,
+  "sources": [
+    {
+      "file": "saidi_tamagawa_2009_published.pdf",
+      "authors": [
+        "Mohamed Saïdi",
+        "Akio Tamagawa"
+      ],
+      "title": "A Prime-to-p Version of Grothendieck’s Anabelian Conjecture for Hyperbolic Curves over Finite Fields of Characteristic p > 0",
+      "publication": "Publications of the Research Institute for Mathematical Sciences 45(1) (2009), 135–186",
+      "version": "Published version of record; 31 March 2009",
+      "url": "https://ems.press/content/serial-article-files/41067?nt=1",
+      "landing_url": "https://ems.press/journals/prims/articles/2128",
+      "doi": "10.2977/PRIMS/1234361157",
+      "opened_refs": [
+        "turn419576523view0",
+        "turn357987753view0",
+        "turn614254636view0"
+      ],
+      "locators": [
+        "Lemma 1.7, p. 144",
+        "Proposition 1.8, pp. 144–147",
+        "Corollary 1.11, pp. 147–148",
+        "Remark 3.14, pp. 177–178"
+      ],
+      "use": "Published primary dependency; almost-injectivity, centralizers, exceptional locus, and historical configuration gate. Not treated as a proof of the full target.",
+      "local_source_path": "/workspace/scratch/fd3ec2d340f3/VOL_I_B_SECTIONS_tmp/charp_second/saidi_tamagawa_2009_published.pdf",
+      "bytes": 414977,
+      "sha256": "4f84bf22ebcfcfab3b9afbd154c74a82e7928e43f5bfca2abdc411b9024eb419",
+      "pdf_pages": 52,
+      "pdf_creation_metadata": "Mon Jan 26 09:13:42 2009 CET",
+      "pdf_modification_metadata": "Mon Jan 26 09:13:42 2009 CET",
+      "deliverable": false,
+      "extracted_text_sha256": "1751f2d28d9fbd1aeb774dbbfc84902de1286286ee1c70cb477bf2d947389195"
+    },
+    {
+      "file": "saidi_tamagawa_0801.1452v2.pdf",
+      "authors": [
+        "Mohamed Saïdi",
+        "Akio Tamagawa"
+      ],
+      "title": "A prime-to-p version of the Grothendieck anabelian conjecture for hyperbolic curves over finite fields of characteristic p>0",
+      "publication": "Prepublication version of the 2009 PRIMS paper",
+      "version": "arXiv:0801.1452v2; 14 January 2008",
+      "url": "https://arxiv.org/pdf/0801.1452v2",
+      "landing_url": "https://arxiv.org/abs/0801.1452",
+      "opened_refs": [
+        "turn639835564view0",
+        "turn521241162view1"
+      ],
+      "locators": [
+        "Introduction, p. 3",
+        "Lemma 1.7; Proposition 1.8; Corollary 1.11",
+        "Remark 3.13, pp. 33–34"
+      ],
+      "use": "Primary author version; cross-checked against published version. Remark numbering differs.",
+      "local_source_path": "/workspace/scratch/fd3ec2d340f3/VOL_I_B_SECTIONS_tmp/charp_second/saidi_tamagawa_0801.1452v2.pdf",
+      "bytes": 380843,
+      "sha256": "8fe2ba5882f328000aa38fdc3c2fdb9cc3944c8173f8aa413edbf0284d83f5ed",
+      "pdf_pages": 40,
+      "pdf_creation_metadata": "Wed Nov 17 17:34:51 2021 CET",
+      "pdf_modification_metadata": "Wed Nov 17 17:34:51 2021 CET",
+      "deliverable": false,
+      "extracted_text_sha256": "7d668bb9f6cc31df1d6a20b89f5fe305a77a720e7bdee354ac341ef974b980bd"
+    },
+    {
+      "file": "saidi_tamagawa_1708.08773.pdf",
+      "authors": [
+        "Mohamed Saïdi",
+        "Akio Tamagawa"
+      ],
+      "title": "A refined version of Grothendieck’s anabelian conjecture for hyperbolic curves over finite fields",
+      "publication": "Journal of Algebraic Geometry 27(3) (2018), 383–448",
+      "version": "Opened arXiv:1708.08773v1; 28 August 2017",
+      "url": "https://arxiv.org/pdf/1708.08773",
+      "landing_url": "https://arxiv.org/abs/1708.08773",
+      "doi": "10.1090/jag/708",
+      "opened_refs": [
+        "turn521241162view0",
+        "turn419576523view1",
+        "turn614254636view1"
+      ],
+      "locators": [
+        "Proposition 2.11(i), p. 15",
+        "Proposition 2.12, p. 16"
+      ],
+      "use": "Primary author version of published work; exceptional locus pulls back under admissible étale covers. Publisher target landing access failed.",
+      "local_source_path": "/workspace/scratch/fd3ec2d340f3/VOL_I_B_SECTIONS_tmp/charp_second/saidi_tamagawa_1708.08773.pdf",
+      "bytes": 507492,
+      "sha256": "1ccb2d23cdf095d1e63d6f6fc7fb178c57e9be551fd822ba1a238eeeb1d7bcfa",
+      "pdf_pages": 55,
+      "pdf_creation_metadata": "Wed Jan 17 12:01:43 2018 CET",
+      "pdf_modification_metadata": "Wed Jan 17 12:01:43 2018 CET",
+      "deliverable": false,
+      "extracted_text_sha256": "1907b4716a91f7ad4981bc0c3ce856d4e960ced71af3459bf5354209f8bce141"
+    },
+    {
+      "file": "wakabayashi_1507.00622.pdf",
+      "authors": [
+        "Yasuhiro Wakabayashi"
+      ],
+      "title": "On the cuspidalization problem for hyperbolic curves over finite fields",
+      "publication": "Kyoto Journal of Mathematics 56(1) (2016), 125–164",
+      "version": "Opened arXiv:1507.00622v1; 2 July 2015",
+      "url": "https://arxiv.org/pdf/1507.00622",
+      "landing_url": "https://arxiv.org/abs/1507.00622",
+      "opened_refs": [
+        "turn764476721academia12",
+        "turn130803580academia8"
+      ],
+      "locators": [
+        "Theorem A, pp. 2–3",
+        "Remark 3.10.1, p. 35"
+      ],
+      "use": "Primary author version of published work; checked single-prime scope and nonuniqueness caveat. PDF downloaded and opened through extracted text; extraction emitted object syntax warnings.",
+      "local_source_path": "/workspace/scratch/fd3ec2d340f3/VOL_I_B_SECTIONS_tmp/charp_second/wakabayashi_1507.00622.pdf",
+      "bytes": 530293,
+      "sha256": "ca3b0db61915168e82df70e027fd68ed17a0142f0352463911e7c4fc2bbedf2c",
+      "pdf_pages": 44,
+      "pdf_creation_metadata": "Sat Aug 25 22:14:06 2018 CEST",
+      "pdf_modification_metadata": "Sat Aug 25 22:14:06 2018 CEST",
+      "deliverable": false,
+      "extracted_text_sha256": "78d19262f8752187e3d85d18b51a9659bee2503a49c008526dcca22044547e9f"
+    },
+    {
+      "file": "boggi_1804.06322.pdf",
+      "authors": [
+        "Marco Boggi"
+      ],
+      "title": "Congruence topologies on the mapping class group",
+      "publication": "Journal of Algebra 546 (2020), 518–552",
+      "version": "PDF displays arXiv:1804.06322v1 [17 April 2018] and title-page date 12 July 2021; preserve both",
+      "url": "https://arxiv.org/pdf/1804.06322",
+      "landing_url": "https://arxiv.org/abs/1804.06322",
+      "doi": "10.1016/j.jalgebra.2019.11.004",
+      "opened_refs": [
+        "turn524014632view0"
+      ],
+      "locators": [
+        "Sections 2.1–2.4",
+        "Proposition 2.4",
+        "Corollary 4.7, p. 17",
+        "Proposition 4.9, p. 18",
+        "Remark 4.11, p. 19"
+      ],
+      "use": "Primary author text of published work; identifies induced/intrinsic completion distinction and sufficient configuration exactness conditions. No assertion that p′ exactness is known false.",
+      "local_source_path": "/workspace/scratch/fd3ec2d340f3/VOL_I_B_SECTIONS_tmp/charp_second/boggi_1804.06322.pdf",
+      "bytes": 537333,
+      "sha256": "cb4bdf7d6bb3456c794c922ae6cc90fdd865c192db852afa79888713d3995788",
+      "pdf_pages": 33,
+      "pdf_creation_metadata": "Mon Jul 12 16:30:03 2021 CEST",
+      "pdf_modification_metadata": "Mon Jul 12 16:30:03 2021 CEST",
+      "deliverable": false,
+      "extracted_text_sha256": "3df696f546786c9b0328a8d60f7b43a484e55091557ad0224c15cfda1d9a3fa7"
+    },
+    {
+      "file": "li_litt_salter_srinivasan_2010.07331.pdf",
+      "authors": [
+        "Wanlin Li",
+        "Daniel Litt",
+        "Nick Salter",
+        "Padmavathi Srinivasan"
+      ],
+      "title": "Surface bundles and the section conjecture",
+      "publication": "Mathematische Annalen 386 (2023), 877–942; first online 6 July 2022",
+      "version": "arXiv:2010.07331v3; 31 May 2023",
+      "url": "https://arxiv.org/pdf/2010.07331",
+      "landing_url": "https://arxiv.org/abs/2010.07331",
+      "publisher_url": "https://link.springer.com/article/10.1007/s00208-022-02421-9",
+      "doi": "10.1007/s00208-022-02421-9",
+      "opened_refs": [
+        "turn734580722view0",
+        "turn734580722view1"
+      ],
+      "locators": [
+        "Proposition 4.2.1 and following completion conventions, p. 13"
+      ],
+      "use": "Screened later exactness assertion. Not accepted as proving the required geometric configuration fibre injection; relative/full completion convention needs verification. No claim of a fully audited error in this paper.",
+      "local_source_path": "/workspace/scratch/fd3ec2d340f3/VOL_I_B_SECTIONS_tmp/charp_second/li_litt_salter_srinivasan_2010.07331.pdf",
+      "bytes": 835635,
+      "sha256": "97c81596e549bc35882dd3df7e7f96c9fc5bacbbe37421535035ae7684249f6b",
+      "pdf_pages": 42,
+      "pdf_creation_metadata": "Thu Jun  1 02:47:09 2023 CEST",
+      "pdf_modification_metadata": "Thu Jun  1 02:47:09 2023 CEST",
+      "deliverable": false,
+      "extracted_text_sha256": "3d15dae519340daf8c43899e8b5ea7e2f86c87ca6481d3d35420e41c009c349e"
+    },
+    {
+      "file": "anderson_1975_finiteness.pdf",
+      "authors": [
+        "Michael P. Anderson"
+      ],
+      "title": "Some finiteness properties of the fundamental group of a smooth variety",
+      "publication": "Compositio Mathematica 31(3) (1975), 303–308",
+      "version": "Published Numdam scan",
+      "url": "https://www.numdam.org/item/CM_1975__31_3_303_0.pdf",
+      "landing_url": "https://www.numdam.org/item/CM_1975__31_3_303_0/",
+      "opened_refs": [
+        "turn768055169search17"
+      ],
+      "locators": [
+        "Published pp. 303–307; Proposition 3 is a Künneth statement in this different paper"
+      ],
+      "use": "Screened only. This is not Anderson’s 1974 exactness paper; no substitution of proposition numbers.",
+      "local_source_path": "/workspace/scratch/fd3ec2d340f3/VOL_I_B_SECTIONS_tmp/charp_second/anderson_1975_finiteness.pdf",
+      "bytes": 458686,
+      "sha256": "103d6cae54d684463802ef57b40476f0cf8c7f8702af7eacc35f2233b027f820",
+      "pdf_pages": 7,
+      "pdf_creation_metadata": "Mon Nov  4 13:21:59 2024 CET",
+      "pdf_modification_metadata": "Mon Nov  4 13:21:59 2024 CET",
+      "deliverable": false,
+      "extracted_text_sha256": "d4a6b0e24fdd93059c5a0aaa1f94adf501b40b63529c3bf7eb9ce9ba82b3baf3"
+    },
+    {
+      "file": "tsujimura_grothendieck_curves.pdf",
+      "authors": [
+        "Shota Tsujimura"
+      ],
+      "title": "Grothendieck Conjecture for Hyperbolic Curves over Finitely Generated Fields of Positive Characteristic via Compatibility of Cyclotomes",
+      "publication": "Institutional manuscript; publication status not verified",
+      "version": "Document dated 30 March 2024; 31 pages",
+      "url": "https://www.kurims.kyoto-u.ac.jp/~stsuji/Grothendieck%20Conjecture%20for%20Hyperbolic%20Curves.pdf",
+      "opened_refs": [
+        "turn697242147view0"
+      ],
+      "locators": [
+        "Introduction and search hits concerning point-separation scope"
+      ],
+      "use": "Screened only; not a published proof dependency.",
+      "local_source_path": "/workspace/scratch/fd3ec2d340f3/VOL_I_B_SECTIONS_tmp/charp_second/tsujimura_grothendieck_curves.pdf",
+      "bytes": 200478,
+      "sha256": "bc59f0fc70d340cddc2a9a866751fcbdbaceab8c0d1d2c00b4e1769c6a725a3e",
+      "pdf_pages": 31,
+      "pdf_creation_metadata": "Sat Mar 30 14:50:15 2024 CET",
+      "pdf_modification_metadata": null,
+      "deliverable": false,
+      "extracted_text_sha256": "0e23ef51678666103811680ef884760ed47714f77b044f36cf640fd1f56b0570"
+    },
+    {
+      "file": "hoshi_sawada_tsujimura_configuration.pdf",
+      "authors": [
+        "Yuichiro Hoshi",
+        "Koichiro Sawada",
+        "Shota Tsujimura"
+      ],
+      "title": "The anabelian geometry of configuration spaces of hyperbolic curves in positive characteristic",
+      "publication": "RIMS Preprint 1984, May 2024; institutional author pages still list preprint",
+      "version": "Revised institutional PDF, 47 pages; PDF creation metadata 1 June 2026",
+      "url": "https://www.kurims.kyoto-u.ac.jp/~stsuji/Anabelian%20geometry%20for%20configuration%20spaces%20in%20positive%20characteristic.pdf",
+      "institutional_original_url": "https://www.kurims.kyoto-u.ac.jp/preprint/file/RIMS1984.pdf",
+      "opened_refs": [
+        "turn689407040view0",
+        "turn315638716search7",
+        "turn831555315search1",
+        "turn831555315search2"
+      ],
+      "locators": [
+        "Introduction and displayed Theorem C discussion; relative tame base preserved"
+      ],
+      "use": "Screened only; not used as a published proof dependency. The downloaded revised PDF is not asserted identical to the 41-page original preprint.",
+      "local_source_path": "/workspace/scratch/fd3ec2d340f3/VOL_I_B_SECTIONS_tmp/charp_second/hoshi_sawada_tsujimura_configuration.pdf",
+      "bytes": 307675,
+      "sha256": "75edb84e1eb78f80728b27d4cb7a30e9348a182a336d2cc412c025aeaf7259b4",
+      "pdf_pages": 47,
+      "pdf_creation_metadata": "Mon Jun  1 15:40:48 2026 CEST",
+      "pdf_modification_metadata": null,
+      "deliverable": false
+    },
+    {
+      "file": "achinger_stix_2310.11591.pdf",
+      "authors": [
+        "Piotr Achinger",
+        "Jakob Stix"
+      ],
+      "title": "Topological rigidity of maps in positive characteristic and anabelian geometry",
+      "publication": "Proceedings of the American Mathematical Society 152(10) (2024), 4171–4186",
+      "version": "arXiv:2310.11591v1; 17 October 2023",
+      "url": "https://arxiv.org/pdf/2310.11591",
+      "landing_url": "https://arxiv.org/abs/2310.11591",
+      "doi": "10.1090/proc/16858",
+      "opened_refs": [
+        "turn614157504view0",
+        "turn288434418view0"
+      ],
+      "locators": [
+        "Opened abstract: nonconstant maps and quasi-affine target; author publication list lines 55–59"
+      ],
+      "use": "Scope screening only. PDF downloaded; no additional theorem from its full body used before the stop.",
+      "local_source_path": "/workspace/scratch/fd3ec2d340f3/VOL_I_B_SECTIONS_tmp/charp_second/achinger_stix_2310.11591.pdf",
+      "bytes": 445872,
+      "sha256": "9df2318066863cac9bfa0a8c99ed3e3da9e4a6016a3f6841d9ca759f39e0cb6e",
+      "pdf_pages": 14,
+      "pdf_creation_metadata": "Thu Oct 19 02:56:22 2023 CEST",
+      "pdf_modification_metadata": "Thu Oct 19 02:56:22 2023 CEST",
+      "deliverable": false
+    }
+  ],
+  "inaccessible_primary_source": {
+    "citation": "Anderson, M. P. (1974). Exactness properties of profinite completion functors. Topology, 13(3), 229–239.",
+    "doi": "10.1016/0040-9383(74)90016-0",
+    "crossref_metadata_checked": true,
+    "publisher_attempts": [
+      "https://doi.org/10.1016/0040-9383(74)90016-0",
+      "https://api.elsevier.com/content/article/PII:0040938374900160?httpAccept=text/plain",
+      "https://www.sciencedirect.com/science/article/pii/0040938374900160/pdfft"
+    ],
+    "outcome": "Tool inaccessible / HTTP 403; no full text opened; Proposition 3 not used as an examined theorem."
+  },
+  "irrelevant_lookup": {
+    "url": "https://ems.press/journals/prims/articles/2256",
+    "ref": "turn861561810view1",
+    "note": "Incorrect guessed article number; unrelated L2-Betti paper; not used."
+  }
+}

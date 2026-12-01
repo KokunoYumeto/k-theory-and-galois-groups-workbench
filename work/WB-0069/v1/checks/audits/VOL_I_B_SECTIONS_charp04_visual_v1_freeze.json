@@ -1,0 +1,22 @@
+{
+  "frozen_at_utc": "2026-11-30T07:09:10Z",
+  "model": "GPT-6 Astra (OpenAI), ChatGPT Pro mode; effort not exposed; paper04 assembler",
+  "files": [
+    {
+      "path": "audits/VOL_I_B_SECTIONS_charp04_visual_v1.md",
+      "sha256": "d734e020893dc95f3bfa290ebe16e683862af9b1ad5b050d03222bfcb45f25fd",
+      "bytes": 5728
+    },
+    {
+      "path": "audits/VOL_I_B_SECTIONS_charp04_visual_v1_manifest.json",
+      "sha256": "1a371dbfca29b98d7a6ba3f520fff6726edeaa10fef4ebb2e509c1b4b5a2bffa",
+      "bytes": 7941
+    },
+    {
+      "path": "audits/VOL_I_B_SECTIONS_charp04_visual_v1_check_events.tsv",
+      "sha256": "fd5b03e1d3f7fc7a88e35f2eeac6a7bee446f4e7d602e9eaf9d6dd2456f6bc91",
+      "bytes": 526
+    }
+  ],
+  "unchanged_source_expert_audit_sha256": "d5030e9db96b668ff696694120af0f8d57a91b58545dffa1fbc4c39b737e39d0"
+}

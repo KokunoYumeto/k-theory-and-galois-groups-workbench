@@ -1,0 +1,7 @@
+# Prime-to-characteristic point separation, after Grothendieck
+
+WB-0069, version 1: [hexagon:2612.00014](https://hexagonmath.org/2612.00014), deposited 1 December 2026.
+
+Grothendieck asked whether a divisor difference that remains characteristic-primary torsion on every pointed prime-to-characteristic cover must come from equal points. We prove that rational points of a proper hyperbolic curve over a finite field give distinct section classes of its arithmetic fundamental group with maximal geometric prime-to-characteristic quotient. The arithmetic Galois group is kept whole. The result holds after every finite extension of constants and implies point injectivity for every hyperbolic curve over a field finitely generated in positive characteristic. We give a direct relative configuration argument and an explicit boundary model, from which the cusp transport follows; it is also a case of Mochizuki's maximal cuspidally pro-r reconstruction theorem. Recovery of transported point sections, a support field for characteristic-primary Jacobian differences and a Kummer cover then reduce separation to the Weil bound. We also identify Grothendieck's covering condition with section collision and give the characteristic-zero consequence for the full fundamental group.
+
+Files: the paper (`prime_to_characteristic_point_separation.tex` and its PDF); `STATEMENTS.tsv`, `CHECK_EVENTS.tsv` (every check, with model, effort and date), `SOURCES.tsv`; `PROVENANCE.md` (every contributor and the state of every citation); records of the writing run for the paper in `checks/`.

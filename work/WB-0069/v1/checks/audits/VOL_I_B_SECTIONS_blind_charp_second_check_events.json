@@ -1,0 +1,151 @@
+{
+  "worker": "GPT-6 Astra (OpenAI), ChatGPT Pro mode",
+  "effort": "not exposed",
+  "date": "2026-11-30",
+  "time_note": "Event order is chronological. Exact UTC times are supplied only where actually recorded; no earlier timestamps are fabricated.",
+  "independence_status": "Not wholly unexposed; decisive target-matching search-result exposure forced final stop.",
+  "target_result": "Neither proved nor refuted before the decisive exposure.",
+  "no_general_reproof_obtained": true,
+  "events": [
+    {
+      "id": "E01",
+      "kind": "assignment",
+      "description": "Statement-first independent reproof assigned. Full geometric p′ quotient and entire G_k fixed. Original attachment, existing proofs/audits and other workers’ material excluded."
+    },
+    {
+      "id": "E02",
+      "kind": "pre_search_reasoning",
+      "description": "Abelian Kummer p-primary obstruction, source-strength check, and cover/Jacobian route formulated before the first search result."
+    },
+    {
+      "id": "E03",
+      "kind": "incidental_exposure",
+      "ref": "turn694274946search3",
+      "url": "https://wcook04.github.io/plectis-atlas/papers/The-p-adic-section-conjecture-October-6-2026.html",
+      "description": "Personal-mirror snippet concerning characteristic-zero Kummer injectivity displayed. Page not opened. Parent immediately informed. Initial reasoning frozen in pre_exposure.md. Run no longer labelled wholly unexposed."
+    },
+    {
+      "id": "E04",
+      "kind": "primary_literature_check",
+      "description": "Saïdi–Tamagawa arXiv and published primary texts opened. Almost-injectivity distinguished from full injectivity; full/tame groups distinguished from geometric p′ quotient."
+    },
+    {
+      "id": "E05",
+      "kind": "independent_derivation",
+      "description": "Established exact p-primary kernel of abelian point differences, sufficient no-p-primary-difference criterion, centralizer consequences, and finite-extension exceptional-locus equivalence."
+    },
+    {
+      "id": "E06",
+      "kind": "computational_check",
+      "description": "Own finite-field Python enumeration verified the Artin–Schreier example has #C(F2)=#C(F4)=3 and no degree-two closed points. Genus/divisor and Jacobian-count arguments supplied separately. Full nonabelian equality not inferred.",
+      "files": [
+        "example_check.py",
+        "example_check.json"
+      ],
+      "outcome": "passed"
+    },
+    {
+      "id": "E07",
+      "kind": "cover_check",
+      "description": "Independently examined persistent p-primary differences in all admissible section neighborhoods. Checked Saïdi–Tamagawa 2018 Proposition 2.11(i), E_Y=f^{-1}(E_C). No uniform exponent or gonality contradiction found."
+    },
+    {
+      "id": "E08",
+      "kind": "configuration_reduction",
+      "description": "Configuration-space sufficient route considered independently before opening the corresponding final Saïdi–Tamagawa remark. Full p′ fibre injection isolated as the unproved input."
+    },
+    {
+      "id": "E09",
+      "kind": "version_correction",
+      "description": "Corrected historical locator: published 2009 Remark 3.14, pp. 177–178; arXiv v2 Remark 3.13, pp. 33–34. No conflation retained."
+    },
+    {
+      "id": "E10",
+      "kind": "scope_check",
+      "description": "Wakabayashi cuspidalization checked: single geometrically pro-ell scope and nonunique point correspondence caveat. No assembly into full p′ quotient assumed."
+    },
+    {
+      "id": "E11",
+      "kind": "draft_creation",
+      "description": "Created unresolved reconstruction.md before final freeze. Included abelian example, nonabelian reductions, conditional configuration proof, and other failed routes."
+    },
+    {
+      "id": "E12",
+      "kind": "parent_steering",
+      "description": "Parent requested sustained attack on the configuration gate rather than treating the historical unresolved remark as the end. Worker continued while keeping the draft unfrozen."
+    },
+    {
+      "id": "E13",
+      "kind": "configuration_followup",
+      "description": "Opened Boggi pro-C congruence analysis and Li–Litt–Salter–Srinivasan exactness claim. Distinguished induced point-pushing topology, intrinsic pro-C topology, full base, and relative completion. Generic centre-free-kernel completion diagnostic developed. No target proof obtained."
+    },
+    {
+      "id": "E14",
+      "kind": "access_limit",
+      "description": "Anderson 1974 full text inaccessible via DOI/publisher/API. Crossref bibliography checked. Different 1975 Anderson paper opened and not substituted for the inaccessible proposition."
+    },
+    {
+      "id": "E15",
+      "kind": "screened_preprint",
+      "description": "Hoshi–Sawada–Tsujimura institutional configuration preprint screened: relative tame base preserved, publication status preprint. No published-proof dependency assigned."
+    },
+    {
+      "id": "E16",
+      "kind": "parent_steering",
+      "description": "Parent explicitly required configuration exactness be treated only as sufficient for point separation and requested another route if it stalled. Worker acknowledged and returned to arithmetic Frobenius/classes and cover/Jacobian arguments."
+    },
+    {
+      "id": "E17",
+      "kind": "incidental_exposure",
+      "ref": "turn676481317search2",
+      "url": "https://ourbigbook.com/codex/reduction-of-torsion-points-on-an-elliptic-curve/-/incoming",
+      "description": "Unrelated Codex-labelled elliptic reduction snippet displayed. Page not opened or used. Parent immediately informed. Configuration checkpoint froze pre-event reasoning and added domain exclusion."
+    },
+    {
+      "id": "E18",
+      "kind": "continued_independent_attempt",
+      "description": "Before the decisive exposure, explored norm/Prym obstruction, logarithmic differentials, explicit abelian cover pullbacks, Frobenius-character separation, and an infinite-cover Lefschetz/Smith idea. No exponent bound, character separator, or justified fixed-point limit theorem obtained."
+    },
+    {
+      "id": "E19",
+      "kind": "scope_screening",
+      "description": "Opened Achinger–Stix abstract and publication record. Nonconstant-map/quasi-affine hypotheses do not directly apply to constant point maps. No theorem from unexamined full body invoked."
+    },
+    {
+      "id": "E20",
+      "kind": "decisive_target_matching_exposure",
+      "ref": "turn961558908search0",
+      "url": "https://huggingface.co/datasets/KokunoYumeto/grothendieck-programme-algebraic-geometry/viewer",
+      "search_exclusions_present": [
+        "huggingface.co",
+        "archive.org",
+        "wcook04.github.io",
+        "ourbigbook.com"
+      ],
+      "description": "Search tool returned forbidden dataset despite explicit negative site terms. Visible excerpt contained target-matching ANABELIAN_149_PUSH claim labels, special characteristic-two equations, cover-induction and quotient constructions, and degree-13 cover description. Page never opened/downloaded. Parent immediately notified. All target-proof derivation stopped. Exact visible output is in the referenced tool result; not recopied as evidence."
+    },
+    {
+      "id": "E21",
+      "kind": "same_result_incidental_exposure",
+      "ref": "turn961558908search3",
+      "url": "https://trough.jackmccarthy.org/roadmap/openai-math/number-theory/part-01/index.html",
+      "description": "Same result set displayed a Trough/OpenAI-math snippet on Bogomolov–Pop reconstruction. Not opened or used."
+    },
+    {
+      "id": "E22",
+      "kind": "pre_exposure_state_freeze",
+      "utc": "2026-11-30T07:22:48.050125+00:00",
+      "description": "Existing reconstruction, initial exposure record, configuration checkpoint, example code and output hashed before editorial completion. Hash inventory in pre_target_exposure_freeze.json."
+    },
+    {
+      "id": "E23",
+      "kind": "parent_acknowledgement",
+      "description": "Parent instructed worker to freeze the unresolved pre-exposure reconstruction, finish exposure record, and not resume target proof."
+    },
+    {
+      "id": "E24",
+      "kind": "editorial_completion_only",
+      "description": "Created freeze_report.md, sources.json, check_events.json and final manifest. Reconstructed only already completed pre-exposure reasoning. Read metadata and hashes from previously downloaded own sources. No new target-proof derivation or forbidden-source access."
+    }
+  ]
+}

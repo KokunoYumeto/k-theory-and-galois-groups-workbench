@@ -1,0 +1,176 @@
+{
+  "frozen_at_utc": "2026-11-30T07:41:50Z",
+  "who": "GPT-6 Astra (OpenAI), ChatGPT Pro mode; effort not exposed; paper04 assembler",
+  "status": "credit_revision_checked_main_independent_gate_open",
+  "previous_source_sha256": "beeeb07874ff4ce09d1a06ae1d4597fb0034ee412501fd573dd97148a7bec0c5",
+  "current_source_sha256": "b91b1c9d40370a889e09406231c04c4a161764890e771c241cc04099c459212a",
+  "previous_pdf_sha256": "c3ae8901b267252ea798ffbe622857b0af800e08e8f90561e35f38350388956f",
+  "current_pdf_sha256": "ef15ad33e299c6f4b3d92b58889199791bee92fd2c335bb6e59eafd3fd88a4f2",
+  "source_lines": 1570,
+  "pdf_pages": 20,
+  "pdf_bytes": 433267,
+  "changed_source_spans": [
+    {
+      "operation": "replace",
+      "old_first_line": 52,
+      "old_last_line": 54,
+      "new_first_line": 52,
+      "new_last_line": 55
+    },
+    {
+      "operation": "insert",
+      "old_first_line": 148,
+      "old_last_line": 147,
+      "new_first_line": 149,
+      "new_last_line": 176
+    },
+    {
+      "operation": "replace",
+      "old_first_line": 168,
+      "old_last_line": 172,
+      "new_first_line": 197,
+      "new_last_line": 202
+    },
+    {
+      "operation": "insert",
+      "old_first_line": 184,
+      "old_last_line": 183,
+      "new_first_line": 214,
+      "new_last_line": 217
+    },
+    {
+      "operation": "replace",
+      "old_first_line": 185,
+      "old_last_line": 188,
+      "new_first_line": 219,
+      "new_last_line": 220
+    },
+    {
+      "operation": "replace",
+      "old_first_line": 579,
+      "old_last_line": 579,
+      "new_first_line": 611,
+      "new_last_line": 611
+    },
+    {
+      "operation": "replace",
+      "old_first_line": 588,
+      "old_last_line": 590,
+      "new_first_line": 620,
+      "new_last_line": 625
+    },
+    {
+      "operation": "replace",
+      "old_first_line": 593,
+      "old_last_line": 617,
+      "new_first_line": 628,
+      "new_last_line": 639
+    },
+    {
+      "operation": "replace",
+      "old_first_line": 622,
+      "old_last_line": 636,
+      "new_first_line": 644,
+      "new_last_line": 651
+    },
+    {
+      "operation": "replace",
+      "old_first_line": 641,
+      "old_last_line": 646,
+      "new_first_line": 656,
+      "new_last_line": 661
+    },
+    {
+      "operation": "replace",
+      "old_first_line": 648,
+      "old_last_line": 665,
+      "new_first_line": 663,
+      "new_last_line": 671
+    },
+    {
+      "operation": "insert",
+      "old_first_line": 1542,
+      "old_last_line": 1541,
+      "new_first_line": 1548,
+      "new_last_line": 1561
+    }
+  ],
+  "unchanged_mathematical_blocks": [
+    {
+      "description": "Groups and both main statements",
+      "sha256": "c64e6d3e50813d622b393eec5fc11dffda724705abde6c7919a682327542f673",
+      "old_lines": [
+        77,
+        136
+      ],
+      "new_lines": [
+        78,
+        137
+      ]
+    },
+    {
+      "description": "Kummer lemmas through the relative arithmetic-fibre proof",
+      "sha256": "e961156e1304293f5526ceca1be9d97991d1d8ae4e7061ae464f7463d0667ab6",
+      "old_lines": [
+        240,
+        578
+      ],
+      "new_lines": [
+        272,
+        610
+      ]
+    },
+    {
+      "description": "Every subsequent proof and the method note",
+      "sha256": "37732d32dd3fb2bea0d73fd6ed4e76207118b84a295bee7bc55c545a7805083a",
+      "old_lines": [
+        668,
+        1473
+      ],
+      "new_lines": [
+        674,
+        1479
+      ]
+    }
+  ],
+  "prior_frozen_records_verified_unchanged": {
+    "VOL_I_B_SECTIONS_charp04_source_expert_audit.md": "d5030e9db96b668ff696694120af0f8d57a91b58545dffa1fbc4c39b737e39d0",
+    "VOL_I_B_SECTIONS_charp04_visual_v1.md": "d734e020893dc95f3bfa290ebe16e683862af9b1ad5b050d03222bfcb45f25fd",
+    "VOL_I_B_SECTIONS_charp04_visual_v1_manifest.json": "1a371dbfca29b98d7a6ba3f520fff6726edeaa10fef4ebb2e509c1b4b5a2bffa",
+    "VOL_I_B_SECTIONS_charp04_visual_v1_check_events.tsv": "fd5b03e1d3f7fc7a88e35f2eeac6a7bee446f4e7d602e9eaf9d6dd2456f6bc91",
+    "VOL_I_B_SECTIONS_charp04_visual_v1_freeze.json": "0db68f163f13f01352927116c383cba691106ee09ca6099e7cfe261a21e48c10"
+  },
+  "changed_visual_pages": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    20
+  ],
+  "unchanged_visual_pages": [
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19
+  ],
+  "main_independent_gate": "OPEN",
+  "parent_current_revision_review": "PENDING",
+  "events": [
+    "VOL-I-B-CHARP4-024",
+    "VOL-I-B-CHARP4-025",
+    "VOL-I-B-CHARP4-026",
+    "VOL-I-B-CHARP4-027",
+    "VOL-I-B-CHARP4-028"
+  ]
+}

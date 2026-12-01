@@ -1,0 +1,77 @@
+{
+  "schema": "independent-reconstruction-freeze-v1",
+  "worker": "GPT-6 Astra (OpenAI), ChatGPT Pro mode",
+  "effort": "not exposed",
+  "date": "2026-11-30",
+  "frozen_utc": "2026-11-30T07:28:22.719920+00:00",
+  "result": "UNRESOLVED: no successful general reproof or counterexample obtained before target-matching exposure.",
+  "exposure_status": "Material target-matching forbidden dataset snippet displayed by search despite exclusions; derivation stopped.",
+  "original_frozen_files_verified_unchanged": true,
+  "no_downloaded_primary_source_in_deliverables": true,
+  "main_report": "/workspace/scratch/fd3ec2d340f3/VOL_I_B_SECTIONS_work/audits/VOL_I_B_SECTIONS_blind_charp_second_freeze_report.md",
+  "files": [
+    {
+      "name": "VOL_I_B_SECTIONS_blind_charp_second_check_events.json",
+      "path": "/workspace/scratch/fd3ec2d340f3/VOL_I_B_SECTIONS_work/audits/VOL_I_B_SECTIONS_blind_charp_second_check_events.json",
+      "bytes": 8464,
+      "sha256": "ec49b3ccc84deb353fe6d728cf275e742e70d4fc13f1a6d45c3c1b4e876192e3",
+      "role": "supporting frozen reconstruction or audit record"
+    },
+    {
+      "name": "VOL_I_B_SECTIONS_blind_charp_second_configuration_checkpoint.md",
+      "path": "/workspace/scratch/fd3ec2d340f3/VOL_I_B_SECTIONS_work/audits/VOL_I_B_SECTIONS_blind_charp_second_configuration_checkpoint.md",
+      "bytes": 3813,
+      "sha256": "d57ef57746690750b088f2deb8246cd03fc9ecb47e442218c17e834df0bd2fb8",
+      "role": "supporting frozen reconstruction or audit record"
+    },
+    {
+      "name": "VOL_I_B_SECTIONS_blind_charp_second_example_check.json",
+      "path": "/workspace/scratch/fd3ec2d340f3/VOL_I_B_SECTIONS_work/audits/VOL_I_B_SECTIONS_blind_charp_second_example_check.json",
+      "bytes": 1015,
+      "sha256": "88ade52cce30d85b0965ce94087e0a4bae54eecec561e62958f8d122b0c03646",
+      "role": "supporting frozen reconstruction or audit record"
+    },
+    {
+      "name": "VOL_I_B_SECTIONS_blind_charp_second_example_check.py",
+      "path": "/workspace/scratch/fd3ec2d340f3/VOL_I_B_SECTIONS_work/audits/VOL_I_B_SECTIONS_blind_charp_second_example_check.py",
+      "bytes": 2679,
+      "sha256": "e5e69fe2f2447a16e05fd745340a79998c134648c2c5c885930322ea0b982539",
+      "role": "supporting frozen reconstruction or audit record"
+    },
+    {
+      "name": "VOL_I_B_SECTIONS_blind_charp_second_freeze_report.md",
+      "path": "/workspace/scratch/fd3ec2d340f3/VOL_I_B_SECTIONS_work/audits/VOL_I_B_SECTIONS_blind_charp_second_freeze_report.md",
+      "bytes": 18588,
+      "sha256": "82646596417ccafe0bf2012443f353f35ccb2670a96dcae4d143f8b7114117af",
+      "role": "primary final status and continuation"
+    },
+    {
+      "name": "VOL_I_B_SECTIONS_blind_charp_second_pre_exposure.md",
+      "path": "/workspace/scratch/fd3ec2d340f3/VOL_I_B_SECTIONS_work/audits/VOL_I_B_SECTIONS_blind_charp_second_pre_exposure.md",
+      "bytes": 2612,
+      "sha256": "c57a66267db7415b0b25e337423d91429e5fa5511a61fd692fc48376ea394968",
+      "role": "supporting frozen reconstruction or audit record"
+    },
+    {
+      "name": "VOL_I_B_SECTIONS_blind_charp_second_pre_target_exposure_freeze.json",
+      "path": "/workspace/scratch/fd3ec2d340f3/VOL_I_B_SECTIONS_work/audits/VOL_I_B_SECTIONS_blind_charp_second_pre_target_exposure_freeze.json",
+      "bytes": 1254,
+      "sha256": "0af379c0a66c815b97626eb26eac78112b201e54942a90053bdff22132e90129",
+      "role": "supporting frozen reconstruction or audit record"
+    },
+    {
+      "name": "VOL_I_B_SECTIONS_blind_charp_second_reconstruction.md",
+      "path": "/workspace/scratch/fd3ec2d340f3/VOL_I_B_SECTIONS_work/audits/VOL_I_B_SECTIONS_blind_charp_second_reconstruction.md",
+      "bytes": 23751,
+      "sha256": "11b740b69d78b4be7927c1dda5053574b82f4f67a4fa43b21f0cc07a548dc6a1",
+      "role": "supporting frozen reconstruction or audit record"
+    },
+    {
+      "name": "VOL_I_B_SECTIONS_blind_charp_second_sources.json",
+      "path": "/workspace/scratch/fd3ec2d340f3/VOL_I_B_SECTIONS_work/audits/VOL_I_B_SECTIONS_blind_charp_second_sources.json",
+      "bytes": 15220,
+      "sha256": "b95a700c738a03819afebe40ae435c6910da976a2cf5080d261b81ac7884e2eb",
+      "role": "supporting frozen reconstruction or audit record"
+    }
+  ]
+}

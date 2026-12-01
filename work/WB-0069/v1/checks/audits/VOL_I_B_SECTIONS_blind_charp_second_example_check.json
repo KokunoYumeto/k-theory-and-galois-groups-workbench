@@ -1,0 +1,41 @@
+{
+  "curve": "Smooth projective normalization of y^2+y=x+1/x+1/(x+1) over F_2",
+  "scope": "Abelian obstruction only; no full nonabelian equality computed",
+  "fields": [
+    {
+      "degree": 1,
+      "field_order": 2,
+      "affine_nonpole_fibers": [],
+      "ramified_rational_points": 3,
+      "smooth_projective_point_count": 3
+    },
+    {
+      "degree": 2,
+      "field_order": 4,
+      "affine_nonpole_fibers": [
+        {
+          "x": 2,
+          "f": 3,
+          "y_solutions": []
+        },
+        {
+          "x": 3,
+          "f": 2,
+          "y_solutions": []
+        }
+      ],
+      "ramified_rational_points": 3,
+      "smooth_projective_point_count": 3
+    }
+  ],
+  "divisor_check": {
+    "closed_points_of_degree_2": 0,
+    "effective_rational_divisors_of_degree_2": 6,
+    "jacobian_F2_order_by_Riemann_Roch": 4,
+    "torsion_divisors": [
+      "div(x)=2(P0-Pinf)",
+      "div(x+1)=2(P1-Pinf)"
+    ],
+    "jacobian_group_conclusion": "(Z/2Z)^2, by nonzero distinct order-2 classes"
+  }
+}

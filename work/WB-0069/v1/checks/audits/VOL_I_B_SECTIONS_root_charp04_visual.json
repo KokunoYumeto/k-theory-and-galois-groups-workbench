@@ -1,0 +1,152 @@
+{
+  "pdf_sha256": "c3ae8901b267252ea798ffbe622857b0af800e08e8f90561e35f38350388956f",
+  "dpi": 120,
+  "renderer": "pdftoppm version 26.05.0",
+  "pages": [
+    {
+      "page": 1,
+      "path": "VOL_I_B_SECTIONS_tmp/charp_visual_v1/page-01.png",
+      "sha256": "5ee1793b90417c9c17733e2dcb8262d459e60b7fb1b08d0e5f1e5dee3e3afb49",
+      "bytes": 233122
+    },
+    {
+      "page": 2,
+      "path": "VOL_I_B_SECTIONS_tmp/charp_visual_v1/page-02.png",
+      "sha256": "1c5e320d24ce306d4dbcd40f27ec5762fac01154ce349a9215b9fc7345733c16",
+      "bytes": 330030
+    },
+    {
+      "page": 3,
+      "path": "VOL_I_B_SECTIONS_tmp/charp_visual_v1/page-03.png",
+      "sha256": "221ad41efcbb99f8085790503a69297d18914d0566d5a42261a7e21bcac93a55",
+      "bytes": 346123
+    },
+    {
+      "page": 4,
+      "path": "VOL_I_B_SECTIONS_tmp/charp_visual_v1/page-04.png",
+      "sha256": "aa23b0a6c13bc6f69b821900ef6e9cbfcc13ae3b4b86dda210191b71915e6cf0",
+      "bytes": 334753
+    },
+    {
+      "page": 5,
+      "path": "VOL_I_B_SECTIONS_tmp/charp_visual_v1/page-05.png",
+      "sha256": "4845e93d8fa6b031799cdd3e2eb88ea1db0b11e6aa222c093fc896f8b52253b9",
+      "bytes": 328741
+    },
+    {
+      "page": 6,
+      "path": "VOL_I_B_SECTIONS_tmp/charp_visual_v1/page-06.png",
+      "sha256": "5bcbf20673cb9874b7209f5a750b68594aa22b21ca66d85a12287e862f79e7a1",
+      "bytes": 275034
+    },
+    {
+      "page": 7,
+      "path": "VOL_I_B_SECTIONS_tmp/charp_visual_v1/page-07.png",
+      "sha256": "c9f4b70c91f2d645f5df4813d12c9a4e34bdb505b703b2382b6ad94b1efee76d",
+      "bytes": 363731
+    },
+    {
+      "page": 8,
+      "path": "VOL_I_B_SECTIONS_tmp/charp_visual_v1/page-08.png",
+      "sha256": "4a58e1c1ac7439ca99156d7e1d659cb95c813ad51a0c15261d7e9ddb8ea77495",
+      "bytes": 349011
+    },
+    {
+      "page": 9,
+      "path": "VOL_I_B_SECTIONS_tmp/charp_visual_v1/page-09.png",
+      "sha256": "ff355a9f0a126d0e455b7538fba62afea0b9545fe786976cd90df490bea1e3e7",
+      "bytes": 342623
+    },
+    {
+      "page": 10,
+      "path": "VOL_I_B_SECTIONS_tmp/charp_visual_v1/page-10.png",
+      "sha256": "66d8b5645c1a477a89f56fd4a3dfae9054ab9955dbfd543afed95c6ebed754f4",
+      "bytes": 316460
+    },
+    {
+      "page": 11,
+      "path": "VOL_I_B_SECTIONS_tmp/charp_visual_v1/page-11.png",
+      "sha256": "17d77225ad9a499053847c1d5e945904657060d33e4e08d6e0e4b012a0d287a2",
+      "bytes": 280613
+    },
+    {
+      "page": 12,
+      "path": "VOL_I_B_SECTIONS_tmp/charp_visual_v1/page-12.png",
+      "sha256": "3f14bfccf40cb2b41352b0c63ff32bfd73a29bbf5890174d45f0b4e147175bd7",
+      "bytes": 343517
+    },
+    {
+      "page": 13,
+      "path": "VOL_I_B_SECTIONS_tmp/charp_visual_v1/page-13.png",
+      "sha256": "4a6a3399abe2f40562c3bafd02e3113453a03f029314d7cc7fbc114536e479ea",
+      "bytes": 363009
+    },
+    {
+      "page": 14,
+      "path": "VOL_I_B_SECTIONS_tmp/charp_visual_v1/page-14.png",
+      "sha256": "ccc4e389f735710bc847ab55848a17007bb2152b625d6da6955a6e2576f596fb",
+      "bytes": 301130
+    },
+    {
+      "page": 15,
+      "path": "VOL_I_B_SECTIONS_tmp/charp_visual_v1/page-15.png",
+      "sha256": "d2eca257cb326b2e6fc5e3c01e499715c04cded7771016435adc44ff060b9317",
+      "bytes": 335976
+    },
+    {
+      "page": 16,
+      "path": "VOL_I_B_SECTIONS_tmp/charp_visual_v1/page-16.png",
+      "sha256": "78e0f965eda46dd861b29b2915cb3160549fa3784450bf3304d65d62cd5a07c9",
+      "bytes": 338988
+    },
+    {
+      "page": 17,
+      "path": "VOL_I_B_SECTIONS_tmp/charp_visual_v1/page-17.png",
+      "sha256": "efd6f7f270cf3f14a101c4f1da507d8bfe7189679526ab0ec110cfa7e07676d6",
+      "bytes": 352307
+    },
+    {
+      "page": 18,
+      "path": "VOL_I_B_SECTIONS_tmp/charp_visual_v1/page-18.png",
+      "sha256": "563c8aca562031c46e18e0f64abd16942c9847ee8cbc7dbc87f0ae2233caf7a3",
+      "bytes": 321524
+    },
+    {
+      "page": 19,
+      "path": "VOL_I_B_SECTIONS_tmp/charp_visual_v1/page-19.png",
+      "sha256": "581056f2055dea2695a98289117d381729f6a05f0bc9c0b7b1a64f0f1025645e",
+      "bytes": 304202
+    },
+    {
+      "page": 20,
+      "path": "VOL_I_B_SECTIONS_tmp/charp_visual_v1/page-20.png",
+      "sha256": "9c74808aa1b024a15e4cf754cd87b58eb8843e97d6ab7adadfd344915dbb57ed",
+      "bytes": 65053
+    }
+  ],
+  "reader": "GPT-6 Astra (OpenAI), ChatGPT Pro mode; effort setting not exposed; root",
+  "inspected_utc": "2026-11-30T07:10:04.611620+00:00",
+  "personally_viewed_pages": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20
+  ],
+  "verdict": "All twenty pages displayed and visually inspected; no clipping, overlap or illegible content found."
+}

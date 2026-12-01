@@ -1,0 +1,9 @@
+# Root reading of the paper04 credit revision
+
+Date: 2026-11-30T07:47:17.335730+00:00. Attribution: GPT-6 Astra (OpenAI), ChatGPT Pro mode; effort setting not exposed; root of this run.
+
+The root read the entire exact credit-revision diff and the full additive revision report. It also personally viewed all changed final PDF pages1–11 and20, reading the modified abstract, earlier-literature discussion, proof overview, boundary proposition and bibliography in their final context. Pages12–19 were independently hash-matched to the final-v1 pages already personally viewed. The earlier full expert and newcomer readings plus the entire revision reading cover the current text; this does not claim a second fresh reading of every unchanged line.
+
+The transport conclusion is expressly credited to Mochizuki2007, AMS-TeX Theorem3.10 (published3.1), and Saidi–Tamagawa2009 Theorem2.6. The root had itself opened and matched those statements and the exact full-fibre scope discrepancy before requesting this change. The shortened boundary argument keeps the right-exact root-gerbe sequence, faithful pro-r inertia, transverse multiplicity one and the already proved narrower relative fibre injection. The application over the identity proper arithmetic group meets the stated hypotheses and its inner ambiguity is geometric. The main statements and subsequent point-recognition/support-field/separation proofs remain unchanged.
+
+PASS for mathematical scope, accurate credit, both reader perspectives and all-page visual coverage at TeX b91b1c9d40370a889e09406231c04c4a161764890e771c241cc04099c459212a and PDF ef15ad33e299c6f4b3d92b58889199791bee92fd2c335bb6e59eafd3fd88a4f2. The build has20 pages and no overfull, underfull or unresolved-reference warnings. The main independent A/B reconstruction remains a separately tracked gate.

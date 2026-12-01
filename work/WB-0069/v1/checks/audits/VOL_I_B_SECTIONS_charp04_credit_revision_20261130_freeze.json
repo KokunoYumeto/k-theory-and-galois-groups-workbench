@@ -1,0 +1,45 @@
+{
+  "frozen_at_utc": "2026-11-30T07:41:50Z",
+  "who": "GPT-6 Astra (OpenAI), ChatGPT Pro mode; effort not exposed; paper04 assembler",
+  "files": [
+    {
+      "path": "audits/VOL_I_B_SECTIONS_charp04_credit_revision_20261130.md",
+      "sha256": "435a79cae7c35221affb298cf9606c2203d6a2acf7c84150e70d7623bd74b62b",
+      "bytes": 8369
+    },
+    {
+      "path": "audits/VOL_I_B_SECTIONS_charp04_credit_revision_20261130.diff",
+      "sha256": "61fd43e197fdea46cd259e36affe07cdfa5b50317f77a3d4ad94e067974de987",
+      "bytes": 14127
+    },
+    {
+      "path": "audits/VOL_I_B_SECTIONS_charp04_credit_revision_20261130_sources.json",
+      "sha256": "524574c3f1d75cc188e31aad42f7b4979e75b463ce047fb451b8e811f0b3ae70",
+      "bytes": 5687
+    },
+    {
+      "path": "audits/VOL_I_B_SECTIONS_charp04_credit_revision_20261130_manifest.json",
+      "sha256": "238445922176ffe6c90d96f7133d6a53d80ed1cd50f90e8b680aad86e9932e1c",
+      "bytes": 4516
+    },
+    {
+      "path": "audits/VOL_I_B_SECTIONS_charp04_credit_revision_20261130_check_events.tsv",
+      "sha256": "feb8c8b2cad2905220c503dda82d8470fde72879ae404a602062c60ddf2fca49",
+      "bytes": 2917
+    },
+    {
+      "path": "audits/VOL_I_B_SECTIONS_charp04_visual_v2_credit.md",
+      "sha256": "ed55ba38f639c99acbc56e6868795e1c3de7597ce3b0ee6d1c7d2dd3a4ea3350",
+      "bytes": 5034
+    },
+    {
+      "path": "audits/VOL_I_B_SECTIONS_charp04_visual_v2_credit_manifest.json",
+      "sha256": "f6b3e89d7315cf73af4a4dbd7d8c68cca22f9cf70f361ad0b409d089944ba3c7",
+      "bytes": 7215
+    }
+  ],
+  "main_independent_gate": "OPEN",
+  "paper_source_sha256": "b91b1c9d40370a889e09406231c04c4a161764890e771c241cc04099c459212a",
+  "paper_pdf_sha256": "ef15ad33e299c6f4b3d92b58889199791bee92fd2c335bb6e59eafd3fd88a4f2",
+  "paper_manifest_sha256": "b8bca750021657bafb0eacc23a9b55112bcc3cc48a2fa30cf2edf8a0159e43d6"
+}

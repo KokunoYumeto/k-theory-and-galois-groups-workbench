@@ -1,0 +1,2 @@
+event_id	statement_id	date	who	type	outcome	record
+VOL-I-B-CHARP4-023	PAPER:04_charp:visual_v1	2026-11-30	GPT-6 Astra (OpenAI), ChatGPT Pro mode; effort not exposed; paper04 assembler	editorial personal all-page visual inspection	PASS: all 20 individual pages personally displayed and inspected at PDF SHA-256 c3ae8901b267252ea798ffbe622857b0af800e08e8f90561e35f38350388956f. No visual revision required. No proof-reconstruction credit; finite-field independent gate remains open.	audits/VOL_I_B_SECTIONS_charp04_visual_v1.md

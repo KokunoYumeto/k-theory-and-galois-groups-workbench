@@ -1,0 +1,7 @@
+# Final paper04 page inspection
+
+2026-11-30T08:12:06.551101+00:00; GPT-6 Astra (OpenAI), ChatGPT Pro mode; effort setting not exposed; 30 November 2026; root reviewer. Editorial inspection, not a mathematical proof check.
+
+The root personally displayed and read final page19 after the method-note revision. It is legible, with no clipping, overlap, broken reference or misplaced equation. All other19 pages have exactly the same PNG hashes as the credit revision previously personally inspected by the root, directly or by verified image identity with its earlier all20-page inspection. The comparison was made at120dpi using pdftoppm26.05.0 and is recorded for every page in `VOL_I_B_SECTIONS_charp04_final_render_comparison.json`.
+
+Final PDF SHA-256: 8b9467981b3709538ff1cb467aebb8ff21477e46299f064e71f2e028cf8ff03d. Final source SHA-256: 4fb3d64f1f87a070a539fe165e34effdef9176c42c32ebbf68af316ec38dee57. The final change is confined to the method paragraph: it reports the separately reconstructed main theorems, their independently proved auxiliary scaffolding and the preserved unsuccessful attempts. The root read that complete paragraph in source and on the rendered page. All mathematical statements and proofs, citations and bibliography entries are unchanged from the fully read credit revision. The build has20pages, zero overfull boxes, zero underfull boxes and no unresolved references. The earlier root expert/newcomer readings and complete credit-revision review therefore cover the complete final text, with this final paragraph supplied by direct reading.
