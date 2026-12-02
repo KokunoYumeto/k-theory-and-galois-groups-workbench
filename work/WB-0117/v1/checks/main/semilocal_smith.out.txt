@@ -1,0 +1,11 @@
+[2, 3, 5] {2: 16, 3: 3, 5: 5} orbits {2: 2, 3: 8, 5: 4} matrix 32 x 14 rank 7 factors [1, 2, 4] [5, 1, 1] dim ker 7
+[2, 3, 5] {2: 32, 3: 9, 5: 25} orbits {2: 2, 3: 8, 5: 4} matrix 960 x 14 rank 7 factors [1, 2, 4] [5, 1, 1] dim ker 7
+[3, 5] {3: 3, 5: 5} orbits {3: 1, 5: 1} matrix 4 x 2 rank 0 factors [] [] dim ker 2
+[3, 5] {3: 9, 5: 25} orbits {3: 1, 5: 1} matrix 60 x 2 rank 0 factors [] [] dim ker 2
+[2, 3] {2: 16, 3: 9} orbits {2: 1, 3: 2} matrix 24 x 3 rank 1 factors [1] [1] dim ker 2
+[2, 5] {2: 16, 5: 5} orbits {2: 1, 5: 2} matrix 16 x 3 rank 1 factors [1] [1] dim ker 2
+[2, 7] {2: 16, 7: 7} orbits {2: 2, 7: 4} matrix 24 x 6 rank 3 factors [1, 2] [2, 1] dim ker 3
+[2, 7, 11] {2: 16, 7: 7, 11: 11} orbits {2: 2, 7: 8, 11: 4} matrix 240 x 14 rank 6 factors [1, 2] [5, 1] dim ker 8
+[2, 3, 7] {2: 16, 3: 3, 7: 7} orbits {2: 2, 3: 4, 7: 8} matrix 48 x 14 rank 7 factors [1, 2, 4] [5, 1, 1] dim ker 7
+[3, 5, 7] {3: 3, 5: 5, 7: 7} orbits {3: 2, 5: 2, 7: 2} matrix 24 x 6 rank 2 factors [1, 2] [1, 1] dim ker 4
+[2, 3, 5, 7] {2: 16, 3: 3, 5: 5, 7: 7} orbits {2: 4, 3: 16, 5: 8, 7: 16} matrix 192 x 44 rank 19 factors [1, 2, 4] [16, 2, 1] dim ker 25
