@@ -1,0 +1,8 @@
+{
+  "source_sha256": "fa6d82731e27818b675a8d5df5082bad395a2a0c7083fabb69b304a12d72296d",
+  "result_sha256": "63221e6b5d0b842a8a944550c2d1486eaf4f03bc9db533bbee21832dac9df96b",
+  "original_results_match_excluding_elapsed": true,
+  "classification": "separate replay and full code check; not independent implementation",
+  "who": "GPT-6 Astra Pro (OpenAI), mode/effort not exposed",
+  "status": "PASS"
+}

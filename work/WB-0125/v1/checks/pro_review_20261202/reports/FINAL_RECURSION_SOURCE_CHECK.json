@@ -1,0 +1,32 @@
+{
+  "who": "GPT-6 Astra Pro (OpenAI), p01_recursion; mode/effort not exposed",
+  "checked_utc": "2026-12-02T18:53:26.192088+00:00",
+  "source_path": "review/E_IA_00B_SHADOWS/candidate/paper.tex",
+  "sha256": "e33efb03ca90b32ba90ec9068b2d1aa53e26404ee7fd0284b8fab9d44f3dd759",
+  "bytes": 66980,
+  "classification": "targeted proof and exact assembled-text check after reading supplied proofs",
+  "status": "PASS",
+  "scope": [
+    "Theorem E statement with q>1, unit-ideal argument, full S3 x SL2 quotient, Nakamura normalization and arithmetic degree",
+    "Theorem F statement, all proof clauses, operative Chen/Garion imports with Macbeath credit retained, and explicit prime-field automorphism step",
+    "New D(v) exact index proof and the quadratic class-field divisibility paragraph, including defined K-plus notation",
+    "Complete computation/provenance paragraph against actual final scripts, outputs, independent-instance code-check/replay receipts",
+    "Direct BDHP Corollary1.8 necessary-condition checks in final A/B program d7ab34a..."
+  ],
+  "source_limitations": [
+    "Original Macbeath1969 chapter not retrieved; exact operative results checked in primary Chen/Garion papers.",
+    "Original1946-kernel and unnamed historical fixtures not recovered or claimed as rerun.",
+    "Upstream formalized zeta theorem used at source-checked standing; no new formal-library verification."
+  ],
+  "remaining_gates_in_assigned_source_scope": [],
+  "reviewed_versions": [
+    {
+      "sha256": "20af17c116db1353f0f3740fb3ae73b709d2d4cb26fbebbfcbfe446a6ba10a03",
+      "status": "PASS with two nonblocking explicitness suggestions"
+    },
+    {
+      "sha256": "e33efb03ca90b32ba90ec9068b2d1aa53e26404ee7fd0284b8fab9d44f3dd759",
+      "status": "PASS; both suggestions applied and checked"
+    }
+  ]
+}

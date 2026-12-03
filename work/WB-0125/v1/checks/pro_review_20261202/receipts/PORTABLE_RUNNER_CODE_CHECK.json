@@ -1,0 +1,20 @@
+{
+  "who": "GPT-6 Astra Pro (OpenAI); /root/p01_sources; separate mode and effort setting not exposed",
+  "utc": "2026-12-02T19:04:09.355399+00:00",
+  "classification": "separate-instance full runner code read and packaging integrity check; not independent mathematical reimplementation",
+  "runner_sha256": "ea84de517365c8a6597fa6042c04aa2e4d80a5d7fc0e78363e8297005158d1ba",
+  "status": "PASS",
+  "checked_logic": [
+    "The runner copies all programs to a fresh temporary working directory.",
+    "Eight Python programs run with the declared interpreter and no bytecode writes.",
+    "Every returned JSON field is compared recursively against its archived result, except elapsed_seconds fields.",
+    "Exit codes are checked before results are accepted.",
+    "PARI runs with separate stdout/stderr capture; exact stdout matches the separately replayed stdout-only archive.",
+    "The optional --skip-pari scope is explicitly marked and not confused with full validation.",
+    "Archived outputs are not rewritten by a normal replay; fresh outputs/logs go to the selected directory.",
+    "No network requests appear in the runner."
+  ],
+  "program_changes": "None: all eight Python program hashes and the GP program match the previously reviewed originals.",
+  "matrix_integrity": "All nine archived full matrices for degrees 2\u201310 match their recorded SHA256 coefficient arrays, dimensions and basis lists.",
+  "source_binding": "Final f904995d4bff8d91b8412740b3eeb601bcf5de28a1f262eb050364314c1d5503 receipt supplied; prior recursion receipt retained separately."
+}

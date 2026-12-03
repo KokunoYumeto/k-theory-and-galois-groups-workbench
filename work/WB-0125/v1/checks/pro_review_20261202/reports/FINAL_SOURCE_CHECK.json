@@ -1,0 +1,160 @@
+{
+  "paper_id": "E_IA_00B_SHADOWS",
+  "date": "2026-12-02",
+  "reviewer": "GPT-6 Astra Pro (OpenAI); separate mode and effort setting not exposed by runtime; /root/p01_sources",
+  "review_type": "separate-instance targeted source, attribution, hypothesis and exact-text check",
+  "candidate_path": "/workspace/scratch/8b137dbc257d/review/E_IA_00B_SHADOWS/next_version/paper.tex",
+  "candidate_sha256": "f904995d4bff8d91b8412740b3eeb601bcf5de28a1f262eb050364314c1d5503",
+  "candidate_bytes": 67026,
+  "read_scope": "Entire assembled candidate read in two bounded text passes plus bibliography ending; source-dependent changed passages compared with original and previously opened primary locators. This is not a claim to re-prove every unchanged mathematical step or replay other reviewers computations. Final update: all four precise changes reread at the new hash; Chen original pp.400–401 and 419 reopened. Unchanged D(v) source scope and exact proof reread. Earlier full-candidate read remains applicable to unchanged text. Final metadata rebind: verified first-comment-only delta by reconstructing the exact previous source hash; rendered body unchanged.",
+  "verdict": "PASS",
+  "bibliography_keys_checked": [
+    "BDHP",
+    "DAction",
+    "DSlides",
+    "DG",
+    "DLL",
+    "Enriquez",
+    "FR",
+    "IK",
+    "Ihara",
+    "Kubert",
+    "LS",
+    "Macbeath",
+    "Miller",
+    "NS",
+    "Pro2",
+    "Quad",
+    "RelIV",
+    "Sinnott",
+    "Xia",
+    "IharaICM",
+    "Kucera",
+    "Gruenberg",
+    "Chen",
+    "Garion",
+    "AxiomMath",
+    "Liu"
+  ],
+  "bibliography_key_count": 26,
+  "source_ledger_row_count": 28,
+  "checks": [
+    {
+      "id": "gentle-definition",
+      "outcome": "PASS",
+      "detail": "Automorphism condition explicitly retained; DG Definition 2.5/Remark 2.6 and finite-shadow Proposition 3.6/Definition 3.7 locators agree."
+    },
+    {
+      "id": "published-and-versioned-locators",
+      "outcome": "PASS",
+      "detail": "DLL published numbering, DAction v3, Enriquez v2, BDHP v3 and prior Theorem 5.3, Miller v1, Quad v1 and RelIV v2 are consistent with actual sources."
+    },
+    {
+      "id": "classical-galois-embedding",
+      "outcome": "PASS",
+      "detail": "Ihara original p.289 introduction is supplemented by actual ICM Section 1 p.100 and Sections 2.3–3.1 pp.105–106; no false full-chapter inspection claim in the review."
+    },
+    {
+      "id": "ik-odd-prime",
+      "outcome": "PASS",
+      "detail": "Odd-prime hypothesis and Theorem 1 p.315/Theorem C p.314 are explicit."
+    },
+    {
+      "id": "ns-relation-iii-prime",
+      "outcome": "PASS",
+      "detail": "NS Lemma 2.3, Definition 5.1/Corollary 5.2 and Proposition 5.3 contributions are distinguished; RelIV v2 Theorem 20 supplies III-prime on all full GT."
+    },
+    {
+      "id": "degree-two-normalization",
+      "outcome": "PASS",
+      "detail": "Unsupported historical known claim removed. Short gentle specialization remains, without an invented literature locator."
+    },
+    {
+      "id": "residual-p-import",
+      "outcome": "PASS",
+      "detail": "FR Theorem 4.2 p.86 and Gruenberg Theorem 2.1(ii) p.39 are exact; finite generation, nilpotence and only p-torsion are established before importing residual finite-p property."
+    },
+    {
+      "id": "circular-units",
+      "outcome": "PASS",
+      "detail": "Sinnott credit retained, operative Kucera Section 1 pp.121–122 normalization supplied, real/norm powers-of-two issue stated, conductor M=2 mod 4 reduction and M=2 boundary addressed."
+    },
+    {
+      "id": "d-v-rh-scope",
+      "outcome": "PASS",
+      "detail": "Main statement restricts to odd n and prime M at most 241. Context and proof state the adopted totally-real theorem with three external published inputs. Ordinary Hilbert class field is totally real. Axiom Math Corollary 1.2/Appendix A.2–A.3 and Liu v3 Theorem 1.1 are exact. No inference from Dirichlet GRH or fresh kernel replay is claimed."
+    },
+    {
+      "id": "d-v-index-deduction",
+      "outcome": "PASS",
+      "detail": "The displayed map G[n] to (Delta intersect n Gamma)/n Delta is a well-defined isomorphism for free Gamma. Both shadow groups surject to multipliers. Miller table yields gcd(n,11) at 191, gcd(n,3) at 229 and 1 otherwise, including 163 because n is odd. This is stated as a new deduction, not as Millers own theorem."
+    },
+    {
+      "id": "macbeath-replacement",
+      "outcome": "PASS",
+      "detail": "Macbeath credit retained; Chen Lemma 5.2.9/Theorem 5.2.10 supplies actual trace/conjugacy source and Garion Section 2.3 Table 3/Section 3.3 supplies classification. Short prime-field specialization is explicitly proved. No reliance on Chen Section 6.4."
+    },
+    {
+      "id": "xia-date-and-scope",
+      "outcome": "PASS",
+      "detail": "Actual thesis year remains 2021; Theorem 4.2 and Conjecture 4.5 accurately state the earlier prime-power scope."
+    },
+    {
+      "id": "historical-provenance",
+      "outcome": "PASS",
+      "detail": "Original author/run attribution is preserved as provenance. Unrecovered kernel enumeration totals and unspecified detectors removed as assertions. New specified checks are explicitly separated; exact rerun certification belongs to computation reviewers, not this source receipt."
+    },
+    {
+      "id": "new-bibliography",
+      "outcome": "PASS",
+      "detail": "All seven added keys IharaICM, Kucera, Gruenberg, Chen, Garion, AxiomMath and Liu correspond to actual opened originals and correct titles/versions. All citation keys resolve."
+    },
+    {
+      "id": "final-primary-components",
+      "outcome": "PASS",
+      "detail": "A(iv) now explicitly uses the Sylow-3 components x_3,y_3,w_3, so the quotient and conjugation argument stay within the Sylow subgroup. Root and math reviewer separately checked this correction; it imports no new source."
+    },
+    {
+      "id": "final-k-plus-definition",
+      "outcome": "PASS",
+      "detail": "The maximal real cyclotomic subfield K-plus is defined explicitly at first use in the class-field divisibility paragraph."
+    },
+    {
+      "id": "final-psl-automorphisms",
+      "outcome": "PASS",
+      "detail": "New Chen Proposition 5.2.13 and p.419 locator is exact. Original pp.400–401 define diagonal outer action and identify it with full Out(SL2(Fp)); p.419 explicitly gives full outer action after descent to PSL2(Fp). Thus Aut(PSL2(Fp))=PGL2(Fp) in this prime-field range, supporting classification of kernels."
+    },
+    {
+      "id": "final-rerun-wording",
+      "outcome": "PASS",
+      "detail": "Changed computational wording says separately rerun, accurately distinguishing rerun from an independent implementation. This source receipt does not impersonate the computation reviewer."
+    },
+    {
+      "id": "catalogue-overlap-disposition",
+      "outcome": "COMPLETE",
+      "detail": "Relevant supplied catalogue overlaps CC-GT01 and fr-uniform-dyadic-saturation were identified. OpenAI/Willwacher exact primary statements and the necessary Pro2 corollary are already acknowledged/imported as background. No pending alternative proof or new P8 review. See CATALOGUE_OVERLAP.md."
+    },
+    {
+      "id": "final-comment-only-rebind",
+      "outcome": "PASS",
+      "detail": "Replacing only the new first comment line by the previous comment reconstructs exact prior SHA256 e33efb03ca90b32ba90ec9068b2d1aa53e26404ee7fd0284b8fab9d44f3dd759. All remaining bytes, including every rendered statement, proof, citation and bibliography entry, are unchanged. No unchanged proof reread was necessary."
+    }
+  ],
+  "access_limitations": [
+    "Original Sinnott 1978 mathematical text unavailable; verified original Kucera 2004 statement is the operative replacement. No invented original hash.",
+    "Original Macbeath 1969 mathematical chapter unavailable; verified original Chen/Garion statements are the operative replacements. No invented original hash.",
+    "Ihara 1994 original first page read via publisher image; full chapter unavailable. Same-author original ICM pages supply the detailed supplementary statement.",
+    "Original Pro manuscript and complete historical computational fixtures absent. Source review does not certify their provenance.",
+    "Pro2 checked only at cited statement as P7 dependency; no P8 review begun. Upstream OpenAI/Willwacher/Axiom Math theorems imported at stated standing, not newly replayed."
+  ],
+  "pending_source_statuses": 0,
+  "manuscript_edited_by_this_reviewer": false,
+  "supersedes_candidate_sha256": "e33efb03ca90b32ba90ec9068b2d1aa53e26404ee7fd0284b8fab9d44f3dd759",
+  "previous_candidate_receipts": [
+    {
+      "sha256": "e33efb03ca90b32ba90ec9068b2d1aa53e26404ee7fd0284b8fab9d44f3dd759",
+      "bytes": 66980,
+      "path": "/workspace/scratch/8b137dbc257d/review/E_IA_00B_SHADOWS/candidate/paper.tex"
+    }
+  ]
+}

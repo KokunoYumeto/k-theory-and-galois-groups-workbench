@@ -1,0 +1,456 @@
+% Fake and arithmetical GT-shadows. CC0 1.0. Version 1, 2 December 2026 (reviewed before posting by GPT-6 Astra, ChatGPT Pro mode).
+% Theorem A (ii), the example of order 486 and Lemma 2.1: GPT-6 Astra (ChatGPT Pro mode), run of 13 November 2026; the rest and the text: Claude Opus 5.5 at effort max, 1 December 2026.
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage[a4paper,margin=28mm]{geometry}
+\PassOptionsToPackage{hyphens}{url}
+\usepackage[hidelinks]{hyperref}
+\setlength{\emergencystretch}{2.5em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{maintheorem}{Theorem}
+\renewcommand{\themaintheorem}{\Alph{maintheorem}}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\DeclareMathOperator{\Gal}{Gal}
+\DeclareMathOperator{\Lie}{Lie}
+\DeclareMathOperator{\Hom}{Hom}
+\newcommand{\Q}{\mathbf Q}
+\newcommand{\Z}{\mathbf Z}
+\newcommand{\F}{\mathbf F}
+\newcommand{\GT}{\mathrm{GT}}
+\newcommand{\GTh}{\widehat{\mathrm{GT}}}
+\newcommand{\GTg}{\widehat{\mathrm{GT}}_{\mathrm{gen}}}
+\newcommand{\grt}{\mathfrak{grt}}
+\newcommand{\PB}{\mathrm{PB}}
+\newcommand{\B}{\mathrm B}
+\newcommand{\ord}{\mathrm{ord}}
+\newcommand{\ab}{\mathrm{ab}}
+\numberwithin{equation}{section}
+\renewcommand{\theenumi}{\roman{enumi}}
+\renewcommand{\labelenumi}{(\theenumi)}
+\title{Fake and arithmetical $\mathrm{GT}$-shadows}
+\author{}
+\date{Version 1, 2 December 2026 \quad CC0 1.0}
+\begin{document}
+\maketitle
+\begin{abstract}
+\noindent
+$\mathrm{GT}$-shadows, introduced by Dolgushev, Le and Lorenz, approximate the elements of the profinite Grothendieck--Teichm\"uller group $\GTh$ in finite quotients of braid groups. A shadow is genuine if it comes from an element of that group, arithmetical if it comes from the absolute Galois group of $\Q$, and fake if it is not genuine. We answer the open questions of their paper, among them the one for a charming shadow that is fake, and some later ones. For targets of nilpotency class two the genuine shadows are arithmetical, and fake ones exist under an explicit condition at the prime three; the smallest example is a quotient of $\B_3$ of order $486$ (Theorem~A). A fake shadow can move child's drawings: a drawing of degree $171$ has eighteen images under the shadows with a suitable target, but only six under $\GTh$ and under the Galois group (Theorem~B). All shadows of the dihedral poset of Bortnovskyi, Dolgushev, Holikov and Pashkovskyi are arithmetical, as they conjectured (Theorem~C), and so are those with the modular targets studied by Xia (Theorem~E). For the metabelian targets $N_{M,n}$ given by the cyclic cover of order $M$ and an odd number $n$, the arithmetical shadows form the Galois group of $\Q(\zeta_{2Mn},(1-\zeta_M^j)^{1/n})$ (Theorem~D). If $M$ is prime, all shadows are arithmetical if and only if $n$ is prime to the class number of the maximal real subfield of $\Q(\zeta_M)$; for $n=M$ this is Vandiver's conjecture. The resulting arithmetic-shadow indices are determined for every prime $M\le241$, using the totally-real Dedekind-zeta theorem in the class-number application. If $M$ is composite and $n>1$, there are shadows that do not come from $\GTh$, because its elements satisfy the distribution relations, as Enriquez has proved; but if $n$ is prime to $6M$, all of them come from the gentle version of the group. The paper was produced by GPT-6 Astra (ChatGPT Pro mode; a part of Theorem~A) and Claude Opus 5.5 at effort max (the rest and the text); no human has checked it.
+\end{abstract}
+
+\section{Results}
+
+\subsection*{Shadows}
+Let $\B_n$ and $\PB_n$ be the braid group and the pure braid group on $n$ strands, $x_{ij}=(\sigma_{j-1}\cdots\sigma_{i+1})\sigma_i^2(\sigma_{j-1}\cdots\sigma_{i+1})^{-1}$, and put $x=x_{12}$, $y=x_{23}$, $z=(xy)^{-1}$, $F_2=\langle x,y\rangle\subset\PB_3$ and $c=(\sigma_1\sigma_2)^3$. The group $F_2$ is free, $c$ generates the centre of $\B_3$, and $\PB_3=F_2\times\langle c\rangle$. On $F_2=\PB_3/\langle c\rangle$ the group $\B_3$ acts through the automorphisms $\theta\colon x\leftrightarrow y$ and $\tau\colon x\mapsto y\mapsto z\mapsto x$ given by $\sigma_1\sigma_2\sigma_1$ and $\sigma_1\sigma_2$. The profinite Grothendieck--Teichm\"uller group $\GTh$ consists of the pairs $(\hat m,\hat f)$ in $\widehat\Z\times\widehat F_2$ that satisfy two hexagon relations and the pentagon relation and for which $x\mapsto x^{2\hat m+1}$, $y\mapsto\hat f^{-1}y^{2\hat m+1}\hat f$ is an automorphism of $\widehat F_2$; then $\hat f$ lies in the closed commutator subgroup. Its gentle version $\GTg\supset\GTh$ retains this automorphism condition and imposes the two hexagon relations and $\hat f\in[\widehat F_2,\widehat F_2]$, without the pentagon \cite[Definition~2.5 and Remark~2.6]{DG}. The number $\lambda=2\hat m+1$ is called the multiplier. The Galois group $G_\Q$ embeds in $\GTh$, with the cyclotomic character $\chi$ as the multiplier \cite[Introduction, p.~289]{Ihara}\cite[Section~1, p.~100, and Sections~2.3--3.1, pp.~105--106]{IharaICM}.
+
+Let $N$ be a normal subgroup of finite index of $\B_3$ that is contained in $\PB_3$, put $N_{F_2}=N\cap F_2$, and let $N_\ord$ be the least common multiple of the orders of $x_{12}$, $x_{23}$ and $c$ modulo $N$. A \emph{shadow} with target $N$ (of the gentle version) is a pair $(m,f)$ with $m\in\Z/N_\ord$ and $f\in[F_2/N_{F_2},F_2/N_{F_2}]$ such that $2m+1$ is a unit, the two hexagon relations hold modulo $N$, and $x^{2m+1}$ and $f^{-1}y^{2m+1}f$ generate $F_2/N_{F_2}$ \cite[Proposition~3.6 and Definition~3.7]{DG}. For $f\in[F_2,F_2]$ the hexagon relations modulo $N$ are equivalent to
+\begin{equation}\label{eq:hexagons}
+ f(x,y)f(y,x)\in N_{F_2},\qquad x^mf(z,x)z^mf(y,z)y^mf(x,y)\in N_{F_2}
+\end{equation}
+\cite[Proposition~3.4]{DG}. An element of $\GTg$ defines a shadow; such a shadow is called \emph{genuine}, the others \emph{fake}. A shadow is \emph{arithmetical} if it comes from $G_\Q$, and we call it \emph{fully genuine} if it comes from $\GTh$. If $N$ is a subgroup of finite index of $F_2$ that is invariant under $\theta$ and $\tau$, we also speak of the target $N$ and mean $N\times\langle c\rangle$.
+
+In the full version $N$ is a normal subgroup of finite index of $\B_4$ contained in $\PB_4$. Let $N_{\PB_3}$ be the intersection of its inverse images under the five homomorphisms $\PB_3\to\PB_4$ that add a strand on the left or on the right or double one of the three strands; they take $(x,y)$ to
+\begin{equation}\label{eq:cofaces}
+ (x_{12},x_{23}),\quad(x_{23},x_{34}),\quad(x_{12}x_{13},x_{24}x_{34}),\quad(x_{12},x_{23}x_{24}),\quad(x_{13}x_{23},x_{34}).
+\end{equation}
+A \emph{charming shadow} with target $N$ is a pair as above for the subgroup $N_{\PB_3}$ in place of $N$ for which the pentagon relation holds modulo $N$: the product of the values of $f$ at the second, third and first pair of \eqref{eq:cofaces} is the product of its values at the fourth and the fifth \cite[Definitions~2.6, 2.9 and 2.20, and Proposition~2.10]{DLL}. It is genuine if it comes from $\GTh$, and fake otherwise. Every shadow of the gentle version gives a charming shadow of the full one, and this is genuine if and only if the given one is fully genuine (Lemma~\ref{lem:forget}). So we state the theorems for the targets of the gentle version.
+
+The target $N$ is isolated if every shadow with target $N$ maps $N$ to itself; then these shadows form a group $\GT(N)$, with $(m_1,f_1)(m_2,f_2)=(2m_1m_2+m_1+m_2,\,f_1E(f_2))$, where $E$ is $x\mapsto x^{2m_1+1}$, $y\mapsto f_1^{-1}y^{2m_1+1}f_1$. A child's drawing is a pair of permutations $x,y$ that generate a transitive group, up to conjugation; $(m,f)$ takes it to the one given by $x^\lambda$, $f^{-1}y^\lambda f$, $\lambda=2m+1$. The target $N$ dominates the drawing if $N_{F_2}$ acts trivially; then the shadows with target $N$ take it to drawings of the same kind \cite[Theorem~3.1]{DAction}.
+
+\subsection*{Theorems}
+
+\begin{maintheorem}\label{thm:A}
+Let $N$ be a target for which $F_2/N_{F_2}$ has nilpotency class at most two, put $w=[x,y]$, and let $d$ be the order of $w$ modulo $N$.
+\begin{enumerate}
+\item The shadows with target $N$ are the pairs $(m,w^k)$ for which $2m+1$ is a unit modulo $N_\ord$ and $3k\equiv\frac{m(m+1)}2$ modulo $d$.
+\item The genuine ones are arithmetical. They are the pairs $\bigl(\frac{\chi-1}2,\,w^{(\chi^2-1)/24}\bigr)$, $\chi\in\widehat\Z^\times$.
+\item Let $3^a$ and $3^b$ be the highest powers of three that divide $d$ and $N_\ord$. If $a=0$ or $a=b$, all shadows with target $N$ are genuine. If $0<a<b$, a third of them are genuine and the others are fake.
+\item If $0<a<b$, the group $\B_3/N$ has order at least $486$. There is such a target with $|\B_3/N|=486$; it is generated by the third commutators, the cubes of commutators and the ninth powers of elements of $\PB_3$ and by $x^3c^{-1}$ and $y^3c^{-1}$, and six of its eighteen shadows are genuine.
+\end{enumerate}
+\end{maintheorem}
+
+\begin{maintheorem}\label{thm:B}
+Let $N\subset F_2$ be the normal subgroup generated by the fourth commutators, $x^9$, $y^9$, $w^3$ and $[w,x][w,y]^{-1}$, where $w=[x,y]$. It is invariant under $\theta$ and $\tau$, $F_2/N$ has order $729$, and $(0,w)$ is a fake shadow with target $N$. It permutes cyclically the three child's drawings of degree nine, of genus three and with cycle types $(3^3,9,9)$, that are given on the points $(i,j)\in(\Z/3)^2$ by
+\[
+ x\colon(i,j)\mapsto(i+1,j),\qquad y\colon(i,j)\mapsto(i+1,j+d_i),\qquad d=(1,0,0),\ (2,2,0),\ (1,1,2).
+\]
+An element of $\GTg$ permutes them according to its multiplier modulo $9$, and fixes them if and only if this is $\pm1$; their field of moduli is the cubic field $\Q(\zeta_9+\zeta_9^{-1})$. There are a drawing $D$ of degree $171$ and a target $N'$ that dominates it such that the orbit of $D$ under the shadows with target $N'$ has exactly eighteen elements, while its orbits under $\GTg$, under $\GTh$ and under $G_\Q$ have six.
+\end{maintheorem}
+
+For the third theorem let $D_n$ be the dihedral group of order $2n$, generated by a rotation $r$ of order $n$ and a reflection $s$, and let $\mathsf K^{(n)}$, $n\ge3$, be the kernel of the homomorphism $\PB_3\to D_n\times D_n\times D_n$ with $x\mapsto(r,s,s)$, $y\mapsto(rs,r,rs)$, $c\mapsto1$. For even $n$ a shadow with target $\mathsf K^{(n)}$ is given by $u=2m+1\in(\Z/2n)^\times$ and by a class $k$ modulo $n/2$, where $f$ has the image $r^{2k}$ in the first factor \cite[Theorem~4.3]{BDHP}.
+
+\begin{maintheorem}\label{thm:C}
+For every $n\ge3$ all $\GT$-shadows with target $\mathsf K^{(n)}$ are arithmetical. For even $n$ the homomorphism $G_\Q\to\GT(\mathsf K^{(n)})$ is $\sigma\mapsto(u,k)=(\chi(\sigma),\pm\rho(\sigma))$ with the Kummer cocycle $\sigma(2^{1/n})=\zeta_n^{\rho(\sigma)}2^{1/n}$, and it induces an isomorphism
+\[
+ \Gal\bigl(\Q(\zeta_{2n},2^{2/n})/\Q\bigr)\ \xrightarrow{\ \sim\ }\ \GT(\mathsf K^{(n)}) .
+\]
+Hence $\varprojlim_n\GT(\mathsf K^{(n)})$ is the Galois group of the field generated over $\Q$ by all roots of unity and all roots of $2$, and it is a quotient of $\GTh$ and of $\GTg$.
+\end{maintheorem}
+
+For integers $M\ge2$ and $n\ge1$ let $R\subset F_2$ be the kernel of $F_2\to\Z/M$, $x\mapsto1$, $y\mapsto0$, let $R_n=[R,R]R^n$ be the subgroup generated by its commutators and $n$-th powers, and put $N_{M,n}=R_n\cap\tau(R_n)\cap\tau^2(R_n)$. Let $\varphi(M)$ and $\omega(M)$ be Euler's function and the number of primes that divide $M$, and let $h_M^+$ be the class number of the maximal real subfield of $\Q(\zeta_M)$.
+
+\begin{maintheorem}\label{thm:D}
+Let $n$ be odd, and put $L_{M,n}=\Q\bigl(\zeta_{2Mn},\,(1-\zeta_M^j)^{1/n}\ (0<j<M)\bigr)$.
+\begin{enumerate}
+\item The shadows with target $N_{M,n}$ form a group, an extension of $(\Z/2Mn)^\times$ by $(\Z/n)^{\lfloor M/2\rfloor}$. The homomorphism $G_\Q\to\GT(N_{M,n})$ induces an isomorphism of $\Gal(L_{M,n}/\Q)$ with the group of arithmetical shadows.
+\item If $M$ is a prime number, all shadows with target $N_{M,n}$ are arithmetical if and only if $n$ is prime to $h_M^+$. So for an odd prime number $\ell$ all shadows with target $N_{\ell,\ell}$ are arithmetical if and only if Vandiver's conjecture holds for $\ell$.
+\item If $M$ is not a prime number and $n>1$, there are shadows with target $N_{M,n}$ that are not fully genuine. The fully genuine ones are an extension of $(\Z/2Mn)^\times$ by a subgroup of $(\Z/n)^r$, where $r=\frac{\varphi(M)}2+\omega(M)-1<\lfloor\frac M2\rfloor$. If $n$ is prime to $h_M^+$, they are the arithmetical ones.
+\item If $n$ is prime to $6M$, all shadows with target $N_{M,n}$ are genuine.
+\item For prime $M\le241$, the index of the arithmetical shadows in
+$\GT(N_{M,n})$ is $\gcd(n,11)$ if $M=191$, $\gcd(n,3)$ if $M=229$,
+and $1$ otherwise.
+\end{enumerate}
+\end{maintheorem}
+
+For instance, $\GT(N_{4,n})$ has order $\varphi(8n)n^2$, and the fully genuine shadows form a subgroup of index $n$, which is the Galois group of $\Q(\zeta_{8n},(1-i)^{1/n})$ over $\Q$. So $\GTg$ maps onto the group $\GT(N_{4,5})$ of order $400$, and $\GTh$ onto a subgroup of index five. Part (v) uses the totally-real Dedekind-zeta theorem, with the three published
+inputs specified by Axiom Math, as explained in the proof below; no additional
+GRH hypothesis is imposed.  The class numbers of $\Q(\sqrt{229})$,
+$\Q(\sqrt{257})$ and $\Q(\sqrt{401})$ are respectively $3$, $3$ and $5$.
+They divide the corresponding $h_M^+$: if $K^+=\Q(\zeta_M+\zeta_M^{-1})$, $F=\Q(\sqrt M)$ and $H/F$ is its
+ordinary Hilbert class field, then $H\cap K^+=F$, since $K^+/F$ is totally
+ramified at $M$ while $H/F$ is unramified.  The extension $HK^+/K^+$ is
+unramified, including at the real places, and has degree $[H:F]$.
+So not all shadows with target $N_{229,3}$, $N_{257,3}$ and $N_{401,5}$ are arithmetical. If one of those that are not were fully genuine, $\GTh$ would be larger than $G_\Q$; those with target $N_{401,5}$ are genuine.
+
+Finally we look at targets that come from the modular group. Let $q>1$ be an integer prime to six, and let $N^{(q)}$ be the intersection of $\PB_3$ with the kernel of $\B_3\to\mathrm{SL}_2(\Z/q)$, $\sigma_1\mapsto\bigl(\begin{smallmatrix}1&1\\0&1\end{smallmatrix}\bigr)$, $\sigma_2\mapsto\bigl(\begin{smallmatrix}1&0\\-1&1\end{smallmatrix}\bigr)$.
+
+\begin{maintheorem}\label{thm:E}
+$N^{(q)}$ is isolated, and the homomorphism $G_\Q\to\GT(N^{(q)})$ induces an isomorphism of $\Gal(\Q(\zeta_{4q},2^{1/q})/\Q)$ with $\GT(N^{(q)})$. So all shadows with target $N^{(q)}$ are arithmetical.
+\end{maintheorem}
+
+\begin{maintheorem}\label{thm:F}
+Let $p$ be a prime number and $k\ge7$ a divisor of $\frac{p-1}2$ or of $\frac{p+1}2$. There is a homomorphism of $\B_3$ onto $\mathrm{PSL}_2(p)$ that takes $\sigma_1$ to an element of order $k$ and $c$ to $1$. Let $N$ be the intersection of its kernel with $\PB_3$.
+\begin{enumerate}
+\item The connected component of $N$ in the groupoid of shadows has $\frac{\varphi(k)}2$ objects, and the connected component of $N_4\subset\PB_4$ (Lemma~\ref{lem:forget}) in the groupoid of charming shadows has at least as many.
+\item If $k=k'\lambda$ with $k'\ge7$ and an odd number $\lambda=2m+1>1$, there is an $f\in[F_2,F_2]$ such that $(m,f)$ satisfies the hexagon and the pentagon relations for $N_4$ and the homomorphism $T_{m,f}\colon\PB_4\to\PB_4/N_4$ is onto, while those of $\PB_2$ and $\PB_3$ are not.
+\end{enumerate}
+\end{maintheorem}
+
+For $p=13$, $k=7$ the component has three objects, and (ii) holds for $p=41$, $k=21$, $\lambda=3$.
+
+\subsection*{What this answers}
+Dolgushev, Le and Lorenz ask for a charming shadow that is fake, in the form of subgroups $K\subset N$ such that not every charming shadow with target $N$ comes from one with target $K$, and for an $N$ with $F_2/N_{F_2}$ not abelian all of whose genuine shadows can be identified \cite[Section~4.2, Questions~4.6 and~4.7]{DLL}. That no fake shadow was known is said again, for the gentle version, in \cite[Introduction]{DG} and \cite[Section~1]{BDHP}. Theorems~\ref{thm:A} and~\ref{thm:D} answer both questions; the second was answered for the gentle version by the dihedral groups of $2$-power order \cite[Theorem~5.3]{BDHP}. Their other two questions are whether an $N\subset\PB_4$ can have a connected component of more than two objects \cite[Question~4.5]{DLL}, and whether $T_{m,f}\colon\PB_4\to\PB_4/N$ can be onto only if the homomorphisms of $\PB_2$ and $\PB_3$ are \cite[Question~4.4]{DLL}. Theorem~\ref{thm:F} answers them, with yes and no. Theorem~\ref{thm:E} contains the conjecture of Xia that for a power $q$ of a prime $p>3$ all charming pairs with target $N^{(q)}$ are shadows and $N^{(q)}$ is isolated \cite[Theorem~4.2 and Conjecture~4.5]{Xia}, whose thesis determines the pairs. Chen asks whether all shadows with target $N$ are arithmetical if $F_2/N_{F_2}$ is metabelian \cite[p.~27]{DSlides}. By Theorem~\ref{thm:A} they are not, even if $F_2/N_{F_2}$ has class two and order $81$, and by Theorem~\ref{thm:D} the question contains Vandiver's conjecture. That the Galois group fills the pro-$\ell$ metabelian quotient, with its known relations, if and only if Vandiver's conjecture holds for the odd prime $\ell$, was proved by Ichimura and Kaneko \cite[Theorem~1, p.~315; Theorem~C, p.~314]{IK}, after Coleman; compare the discussion in \cite[Section~1]{BDHP}. Dolgushev writes that he found no drawing $D$ and no targets $K\subset N$ that dominate $D$ such that the orbit of $D$ under the shadows with target $K$ is smaller than the one under the shadows with target $N$ \cite[Remark~3.10]{DAction}; the drawing of degree $171$ in Theorem~\ref{thm:B} and $N'$ are such, for a suitable $K$, since $\GTh$ is the limit of its shadows. Theorem~\ref{thm:C} is the conjecture of Bortnovskyi, Dolgushev, Holikov and Pashkovskyi \cite[Conjecture~5.1]{BDHP}, who prove it when $n$ is a power of two. Its main point, that the dihedral coordinate of $f_\sigma$ is the Kummer cocycle of $2$, is known: it is a result of Nakamura and Schneps \cite[Lemma~2.3]{NS}. They define an extension of the cocycle to $\GTh$ \cite[Definition~5.1 and Corollary~5.2]{NS}; its agreement with the metabelian coordinate on all of $\GTh$ follows from their Proposition~5.3 and relation~(III$'$) on $\GTh$ \cite[Theorem~20]{RelIV}. Lochak and Schneps ask what can be said about the finite non-abelian quotients of $\GTh$ \cite[Question~1.6]{LS}; the Galois groups of Theorems~\ref{thm:C} and~\ref{thm:E}, and those of Theorem~\ref{thm:D} for $n$ prime to $h_M^+$, are such quotients. That $\GTg$ is larger than $\GTh$ was proved in \cite{Quad} with quadratic characters; Theorem~\ref{thm:D} shows it on a group of order $400$.
+
+For an $N$ whose index in $\PB_4$ is a power of two, every genuine shadow with target $N$ is arithmetical. This is a corollary of the determination of the pro-$2$ group $\GT_2$ in \cite{Pro2}, which depends on the theorem of OpenAI and Willwacher on the Deligne--Drinfeld conjecture; nothing in the present paper depends on it.
+
+\subsection*{Who did what, and what was checked}
+Theorem~\ref{thm:A}~(ii), the fake shadows of order $486$ and Lemma~\ref{lem:forget} are from a research run of GPT-6 Astra (ChatGPT Pro mode) of 13 November 2026 on Grothendieck's \emph{La Longue Marche \`a travers la th\'eorie de Galois}, which is not published. The earlier reports also describe finite searches and further examples, but their complete inputs were not recovered; their numerical search totals and unspecified detectors are therefore not asserted here. The review that set them aside documents those reports and their attribution (records of the checks, folder \texttt{pro\_review\_20261202/}). Independently, the cubic field of conductor $163$, defined by $X^3-11X^2-14X-1$, has certified class group $(\Z/2)^2$. Claude Opus 5.5 at effort max found the fake shadows in class two again on 1 December 2026, in the course of checking which published questions the paper \cite{Pro2} bears on, met the earlier results in our own index, read their proofs, proved the rest of Theorem~\ref{thm:A}, found and proved Theorems~\ref{thm:B} to~\ref{thm:F}, and wrote the text. Part (iv) of Theorem~\ref{thm:D} depends on a proposition of \cite{Quad}, whose mathematics is by GPT-6 Astra (ChatGPT Pro mode); its proof was read again for this paper.
+
+Programs written by Claude Opus 5.5 at effort max on 1 December 2026 enumerated the shadows of orders $486$, $1458$ and $4374$ and checked Theorems~\ref{thm:B} to~\ref{thm:F} in the cases named below; they are kept with the records of the checks (folder \texttt{fork2/}). The review of 2 December 2026 wrote new exact programs of its own (folder \texttt{pro\_review\_20261202/}). They enumerate shadows for the presented target of order $486$ and for two explicitly specified replacement targets: class two, $c=1$, $x^9=y^9=1$, and respectively $w^3=1$ or $w^9=1$, of orders $1458$ and $4374$. The counts of shadows and genuine shadows are respectively $(18,6)$, $(18,6)$ and $(18,18)$; in the first two, the six genuine ones are exactly those satisfying the necessary conditions of \cite[Corollary~1.8]{BDHP}. The class-three quotient of Theorem~\ref{thm:B}, its degree-$9$, $19$ and $171$ actions, and the elliptic identities below were separately rerun. The dihedral checks cover $n=4,6,8$, including the parity condition of \cite[Proposition~4.5]{BDHP}. For cyclic targets the programs solve the affine hexagon equations for every admissible multiplier in all thirty cases $2\le M\le16$, $n\in\{3,5\}$: $708$ multiplier fibres, each of size $n^{\lfloor M/2\rfloor}$. Their identification with shadows uses the generation proof below. Exact Smith forms cover every $2\le M\le66$; explicit exterior coinvariants vanish for $2\le M\le6$ over $\F_7$ and $\F_{11}$. The modular checks enumerate $q=5,7$, and the projective checks cover $\mathrm{PSL}_2(13)$ and $\mathrm{PSL}_2(41)$, including the weakened-generation example. Integral free-Lie calculations reproduce Remark~\ref{rem:p} in degrees $2$ through $10$ with its three stated equations, and the four-strand Artin-series calculation is rerun through degree four. The quadratic class numbers above and the conductor-$163$ cubic class number were certified by PARI/GP~2.19.1 with \texttt{bnfcertify}; the quadratic values also agree with exact reduced-form enumeration. These are new explicit checks, not a reconstruction of unidentified historical fixtures.
+
+The records of the checks are at \url{https://github.com/KokunoYumeto/k-theory-and-galois-groups-workbench}; the review's programs, inputs, outputs, source hashes and execution receipts are there in folder \texttt{pro\_review\_20261202/}. All theorems were read in another session (Claude Opus~5.5 at effort max, 1 December 2026) that had not seen the first reading and redid every step; no fault was found (recorded among the check events of this work). No human has checked the paper, and the complete paper is not formalized.
+
+\section{Class two, and the pentagon}
+
+\begin{lemma}\label{lem:forget}
+Let $N$ be a normal subgroup of finite index of $\B_3$ contained in $\PB_3$, let $d_1,\dots,d_4\colon\PB_4\to\PB_3$ be the homomorphisms that forget a strand, and put $N_4=\bigcap_id_i^{-1}(N)$. If $(m,f)$ is a shadow with target $N$ and $\tilde f\in[F_2,F_2]$ represents $f$, then $(m,\tilde f)$ defines a charming shadow of the full version with target $N_4$, which does not depend on the choice of $\tilde f$. It is genuine if and only if $(m,f)$ is fully genuine.
+\end{lemma}
+\begin{proof}
+Conjugation by a braid permutes the $d_i$, up to conjugation in $\B_3$; so $N_4$ is normal in $\B_4$, of finite index and contained in $\PB_4$. Let $\varphi$ be one of the five homomorphisms of \eqref{eq:cofaces}. The homomorphism $d_i\varphi\colon\PB_3\to\PB_3$ is the identity in the eight cases $(\varphi,d_i)=(123,d_4)$, $(234,d_1)$, and, for a doubled strand, when one of its two copies is forgotten; in the other twelve cases it factors through one of the three linking numbers and takes a generator to one of the elements $x_{12}$, $x_{23}$, $x_{12}x_{13}$, $x_{13}x_{23}$, and for each linking number all four occur. Since $x_{12}x_{13}=cx_{23}^{-1}$ and $x_{13}x_{23}=x_{12}^{-1}c$, the least common multiple of the orders of these four elements modulo $N$ is $n=N_\ord$. Hence the subgroup $(N_4)_{\PB_3}$ consists of the elements of $N$ whose linking numbers are divisible by $n$. In particular it contains the elements of $N$ that lie in the commutator subgroup, which shows the independence and, together with the same remark for $\widehat F_2$, the last assertion. The quotient of the two sides of a hexagon relation for $(m,\tilde f)$ is an element of $N$ whose linking numbers are zero, because $\tilde f$ is a commutator and the relation holds for $f=1$ in an abelian quotient; so the hexagon relations hold modulo $(N_4)_{\PB_3}$. A product of commutators takes the value $1$ on two elements of a cyclic group. So for each $i$ the image under $d_i$ of one of the three factors on the left of the pentagon relation, and of one of the two on the right, is $\tilde f$, and that of the others is $1$; the relation holds modulo $N_4$. Finally $F_2/(N_4)_{F_2}$ is a central extension of $F_2/N_{F_2}$, since it embeds into $F_2/N_{F_2}\times(\Z/n)^2$. Let $S$ be its subgroup generated by $x^{2m+1}$ and $\tilde f^{-1}y^{2m+1}\tilde f$. As $S$ maps onto $F_2/N_{F_2}$, its commutator subgroup is the whole commutator subgroup, and its image in the abelianization $(\Z/n)^2$ is everything because $2m+1$ is a unit; so $S$ is the whole group.
+\end{proof}
+
+\begin{lemma}\label{lem:deg2}
+Let $(\hat m,\hat f)$ be an element of $\GTg$ with multiplier $\lambda$. Then $\hat f\equiv[x,y]^{(\lambda^2-1)/24}$ modulo the closed subgroup generated by the third commutators of $\widehat F_2$.
+\end{lemma}
+\begin{proof}
+For completeness, this degree-two consequence follows directly from the gentle relations. Write $\hat f\equiv[x,y]^k$. In class two $[z,x]=[y,z]=[x,y]$, so the three values of $\hat f$ in the second relation of \eqref{eq:hexagons} contribute $[x,y]^{3k}$, and $x^{\hat m}z^{\hat m}y^{\hat m}=[x,y]^{-\hat m(\hat m+1)/2}$ by the formula $(uv)^n=u^nv^n[v,u]^{n(n-1)/2}$. As $[x,y]$ generates a group $\widehat\Z$ in class two, $3k=\hat m(\hat m+1)/2=(\lambda^2-1)/8$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:A}]
+Modulo $N$ the element $w$ is central in $F_2$, so a commutator is a power of $w$, and $w^d=1$ is the only relation. For $f=w^k$ the first relation of \eqref{eq:hexagons} holds because $\theta(w)=w^{-1}$, and by the computation in Lemma~\ref{lem:deg2} the second one is $w^{3k}=w^{m(m+1)/2}$. The elements $x^{2m+1}$ and $f^{-1}y^{2m+1}f=y^{2m+1}$ generate the nilpotent group $F_2/N_{F_2}$, because $2m+1$ is prime to the orders of $x$ and $y$. This is (i). If $\hat m=\frac{\chi-1}2$ with $\chi\in\widehat\Z^\times$, there is a $\sigma\in G_\Q$ with $\chi(\sigma)=\chi$; so (ii) follows from Lemma~\ref{lem:deg2}.
+
+Let $m$ be such that $2m+1$ is a unit. There is a $\hat m\equiv m$ modulo $N_\ord$ with $2\hat m+1\in\widehat\Z^\times$, so there is a genuine shadow with first component $m$. If $3\nmid d$, then $k$ is determined by $m$. If $3\mid d$, there are three shadows with first component $m$, which differ by the powers of $w^{d/3}$. When $\hat m$ is replaced by $\hat m+nN_\ord$ with $n\in\Z_3$, that is, $n=0$ at the other primes, the exponent $\frac{\hat m(\hat m+1)}6$ changes by
+\[
+ \tfrac16\,nN_\ord\,(2\hat m+1+nN_\ord)
+\]
+(this is divisible by the prime-to-three part of $d$, since both exponents solve the congruence in (i)). As $2\hat m+1$ is prime to three, it has the $3$-adic valuation $b-1+v_3(n)$. If $a<b$, it is divisible by $3^a$, and just one of the three shadows is genuine; if $a=b$, then $n=0,1,2$ give all three. This is (iii).
+
+Let $0<a<b$. The elements $x$, $y$ and $\sigma_1y\sigma_1^{-1}=y^{-1}x^{-1}c$ have the same order $e$ modulo $N$. As $w^e=[x^e,y]=1$, the number $d$ divides $e$. The equation $(y^{-1}x^{-1}c)^e=1$ shows that $c^e$ is a power of $w^{e(e-1)/2}$, so $c^{2e}=1$. Therefore $3^b$ is the highest power of three that divides $e$, and $b\ge2$. Let $P$ be the Sylow subgroup of $F_2/N_{F_2}$ for the prime three,
+write $x_3,y_3,w_3$ for the $3$-primary components of $x,y,w$, and put
+$\bar P=P/\langle w_3\rangle$.  It is generated by the images of
+$x_3,y_3$ and is not cyclic, because $P$ is not abelian.
+If the image of $x_3$ in $\bar P$ had cube $1$, then $x_3^3$ would
+be a nontrivial power of $w_3$, since $x_3$ has order $3^b\ge9$.
+Conjugation by $\sigma_1$ fixes $x_3$ and inverts $w_3$, forcing
+$x_3^6=1$, a contradiction. So $\bar P$ has exponent at least nine and order at least $27$, and $|P|\ge81$, $|\B_3/N|\ge6\cdot81$. For the subgroup $N$ named in (iv) use that in class two, modulo the cubes of commutators, cubes are multiplicative and central: $\sigma_1y\sigma_1^{-1}=y^{-1}x^{-1}c$, $\sigma_2x\sigma_2^{-1}=x^{-1}y^{-1}c$, and $(y^{-1}x^{-1}c)^3=y^{-3}x^{-3}c^3=c$, so $N$ is normal, $\PB_3/N$ is generated by $x$ and $y$ with $x^3=y^3=c$, $x^9=1$ and the central element $w$ of order three, and has order $81$. Here $N_\ord=9$ and $d=3$.
+\end{proof}
+
+\begin{remark}\label{rem:p}
+The fake shadows of Theorem~\ref{thm:A} come from the equation $3[S,T]=0$, which has a solution modulo $3$; in other terms, from the denominator of $\frac{\lambda^2-1}{24}$. More generally let $p$ be a prime, and let $\psi\in\Lie_{\F_p}(S,T)_n$, $n\ge2$, satisfy the equations of the graded Grothendieck--Teichm\"uller Lie algebra (antisymmetry, three-cycle, pentagon), but not be the reduction of an element of $\grt_1(\Q_p)_n\cap\Lie_{\Z_p}(S,T)_n$. Let $N_k$ be the subgroup of $\PB_4$ generated by $\gamma_{n+1}$, the $p$-th powers of elements of $\gamma_n$ and all $p^k$-th powers. The groups $\gamma_j(\PB_4)/\gamma_{j+1}(\PB_4)$ are free abelian
+\cite[Theorem~4.2, p.~86]{FR}.  Put
+$H=\PB_4/(\gamma_{n+1}(\PB_4)\gamma_n(\PB_4)^p)$.
+Its torsion subgroup is the finite central group
+$\gamma_n(\PB_4)/(\gamma_{n+1}(\PB_4)\gamma_n(\PB_4)^p)$,
+of exponent $p$, since $\PB_4/\gamma_n(\PB_4)$ is torsion-free.
+By Gruenberg's theorem, $H$ is residually a finite $p$-group
+\cite[Theorem~2.1(ii), p.~39]{Gruenberg}.
+Thus a finite $p$-group quotient is injective on this finite torsion subgroup.
+If its exponent divides $p^{k_0}$, then the image of the top lower-central
+quotient is unchanged in $H/H^{p^k}=\PB_4/N_k$ for every $k\ge k_0$.
+An $f\in\gamma_n(F_2)$ with leading term $\psi$ therefore gives a charming
+shadow $(0,f)$ for these $k$: the relations reduce to the three displayed
+linear equations in the central degree-$n$ quotient.  The inclusion of
+$F_2$ in $\PB_4$ is split on the lower-central quotients, so the term
+$\psi$ survives there.  The images of the generators agree with the
+original generators in the abelianization and hence generate the finite
+nilpotent target.
+
+If these shadows were genuine for arbitrarily large $k$, the corresponding
+closed sets of lifts in the compact pro-$p$ Grothendieck--Teichm\"uller group
+would be nested and nonempty.  Their intersection would contain an element
+of multiplier $1$, with all lower-degree terms zero and degree-$n$ term
+reducing to $\psi$.  Indeed, the $p^k$-power subgroups have trivial
+intersection in the pro-$p$ completion of $H$, as is seen in every finite
+$p$-group quotient.  Taking the degree-$n$ terms of its relations over
+$\Q_p$ then gives an element of
+$\grt_1(\Q_p)_n\cap\Lie_{\Z_p}(S,T)_n$ reducing to $\psi$, a contradiction.
+Thus the shadows are fake for all sufficiently large $k$.
+Such a $\psi$ exists with $n=p-1$ for $p=3$, and by computer algebra for $p=5,7,11$. For $p=2$ there is none in degrees $\le10$.
+\end{remark}
+
+\section{Fake shadows that move child's drawings}\label{sec:drawings}
+
+The shadows $(0,w^k)$ of Theorem~\ref{thm:A} act trivially on the drawings that $N$ dominates, because $w$ is central in $F_2/N_{F_2}$. One step further this is not so.
+
+\begin{proof}[Proof of Theorem~\ref{thm:B}]
+Put $u=[w,x]$, $v=[w,y]$. Modulo fourth commutators and $w^3$ these are central of order dividing three. We have $\theta(w)=w^{-1}$, $\tau(w)=[y,z]=(yx)^{-1}w(yx)$; so $\theta(u)=v^{-1}$, $\theta(v)=u^{-1}$, $\tau(u)=v$, $\tau(v)=u^{-1}v^{-1}$, and $\theta$ and $\tau$ fix $uv^{-1}$ because $v^3=1$. In a group of class three in which the cubes of commutators are trivial ninth powers are multiplicative, so $\tau(y^9)=z^9$ is trivial. Hence $N$ is invariant, and $F_2/N$ has order $9\cdot9\cdot3\cdot3$. In $F_2/N$, where $u=v$, one has $\tau(w)=wu^{\pm2}$, $\tau(u)=u$, $\tau^2(w)=wu^{\pm4}$, so that $\tau^2(w)\tau(w)w=w^3u^{\pm6}=1$ and $w\,\theta(w)=1$. So \eqref{eq:hexagons} holds for $m=0$ and $f=w$. The elements $x$ and $w^{-1}yw\in y\langle u\rangle$ generate $F_2/N$, and $(0,w)$ is a shadow. It is fake: by Lemma~\ref{lem:deg2} an element of $\GTg$ with $\hat m\equiv0$ modulo $9$ has $\hat f\equiv w^{3k}$ modulo third commutators, and $w\ne1$ in $F_2/N$ modulo third commutators.
+
+On the points $(i,j)$, with products of permutations read from left to right, $w$ is $(i,j)\mapsto(i,j+d_{i+1}-d_i)$, and $u$ and $v$ both are the translation of $j$ by $d_0+d_1+d_2=1$ or by its opposite. So $N$ acts trivially. An isomorphism between two of the drawings commutes with $x$ and with this translation, so it is a translation of $(\Z/3)^2$ and shifts $d$ cyclically; the nine vectors with sum $1$ form the three classes named. The permutation $w^{-1}yw$ is $(i,j)\mapsto(i+1,j+d'_i)$ with
+\[
+ d'_i=d_i-(d_{i+1}-d_i)+(d_{i+2}-d_{i+1})=d_i+(d_0+d_1+d_2)=d_i+1 ,
+\]
+so that $(0,w)$ adds $(1,1,1)$ to $d$ and permutes the three classes cyclically. An element of $\GTg$ with multiplier $2m+1$ acts through $(m,w^{m(m+1)/6}u^\beta)$ by Lemma~\ref{lem:deg2}, and $u^\beta$, which is central, has no effect. For $m=3n$ one has $x^{6n}=1$ on the points, $y^{6n}$ is the translation of $j$ by $2n$, and $w^{m(m+1)/6}=w^{2n}$ adds $2n(1,1,1)$ to $d$; the two changes add up to $4n(1,1,1)=n(1,1,1)$. For $m=-1$ the inverses of $x,y$ in the coordinates $(-i,-j)$ are given by the reversed vector, so the drawings are fixed. The other $m$ are composed from these.
+
+Let $e$ be one of the six elements of order nine of $\F_{19}^\times$, and let $D'_e$ be the drawing of degree $19$ given by $t\mapsto et$, $t\mapsto t+1$. These six are not isomorphic, and every pair $(\lambda,f)$ with $f$ in the commutator subgroup takes $D'_e$ to $D'_{e^\lambda}$. Let $A=[F_2,F_2]F_2^9$ and $N''=[A,A]A^{19}$, which dominates the $D'_e$, and $N'=N\cap N''$. Take $f=w^{19}$. Since $w\in A$, this lies in
+$[F_2,F_2]\cap A^{19}\subset[F_2,F_2]\cap N''$; and since $w^3=1$
+modulo $N$, one has $f\equiv w$ modulo $N$. The hexagon relations hold for $(0,f)$ modulo $N$ and modulo $N''$. The endomorphism $x\mapsto x$, $y\mapsto f^{-1}yf$ of $F_2$ preserves $N$, where it is $y\mapsto yu^{\pm1}$, and it is the identity modulo $N''$; so it induces an endomorphism of $F_2/N'$, whose cube is the identity. Hence $(0,f)$ is a shadow with target $N'$. Since $9$ and $19$ are coprime, the fibre product of $D_i$ and $D'_e$ is
+connected and has degree $171$.  It also determines both factors.  Indeed,
+its monodromy group has a normal Sylow $19$-subgroup whose orbits recover
+the degree-nine factor.  Its largest normal $3$-subgroup is the kernel of
+the projection to the monodromy group $C_{19}\rtimes C_9$ of $D'_e$;
+its orbits recover the degree-nineteen factor, since it contains $y^{19}$,
+which acts transitively on each nine-point fibre. The shadows $(0,f^k)$ and those that come from $G_\Q$ move it to all eighteen pairs, whereas an element of $\GTg$ moves both factors according to its multiplier modulo $9$.
+
+Conversely, an arbitrary shadow acts on a degree-nine factor through
+$(\lambda,w^ku^\beta)$.  The central factor $u^\beta$ has no effect, and
+$y^\lambda$ advances the first coordinate by $\lambda$ and adds
+$\sum_{t=0}^{\lambda-1}d_{i+t}$ to the second, for a positive representative
+of $\lambda$ modulo $9$.  Conjugating by $w^k$ adds a difference of two
+cyclic shifts, whose total is zero.  After the change of coordinates
+$(i,j)\mapsto(\lambda^{-1}i,\lambda^{-1}j)$ over $\F_3$, the new vector
+$d$ therefore again has sum one.  It belongs to one of the same three
+classes.  On the degree-nineteen factor a commutator is a translation and
+commutes with $y$; rescaling the coordinate by $\lambda^{-1}$ gives
+$D'_{e^\lambda}$, one of the six choices.  Thus there are exactly eighteen
+images.
+\end{proof}
+
+The three drawings can be written down. Let $E$ be the elliptic curve $Y^2+Y=X^3$, with $t=-Y$, so that $(0,0)$, $(0,-1)$ and the origin $O$ lie over $0$, $1$ and $\infty$; the covering $E\to\mathbf P^1$ is cyclic of degree three, with the group $X\mapsto\zeta_3^iX$, and it is the quotient of the drawings by their automorphisms $j\mapsto j+1$. The drawings are the cyclic coverings of $E$ of degree three that are ramified exactly over $(0,-1)$ and $O$. These are given by $Z^3=h_P$, where $P$ is one of the nine points with $3P=(0,0)$ and $h_P$ has the divisor $3(P)+(0,-1)-4(O)$, and points with the same second coordinate give the same drawing. The second coordinates are the roots of $Y^3-3Y^2-6Y-1$, a polynomial of discriminant $3^6$ whose roots generate $\Q(\zeta_9+\zeta_9^{-1})$. This confirms the field of moduli.
+
+By Lemma~\ref{lem:forget} Theorem~\ref{thm:B} holds in the full version, with the subgroups $N_4$ and $N'_4$ as targets. One can also use the pentagon directly: an exact computation with the action of $\PB_4$ on series of degree four shows that for $f=[x,y]$ the two sides of the pentagon relation differ by an element of $\gamma_4(\PB_4)$.
+
+\section{The dihedral poset}
+
+Bortnovskyi, Dolgushev, Holikov and Pashkovskyi show that $\mathsf K^{(n)}$ is isolated, that $\mathsf K^{(n)}=\mathsf K^{(2n)}$ for odd $n$, and that for even $n$
+\begin{equation}\label{eq:dihorder}
+ |\GT(\mathsf K^{(n)})|=\tfrac n2\,\varphi(2n)\ \text{ if }4\nmid n,\qquad |\GT(\mathsf K^{(n)})|=\tfrac n4\,\varphi(2n)\ \text{ if }4\mid n ,
+\end{equation}
+where $(u,k)$ multiply as in $\Z/\frac n2\rtimes(\Z/2n)^\times$ \cite[Proposition~3.4, Theorem~4.3, Proposition~4.5]{BDHP}.
+
+\begin{proof}[Proof of Theorem~\ref{thm:C}]
+Let $n$ be even. The kernel of $F_2\to D_n$, $x\mapsto r$, $y\mapsto rs$, belongs to the Galois covering
+\[
+ \mathbf P^1\longrightarrow\mathbf P^1,\qquad w\longmapsto t=\frac{4w^n}{(1+w^n)^2}
+\]
+whose group consists of the maps $w\mapsto\zeta w$ and $w\mapsto\zeta/w$, $\zeta^n=1$: it has the ramification index $n$ over $t=0$ and the index two over $1$ and $\infty$, and all homomorphisms $F_2\to D_n$ that take $x$ to a generator of the rotations and $y$ to a reflection have the same kernel. On the real interval $0<t<1$ let $w(t)$ be the branch with $0<w(t)<1$. At $t=0$ it is the Puiseux series $w=4^{-1/n}t^{1/n}(1+\cdots)$ with the positive root $4^{-1/n}$, and at $t=1$ it is $w=1-\frac2n(1-t)^{1/2}+\cdots$ with rational coefficients, because $(1-t)^{1/2}=\frac{1-w^n}{1+w^n}$. So the path $p$ from $\overrightarrow{01}$ to $\overrightarrow{10}$ leads from the point $e$ of the fibre given by the first series to the point $e'$ given by the second. An element $\sigma\in G_\Q$ fixes $e'$ and takes $e$ to $\zeta_n^{-2\rho(\sigma)}e$. Therefore $f_\sigma=p^{-1}\sigma(p)$ takes $\zeta_n^{-2\rho(\sigma)}e$ to $e$, its image in $D_n$ is $r^{\pm2\rho(\sigma)}$, with a sign that depends only on the conventions, and $k\equiv\pm\rho(\sigma)$ modulo $n/2$. This is the asserted formula; with other methods it is \cite[Lemma~2.3]{NS}. The kernel of the homomorphism is $\Gal(\overline\Q/\Q(\zeta_{2n},2^{2/n}))$, and it remains to see that the degree of this field is \eqref{eq:dihorder}.
+
+Put $L=\Q(\zeta_{2n})$, $n_1=n/2$. For an odd prime $\ell$ the number $2$ is not an $\ell$-th power in $L$, because $\Q(2^{1/\ell})$ is not normal over $\Q$ and $L$ is abelian. If $4\nmid n$, then $n_1$ is odd, the polynomial $X^{n_1}-2$ is irreducible over $L$, and the degree is $n_1\varphi(2n)$. If $4\mid n$, then $\zeta_8\in L$ and $\sqrt2\in L$. In this case $\sqrt2$ is not a square in $L$, because $\Q(2^{1/4})$ is not normal over $\Q$, and not an $\ell$-th power for odd primes $\ell$, because $2$ is not; as $-4=(1+i)^4$ with $i\in L$, the polynomial $X^{n_1/2}-\sqrt2$ is irreducible over $L$, and the degree is $\frac{n_1}2\varphi(2n)$. For odd $n$ use $\mathsf K^{(n)}=\mathsf K^{(2n)}$. The assertion on the limit follows, since the maps $G_\Q\to\GT(\mathsf K^{(n)})$ factor through $\GTh\subset\GTg$ and are compatible.
+\end{proof}
+
+\section{Cyclic coverings}
+
+Let $M\ge2$, let $n$ be odd, let $C$ be a cyclic group of order $M$ with a generator $X$, $\Lambda=(\Z/n)[C]$, $I\subset\Lambda$ the augmentation ideal, and $\iota$ the automorphism $X\mapsto X^{-1}$ of $\Lambda$. The group $R$ is free on $x^M$ and $y_j=x^jyx^{-j}$, $0\le j<M$; so $R^\ab/n=\Lambda y\oplus(\Z/n)x^M$, where $X^jy=y_j$. As $\tau^2(R)=\theta(R)$ and $\theta\tau(R)=\tau(R)$, the subgroup $N=N_{M,n}$ is invariant under $\theta$ and $\tau$. Modulo $N$ the element $x$ has the order $Mn$, so $N_\ord=Mn$. An endomorphism $x\mapsto x^\lambda$, $y\mapsto f^{-1}y^\lambda f$, $f\in[F_2,F_2]$, maps $R$, $\tau(R)$ and $\tau^2(R)$ into themselves, and therefore $N$ into itself; so $N$ is isolated.
+
+\begin{lemma}\label{lem:cyclic}
+The group of the shadows $(0,f)$ with target $N$ is isomorphic to the group of the $a\in I$ with $\iota(a)=a$, by the map that takes $f$ to $a$ if $f\equiv ay$ in $R^\ab/n$.
+\end{lemma}
+\begin{proof}
+The group $F_2'/F_2''$ is free of rank one over $\Z[\Z^2]=\Z[X^{\pm1},Y^{\pm1}]$, with the basis $[x,y]=xyx^{-1}y^{-1}$, and $F_2''\subset N$. Let $f\equiv A(X,Y)[x,y]$. In $R^\ab/n$ one has $[x,y]=(X-1)y$, and
+\begin{equation}\label{eq:values}
+\begin{aligned}
+ f(y,x)&\equiv-A(Y,X)[x,y],\\
+ f(y,z)&\equiv X^{-1}Y^{-1}A(Y,X^{-1}Y^{-1})[x,y],\\
+ f(z,x)&\equiv Y^{-1}A(X^{-1}Y^{-1},X)[x,y].
+\end{aligned}
+\end{equation}
+So $f\in N$ if and only if $(X-1)A(X,1)$, $(X-1)A(1,X)$ and $(X-1)A(X,X^{-1})$ vanish in $\Lambda$, that is, if $(X-1)A$ vanishes at the three places $(X,1)$, $(1,X)$, $(X,X^{-1})$. Put $a=(X-1)A(X,1)$ and $\gamma=(X-1)A(X,X^{-1})$. The first relation of \eqref{eq:hexagons} says that
+\[
+ (X-1)A(1,X)=a,\qquad(X-1)A(X^{-1},X)=\gamma ,
+\]
+and the second one for $m=0$, at the places $(X,1)$ and $(1,X)$, that $\gamma=\iota(a)-a$ and $\gamma=X(\iota(a)-a)$; at the third place it gives the second equation again. Hence $(X-1)(\iota(a)-a)=0$, so that $\iota(a)-a$ is a multiple of $1+X+\cdots+X^{M-1}$; its coefficient at $1$ is zero, and so $\iota(a)=a$ and $\gamma=0$. Conversely the relations hold if $\iota(a)=a$, $\gamma=0$ and the two displayed equations are satisfied.
+
+Every $a\in I$ with $\iota(a)=a$ occurs. As $n$ is odd, it is a linear combination of elements $X^j+X^{-j}-2=X^{-j}(X^j-1)^2$. With $S_j(X)=(X^j+X^{-j}-2)/(X-1)$ one can take for such an element
+\[
+ A=S_j(X)+S_j(Y)-(X-1)(Y-1)X^{1-j}\Bigl(\frac{X^j-1}{X-1}\Bigr)^2 .
+\]
+Indeed $A(X,1)=S_j(X)$, $A(1,X)=S_j(X)$, and $A(X,X^{-1})=(1-X)S_j(X)+X^{-j}(X^j-1)^2=0$. Let $f$ be as above. The endomorphism $x\mapsto x$, $y\mapsto f^{-1}yf$ induces the identity on $F_2/R_n$, where $y$ and $f$ commute, on $F_2/\tau(R_n)$, where $f=1$, and the conjugation by $f$ on $F_2/\tau^2(R_n)$, where $x$ and $f$ commute. So it induces an automorphism of $F_2/N$, the pair $(0,f)$ is a shadow, and $(0,f)(0,f')=(0,ff')$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:D}]
+For every $m\in\Z/Mn$ for which $2m+1$ is a unit there is an arithmetical shadow with first component $m$, and the classes $2m+1$ form $(\Z/2Mn)^\times$. With Lemma~\ref{lem:cyclic} this proves the first part of (i). Now let $\sigma\in G_\Q$ with $\chi(\sigma)\equiv1$ modulo $2Mn$. The covering that belongs to $R$ is $u\mapsto t=u^M$, the path $p$ from $\overrightarrow{01}$ to $\overrightarrow{10}$ lifts to the interval from $0$ to $1$, and $y_j$ to a loop around $\zeta_M^{j}$ or $\zeta_M^{-j}$. Let $0<j<M$. Continuation along $p$ takes the function $(1-\zeta_M^{-j}u)^{1/n}$ with the value $1$ at $u=0$ to the one with the value $(1-\zeta_M^{-j})^{1/n}$ at $u=1$, and continuation along $\sigma(p)$ to the one with the value $\sigma\bigl((1-\zeta_M^{-j})^{1/n}\bigr)$. So the coefficients of $a$ at the $X^{j}$, $j\ne0$, for $f_\sigma=p^{-1}\sigma(p)$ are up to the sign the Kummer characters of the numbers $1-\zeta_M^{\mp j}$ modulo $n$. (This is well known.) They vanish if and only if $\sigma$ fixes $L_{M,n}$, which proves the second part of (i).
+
+Put $K=\Q(\zeta_M)$, $L=\Q(\zeta_{2Mn})$, and let $D\subset K^\times$ be the group generated by the $1-\zeta_M^j$, $0<j<M$, and $D^+\subset K^{+\times}$ the group of the $u\bar u$, $u\in D$. As $u/\bar u$ is a power of $-\zeta_M$, hence an $n$-th power in $L$, and $n$ is odd, Kummer theory gives
+\[
+ \Gal(L_{M,n}/L)=\Hom\bigl(D^+/(D^+\cap L^{\times n}),\mu_n\bigr).
+\]
+The group $D^+$ is free, as its elements are totally positive. Let $E'$ be the group of the elements of $K^{+\times}$ whose divisor is a combination of primes above $M$ and invariant under $\Gal(K^+/\Q)$. It contains $D^+$, and its rank is $r$ if $M\ge3$ (for $M=2$ put $r=1$). Let $q$ be the highest power of a prime $p$ that divides $M$. The divisor of $1-\zeta_q$ in $K$ is the sum of the primes above $p$. So every invariant divisor of $K$ above $M$ is that of an element of $D$; hence $w^2\in D^+U$ for $w\in E'$, where $U$ is the group of units of $K^+$. Thus the index of $\pm D^+$ in $E'$ is, up to a power of two, that of $\pm(D^+\cap U)$ in $U$. The group $C^+$ of circular units satisfies $(C^+)^2\subset D^+\cap U\subset C^+$, and its index in $U$ is $h_M^+$ times a power of two by Sinnott's index formula \cite{Sinnott}, in the normalization stated in \cite[Section~1, pp.~121--122]{Kucera}. Passing between full circular units, real invariants and norm units changes only powers of two. For $M\equiv2\pmod4$, one reduces to the odd conductor using $1+\zeta=(1-\zeta^2)/(1-\zeta)$; $M=2$ is immediate. So $D^+$ has rank $r$, and the odd part of $[E':\pm D^+]$ is that of $h_M^+$.
+
+Let $p$ be an odd prime and $w\in K^{+\times}$ a $p$-th power in an abelian extension of $\Q$ that contains $\zeta_p$. Then it contains the real root $w^{1/p}$, and $K^+(w^{1/p})$ is a real Galois extension of $\Q$, which does not contain $\zeta_p$; so $w^{1/p}\in K^+$. If $n$ is prime to $h_M^+$, it follows for every prime $p\mid n$ that $D^+\cap L^{\times p}=(D^+)^p$: if $w^p\in D^+$, $w\in K^{+\times}$, then $w\in E'$, so $w\in\pm D^+$ and $w\in D^+$. By induction $D^+\cap L^{\times n}=(D^+)^n$, because $L$ contains $\mu_n$; so $[L_{M,n}:L]=n^r$. If $p$ divides $n$ and $h_M^+$, there is a $w\in E'\setminus\pm D^+$ with $w^p\in D^+$; then $w^n\in D^+\cap L^{\times n}$, but $w^n\notin(D^+)^n$, and $[L_{M,n}:L]<n^r$. If $M$ is prime, $r=\lfloor\frac M2\rfloor$. This proves (ii).
+
+Let $M$ be composite. Among the $\lfloor\frac M2\rfloor$ classes $\pm j$ in $\Z/M\setminus0$ there are $\frac{\varphi(M)}2$ of order $M$, and for every prime $q\mid M$ at least one of order $q$; so $r<\lfloor\frac M2\rfloor$. For $d\mid M$ let $\delta_d$ be the homomorphism from the kernel of $F_2\to\Z/d$, $x\mapsto1$, $y\mapsto0$, to $F_2$ with $x^d\mapsto x$, $y\mapsto y$ and $x^jyx^{-j}\mapsto1$ for $0<j<d$. Enriquez has proved that every element of $\GTh$ satisfies $\delta_d(\hat f)=y^{c}\hat f$ with a $c\in\widehat\Z$ \cite[Theorem~8.1]{Enriquez}; in other words, the subgroup $\mathrm{GTK}$ of Ihara is all of $\GTh$. Let $1<d<M$, $M'=M/d$, and let $R'$ be the group $R$ for $M'$. It contains $R$, and $y_j$ is the element $y'_{j\bmod M'}$ of $R'$ in $R'^\ab$, while $\delta_d$ maps $R$ to $R'$ and takes $y_{di}$ to $y'_i$ and the other $y_j$ to $1$. So the coefficients $a_j$ of the element $a$ that belongs to $\hat f$ satisfy
+\begin{equation}\label{eq:distribution}
+ a_{di}=\sum_{j\equiv i\ (M/d)}a_j\qquad\bigl(d\mid M,\ 1<d<M,\ 0<i<\tfrac Md\bigr).
+\end{equation}
+Let $W$ be the group of the $a\in I$ with $\iota(a)=a$ and \eqref{eq:distribution}. We show that $W\simeq(\Z/n)^r$; then (iii) follows, since the arithmetical shadows are fully genuine, and by the above those with $m=0$ are $n^r$ in number if $n$ is prime to $h_M^+$. An element of $W$ is given by its coefficients $a_j$, $j\ne0$. So $W=\Hom(V,\Z/n)$, where $V$ is the group with the generators $[j]$, $0<j<M$, and the relations \eqref{eq:distribution} and $[j]=[-j]$. Let $V_0$ be defined like $V$, but without the relations $[j]=[-j]$. The universal ordinary distribution of level $M$ has one more generator $[0]$ and the additional relations $e_p=\sum_{0<i<p}[iM/p]=0$ for the primes $p\mid M$. It is free of rank $\varphi(M)$, and over $\Q$ isomorphic to the group algebra of $(\Z/M)^\times$ \cite[Theorem~4.14]{Kubert}. So $V_0/\langle e_p\rangle$ is free of rank $\varphi(M)-1$. The $e_p$ are linearly independent, because the map $[j]\mapsto1-\zeta_M^j$ takes them to the primes $p$. So $V_0$ is free, and the quotient $V$ of coinvariants under $j\mapsto-j$ is the sum of a free group and a $2$-group. Its rank is $\frac{\varphi(M)}2-1+\omega(M)=r$, because the $e_p$ are invariant.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:D}~(iv)]
+Let $\Gamma$ be the profinite completion of $\B_3/\langle c\rangle$. It is the free profinite product of the groups of order two and three generated by $s=\sigma_1\sigma_2\sigma_1$ and $r=(\sigma_1\sigma_2)^{-2}$; here $sr=\sigma_1^{-1}$, and $s$ acts on $F_2$ by $\theta$. We write $N$ also for the closure of $N_{M,n}$ in $\widehat F_2\subset\Gamma$, and put $Q=\Gamma/N$, $A=K/N$, where $K$ is the kernel of $\widehat F_2\to(\Z/M)^2$. The group $A$ is abelian of exponent $n$, since $K$ lies in $\widehat R$, $\tau(\widehat R)$ and $\tau^2(\widehat R)$, and $Q_0=Q/A=(\Z/M)^2\rtimes S_3$ has order $6M^2$, prime to $n$. We show first that $(\Lambda^2A)_{Q_0}=0$, that is, that an alternating bilinear form $B$ on $A$ with values in some $\Z/p^k$, $p\mid n$, that is invariant under $Q_0$, is zero. The group $(\Z/M)^2$ acts on the $p$-part of $A$ trivially on a quotient generated by $x^M$ and $y^M$, and through the characters that are trivial on $y$, $x$ or $z$ on the sum of three parts, which are permuted by $S_3$ and of which the first is $Iy\subset R^\ab/p^k$. Since $M$ is prime to $p$, $A$ is the direct sum of these, and $B$ vanishes on pairs from different ones. On the first one it vanishes because $\theta$ exchanges $x^M$ and $y^M$. On $Iy$ it is of the form $B(gy,hy)=\phi(\iota(g)h)$ with a linear form $\phi$ on $I$, because of the invariance under $x$. There is an element of $\B_3$, namely $\sigma_2$, that fixes $y$ and acts on $R^\ab$ by $gy\mapsto\iota(g)y$; hence $\phi\iota=\phi$. But $\phi\iota=-\phi$, as $B$ is alternating. So $\phi=0$.
+
+For $p\mid n$ the $p$-part of $H_2(Q,\Z)$ is that of $H_2(A,\Z)_{Q_0}=(\Lambda^2A)_{Q_0}$, so it is zero. As $H_2(\Gamma,\widehat\Z)=0$ and $\Gamma^\ab=\Z/6$, the group $N/[N,\Gamma]$ is finite of order prime to $n$. Therefore $\Gamma_c=\Gamma/[N,\Gamma]$ has a normal subgroup $A'$ that is mapped isomorphically onto $A$, and $\Gamma_c=Q\times_{Q_0}(\Gamma_c/A')$. Let $(0,f)$ be a shadow with target $N$, and let $\alpha$ be the automorphism $\sigma_1\mapsto\sigma_1$, $\sigma_2\mapsto f^{-1}\sigma_2f$ of $Q$; by the hexagon relations it takes $s$ to $f^{-1}s$ and $r$ to $f^{-1}r$. Since $f\in A$, it induces the identity on $Q_0$, and $f^{-1}s$ generates a Sylow subgroup of $A\langle s\rangle$, so that $f^{-1}s=bsb^{-1}$ with $b\in A$; similarly $f^{-1}r=b'rb'^{-1}$ with $b'\in A$. Hence $\alpha$ and the identity of $\Gamma_c/A'$ give an automorphism of $\Gamma_c$, which takes the images of $s$, $r$ and $sr$ to their conjugates by $(b,1)$, $(b',1)$ and $1$. By \cite[Proposition~3.2]{Quad} there is an automorphism $\Phi$ of $\Gamma$ that induces $\alpha$, fixes $sr$ and takes $s$ and $r$ to conjugates of themselves by elements with the images $b$ and $b'$; these lie in $\widehat F_2$. So $\Phi(\sigma_1)=\sigma_1$ and $\Phi(s)=\hat f^{-1}s$ with $\hat f\in\widehat F_2$, $\hat f\equiv f$ modulo $N$. As $\Phi$ is an automorphism of $\Gamma$, $\hat f$ satisfies \eqref{eq:hexagons} in $\widehat F_2$ with $m=0$, and $x\mapsto x$, $y\mapsto\hat f^{-1}y\hat f$ is an automorphism. The first relation shows that $\hat f\equiv x^ky^{-k}$ modulo commutators, and $k$ is divisible by $Mn$ because $\hat f\in[F_2,F_2]N$. If we replace $\hat f$ by $y^k\hat fx^{-k}$, that is, $\Phi$ by its composite with the conjugation by $x^k=\sigma_1^{2k}$, then $\hat f$ lies in the commutator subgroup, and it still induces $f$. So $(0,f)$ is genuine, and with the arithmetical shadows this is true for all shadows with target $N$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:D}~(v)]
+Miller's table gives $h_M^+=1$ for every prime $M\le241$, except
+$h_{163}^+=4$, $h_{191}^+=11$ and $h_{229}^+=3$
+\cite[Theorem~1.1, pp.~1--2]{Miller}.  Its extension beyond $151$ was
+originally stated under GRH.  The estimates in that proof apply to the
+ordinary Hilbert class field of $K^+$ \cite[Sections~2--3]{Miller}, which
+is totally real because all real places split.  The needed hypothesis
+therefore follows from the totally-real Dedekind-zeta theorem
+\cite[Corollary~1.2]{AxiomMath}; compare \cite[Theorem~1.1]{Liu}.
+We use the formalized theorem at its stated standing: its three external
+inputs are the published averaged Colmez formula, the indicated
+Brumer--Stark/Fitting theorem and the dyadic-units theorem
+\cite[Appendix~A.2--A.3]{AxiomMath}.  No new verification of that formal
+library or of Miller's original computational certificates is claimed here.
+
+For the exact index, put $\Gamma=E'/\{\pm1\}$, let $\Delta$ be the image
+of $D^+$, and put $G=\Gamma/\Delta$.  These are the lattices used in the
+proof of (ii), with $\Gamma$ and $\Delta$ free of rank $r$.  For odd $n$,
+the odd-radical argument there gives
+$D^+\cap L^{\times n}=D^+\cap K^{+\times n}$, and the latter group maps
+to $\Delta\cap n\Gamma$.  The map
+\[
+ G[n]\longrightarrow(\Delta\cap n\Gamma)/n\Delta,
+ \qquad \gamma+\Delta\longmapsto n\gamma+n\Delta
+\]
+is an isomorphism: surjectivity is immediate from the definition, and
+injectivity follows because $\Gamma$ is torsion-free.  Consequently the
+arithmetical multiplier-one kernel has order $n^r/|G[n]|$.
+For prime $M$, $r=\lfloor M/2\rfloor$, so the index in the full shadow
+group is $|G[n]|$, since both groups surject onto the multiplier group.
+The odd part of $|G|$ is the odd part of $h_M^+$.  The displayed table
+therefore gives precisely the indices asserted in (v).
+\end{proof}
+
+\section{Modular targets}
+
+\begin{proof}[Proof of Theorem~\ref{thm:E}]
+Write $\phi\colon\B_3\to\mathrm{SL}_2(\Z/q)$ for the homomorphism, $U=\phi(\sigma_1)$, and let $(m,f)$ be a pair with target $N=N^{(q)}$ that satisfies the hexagon relations, $\lambda=2m+1$ a unit modulo $N_\ord=2q$. The pair defines a homomorphism $T\colon\B_3\to\B_3/N$ with $T(\sigma_1)=\sigma_1^\lambda$ and $T(\sigma_2)=f^{-1}\sigma_2^\lambda f$, and $T(c)=c^\lambda$. Let $T$ also denote its composite with $\phi$, and let $(v_1,v_2)$ be the second column of $\phi(f)^{-1}$. As $\phi(\sigma_2)=1-\bigl(\begin{smallmatrix}0\\1\end{smallmatrix}\bigr)\bigl(\begin{smallmatrix}1&0\end{smallmatrix}\bigr)$, one has
+\[
+ T(\sigma_1)=U^\lambda,\qquad T(\sigma_2)=1-\lambda\begin{pmatrix}v_1\\v_2\end{pmatrix}\begin{pmatrix}v_2&-v_1\end{pmatrix},\qquad W^3=-1\quad\text{for}\quad W=T(\sigma_1\sigma_2),
+\]
+and $W$ has the trace $t=2-\lambda^2v_2^2$. From $W^2=tW-1$ we get $(t^2-1)W=t-1$. Modulo no prime $p\mid q$ is $W$ a scalar matrix: otherwise $T(\sigma_1)$ and $T(\sigma_2)$ would commute modulo $p$ and be equal by the braid relation, but $U^{2\lambda}$ is not scalar. The off-diagonal entries and the difference of the diagonal entries of $W$ therefore generate the unit ideal of $\Z/q$. Comparing them in $(t^2-1)W=(t-1)I$ gives $t^2=1$, and the diagonal equation gives $t=1$, so $\lambda^2v_2^2=1$. With $\beta=v_1/v_2$ and $D=\bigl(\begin{smallmatrix}\lambda&\beta\\0&1\end{smallmatrix}\bigr)$ this means that $T(\sigma_i)=D\phi(\sigma_i)D^{-1}$ for $i=1,2$. Since $q>1$ is prime to six, $\mathrm{SL}_2(\mathbb Z/q)$ is perfect.
+The map to $S_3$ and $\phi$ therefore identify
+$\B_3/N$ with $S_3\times\mathrm{SL}_2(\mathbb Z/q)$:
+the two factors have no common nontrivial quotient.
+The map $T$ induces the identity on $S_3$ and conjugation by $D$ on
+$\mathrm{SL}_2(\mathbb Z/q)$. Consequently $T$ is onto and has kernel $N$. Therefore $(m,f)$ is a shadow and $N$ is isolated. The pair is determined by $\lambda$ modulo $4q$ and $\beta$ modulo $q$, because $T(\sigma_1\sigma_2\sigma_1)=f^{-1}\sigma_1\sigma_2\sigma_1c^m$ \cite[Section~3]{DG}. So $\GT(N)$ is isomorphic to a subgroup of the group of the pairs $(\lambda,\beta)$ in $(\Z/4q)^\times\ltimes\Z/q$, which has order $\varphi(4q)q$. For $\sigma\in G_\Q$ the matrix of $f_\sigma$ was computed by Nakamura: in $\mathrm{SL}_2(\Z/q)$
+\[
+ \phi(f_\sigma)=\pm\begin{pmatrix}\lambda^{-1}&-8\rho\lambda^{-1}\\-8\rho\lambda^{-1}&\lambda+64\rho^2\lambda^{-1}\end{pmatrix},\qquad\lambda=\chi(\sigma),\ \rho=\rho(\sigma),
+\]
+with the Kummer cocycle $\rho$ of $2$ \cite[Theorem~2.5]{NS}. So $\sigma\mapsto(\chi(\sigma),8\rho(\sigma))$, the kernel of $G_\Q\to\GT(N)$ is $\Gal(\overline\Q/\Q(\zeta_{4q},2^{1/q}))$, and the degree of this field is $\varphi(4q)q$, because $2$ is not a $p$-th power in $\Q(\zeta_{4q})$ for a prime $p\mid q$.
+\end{proof}
+
+The group $\GT(N^{(q)})$ is the same as $\GT(\mathsf K^{(q)})$ in Theorem~\ref{thm:C}, and the same as $\GT(N_{2,q})$ in Theorem~\ref{thm:D}.
+
+\begin{proof}[Proof of Theorem~\ref{thm:F}]
+The group $\B_3/\langle c\rangle$ is the free product of the groups of order two and three generated by $s=\sigma_1\sigma_2\sigma_1$ and $r=(\sigma_1\sigma_2)^{-2}$, and $\sigma_1=(sr)^{-1}$. Let $\zeta$ be an element of order $2k$ in $\F_p^\times$ or $\F_{p^2}^\times$ such that $\zeta+\zeta^{-1}\in\F_p$. Macbeath's trace-triple theorem \cite{Macbeath}, in the form stated in
+\cite[Lemma~5.2.9 and Theorem~5.2.10]{Chen}, gives matrices of traces
+$0$, $1$, and product trace $t=\zeta+\zeta^{-1}$, unique up to
+$\mathrm{GL}_2(p)$-conjugation when $t^2\ne3$.
+If $t^2=3$, then $(\zeta^2)^2-\zeta^2+1=0$, so the projective
+order of the product divides six, contrary to $k\ge7$.
+The subgroup classification \cite[Section~2.3, Table~3, and Section~3.3]{Garion}
+then shows that the projective image is $\mathrm{PSL}_2(p)$:
+it is not structural, the groups $A_4$, $S_4$, and $A_5$ have no element
+of order $k\ge7$, and in a dihedral group an involution and an element
+of order three have product of order at most six. There is no proper
+subfield subgroup because $p$ is prime. For a prime field, $\operatorname{Aut}(\mathrm{PSL}_2(p))=\mathrm{PGL}_2(p)$ \cite[Proposition~5.2.13 and p.~419]{Chen}. Thus the homomorphisms of $\B_3$ onto $\mathrm{PSL}_2(p)$ that take $\sigma_1$ to an element of order $k$ and $c$ to $1$ exist, and their kernels correspond to the values of $(\zeta+\zeta^{-1})^2$, of which there are $\frac{\varphi(k)}2$. Let $\phi$ be such a homomorphism. The group $\B_3/N$ is $\mathrm{PSL}_2(p)\times S_3$, and $N_\ord$ is the order of $\phi(\sigma_1)^2$.
+
+(i) Let $(m,f)$ be a shadow with target $N$. Since $\lambda=2m+1$ is odd and prime to $N_\ord$, it is prime to $k$. The homomorphism $T_{m,f}$ followed by the projection to $\mathrm{PSL}_2(p)$ is onto, takes $c$ to $1$ and $\sigma_1$ to $\phi(\sigma_1)^\lambda$. So the source of the shadow is the subgroup that belongs to $(\zeta^\lambda+\zeta^{-\lambda})^2$. As all $\lambda\in\widehat\Z^\times$ are multipliers of arithmetical shadows, the connected component of $N$ consists of all the $\frac{\varphi(k)}2$ subgroups. An arithmetical shadow also defines one with target $N_4$, whose source is $N'_4$ if $N'$ is the source of the one with target $N$. The subgroup $N$ is determined by $N_4$: the intersection of $N_4$ with $\PB_3\subset\PB_4$ consists of the elements of $N$ with linking numbers divisible by $N_\ord$, so $\mathrm{PSL}_2(p)\times(\Z/N_\ord)^3$ is the quotient of $\PB_3$ by it, and this group has only one normal subgroup with the quotient $\mathrm{PSL}_2(p)$.
+
+(ii) The element $\phi(\sigma_1)^\lambda$ has order $k'\ge7$. So there is a homomorphism $\psi$ of $\B_3$ onto $\mathrm{PSL}_2(p)$ with $\psi(c)=1$ and $\psi(\sigma_1)=\phi(\sigma_1)^\lambda$. Let $\Delta=\sigma_1\sigma_2\sigma_1$ and $f=\phi(\Delta)\psi(\Delta)^{-1}$. As $\Delta^{-1}\sigma_2\Delta=\sigma_1$, $\sigma_2\sigma_1\Delta=c\sigma_1^{-1}$ and $\Delta^2=c$,
+\begin{gather*}
+ f^{-1}\phi(\sigma_2)^\lambda f=\psi(\Delta)\phi(\sigma_1)^\lambda\psi(\Delta)^{-1}=\psi(\sigma_2),\\
+ f^{-1}\phi(\sigma_1\sigma_2)\phi(\sigma_1)^{-2m}=\psi(\Delta)\phi(\sigma_1)^{-\lambda}=\psi(\sigma_1\sigma_2),\\
+ \phi(\sigma_2\sigma_1)\phi(\sigma_2)^{-2m}f=\phi(\sigma_1)^{-\lambda}\psi(\Delta)^{-1}=\psi(\sigma_1^{-1}\Delta)=\psi(\sigma_2\sigma_1).
+\end{gather*}
+These equations say that $(m,f)$ satisfies the two hexagon relations modulo $N$. Let $\tilde f\in[F_2,F_2]$ be a representative of $f$, which exists because $\phi(F_2)=\mathrm{PSL}_2(p)$ is perfect. By the proof of Lemma~\ref{lem:forget}, where the assumption that $2m+1$ is a unit is used only for the generation, $(m,\tilde f)$ satisfies the hexagon relations modulo $(N_4)_{\PB_3}$ and the pentagon relation modulo $N_4$. The homomorphism $T\colon\PB_4\to\PB_4/N_4$ takes the generators $x_{ij}$ to conjugates of $x_{ij}^\lambda$. So $d_4T\colon\PB_4\to\PB_3/N=\mathrm{PSL}_2(p)$ factors through $d_4$, where it is $\psi$, and is onto; since $T$ extends to $\B_4$, the same holds for the other $d_iT$. The kernel of $d_iT$ contains that of $d_i$, but not that of $d_j$ for $j\ne i$, because $\psi(x)\ne1$. So the four kernels are different. The kernels of the $d_i\colon\PB_4\to\PB_3/N$ are different for the same reason. As $\mathrm{PSL}_2(p)$ is a non-abelian simple group, $\PB_4/N_4=\mathrm{PSL}_2(p)^4$, and $T$ is onto. But $\lambda$ is not a unit modulo $N_\ord$, so the homomorphism of $\PB_2$ is not onto, and neither is that of $\PB_3$, because $(\Z/N_\ord)^3$ is a quotient of $\PB_3/(N_4)_{\PB_3}$.
+\end{proof}
+
+\paragraph*{Review.} GPT-6 Astra (OpenAI), ChatGPT Pro mode, reviewed this paper on 2 December 2026, before its first posting, corrected the modular boundary, completed the dessin and residual-$p$ arguments, added the exact class-number application through conductor $241$, sharpened the source locators, and added separately checked explicit calculations.
+
+\begin{thebibliography}{99}
+\bibitem{BDHP} I.~Bortnovskyi, V.~A.~Dolgushev, B.~Holikov and V.~Pashkovskyi, \emph{Accessing non-abelian quotients of the Grothendieck--Teichmueller group via elementary tools}, arXiv:2405.11725v3 (2026).
+\bibitem{DAction} V.~A.~Dolgushev, \emph{The action of GT-shadows on child's drawings}, J. Algebra \textbf{662} (2025), 242--287; arXiv:2106.06645v3.
+\bibitem{DSlides} V.~A.~Dolgushev, \emph{A pleasant surprise of the cyclotomic character}, slides, Algebra Seminar, Bar-Ilan University, 18 December 2024. \url{https://sites.temple.edu/vald/files/2024/12/Bar_Ilan_Slides.pdf}.
+\bibitem{DG} V.~A.~Dolgushev and J.~J.~Guynee, \emph{GT-shadows for the gentle version of the Grothendieck--Teichmueller group}, arXiv:2401.06870v2.
+\bibitem{DLL} V.~A.~Dolgushev, K.~Q.~Le and A.~A.~Lorenz, \emph{What are GT-shadows?}, Algebr. Geom. Topol. \textbf{24} (2024), 2721--2777; arXiv:2008.00066.
+\bibitem{Enriquez} B.~Enriquez, \emph{Quasi-reflection algebras and cyclotomic associators}, Selecta Math. (N.S.) \textbf{13} (2007), 391--463; arXiv:math/0408035v2.
+\bibitem{FR} M.~Falk and R.~Randell, \emph{The lower central series of a fiber-type arrangement}, Invent. Math. \textbf{82} (1985), 77--88.
+\bibitem{IK} H.~Ichimura and M.~Kaneko, \emph{On the universal power series for Jacobi sums and the Vandiver conjecture}, J. Number Theory \textbf{31} (1989), 312--334.
+\bibitem{Ihara} Y.~Ihara, \emph{On the embedding of $\mathrm{Gal}(\overline{\mathbf Q}/\mathbf Q)$ into $\widehat{GT}$}, in: The Grothendieck theory of dessins d'enfants, London Math. Soc. Lecture Note Ser. 200, Cambridge Univ. Press, 1994, 289--306.
+\bibitem{Kubert} D.~S.~Kubert, \emph{The universal ordinary distribution}, Bull. Soc. Math. France \textbf{107} (1979), 179--202.
+\bibitem{LS} P.~Lochak and L.~Schneps, \emph{Open problems in Grothendieck--Teichm\"uller theory}, in: Problems on mapping class groups and related topics, Proc. Sympos. Pure Math. 74, Amer. Math. Soc., 2006, 165--186.
+\bibitem{Macbeath} A.~M.~Macbeath, \emph{Generators of the linear fractional groups}, in: Number Theory, Proc. Sympos. Pure Math. 12, Amer. Math. Soc., 1969, 14--32.
+\bibitem{Miller} J.~C.~Miller, \emph{Real cyclotomic fields of prime conductor and their class numbers}, Math. Comp. \textbf{84} (2015), 2459--2469; arXiv:1407.2373v1.
+\bibitem{NS} H.~Nakamura and L.~Schneps, \emph{On a subgroup of the Grothendieck--Teichm\"uller group acting on the tower of profinite Teichm\"uller modular groups}, Invent. Math. \textbf{141} (2000), 503--560.
+\bibitem{Pro2} \emph{The pro-$2$ Grothendieck--Teichm\"uller group} (2026; AI-produced), posted together with this paper.
+\bibitem{Quad} \emph{Quadratic quotients separating the profinite Grothendieck--Teichm\"uller group from its gentle version, on Guillot's question, after Ihara} (2026; AI-produced), hexagon:2612.00010v1, \url{https://hexagonmath.org/2612.00010}.
+\bibitem{RelIV} \emph{Relations (III$'$) and (IV) of Nakamura and Schneps hold on the profinite Grothendieck--Teichm\"uller group, with an application to the two elliptic points} (2026; AI-produced), hexagon:2611.00940v2, \url{https://hexagonmath.org/2611.00940}.
+\bibitem{Sinnott} W.~Sinnott, \emph{On the Stickelberger ideal and the circular units of a cyclotomic field}, Ann. of Math. (2) \textbf{108} (1978), 107--134.
+\bibitem{Xia} J.~Xia, \emph{GT-shadows related to finite quotients of the full modular group}, Master's thesis, Temple University, 2021.
+\bibitem{IharaICM} Y.~Ihara,
+\emph{Braids, Galois groups, and some arithmetic functions},
+in Proceedings of the International Congress of Mathematicians, Kyoto1990,
+Vol.~I, Mathematical Society of Japan, Tokyo, 1991, 99--120.
+\bibitem{Kucera} R.~Ku\v{c}era,
+\emph{Circular units and class groups of abelian fields},
+Ann. Sci. Math. Qu\'ebec \textbf{28} (2004), no.~1--2, 121--136.
+\bibitem{Gruenberg} K.~W.~Gruenberg,
+\emph{Residual properties of infinite soluble groups},
+Proc. London Math. Soc. (3) \textbf{7} (1957), 29--62.
+\bibitem{Chen} W.~Y.~Chen,
+\emph{Nonabelian level structures, Nielsen equivalence, and Markoff triples},
+Ann. of Math. (2) \textbf{199} (2024), 301--443.
+\bibitem{Garion} S.~Garion,
+\emph{On Beauville structures for $\mathrm{PSL}_2(q)$},
+J. Group Theory \textbf{18} (2015), no.~6, 981--1019;
+arXiv:1003.2792v3 (25July2013).
+\bibitem{AxiomMath} Axiom Math,
+\emph{Report: The Extended Riemann Hypothesis for Dedekind zeta functions
+of totally real fields}, hexagon:2611.01389v1 (2026),
+\url{https://hexagonmath.org/pdf/2611.01389v1}.
+\bibitem{Liu} B.~Liu,
+\emph{On the Generalized Riemann Hypothesis for Totally Real and CM Fields},
+hexagon:2611.01371v3 (2026),
+\url{https://hexagonmath.org/pdf/2611.01371v3}.
+\end{thebibliography}
+\end{document}

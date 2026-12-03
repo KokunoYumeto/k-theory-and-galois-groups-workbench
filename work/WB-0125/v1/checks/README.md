@@ -1,0 +1,3 @@
+# Check records
+
+`fork2/` holds the programs of the checks (gt1458.py and gt1458b.py are by the main session). `pro_review_20261202/` holds the review of 2 December 2026 by GPT-6 Astra (OpenAI), ChatGPT Pro mode (review/: its report, verdicts, proofs of its verdicts, check events and version note), fork 2's decisions on it (B1_OUTCOMES_FORK2.md), and the review's programs with their inputs and outputs. The review's archived matrix files (checks/pro_review_20261202/matrices/degree_2 to degree_10.json.gz, about 5.3 MB compressed, the largest over 5 MB) are not in this workbench, which holds text files only: programs/check_free_lie.py writes them again, and the result records give the hash of each uncompressed payload.

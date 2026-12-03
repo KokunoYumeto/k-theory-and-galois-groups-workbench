@@ -1,0 +1,30 @@
+change_id	verdict	reason	proof_location
+E_IA_00B_SHADOWS-diff	accept	No Pro source or automatic diff was supplied; the complete queued source is the review object. No earlier text is invented.	ITEM/CHANGES intake; VERDICT_PROOFS.md §1
+E_IA_00B_SHADOWS-fullreview	revise	Complete Claude-origin review undertaken; corrected boundary/proof precision and added the unconditional exact class-number application.	All detailed reports; next_version/paper.tex
+none	accept	No individually recorded alteration to a missing Pro original can be adjudicated as an actual textual diff; origin credits are preserved.	VERDICT_PROOFS.md §1
+P7-definitions	revise	Explicitly retain the automorphism condition in gentle GT; use exact finite/charming/action source locators.	math/AUDIT.md §§2–3; source_audit/SOURCE_AUDIT.md
+P7-lem-forget	hold	All twenty forget/coface composites, linking restrictions, pentagon and central-generation argument pass.	math/AUDIT.md §3; next_version/paper.tex proof of Lemma forget
+P7-lem-deg2	hold	The denominator24 formula follows from the gentle relations in torsion-free Zhat. Retain the short specialization; omit an unsupported exact prior-formula attribution.	math/AUDIT.md §4; next_version/paper.tex proof of Lemma deg2
+P7-A-i-iii	hold	Class-two shadows, arithmetic image and all/one-third dichotomy pass with full local hypotheses.	math/AUDIT.md §4
+P7-A-iv	revise	Minimum486 and displayed target are correct; explicitly use 3-primary components in the general mixed-prime quotient.	math/AUDIT.md §5; root_checks/SEPARATE_PROPOSAL_CHECKS.json
+P7-B-group-and-orbits	revise	Retain the729 group and fake action; explicit lift and factor recovery prove exactly18 images and six genuine images.	math/AUDIT.md §§6–7; math/proposed_B_repairs.tex
+P7-B-elliptic	hold	Degree-nine elliptic-cover divisors, tripling condition, cubic and field of moduli pass exact checks.	math/AUDIT.md §8; computations/dessins_elliptic_results.json
+P7-B-pentagon	hold	Both four-strand Artin actions agree through degree4; graded injectivity justifies the gamma4 conclusion.	math/AUDIT.md §10; computations/pentagon_series_results.json
+P7-rem-p	revise	Supply residual-p preservation of the finite central layer and the nested compactness/leading-term argument; exact three-equation computations pass.	math/AUDIT.md §9; math/proposed_remark_p_expansion.tex
+P7-C	hold	The dihedral path gives the Kummer2 coordinate; exact field degrees equal all shadow orders, and compatible fields give the limit.	root_checks/C_D_PROOF_AUDIT.md, Theorem C
+P7-lem-cyclic	hold	Metabelian specializations and explicit Laurent lift identify the symmetric augmentation kernel even when n divides M.	root_checks/C_D_PROOF_AUDIT.md, cyclic lemma
+P7-D-i	hold	Cyclotomic multiplier surjectivity and path Kummer coordinates give the exact arithmetic field.	root_checks/C_D_PROOF_AUDIT.md, D(i)
+P7-D-ii	revise	Retain the class-number equivalence; pinpoint the opened circular-unit normalization and conductor reduction, preserving Sinnott credit.	root_checks/C_D_PROOF_AUDIT.md, D(ii); source_audit/FINAL_SOURCE_EDITS.md §7
+P7-D-iii	hold	Full profinite Enriquez distribution and Kubert integral freeness give the rank,2-primary torsion and composite-conductor obstruction.	root_checks/C_D_PROOF_AUDIT.md, D(iii)
+P7-D-iv	hold	Coprime homology kills the obstruction; the central-quotient lift satisfies the exact hypotheses of Quad3.2 and gives gentle genuineness.	root_checks/C_D_PROOF_AUDIT.md, D(iv)
+P7-D-v	revise	Add the exact arithmetic-shadow indices for prime conductors≤241, using totally-real RH for the Hilbert class field and the lattice torsion identity.	root_checks/proposed_D_application.tex; recursion/AUDIT.md; source_audit/MILLER_RH_SCOPE.md
+P7-quadratic-examples	revise	Class numbers3,3,5 are independently certified; add the complete unramified base-change proof of divisibility and define K+ explicitly.	root_checks/C_D_PROOF_AUDIT.md, numerical examples; computations/PARI_CERTIFICATE_RECEIPT.json
+P7-E-boundary	revise	q=1 is a counterexample; require an integer q>1 prime to6.	recursion/AUDIT.md §1.1; recursion/PROPOSED_E_PRECISION.tex
+P7-E-generation	revise	Make the nonscalar unit-ideal argument over Z/q and full S3×SL2 quotient explicit; the repaired theorem holds for composite q.	recursion/AUDIT.md §§1.2–1.4
+P7-F	revise	Retain both conclusions; replace inaccessible Macbeath operative source by exact opened Chen/Garion statements and spell out generation and prime-field automorphism scope.	recursion/AUDIT.md §2; recursion/PROPOSED_F_SOURCE_PRECISION.tex
+P7-IK-credit	revise	Specify odd prime ell and exact Theorem1/TheoremC locators for the universal Jacobi image/Vandiver equivalence.	source_audit/FINAL_SOURCE_EDITS.md §5; SOURCES.tsv IK
+P7-NS-RelIV-credit	revise	Separate the cocycle extension from its identification on full GT, using NS5.3 plus RelIVv2 Theorem20.	source_audit/FINAL_SOURCE_EDITS.md §4
+P7-source-versions	revise	Pin inspected author/preprint versions and exact source locators; distinguish unavailable originals from verified operative substitutes.	source_audit/SOURCES.tsv; source_audit/FINAL_SOURCE_EDITS.md
+P7-historical-computations	revise	Unidentified1946/ten-kernel search and unspecified detectors are not asserted in the posting; credits and exact unresolved provenance remain in the audit.	computations/COMPUTATION_AUDIT.md §1; OPEN_DECISIONS.md D009
+P7-current-computations	revise	Use explicit new fixtures and exact implementations, each code-read and rerun separately; no historical-program replay is claimed.	computations/COMPUTATION_AUDIT.md; computations/CODE_CHECK_BY_MATH.md; next_version/reproducibility/
+P7-review-provenance	revise	Preserve title, CC0, original attribution and all record links; label the version and actual current reviewer accurately.	next_version/CHANGES.md; next_version/against_ours.diff

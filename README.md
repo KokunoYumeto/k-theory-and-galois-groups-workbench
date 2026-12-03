@@ -18,6 +18,7 @@ Grothendieck-Teichmüller group, much of it in answer to questions of Grothendie
 | [WB-0068](https://github.com/KokunoYumeto/mathematics-workbenches/blob/main/works/WB-0068.md) | [Rational tangents from arithmetic correspondences: Grothendieck's geometric splitting question](https://hexagonmath.org/2612.00025) | deposited, version 1 | [`work/WB-0068/v1`](work/WB-0068/v1/README.md) |
 | [WB-0117](https://github.com/KokunoYumeto/mathematics-workbenches/blob/main/works/WB-0117.md) | [Boundary K-theory of semilocal adele spaces, after Connes and Consani](https://hexagonmath.org/2612.00157) | deposited, version 1 | [`work/WB-0117/v1`](work/WB-0117/v1/README.md) |
 | [WB-0124](https://github.com/KokunoYumeto/mathematics-workbenches/blob/main/works/WB-0124.md) | [The pro-2 Grothendieck-Teichmüller group](https://hexagonmath.org/2612.00260) | deposited, version 1 | [`work/WB-0124/v1`](work/WB-0124/v1/README.md) |
+| [WB-0125](https://github.com/KokunoYumeto/mathematics-workbenches/blob/main/works/WB-0125.md) | [Fake and arithmetical GT-shadows](https://hexagonmath.org/2612.00262) | deposited, version 1 | [`work/WB-0125/v1`](work/WB-0125/v1/README.md) |
 
 ## How this repository works
 

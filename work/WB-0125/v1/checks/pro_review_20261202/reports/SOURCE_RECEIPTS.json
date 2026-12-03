@@ -1,0 +1,40 @@
+{
+  "who": "GPT-6 Astra Pro (OpenAI), p01_recursion",
+  "date": "2026-12-02",
+  "source_reads": [
+    {
+      "file": "sources/p07/Xia.pdf",
+      "bytes": 464259,
+      "sha256": "42cbe1b41e2c9821c48c630a86554d56d3c04ed53a9d4b49d0a0f5d0d7a01d6d",
+      "locator": "Theorem4.2 printed42/PDF49; Conjecture4.5 printed46/PDF53; source text and rendered pages inspected",
+      "used_for": "Prime-power charming-pair classification and the original isolation conjecture",
+      "url": "https://scholarshare.temple.edu/server/api/core/bitstreams/3012da52-d88a-4bb2-854b-bc24daf671ef/content"
+    },
+    {
+      "file": "sources/p07/NS.pdf",
+      "bytes": 1751359,
+      "sha256": "da18ef2d6bb3446815d4f5283a5398530f3a83834483f86d106eca703f7f4694",
+      "locator": "Theorem2.5 author-version p11/PDF11; source text and rendered page inspected",
+      "used_for": "Exact lambda,rho matrix including sign lambda mod4",
+      "url": "https://webusers.imj-prg.fr/~leila.schneps/newGT.pdf"
+    },
+    {
+      "file": "sources/p07/Chen2024.pdf",
+      "bytes": 1403638,
+      "sha256": "9386db34c31671966440f18bccfefe11bd806aa221010e0e3336fecf8ff920ac",
+      "locator": "Lemma5.2.9 and Theorem5.2.10 printed398\u2013399/PDF98\u201399; source text and rendered pages inspected",
+      "used_for": "Trace discriminant, existence, unique GL2 conjugacy class; Macbeath explicitly credited",
+      "url": "https://static1.squarespace.com/static/60d92f4398f4bb6a7b5a99c6/t/65dcfcb3b69a510efa7037dd/1708981427968/Chen%2B-%2BNonabelian%2Blevel%2Bstructures%2C%2BNielsen%2Bequivalence%2C%2Band%2BMarkoff%2Btriples.pdf",
+      "additional_locator": "Definition 5.2.12 and Proposition 5.2.13, printed pp.400\u2013401; full outer group of PSL2(Fp), printed p.419/PDF119, text and visual inspected."
+    },
+    {
+      "file": "sources/p07/Garion2015.pdf",
+      "bytes": 315979,
+      "sha256": "440d96e1d4e195ce519ee1fecd5b618b2340b0f2840bc8ddf1f817ced32e088d",
+      "locator": "Actual file is arXiv1003.2792v3 (25July2013), \u00a72.3 pp8\u20139 Table3 and \u00a73.3 p12; text and rendered pp9,12 inspected",
+      "used_for": "Subgroup classification and nonsingular triple criterion",
+      "url": "https://pure.mpg.de/rest/items/item_3120137_2/component/file_3120138/content"
+    }
+  ],
+  "limitation": "Macbeath1969 original chapter not recovered; publisher endpoints403, exact operative trace/subgroup imports checked in Chen and Garion with credit to Macbeath retained."
+}

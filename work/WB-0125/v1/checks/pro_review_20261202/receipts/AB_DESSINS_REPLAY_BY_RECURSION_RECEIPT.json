@@ -1,0 +1,23 @@
+{
+  "who": "GPT-6 Astra Pro (OpenAI), p01_recursion; separate instance targeted code check and isolated replay",
+  "date_utc": "2026-12-02T18:48:54.317907+00:00",
+  "runs": [
+    {
+      "script": "check_ab_groups.py",
+      "sha256": "d7ab34a7462703c71d1335018acc562e16c80f24d66dc0451138659ba7f6abf7",
+      "exit_code": 0,
+      "output_equal_except_elapsed_seconds": true,
+      "replay_output": "ab_group_results_replay_by_recursion.json",
+      "replay_sha256": "c6630621f9958494dee042236ec8672b25062ee04290350c9824229f4fd63dd7",
+      "additional_check": "Final direct BDHP Corollary1.8 g,h exhaustive necessary-condition checks reviewed against actual source and replayed."
+    },
+    {
+      "script": "check_dessins_elliptic.py",
+      "sha256": "496598adf622d1a80aeb335f88f3034dfb69466af343eec8e98307ff43a596ea",
+      "exit_code": 0,
+      "output_equal_except_elapsed_seconds": true,
+      "replay_output": "dessins_elliptic_results_replay_by_recursion.json",
+      "replay_sha256": "732f12b3c503b9be2282fc31eeafbe24f681906b45f5f55f72951562a1910d00"
+    }
+  ]
+}

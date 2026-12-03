@@ -1,0 +1,19 @@
+{
+  "status": "PASS",
+  "cyclic_cases": 30,
+  "distribution_cases": 65,
+  "nontrivial_torsion_cases": [
+    {
+      "M": 60,
+      "generators": 59,
+      "relation_rows": 156,
+      "relation_rank": 49,
+      "free_rank": 10,
+      "expected_rank": 10,
+      "nonunit_invariant_factors": [
+        2
+      ]
+    }
+  ],
+  "elapsed_seconds": 6.047415590001037
+}

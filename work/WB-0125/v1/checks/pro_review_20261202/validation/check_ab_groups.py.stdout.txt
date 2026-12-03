@@ -1,0 +1,17 @@
+{
+  "classification": "new explicit replacement experiments",
+  "class_three": {
+    "order": 729,
+    "x_order": 9,
+    "y_order": 9,
+    "w_order": 3,
+    "u_order": 3,
+    "theta_tau_automorphisms": true,
+    "shadow_0w": true,
+    "shadow_cube_identity": true
+  },
+  "historical_1946_kernel_search_replayed": false,
+  "elapsed_seconds": 0.10613315500086173,
+  "source_sha256": "d7ab34a7462703c71d1335018acc562e16c80f24d66dc0451138659ba7f6abf7"
+}
+class-two (B3 order, hexagons, genuine): [(486, 18, 6), (1458, 18, 6), (4374, 18, 18)]

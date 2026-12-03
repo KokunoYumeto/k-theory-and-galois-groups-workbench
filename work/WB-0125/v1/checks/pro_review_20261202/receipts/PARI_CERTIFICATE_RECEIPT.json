@@ -1,0 +1,52 @@
+{
+  "reviewer": "GPT-6 Astra Pro (OpenAI); separate mode and effort setting not exposed by runtime",
+  "date": "2026-12-02",
+  "type": "computation or formal certificate",
+  "software": "PARI/GP 2.19.1, locally compiled from official source",
+  "download": "https://pari.math.u-bordeaux.fr/pub/pari/unix/pari-2.19.1.tar.gz",
+  "source_archive_sha256": "419553b11ff8c3ecb8e9031b7d91d7cee003a5d721e685fcb499565c96fe2943",
+  "documentation": "Official source doc/usersch3.tex, sections bnfcertify and bnfinit; flag1 retains exact units; bnfcertify default flag0 returned1 in all four cases. Software/source copy excluded from deliverables.",
+  "build_note": "GP/library build passed. Optional documentation build failed because plain TeX format tex.fmt is absent; numerical executable unaffected.",
+  "results": [
+    {
+      "polynomial": "x^2-229",
+      "discriminant": 229,
+      "class_number": 3,
+      "class_group": [
+        3
+      ],
+      "bnfcertify": 1
+    },
+    {
+      "polynomial": "x^2-257",
+      "discriminant": 257,
+      "class_number": 3,
+      "class_group": [
+        3
+      ],
+      "bnfcertify": 1
+    },
+    {
+      "polynomial": "x^2-401",
+      "discriminant": 401,
+      "class_number": 5,
+      "class_group": [
+        5
+      ],
+      "bnfcertify": 1
+    },
+    {
+      "polynomial": "x^3-11*x^2-14*x-1",
+      "discriminant": 26569,
+      "class_number": 4,
+      "class_group": [
+        2,
+        2
+      ],
+      "bnfcertify": 1
+    }
+  ],
+  "qualification": "Current-run arithmetic computation; no claim that the unavailable historical detector or historical enumeration was rerun.",
+  "certify_class_numbers.gp_sha256": "006d37dbd9cec51de427a3830478792e64282866af618e690206153037ea032c",
+  "pari_class_numbers.txt_sha256": "0f5466e003ba6a530525356c4096e58c81bf5fc111cd699a669b2f3a4f26f14e"
+}

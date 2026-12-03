@@ -1,0 +1,1 @@
+{"status": "PASS", "dihedral": [[4, 4], [6, 12], [8, 16]], "quadratic_cycles": [[229, 3], [257, 3], [401, 5]]}
