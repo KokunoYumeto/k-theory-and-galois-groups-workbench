@@ -1,0 +1,219 @@
+// dim of grt(F_2) in weight n, from the definitions (Willwacher 2610.15592: antisymmetry, three-cycle, cabling, pentagon), own program.
+// Main 84594201, Claude Opus 5.5 at effort max, 1 December 2026. Dense bit vectors; U(t_4) = F_2<x1,x2,x3> (x) F_2<y1,y2> (x) F_2[z] (as a vector space), x = t14,t24,t34, y = t13,t23, z = t12.
+#include <cstdio>
+#include <cstdlib>
+#include <cstdint>
+#include <vector>
+#include <algorithm>
+#include <map>
+#include <string>
+#include <cstring>
+using namespace std;
+typedef vector<uint32_t> List;           // sorted list of basis indices (a vector over F_2)
+static void norm(List &v) {              // cancel pairs
+    sort(v.begin(), v.end());
+    size_t o = 0;
+    for (size_t i = 0; i < v.size();) {
+        size_t j = i; while (j < v.size() && v[j] == v[i]) j++;
+        if ((j - i) & 1) v[o++] = v[i];
+        i = j;
+    }
+    v.resize(o);
+}
+// basis of weight k: (i,j,l), i+j+l=k, x-word of length i (base 3), y-word of length j (base 2), z^l.  offset by (i,j)
+static int N;
+static vector<uint64_t> p3;
+static vector<vector<vector<uint32_t>>> off;   // off[k][i][j]
+static vector<uint32_t> dimU;
+static uint32_t idx(int k, int i, int j, uint32_t xw, uint32_t yw) { return off[k][i][j] + xw * (1u << j) + yw; }
+struct El { int i, j, l; uint32_t xw, yw; };
+static vector<vector<El>> basis;
+// right multiplication by the generators on weight k: R[g][k][b] = List in weight k+1. generators: 0,1,2 = x1,x2,x3; 3,4 = y1,y2; 5 = z
+static vector<vector<List>> R[6];
+static List applyR(int g, int k, const List &v) { List r; for (uint32_t b : v) { const List &c = R[g][k][b]; r.insert(r.end(), c.begin(), c.end()); } norm(r); return r; }
+static List xorL(const List &a, const List &b) { List r; r.reserve(a.size() + b.size()); set_symmetric_difference(a.begin(), a.end(), b.begin(), b.end(), back_inserter(r)); return r; }
+// brackets [upper, lower] as sums of two-letter words (mod 2), as in the relations of t_4
+struct Br { int n; int w[2][2]; };
+static bool bracket(int a, int b, int &c, int &d) {   // [a,b] = c d + d c ; returns false if zero
+    // a in {y1=3,y2=4,z=5}, b lower
+    if (a == 3) { if (b == 1) return false; c = 0; d = 2; return true; }          // [t13,t14]: t14,t34 ; [t13,t34]: t14,t34
+    if (a == 4) { if (b == 0) return false; c = 1; d = 2; return true; }          // [t23,t24], [t23,t34]
+    if (a == 5) { if (b == 2) return false; if (b == 0 || b == 1) { c = 0; d = 1; return true; } c = 3; d = 4; return true; }
+    return false;
+}
+int main(int argc, char **argv) {
+    N = atoi(argv[1]);
+    p3.assign(N + 2, 1); for (int i = 1; i <= N + 1; i++) p3[i] = p3[i - 1] * 3;
+    off.resize(N + 1); dimU.resize(N + 1); basis.resize(N + 1);
+    for (int k = 0; k <= N; k++) {
+        off[k].assign(k + 1, vector<uint32_t>(k + 1, 0)); uint32_t o = 0;
+        for (int i = 0; i <= k; i++) for (int j = 0; i + j <= k; j++) {
+            off[k][i][j] = o; o += (uint32_t)p3[i] * (1u << j);
+        }
+        dimU[k] = o;
+        if (k < N) {
+            basis[k].resize(o);
+            for (int i = 0; i <= k; i++) for (int j = 0; i + j <= k; j++) for (uint32_t xw = 0; xw < p3[i]; xw++) for (uint32_t yw = 0; yw < (1u << j); yw++)
+                basis[k][idx(k, i, j, xw, yw)] = El{i, j, k - i - j, xw, yw};
+        }
+    }
+    for (int g = 0; g < 6; g++) R[g].resize(N);
+    for (int k = 0; k < N; k++) {
+        for (int g = 0; g < 6; g++) R[g][k].resize(dimU[k]);
+        for (uint32_t b = 0; b < dimU[k]; b++) { El e = basis[k][b]; R[5][k][b] = List(1, idx(k + 1, e.i, e.j, e.xw, e.yw)); }      // z
+        vector<uint32_t> ol(dimU[k]); for (uint32_t b = 0; b < dimU[k]; b++) ol[b] = b;
+        sort(ol.begin(), ol.end(), [&](uint32_t p, uint32_t q) { return basis[k][p].l != basis[k][q].l ? basis[k][p].l < basis[k][q].l : p < q; });
+        for (uint32_t b : ol) {                           // y, by ascending power of z
+            El e = basis[k][b];
+            for (int g = 3; g < 5; g++) {
+                if (e.l == 0) { R[g][k][b] = List(1, idx(k + 1, e.i, e.j + 1, e.xw, e.yw * 2 + (g - 3))); continue; }
+                uint32_t v = idx(k - 1, e.i, e.j, e.xw, e.yw);          // b = v z ; v z y = (v y) z + v [z,y]
+                List a = applyR(5, k, R[g][k - 1][v]);
+                int c, d;
+                if (bracket(5, g, c, d)) { a = xorL(a, applyR(d, k, R[c][k - 1][v])); a = xorL(a, applyR(c, k, R[d][k - 1][v])); }
+                R[g][k][b] = a;
+            }
+        }
+        // x: order the basis elements by (j + l) ascending
+        vector<uint32_t> ord(dimU[k]); for (uint32_t b = 0; b < dimU[k]; b++) ord[b] = b;
+        sort(ord.begin(), ord.end(), [&](uint32_t p, uint32_t q) { int a = basis[k][p].j + basis[k][p].l, c = basis[k][q].j + basis[k][q].l; return a != c ? a < c : p < q; });
+        for (uint32_t b : ord) {
+            El e = basis[k][b];
+            for (int g = 0; g < 3; g++) {
+                if (e.j == 0 && e.l == 0) { R[g][k][b] = List(1, idx(k + 1, e.i + 1, 0, e.xw * 3 + g, 0)); continue; }
+                int last; uint32_t v;
+                if (e.l) { last = 5; v = idx(k - 1, e.i, e.j, e.xw, e.yw); }
+                else { last = 3 + (e.yw & 1); v = idx(k - 1, e.i, e.j - 1, e.xw, e.yw >> 1); }
+                // b = v last ; b x = (v x) last + v [last,x]
+                List a = applyR(last, k, R[g][k - 1][v]);
+                int c, d;
+                if (bracket(last, g, c, d)) { a = xorL(a, applyR(d, k, R[c][k - 1][v])); a = xorL(a, applyR(c, k, R[d][k - 1][v])); }
+                R[g][k][b] = a;
+            }
+        }
+    }
+    uint64_t nn = 0; for (int g = 0; g < 6; g++) for (auto &l : R[g][N - 1]) nn += l.size();
+    fprintf(stderr, "dim U_%d = %u, nonzeros of the last step %llu\n", N, dimU[N], (unsigned long long)nn);
+    // five substitutions (A,B) of the pentagon
+    vector<vector<int>> As = {{5}, {3, 4}, {4}, {5, 3}, {5}}, Bs = {{4, 1}, {2}, {2}, {1, 2}, {4}};
+    size_t W = 1u << N, words64 = (dimU[N] + 63) / 64;
+    vector<uint64_t> P(W * words64, 0);
+    for (int s = 0; s < 5; s++) {
+        vector<List> cur(1, List(1, 0));
+        for (int k = 0; k < N; k++) {
+            vector<List> nx(cur.size() * 2);
+            for (size_t w = 0; w < cur.size(); w++) {
+                for (int bit = 0; bit < 2; bit++) {
+                    const vector<int> &G = bit ? Bs[s] : As[s];
+                    if (k + 1 < N) {
+                        List r; for (int g : G) for (uint32_t b : cur[w]) { const List &c = R[g][k][b]; r.insert(r.end(), c.begin(), c.end()); }
+                        norm(r); nx[w * 2 + bit] = r;
+                    } else {
+                        uint64_t *q = &P[(w * 2 + bit) * words64];
+                        for (int g : G) for (uint32_t b : cur[w]) for (uint32_t c : R[g][k][b]) q[c >> 6] ^= 1ull << (c & 63);
+                    }
+                }
+            }
+            cur.swap(nx);
+        }
+    }
+    // Lyndon basis of Lie_N over F_2, as subsets of words of length N
+    auto isLyn = [&](uint32_t w, int n) { for (int r = 1; r < n; r++) { uint32_t rot = ((w << r) | (w >> (n - r))) & ((1u << n) - 1); if (rot <= w) return false; } return true; };
+    map<pair<int, uint32_t>, vector<uint32_t>> memo;
+    struct Rec { };
+    vector<uint32_t> lyn;
+    for (uint32_t w = 0; w < W; w++) if (isLyn(w, N)) lyn.push_back(w);
+    // bracket recursion
+    auto poly = [&](auto &&self, uint32_t w, int n) -> vector<uint32_t> {
+        auto key = make_pair(n, w); auto it = memo.find(key); if (it != memo.end()) return it->second;
+        vector<uint32_t> r;
+        if (n == 1) r.push_back(w);
+        else {
+            int best = -1;
+            for (int m = n - 1; m >= 1; m--) { uint32_t suf = w & ((1u << m) - 1); bool ly = (m == 1) || isLyn(suf, m); if (ly) { best = m; break; } }
+            uint32_t v = w & ((1u << best) - 1), u = w >> best; int lu = n - best, lv = best;
+            vector<uint32_t> a = self(self, u, lu), b = self(self, v, lv);
+            for (uint32_t x : a) for (uint32_t y : b) { r.push_back((x << lv) | y); r.push_back((y << lu) | x); }
+            sort(r.begin(), r.end()); size_t o = 0;
+            for (size_t i = 0; i < r.size();) { size_t j = i; while (j < r.size() && r[j] == r[i]) j++; if ((j - i) & 1) r[o++] = r[i]; i = j; }
+            r.resize(o);
+        }
+        memo[key] = r; return r;
+    };
+    size_t L = lyn.size();
+    size_t tot = words64 + 3 * ((2 * W + 63) / 64) + 4;
+    vector<vector<uint64_t>> M(L, vector<uint64_t>(tot, 0));
+    auto setb = [&](vector<uint64_t> &v, size_t i) { v[i >> 6] ^= 1ull << (i & 63); };
+    size_t o1 = words64 * 64, o2 = o1 + ((2 * W + 63) / 64) * 64, o3 = o2 + ((2 * W + 63) / 64) * 64;
+    for (size_t t = 0; t < L; t++) {
+        vector<uint32_t> ps = poly(poly, lyn[t], N);
+        vector<uint8_t> c(W, 0); for (uint32_t w : ps) c[w] ^= 1;
+        for (uint32_t w : ps) for (size_t q = 0; q < words64; q++) M[t][q] ^= P[w * words64 + q];
+        for (uint32_t w : ps) { setb(M[t], o1 + w); setb(M[t], o1 + (W - 1 - w)); }                         // antisymmetry
+        vector<uint8_t> a(c), b(c), d(c);
+        for (int p = 0; p < N; p++) for (uint32_t w = 0; w < W; w++) if (!(w >> p & 1)) {
+            uint32_t w1 = w | (1u << p); uint8_t x, y;
+            x = a[w]; y = a[w1]; a[w] = y; a[w1] = x ^ y;       // psi(T, S+T)
+            x = b[w]; y = b[w1]; b[w] = x ^ y; b[w1] = x;       // psi(S+T, S)
+            x = d[w]; y = d[w1]; d[w] = x; d[w1] = x ^ y;       // psi(S+T, T)
+        }
+        for (uint32_t w = 0; w < W; w++) if (c[w] ^ a[w] ^ b[w]) setb(M[t], o2 + w);                        // three-cycle
+        // cabling: [S,psi] + [S+T, psi(S+T,T)], words of length N+1
+        for (uint32_t w = 0; w < W; w++) {
+            if (c[w]) { setb(M[t], o3 + w); setb(M[t], o3 + (size_t)2 * w); }
+            if (d[w]) { setb(M[t], o3 + w); setb(M[t], o3 + W + w); setb(M[t], o3 + (size_t)2 * w); setb(M[t], o3 + (size_t)2 * w + 1); }
+        }
+    }
+    // the generators s_3 = [S+T,[S,T]], s_{2r+3} = {[S,T], s_{2r+1}} and their Ihara brackets: are they in the kernel, and independent?
+    typedef pair<int, vector<uint32_t>> Pol;                  // (degree, words)
+    auto red = [&](vector<uint32_t> r) { sort(r.begin(), r.end()); size_t o = 0; for (size_t i = 0; i < r.size();) { size_t j = i; while (j < r.size() && r[j] == r[i]) j++; if ((j - i) & 1) r[o++] = r[i]; i = j; } r.resize(o); return r; };
+    auto mulP = [&](const Pol &a, const Pol &b) { vector<uint32_t> r; for (uint32_t x : a.second) for (uint32_t y : b.second) r.push_back((x << b.first) | y); return Pol(a.first + b.first, red(r)); };
+    auto addP = [&](const Pol &a, const Pol &b) { vector<uint32_t> r(a.second); r.insert(r.end(), b.second.begin(), b.second.end()); return Pol(a.first, red(r)); };
+    auto com = [&](const Pol &a, const Pol &b) { return addP(mulP(a, b), mulP(b, a)); };
+    Pol SS(1, {0}), TT(1, {1});
+    auto deriv = [&](const Pol &A, const Pol &p) {            // S -> 0, T -> [T,A]
+        Pol TA = com(TT, A); vector<uint32_t> r; int d = p.first, e = TA.first;
+        for (uint32_t w : p.second) for (int q = 0; q < d; q++) if (w >> q & 1) {
+            uint32_t right = w & ((1u << q) - 1), left = w >> (q + 1);
+            for (uint32_t z : TA.second) r.push_back((((left << e) | z) << q) | right);
+        }
+        return Pol(d - 1 + e, red(r));
+    };
+    auto ihara = [&](const Pol &A, const Pol &B) { return addP(addP(com(A, B), deriv(A, B)), deriv(B, A)); };
+    Pol cST = com(SS, TT);
+    map<int, vector<Pol>> fam;                                // a spanning set of the free Lie algebra on the s_k in each weight, by right-normed brackets
+    map<int, Pol> gens; gens[3] = com(addP(SS, TT), cST);
+    for (int k = 5; k <= N; k += 2) gens[k] = ihara(cST, gens[k - 2]);
+    for (int k = 3; k <= N; k++) { if (gens.count(k)) fam[k].push_back(gens[k]); for (auto &g : gens) if (g.first < k && fam.count(k - g.first)) for (auto &p : fam[k - g.first]) fam[k].push_back(ihara(g.second, p)); }
+    size_t bad = 0, tested = 0; vector<vector<uint64_t>> F;
+    for (auto &p : fam[N]) {
+        if (p.second.empty()) continue;
+        tested++;
+        vector<uint64_t> v(words64, 0), fb((W + 63) / 64, 0); vector<uint8_t> c(W, 0);
+        for (uint32_t w : p.second) { c[w] ^= 1; fb[w >> 6] ^= 1ull << (w & 63); for (size_t q = 0; q < words64; q++) v[q] ^= P[w * words64 + q]; }
+        bool ok = true; for (auto x : v) if (x) ok = false;
+        for (uint32_t w = 0; w < W; w++) if (c[w] != c[W - 1 - w]) ok = false;
+        vector<uint8_t> a(c), b(c);
+        for (int q = 0; q < N; q++) for (uint32_t w = 0; w < W; w++) if (!(w >> q & 1)) { uint32_t w1 = w | (1u << q); uint8_t x, y; x = a[w]; y = a[w1]; a[w] = y; a[w1] = x ^ y; x = b[w]; y = b[w1]; b[w] = x ^ y; b[w1] = x; }
+        for (uint32_t w = 0; w < W; w++) if (c[w] ^ a[w] ^ b[w]) ok = false;
+        if (!ok) bad++;
+        F.push_back(fb);
+    }
+    size_t fr = 0; for (size_t col = 0; col < W && fr < F.size(); col++) { size_t pv = fr; while (pv < F.size() && !(F[pv][col >> 6] >> (col & 63) & 1)) pv++; if (pv == F.size()) continue; swap(F[fr], F[pv]); for (size_t i = fr + 1; i < F.size(); i++) if (F[i][col >> 6] >> (col & 63) & 1) for (size_t q = 0; q < F[i].size(); q++) F[i][q] ^= F[fr][q]; fr++; }
+    printf("   Ihara brackets of the s_k in weight %d: %zu nonzero elements, %zu of them not in the kernel, span of dimension %zu\n", N, tested, bad, fr);
+    auto rank = [&](size_t from, size_t to) {          // rank using the bit range [from,to) in 64-bit words
+        vector<vector<uint64_t>> A; for (auto &v : M) A.push_back(vector<uint64_t>(v.begin() + from, v.begin() + to));
+        size_t r = 0;
+        for (size_t col = 0; col < (to - from) * 64 && r < A.size(); col++) {
+            size_t piv = r; while (piv < A.size() && !(A[piv][col >> 6] >> (col & 63) & 1)) piv++;
+            if (piv == A.size()) continue;
+            swap(A[r], A[piv]);
+            for (size_t i = r + 1; i < A.size(); i++) if (A[i][col >> 6] >> (col & 63) & 1) for (size_t q = col >> 6; q < to - from; q++) A[i][q] ^= A[r][q];
+            r++;
+        }
+        return r;
+    };
+    size_t rp = rank(0, words64), ra = rank(words64, tot), all = rank(0, tot);
+    printf("n=%d dim Lie_n=%zu ; kernel of the pentagon alone %zu ; of the three equations in two letters %zu ; dim grt(F_2)_n = %zu\n", N, L, L - rp, L - ra, L - all);
+    return 0;
+}

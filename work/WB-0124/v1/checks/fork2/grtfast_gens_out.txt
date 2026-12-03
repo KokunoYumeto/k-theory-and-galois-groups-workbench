@@ -1,0 +1,24 @@
+   Ihara brackets of the s_k in weight 3: 1 nonzero elements, 0 of them not in the kernel, span of dimension 1
+n=3 dim Lie_n=2 ; kernel of the pentagon alone 1 ; of the three equations in two letters 1 ; dim grt(F_2)_n = 1
+0.00s 3160KB
+   Ihara brackets of the s_k in weight 5: 1 nonzero elements, 0 of them not in the kernel, span of dimension 1
+n=5 dim Lie_n=6 ; kernel of the pentagon alone 1 ; of the three equations in two letters 1 ; dim grt(F_2)_n = 1
+0.00s 3344KB
+   Ihara brackets of the s_k in weight 6: 0 nonzero elements, 0 of them not in the kernel, span of dimension 0
+n=6 dim Lie_n=9 ; kernel of the pentagon alone 0 ; of the three equations in two letters 0 ; dim grt(F_2)_n = 0
+0.00s 4096KB
+   Ihara brackets of the s_k in weight 7: 1 nonzero elements, 0 of them not in the kernel, span of dimension 1
+n=7 dim Lie_n=18 ; kernel of the pentagon alone 1 ; of the three equations in two letters 2 ; dim grt(F_2)_n = 1
+0.02s 5892KB
+   Ihara brackets of the s_k in weight 8: 2 nonzero elements, 0 of them not in the kernel, span of dimension 1
+n=8 dim Lie_n=30 ; kernel of the pentagon alone 1 ; of the three equations in two letters 1 ; dim grt(F_2)_n = 1
+0.14s 15644KB
+   Ihara brackets of the s_k in weight 9: 1 nonzero elements, 0 of them not in the kernel, span of dimension 1
+n=9 dim Lie_n=56 ; kernel of the pentagon alone 1 ; of the three equations in two letters 4 ; dim grt(F_2)_n = 1
+1.30s 68392KB
+   Ihara brackets of the s_k in weight 10: 2 nonzero elements, 0 of them not in the kernel, span of dimension 1
+n=10 dim Lie_n=99 ; kernel of the pentagon alone 1 ; of the three equations in two letters 2 ; dim grt(F_2)_n = 1
+11.50s 363836KB
+   Ihara brackets of the s_k in weight 11: 3 nonzero elements, 0 of them not in the kernel, span of dimension 2
+n=11 dim Lie_n=186 ; kernel of the pentagon alone 2 ; of the three equations in two letters 9 ; dim grt(F_2)_n = 2
+101.06s 2113884KB

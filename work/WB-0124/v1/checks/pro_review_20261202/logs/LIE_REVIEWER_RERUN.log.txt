@@ -1,0 +1,34 @@
+{"degree": 2, "lyndon_dimension": 1, "retained_equation_rows": 8, "pentagon_rows_retained": 0, "all_pentagon_coefficients_evaluated": true, "rank_prime": 1000003, "rank_mod_prime": 1, "exact_rational_nullity": 0, "mod2_nullity": 0, "mod2_bracket_span_rank": 0, "all_four_equations_included": true, "matrix_and_witness_sha256": "2d36ab7daa1beec8041441cc98dcbaa46567191321360af201ecc99ffe4af2c0", "seconds": 0.0006986009975662455}
+{"degree": 3, "lyndon_dimension": 2, "retained_equation_rows": 20, "pentagon_rows_retained": 6, "all_pentagon_coefficients_evaluated": true, "rank_prime": 1000003, "rank_mod_prime": 1, "exact_rational_nullity": 1, "mod2_nullity": 1, "mod2_bracket_span_rank": 1, "all_four_equations_included": true, "matrix_and_witness_sha256": "ed86ed1d06f973794a85ef944ff4b3a24f944ae9287428b76d38ded821b29481", "seconds": 0.0005321309945429675, "primitive_depth_one_coefficient": 1}
+{"degree": 4, "lyndon_dimension": 3, "retained_equation_rows": 86, "pentagon_rows_retained": 36, "all_pentagon_coefficients_evaluated": true, "rank_prime": 1000003, "rank_mod_prime": 3, "exact_rational_nullity": 0, "mod2_nullity": 0, "mod2_bracket_span_rank": 0, "all_four_equations_included": true, "matrix_and_witness_sha256": "72a6b93e2522a7258a741f3aebae601074e93ef7295ceab3e54337d534bda737", "seconds": 0.0013372110042837448}
+{"degree": 5, "lyndon_dimension": 6, "retained_equation_rows": 260, "pentagon_rows_retained": 150, "all_pentagon_coefficients_evaluated": true, "rank_prime": 1000003, "rank_mod_prime": 5, "exact_rational_nullity": 1, "mod2_nullity": 1, "mod2_bracket_span_rank": 1, "all_four_equations_included": true, "matrix_and_witness_sha256": "e2ccc8897aace5c430e492394c6fc302a2bfb07dc66806aa97e92c041706681e", "seconds": 0.004176618997007608, "primitive_depth_one_coefficient": 2}
+{"degree": 6, "lyndon_dimension": 9, "retained_equation_rows": 764, "pentagon_rows_retained": 534, "all_pentagon_coefficients_evaluated": true, "rank_prime": 1000003, "rank_mod_prime": 9, "exact_rational_nullity": 0, "mod2_nullity": 0, "mod2_bracket_span_rank": 0, "all_four_equations_included": true, "matrix_and_witness_sha256": "dcc79f5e0c4fdc52b20336158bfa9a519773a83a0bb783dcf5aa267b1b8536ee", "seconds": 0.02148096900054952}
+{"degree": 7, "lyndon_dimension": 18, "retained_equation_rows": 2290, "pentagon_rows_retained": 1806, "all_pentagon_coefficients_evaluated": true, "rank_prime": 1000003, "rank_mod_prime": 17, "exact_rational_nullity": 1, "mod2_nullity": 1, "mod2_bracket_span_rank": 1, "all_four_equations_included": true, "matrix_and_witness_sha256": "96fa2a063cc57aff502acce86c9742de41911e210772e2e253d3c16c500d291a", "seconds": 0.14999283799988916, "primitive_depth_one_coefficient": -16}
+{"degree": 8, "lyndon_dimension": 30, "retained_equation_rows": 6734, "pentagon_rows_retained": 5760, "all_pentagon_coefficients_evaluated": true, "rank_prime": 1000003, "rank_mod_prime": 29, "exact_rational_nullity": 1, "mod2_nullity": 1, "mod2_bracket_span_rank": 1, "all_four_equations_included": true, "matrix_and_witness_sha256": "77affed14eae47631d48b4ebbf9201f3836b9e3bb857cfc6534d1cccdd18eb6c", "seconds": 0.8979733870000928}
+{"degree": 9, "lyndon_dimension": 56, "retained_equation_rows": 20152, "pentagon_rows_retained": 18150, "all_pentagon_coefficients_evaluated": true, "rank_prime": 1000003, "rank_mod_prime": 55, "exact_rational_nullity": 1, "mod2_nullity": 1, "mod2_bracket_span_rank": 1, "all_four_equations_included": true, "matrix_and_witness_sha256": "187a51a62fc7553f7a02f927a4ad11fb2557a7e8d926178f3e02780e1e05be90", "seconds": 5.100215488004324, "primitive_depth_one_coefficient": 144}
+{"degree": 10, "pentagon_columns": 25, "of": 99, "seconds": 5.24}
+{"degree": 10, "pentagon_columns": 50, "of": 99, "seconds": 9.813}
+{"degree": 10, "pentagon_columns": 75, "of": 99, "seconds": 13.126}
+{"degree": 10, "lyndon_dimension": 99, "retained_equation_rows": 5929, "pentagon_rows_retained": 1931, "all_pentagon_coefficients_evaluated": true, "rank_prime": 1000003, "rank_mod_prime": 98, "exact_rational_nullity": 1, "mod2_nullity": 1, "mod2_bracket_span_rank": 1, "all_four_equations_included": true, "matrix_and_witness_sha256": "5ac055c64e0b84a39d6bb3fcb9c623dbcc156a95d4385d7ce9758ac721b4607d", "seconds": 16.422011392001878}
+{"degree": 11, "pentagon_columns": 25, "of": 186, "seconds": 24.796}
+{"degree": 11, "pentagon_columns": 50, "of": 186, "seconds": 47.646}
+{"degree": 11, "pentagon_columns": 75, "of": 186, "seconds": 65.458}
+{"degree": 11, "pentagon_columns": 100, "of": 186, "seconds": 80.605}
+{"degree": 11, "pentagon_columns": 125, "of": 186, "seconds": 91.571}
+{"degree": 11, "pentagon_columns": 150, "of": 186, "seconds": 101.759}
+{"degree": 11, "pentagon_columns": 175, "of": 186, "seconds": 109.649}
+{"degree": 11, "lyndon_dimension": 186, "retained_equation_rows": 10090, "pentagon_rows_retained": 1978, "all_pentagon_coefficients_evaluated": true, "rank_prime": 1000003, "rank_mod_prime": 184, "exact_rational_nullity": null, "mod2_nullity": 2, "mod2_bracket_span_rank": 2, "all_four_equations_included": true, "matrix_and_witness_sha256": "4b199a6f85e7039e870f21d68e37f345081cd36a98c6ecdf40ece16c64d327a3", "seconds": 115.73175639299734}
+{"degree": 12, "pentagon_columns": 25, "of": 335, "seconds": 111.971}
+{"degree": 12, "pentagon_columns": 50, "of": 335, "seconds": 239.533}
+{"degree": 12, "pentagon_columns": 75, "of": 335, "seconds": 361.349}
+{"degree": 12, "pentagon_columns": 100, "of": 335, "seconds": 476.715}
+{"degree": 12, "pentagon_columns": 125, "of": 335, "seconds": 575.184}
+{"degree": 12, "pentagon_columns": 150, "of": 335, "seconds": 660.842}
+{"degree": 12, "pentagon_columns": 175, "of": 335, "seconds": 747.526}
+{"degree": 12, "pentagon_columns": 200, "of": 335, "seconds": 829.297}
+{"degree": 12, "pentagon_columns": 225, "of": 335, "seconds": 888.854}
+{"degree": 12, "pentagon_columns": 250, "of": 335, "seconds": 949.32}
+{"degree": 12, "pentagon_columns": 275, "of": 335, "seconds": 1006.582}
+{"degree": 12, "pentagon_columns": 300, "of": 335, "seconds": 1058.011}
+{"degree": 12, "pentagon_columns": 325, "of": 335, "seconds": 1097.901}
+{"degree": 12, "lyndon_dimension": 335, "retained_equation_rows": 18190, "pentagon_rows_retained": 2000, "all_pentagon_coefficients_evaluated": true, "rank_prime": 1000003, "rank_mod_prime": 333, "exact_rational_nullity": 2, "mod2_nullity": 2, "mod2_bracket_span_rank": null, "all_four_equations_included": true, "matrix_and_witness_sha256": "c2399bb3f907ce6ef248a75b5c65262bcb61a94eec8b2bd9a1f73488c08a68e1", "seconds": 1121.7711816160008}

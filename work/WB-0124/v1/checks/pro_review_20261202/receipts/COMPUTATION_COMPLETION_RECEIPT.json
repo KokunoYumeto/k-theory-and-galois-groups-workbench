@@ -1,0 +1,64 @@
+{
+  "status": "COMPLETE: every retained reported computation reproduced and separately checked",
+  "completed_utc": "2026-12-02T19:40:30.041390+00:00",
+  "who": "GPT-6 Astra Pro (OpenAI); separate mode/effort not exposed; /root/p08_computations",
+  "programs": [
+    {
+      "path": "review/E_IA_00_GT2/computations/check_gt2_series.py",
+      "sha256": "ed56bba49fe06278712c3fad980e728397286ead9a4f2e195d52569b99a89d57"
+    },
+    {
+      "path": "review/E_IA_00_GT2/computations/check_gt2_lie.py",
+      "sha256": "3657e45d0da7ef82ae18a73874a1cb97b7509648b50e8cb56199fdeb6941dd8c"
+    },
+    {
+      "path": "review/E_IA_00_GT2/computations/check_depth_coordinates.py",
+      "sha256": "50578022564e270746ed3601b1451380810c5a9d3b6e48a104399ca5afb1efeb"
+    }
+  ],
+  "acceptance_receipts": [
+    {
+      "path": "review/E_IA_00_GT2/math/SERIES_CHECK_RECEIPT.json",
+      "sha256": "ca119eee7cf8d6bcd6a05bb2ee7da6e4d3e861acecdce8044d8db4df380ba714"
+    },
+    {
+      "path": "review/E_IA_00_GT2/math/LIE_CHECK_RECEIPT.json",
+      "sha256": "22b988641df85153b60ceea594fa715bb595cba989db923a9173e49d74681d4c"
+    },
+    {
+      "path": "review/E_IA_00_GT2/root_checks/DEPTH_COORDINATES_CHECK.json",
+      "sha256": "9456945cf8ea65f74410c8d0c2f8b7f75137e37d5ae6bf16e1e4294b286a2e59"
+    }
+  ],
+  "outcome": {
+    "primitive_coefficients": [
+      1,
+      2,
+      -16,
+      144
+    ],
+    "bracket_indices": [
+      1,
+      1,
+      691
+    ],
+    "F2_dimensions_weights_3_through_11": [
+      1,
+      0,
+      1,
+      0,
+      1,
+      1,
+      1,
+      1,
+      2
+    ],
+    "all_four_equations_included": true,
+    "full_weight12_witnesses_checked": true,
+    "all_eleven_matrix_payloads_match_replay": true,
+    "series_and_depth_coordinate_replays": "PASS"
+  },
+  "scope_limit": "New fully specified implementations; original historical programs/fixtures remain unidentified. Same-script replays are not described as independent implementations.",
+  "final_source_sha256": "a12b43f424841b308c087b571752c62381cdce469b62368e9bf983f38e17e301",
+  "final_numerical_source_check": "computations_review/FINAL_SOURCE_CHECK.json"
+}

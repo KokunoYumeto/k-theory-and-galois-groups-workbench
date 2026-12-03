@@ -1,0 +1,51 @@
+{
+  "who": "GPT-6 Astra Pro (OpenAI); /root/p01_sources; separate mode and effort setting not exposed by runtime",
+  "utc": "2026-12-02T19:41:54.762640+00:00",
+  "paper_id": "E_IA_00_GT2",
+  "status": "PASS",
+  "manuscript_sha256": "a12b43f424841b308c087b571752c62381cdce469b62368e9bf983f38e17e301",
+  "manuscript_bytes": 55026,
+  "classification": "Portable companion assembly and relocated short execution, backed by author and separate reviewer full mathematical runs; not independent reimplementation",
+  "program_count": 3,
+  "runner_sha256": "7d256e9282be5636476ae2db37db84f325cace907e094015a11718b48344a702",
+  "runner_separate_code_review_receipt": "receipts/PORTABLE_RUNNER_CODE_CHECK.json",
+  "runner_separate_code_review_receipt_sha256": "6a69c184ccc2ab6fcb1f253aa1f1ba23706882234e627281a8556522033d4f79",
+  "actual_relocated_quick_runner_exit_code": 0,
+  "relocated_working_directory": "/tmp",
+  "portable_validation_receipt": "validation/REPLAY_RECEIPT.json",
+  "portable_validation_receipt_sha256": "d277ff654bbde24c016c602aed23f9e8ef02196d0bdb2257577260ac17ddf046",
+  "portable_validation_scope": "archive integrity plus new series/depth replay only; no new Lie replay",
+  "python_version": "3.12.16 (main, Oct 26 2026, 14:08:45) [Clang 23.1.3 ]",
+  "dependencies": {
+    "python-flint": "0.9.0",
+    "sympy": "1.14.0"
+  },
+  "author_full_lie_result_sha256": "d1e045eb597d0e5bac49206a9412b348d1d8bfb70fd7588210b2e3c6e1045ddb",
+  "separate_reviewer_full_lie_result_sha256": "e295395ed0fcaff5cc8f38b7625cc74a9595669604553b437ccb43949bed0636",
+  "full_replay_receipt": "receipts/LIE_CHECK_RECEIPT.json",
+  "full_replay_receipt_sha256": "22b988641df85153b60ceea594fa715bb595cba989db923a9173e49d74681d4c",
+  "full_replay_ignored_fields": [
+    "seconds"
+  ],
+  "all_full_lie_mathematical_fields_match": true,
+  "all_eleven_uncompressed_matrix_payloads_match": true,
+  "matrix_degree_range": [
+    2,
+    12
+  ],
+  "weight12_exact_kernel_dimension": 2,
+  "weight12_smith_invariants": [
+    1,
+    691
+  ],
+  "weight12_maximal_minor_gcd": 691,
+  "weight12_payload_sha256": "c2399bb3f907ce6ef248a75b5c65262bcb61a94eec8b2bd9a1f73488c08a68e1",
+  "all_three_original_programs_unchanged": true,
+  "third_full_lie_run_started_for_packaging": false,
+  "full_runner_mode_available_for_future_replay": true,
+  "report_refresh_after_short_run": "Only finalized author/math reports and receipts were refreshed after the short run; programs, runner, mathematical archives, and matrix payloads were unchanged. Final manifest was regenerated after these documentary additions.",
+  "source_binding_receipt": "reports/FINAL_SOURCE_CHECK.json",
+  "excluded_material": "No third-party sources, PDFs, scans, source extractions, downloaded packages, executables, bytecode, development diagnostics, or partial result files. Compressed matrix JSON files are original review outputs.",
+  "manifest": "MANIFEST.sha256 covers every companion file except itself.",
+  "manuscript_modified": false
+}

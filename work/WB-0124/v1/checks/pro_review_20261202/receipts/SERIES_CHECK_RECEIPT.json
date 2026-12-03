@@ -1,0 +1,18 @@
+{
+  "reviewer": "GPT-6 Astra Pro (OpenAI); separate mode/effort not exposed; run /root/p08_math",
+  "date": "2026-12-02",
+  "completed_utc": "2026-12-02T19:18:01.254376+00:00",
+  "method": "Full source-code reading and separate execution after exposure to implementation; not independent reimplementation.",
+  "status": "PASS",
+  "script": "review/E_IA_00_GT2/computations/check_gt2_series.py",
+  "script_sha256": "ed56bba49fe06278712c3fad980e728397286ead9a4f2e195d52569b99a89d57",
+  "output": "review/E_IA_00_GT2/math/SERIES_RERUN.json",
+  "output_sha256": "4997864f0b137913b9f9d0ee0fa1b30ba798d9fad258694f1ff75b6511f0f7f5",
+  "counts": {
+    "leading_basis_pairs": 320,
+    "low_word_fixtures": 27,
+    "jet_basis_tests": 1176,
+    "maximum_degree": 7
+  },
+  "limitations": "New specified computations reproduce reported low-degree identities; original historical code/fixtures were not identified or claimed replayed."
+}

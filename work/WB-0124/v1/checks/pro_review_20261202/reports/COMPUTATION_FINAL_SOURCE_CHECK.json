@@ -1,0 +1,97 @@
+{
+  "status": "PASS for final numerical and computational-provenance scope",
+  "completed_utc": "2026-12-02T19:35:47.699493+00:00",
+  "who": "GPT-6 Astra Pro (OpenAI); separate mode and effort not exposed; /root/p08_computations",
+  "type": "targeted proof check and comparison with completed exact author computations",
+  "targets": [
+    {
+      "path": "review/E_IA_00_GT2/next_version/paper.tex",
+      "sha256": "a12b43f424841b308c087b571752c62381cdce469b62368e9bf983f38e17e301"
+    },
+    {
+      "path": "review/E_IA_00_GT2/VERDICTS.tsv",
+      "sha256": "f560d95de793015f24b588a3a50a8402e1d7045bb311c5c92ff5e00a062e3be4"
+    },
+    {
+      "path": "review/E_IA_00_GT2/VERDICT_PROOFS.md",
+      "sha256": "3cf59d594acab64341a3ae9db799bcdbfb914d06d9fab0a1eda869a589fe6e5f"
+    }
+  ],
+  "scope": [
+    "All retained finite numerical assertions in the provenance paragraph",
+    "The exact four defining Lie equations, including cabling, and recursive/Ihara sign conventions",
+    "Depth coefficients, valuation constants and factorial ideal",
+    "Final B-to-b coordinate correction and arithmetic in VERDICT_PROOFS.md",
+    "Historical-versus-current program provenance and bounded workbench search",
+    "Numerical verdicts and statement-count arithmetic"
+  ],
+  "checked_values": {
+    "primitive_coefficients_weights_3_5_7_9": [
+      1,
+      2,
+      -16,
+      144
+    ],
+    "bracket_indices_weights_8_10_12": [
+      1,
+      1,
+      691
+    ],
+    "F2_dimensions_weights_3_through_11": [
+      1,
+      0,
+      1,
+      0,
+      1,
+      1,
+      1,
+      1,
+      2
+    ],
+    "complete_word_parity_fixtures": 27,
+    "leading_monomial_pairs": 320,
+    "jet_basis_tests": 1176,
+    "truncation_degree": 7,
+    "statement_environment_counts": {
+      "maintheorem": 3,
+      "theorem": 1,
+      "corollary": 6,
+      "lemma": 5,
+      "proposition": 2,
+      "remark": 4
+    },
+    "workbench_tree_entries": 295,
+    "weight12_exact_rational_nullity": 2,
+    "weight12_smith_factors": [
+      1,
+      691
+    ]
+  },
+  "coordinate_checks": [
+    "b3=B3+B2",
+    "b4=B4+3B3/2+7B2/12",
+    "b3=0 for multiplier-one Galois elements follows from the displayed odd-m logarithmic formula",
+    "B4=b4+11b2/12=kappa5/360+11kappa3/72",
+    "v2(d_(2r+1))=2r-2-v2(r)",
+    "(m-1)! d_m image ideal equals 2(2m-6)! Z2, including m=3"
+  ],
+  "provenance_findings": [
+    "The historical claims are expressly introduced as supplied records, not newly verified historical events.",
+    "The complete 295-entry inspected snapshot did not identify the old code/fixtures; the new programs are explicitly distinguished.",
+    "No separate implementation is falsely claimed for a same-program replay.",
+    "The current runtime identity and unexposed mode/effort are accurately recorded."
+  ],
+  "evidence": [
+    "computations/lie_output/lie_results.json",
+    "computations/series_results.json",
+    "computations/depth_coordinates.json",
+    "computations_review/AUTHOR_EXECUTION_RECEIPT.json",
+    "math/SERIES_CHECK_RECEIPT.json",
+    "root_checks/DEPTH_COORDINATES_CHECK.json",
+    "computations_review/TARGETED_LEADING_DEPTH_CHECK.md",
+    "computations_review/MAHLER_TARGETED_CHECK.md"
+  ],
+  "acceptance_gate_at_check_time": "The complete author Lie run is PASS. The separate mathematical reviewer has fully read the exact source and is still executing the weight-12 replay. This scoped source check does not claim that replay has finished and does not close the paper-level completion gate.",
+  "acceptance_gate_resolved_utc": "2026-12-02T19:40:30.041390+00:00",
+  "acceptance_gate_resolution": "Full separate Lie replay PASS; every mathematical output field and all eleven actual uncompressed matrix payloads match. See math/LIE_CHECK_RECEIPT.json."
+}

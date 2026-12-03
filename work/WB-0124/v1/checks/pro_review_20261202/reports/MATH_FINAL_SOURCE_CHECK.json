@@ -1,0 +1,41 @@
+{
+  "reviewer": "GPT-6 Astra Pro (OpenAI); separate mode/effort not exposed; run /root/p08_math",
+  "date": "2026-12-02",
+  "checked_utc": "2026-12-02T19:33:00.763005+00:00",
+  "type": "targeted proof check",
+  "file": "review/E_IA_00_GT2/next_version/paper.tex",
+  "sha256": "a12b43f424841b308c087b571752c62381cdce469b62368e9bf983f38e17e301",
+  "status": "PASS scoped mathematical source check",
+  "scope": [
+    "Theorems A and B",
+    "Propositions gen and free",
+    "Lemma K",
+    "Corollaries relations,abvar,shadows,tower,nilpotent,quotients",
+    "Group-structure consequences",
+    "Inserted early pro-2 and abelian-intersection clarifications",
+    "Inserted completed-group-algebra/PBW proof",
+    "Inserted Soul\u00e9 coordinate bridge and corrected final remark"
+  ],
+  "numbered_statement_count": 21,
+  "mathematical_statement_bodies_changed_excluding_citation_locators": [
+    "rem:soule",
+    "final-remark"
+  ],
+  "unchanged_structural_proofs": {
+    "generators_and_free": true,
+    "A_except_moved_pro2_premise": true,
+    "B_except_exact_source_locator": true
+  },
+  "proof_repair_receipt": "math/ROOT_PROPOSAL_CHECK_RECEIPT.json",
+  "optional_clarification_receipt": "root_checks/MATH_PROPOSALS_CHECK.json",
+  "collateral_mathematical_change_found": false,
+  "added_source_checked": "McLeman\u2013Rasmussen v5 Lemma2.4 p6 opened personally; at2 its cyclotomic base is k, so exact application to abvar",
+  "retained_hypotheses": "All target, mod2, ramification, multiplier and factorization hypotheses preserved",
+  "limitations": [
+    "This is scoped mathematical source verification, not a claim that this reviewer compiled or visually inspected the final PDF.",
+    "This source-check receipt was first issued before the full numerical replay finished. That separate gate subsequently closed with PASS in math/LIE_CHECK_RECEIPT.json.",
+    "Global bibliography and provenance certification belongs to the separate source audit; prior historical runs are retained as supplied attributions."
+  ],
+  "numerical_replay_completed_utc": "2026-12-02T19:39:21.947021+00:00",
+  "numerical_replay_receipt": "math/LIE_CHECK_RECEIPT.json"
+}

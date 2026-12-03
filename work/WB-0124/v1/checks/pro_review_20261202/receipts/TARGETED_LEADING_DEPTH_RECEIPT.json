@@ -1,0 +1,18 @@
+{
+  "status": "PASS after the identified B-to-b coordinate correction and the separately checked group-algebra source repair",
+  "completed_utc": "2026-12-02T19:34:26.712030+00:00",
+  "who": "GPT-6 Astra Pro (OpenAI); separate mode/effort not exposed; /root/p08_computations",
+  "type": "targeted proof check",
+  "exposure": "Read the submitted arguments before this check; not an independent pre-exposure re-proof.",
+  "input_paper_sha256": "683e5ec1d2fede069c07345096ddbad17d702f1679c9d4838290f5c219fe6418",
+  "audit_sha256": "be889ca4ecb53cc4df6728cd0899e397376fe2096771f465e51f2fa7240fedd7",
+  "checked": [
+    "lem:leading: primitive integral leading term, group bracket, saturated reduction",
+    "lem:low: coefficient and odd leading parity",
+    "lem:jet: full degree bound and exact multiplier cancellation",
+    "lem:depth: additive depth transform and conjugation",
+    "thm:C: realization, freeness, moment nonvanishing, exact valuation and ideal equality",
+    "final depth remark: exponential coordinate correction; symbolic formulas separately replayed by root"
+  ],
+  "delegated_source_point": "The original Falk-Randell citation does not alone supply all completion/PBW details; root proposed a source repair, separately checked by /root/p08_math. No claim to have independently checked that replacement source is made here."
+}

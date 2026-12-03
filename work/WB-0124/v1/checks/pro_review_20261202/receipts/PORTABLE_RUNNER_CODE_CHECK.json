@@ -1,0 +1,11 @@
+{
+  "status": "PASS code reading; runtime validation awaits complete archived replay",
+  "date": "2026-12-02",
+  "who": "GPT-6 Astra Pro (OpenAI); separate mode and effort setting not exposed; run /root",
+  "author": "/root/p01_sources",
+  "file": "run_checks.py",
+  "sha256": "7d256e9282be5636476ae2db37db84f325cace907e094015a11718b48344a702",
+  "scope": "Read full174-line stdlib runner. Verified manifest and output-directory checks, decompressed matrix hash/dimension checks, precise stable-result comparison, and correct full/quick/verify-only execution boundaries. It is orchestration, not a new independent implementation of Lie mathematics.",
+  "before_final_bundle_acceptance": true,
+  "additional_checked_line": "env.pop(PYTHONOPTIMIZE,None) prevents caller optimization from disabling child mathematical assertions."
+}

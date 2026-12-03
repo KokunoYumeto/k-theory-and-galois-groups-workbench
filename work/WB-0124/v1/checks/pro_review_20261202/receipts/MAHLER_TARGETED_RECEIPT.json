@@ -1,0 +1,12 @@
+{
+  "reviewer": "GPT-6 Astra Pro (OpenAI); separate mode/effort not exposed; /root/p08_computations",
+  "date_utc": "2026-12-02T19:26:17.207551+00:00",
+  "type": "targeted proof check",
+  "target_path": "review/E_IA_00_GT2/root_checks/PROPOSED_MAHLER.tex",
+  "target_sha256": "10d8d156cbbd9e68fae61a95fb82c895d630780027b7b72347aa35fb61566d3c",
+  "source_image_path": "sources/p08/Mahler_p4.png",
+  "source_image_sha256": "52a3c7a5e384b71811a6d3945593ff34940b9f53317c8eb72da85afe7f5dfdc3",
+  "source_viewed": "Mahler, Theorem 1, original p.25 (reprint p.602)",
+  "outcome": "PASS: new Mahler-duality specialization may be inserted; pairing Mahler coefficients with integral bounded B gives a unique continuous Z2-valued measure, and the formal transform identities follow coefficientwise.",
+  "exposure": "Read proposed text and source page; not an independent pre-exposure re-proof."
+}

@@ -1,0 +1,15 @@
+{
+  "status": "PASS",
+  "date": "2026-12-02",
+  "who": "GPT-6 Astra Pro (OpenAI); separate mode and effort not exposed; run /root",
+  "method": "Full code reading, coefficient derivation, and separate execution of the same implementation",
+  "source_sha256": "50578022564e270746ed3601b1451380810c5a9d3b6e48a104399ca5afb1efeb",
+  "output_sha256": "72e6327b27b85617651dd31430d18364e71cf9c7efa81ca7e265a24adaf49f1f",
+  "checks": [
+    "Power-series exp substitution exact over Q through degree 7",
+    "Independent Stirling coefficient identity k! S(n,k)/n!",
+    "b3=B3+B2; b4=B4+3B3/2+7B2/12",
+    "Output equals author execution byte for byte"
+  ],
+  "scope": "A separate replay and formula check, not an independent second implementation."
+}

@@ -1,0 +1,78 @@
+{
+  "paper_id": "E_IA_00_GT2",
+  "status": "PASS",
+  "scope": "archive integrity plus new series/depth replay only; no new Lie replay",
+  "utc": "2026-12-02T19:40:47.625978+00:00",
+  "python": "3.12.16 (main, Oct 26 2026, 14:08:45) [Clang 23.1.3 ]",
+  "dependencies": {
+    "python-flint": "0.9.0",
+    "sympy": "1.14.0"
+  },
+  "runner_sha256": "7d256e9282be5636476ae2db37db84f325cace907e094015a11718b48344a702",
+  "archive_checks": {
+    "manifest_files_verified": 41,
+    "separate_replay_results_match_excluding_timings": true,
+    "uncompressed_matrix_payloads": [
+      {
+        "degree": 2,
+        "uncompressed_sha256": "2d36ab7daa1beec8041441cc98dcbaa46567191321360af201ecc99ffe4af2c0"
+      },
+      {
+        "degree": 3,
+        "uncompressed_sha256": "ed86ed1d06f973794a85ef944ff4b3a24f944ae9287428b76d38ded821b29481"
+      },
+      {
+        "degree": 4,
+        "uncompressed_sha256": "72a6b93e2522a7258a741f3aebae601074e93ef7295ceab3e54337d534bda737"
+      },
+      {
+        "degree": 5,
+        "uncompressed_sha256": "e2ccc8897aace5c430e492394c6fc302a2bfb07dc66806aa97e92c041706681e"
+      },
+      {
+        "degree": 6,
+        "uncompressed_sha256": "dcc79f5e0c4fdc52b20336158bfa9a519773a83a0bb783dcf5aa267b1b8536ee"
+      },
+      {
+        "degree": 7,
+        "uncompressed_sha256": "96fa2a063cc57aff502acce86c9742de41911e210772e2e253d3c16c500d291a"
+      },
+      {
+        "degree": 8,
+        "uncompressed_sha256": "77affed14eae47631d48b4ebbf9201f3836b9e3bb857cfc6534d1cccdd18eb6c"
+      },
+      {
+        "degree": 9,
+        "uncompressed_sha256": "187a51a62fc7553f7a02f927a4ad11fb2557a7e8d926178f3e02780e1e05be90"
+      },
+      {
+        "degree": 10,
+        "uncompressed_sha256": "5ac055c64e0b84a39d6bb3fcb9c623dbcc156a95d4385d7ce9758ac721b4607d"
+      },
+      {
+        "degree": 11,
+        "uncompressed_sha256": "4b199a6f85e7039e870f21d68e37f345081cd36a98c6ecdf40ece16c64d327a3"
+      },
+      {
+        "degree": 12,
+        "uncompressed_sha256": "c2399bb3f907ce6ef248a75b5c65262bcb61a94eec8b2bd9a1f73488c08a68e1"
+      }
+    ]
+  },
+  "new_executions": [
+    {
+      "script": "check_gt2_series.py",
+      "script_sha256": "ed56bba49fe06278712c3fad980e728397286ead9a4f2e195d52569b99a89d57",
+      "exit_code": 0,
+      "stable_result_matches_archive": true,
+      "output_sha256": "ed90e7f66052c6995bf4832ae6bc1e3e7432abe750c38f47ceb972ae51ad7dde"
+    },
+    {
+      "script": "check_depth_coordinates.py",
+      "script_sha256": "50578022564e270746ed3601b1451380810c5a9d3b6e48a104399ca5afb1efeb",
+      "exit_code": 0,
+      "stable_result_matches_archive": true,
+      "output_sha256": "72e6327b27b85617651dd31430d18364e71cf9c7efa81ca7e265a24adaf49f1f"
+    }
+  ]
+}

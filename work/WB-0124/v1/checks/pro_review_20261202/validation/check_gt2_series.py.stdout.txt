@@ -1,0 +1,1 @@
+{"status": "PASS", "leading_basis_pairs": 320, "low_word_fixtures": 27, "jet_basis_tests": 1176, "maximum_degree": 7, "seconds": 5.227535915997578, "result_sha256": "ed90e7f66052c6995bf4832ae6bc1e3e7432abe750c38f47ceb972ae51ad7dde"}
