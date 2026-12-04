@@ -1,0 +1,23 @@
+{
+ "C1_pencil_second_map": true,
+ "C1_involution_fixes_X": true,
+ "C1_involution_shifts_w_by_1": true,
+ "C2_cube_identity": true,
+ "C2_u_equals_B_plus_tA": true,
+ "C3_K_linear_part_zero": true,
+ "C3_K_equals_a_x_plus_t_5": true,
+ "C3_e_factorization": true,
+ "C3_N_factorization": true,
+ "C3_a_equals_N_over_e2": true,
+ "C3b_F8_triple": {
+  "a": 4,
+  "b": 2,
+  "c": 2,
+  "beta^2": 4,
+  "beta": 2
+ },
+ "C3b_cubic_criterion_holds": false,
+ "C5_reflection_identity": true,
+ "C6_identity_1": true,
+ "C6_identity_2": true
+}

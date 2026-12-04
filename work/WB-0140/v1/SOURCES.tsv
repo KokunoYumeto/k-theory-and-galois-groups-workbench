@@ -1,0 +1,23 @@
+key	citation	address	used	how_read
+Raynaud	M. Raynaud, Revêtements des courbes en caractéristique $p>0$ et ordinarité, Compositio Math. 123 (2000), 73--88, \S1.		cited in the paper	see PROVENANCE.md, Citations
+Lenstra	H. W. Lenstra, Jr., On Artin's conjecture and Euclid's algorithm in global fields, Invent. Math. 42 (1977), 201--224.		cited in the paper	see PROVENANCE.md, Citations
+LLS	Y. Lamzouri, X. Li and K. Soundararajan, Conditional bounds for the least quadratic non-residue and related problems, Math. Comp. 84 (2015), 2391--2412, corrected author version arXiv:1309.3595v3 (2016), Theorem 1.1.	https://arxiv.org/abs/1309.3595v3	cited in the paper	see PROVENANCE.md, Citations
+Alpoge	L. Alpöge with Claude, [Untitled communication on the Riemann hypothesis and its Dirichlet generalization] (2026), Dirichlet zero theorem, https://alpo.ge/remark.pdf; formalized as LFunction\_eq\_zero\_re in the readable edition.	https://alpo.ge/remark.pdf	cited in the paper	see PROVENANCE.md, Citations
+AP	J. Achter and R. Pries, Monodromy of the $p$-rank strata of the moduli space of curves, IMRN (2008), rnn053.		cited in the paper	see PROVENANCE.md, Citations
+OP	E. Ozman and R. Pries, Ordinary and almost ordinary Prym varieties, Asian J. Math. 23 (2019), 455--478.		cited in the paper	see PROVENANCE.md, Citations
+Yang	Y. Yang, Raynaud--Tamagawa theta divisors and new-ordinariness of ramified coverings of curves, J. Algebra (2021), introduction and \S3.6.2.		cited in the paper	see PROVENANCE.md, Citations
+LSTX	A. Landesman, A. Swaminathan, J. Tao and Y. Xu, Lifting subgroups of symplectic groups over $\Z/\ell\Z$, Res. Number Theory 3 (2017), Art. 14.		cited in the paper	see PROVENANCE.md, Citations
+Hall	J. I. Hall, Classical Groups and Geometry, notes, 6 May 2015, Thm. 12.26.		cited in the paper	see PROVENANCE.md, Citations
+CorpetRef	D. Rössler, A note on the ramification of torsion points lying on curves of genus at least two, J. Théor. Nombres Bordeaux 22 (2010), 475--481. Lemmas 2.4--2.5.		cited in the paper	see PROVENANCE.md, Citations
+Stacks	The Stacks Project Authors, The Stacks Project, Tag 0245, descent of affine morphisms.		cited in the paper	see PROVENANCE.md, Citations
+Poonen	B. Poonen, Rational Points on Varieties, Graduate Studies in Mathematics 186 (2017).		cited in the paper	see PROVENANCE.md, Citations
+PopSaidi	F. Pop and M. Sa\"idi, On the specialization homomorphism of fundamental groups of curves in positive characteristic, in L. Schneps (ed.), Galois Groups and Fundamental Groups, Mathematical Sciences Research Institute Publications 41, Cambridge University Press (2003), 107--118.		cited in the paper	see PROVENANCE.md, Citations
+PoonenMultiples	B. Poonen, Multiples of subvarieties in algebraic groups over finite fields, International Mathematics Research Notices 2005(24) (2005), 1487--1498, Theorem 1.8.		cited in the paper	see PROVENANCE.md, Citations
+PZ	R. Pries and H. J. Zhu, The $p$-rank stratification of Artin--Schreier curves, Ann. Inst. Fourier 62 (2012), 707--726.		cited in the paper	see PROVENANCE.md, Citations
+Milne	J. S. Milne, Abelian Varieties, revised version, 2 January 2022, Theorem 19.1(b).		cited in the paper	see PROVENANCE.md, Citations
+DP	P. Deligne and G. Pappas, Singularités des espaces de modules de Hilbert, en les caractéristiques divisant le discriminant, Compos. Math. 90 (1994), 59--79.		cited in the paper	see PROVENANCE.md, Citations
+Yu	C.-F. Yu, Irreducibility of the Hilbert--Blumenthal moduli spaces with parahoric level structure, J. Reine Angew. Math. 635 (2009), 187--211.		cited in the paper	see PROVENANCE.md, Citations
+Landesman	A. Landesman, The Torelli map restricted to the hyperelliptic locus, Trans. Amer. Math. Soc. Ser. B 8 (2021), 354--378.		cited in the paper	see PROVENANCE.md, Citations
+CvdG	F. Cléry and G. van der Geer, Modular forms of degree 2 and curves of genus 2 in characteristic 2, IMRN (2022), 5204--5218.		cited in the paper	see PROVENANCE.md, Citations
+Pauly	C. Pauly, A smooth counterexample to Nori's conjecture on the fundamental group scheme, Proc. Amer. Math. Soc. 135 (2007), 2707--2711.		cited in the paper	see PROVENANCE.md, Citations
+MoretBailly	L. Moret--Bailly, Polarisations de degré 4 sur les surfaces abéliennes, C. R. Acad. Sci. Paris Sér. A-B 289 (1979), 787--790.		cited in the paper	see PROVENANCE.md, Citations

@@ -1,0 +1,39 @@
+{
+ "affine_points": 255,
+ "C(k)_with_W": 256,
+ "Delta_is_divisor": true,
+ "13Delta_is_zero": true,
+ "Delta_multiples_distinct": true,
+ "65520_kills_every_point_class": true,
+ "tally": [
+  44,
+  19,
+  18,
+  18,
+  16,
+  19,
+  16,
+  16,
+  19,
+  16,
+  18,
+  18,
+  19
+ ],
+ "paper_tally": [
+  44,
+  19,
+  18,
+  18,
+  16,
+  19,
+  16,
+  16,
+  19,
+  16,
+  18,
+  18,
+  19
+ ],
+ "equal": true
+}
