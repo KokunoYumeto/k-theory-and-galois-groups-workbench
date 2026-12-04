@@ -1,0 +1,14 @@
+q=2: split and conjugate theta pairs 0, 1
+  H(1,1) point count 3
+q=4: split and conjugate theta pairs 3, 0
+  H(1,1) point count 9
+q=8: split and conjugate theta pairs 3, 4
+q=16: split and conjugate theta pairs 3, 12
+  H(1,1) point count 25
+q=32: split and conjugate theta pairs 15, 16
+q=64: split and conjugate theta pairs 39, 24
+q=128: split and conjugate theta pairs 63, 64
+q=256: split and conjugate theta pairs 111, 144
+  H(1,1) point count 289
+q=512: split and conjugate theta pairs 255, 256
+F16 reflection/norm identities: 870 affine points with nonzero denominators; 3 coefficient pairs

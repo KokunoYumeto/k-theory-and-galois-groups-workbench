@@ -1,0 +1,144 @@
+{
+  "stage": "2",
+  "checked_by": "GPT-6 Astra (OpenAI), ChatGPT Pro mode",
+  "date": "2026-12-03",
+  "python": "3.12.16 (main, Oct 26 2026, 14:08:45) [Clang 23.1.3 ]",
+  "records": [
+    {
+      "script": "papers/05_theta/VOL_I_B_SECTIONS_papers_theta_primitive_check.py",
+      "source_sha256": "56491bf4aaf93422829387868c40915e3929c2cee5c96ee7a952757bd250cf71",
+      "runs": 2,
+      "exit_codes": [
+        0,
+        0
+      ],
+      "isolated": true,
+      "identical_stdout": true,
+      "stdout_sha256": "652defcfb50de50d58e079088e67994cead8303bb640078877c06dc0168db9be",
+      "elapsed_seconds": [
+        2.21,
+        1.75
+      ],
+      "stdout": "Conductor inequality: 191 229 361 419 457 571 573 647 687 955 1083 1257 1371\nAfter packet test: {191: 133086336, 229: 229171540}\nAfter unordered abscissa incidences: {191: 33267936, 229: 57290700}\nGood parameters >= 274787348304\nSaturated quintic gcd over F4: one for 27 of 27 triples\n"
+    },
+    {
+      "script": "papers/05_theta/VOL_I_B_SECTIONS_papers_theta_rankone_check.py",
+      "source_sha256": "e206a3c18dfc32e4965d3aaddb74791cf99ee26ab276fa5c32b5fb4c673be5a8",
+      "runs": 2,
+      "exit_codes": [
+        0,
+        0
+      ],
+      "isolated": true,
+      "identical_stdout": true,
+      "stdout_sha256": "2169d6520e269c5ac71b9b79d2cfe1d3e295bb007bd212d57893cc126653e303",
+      "elapsed_seconds": [
+        0.15,
+        0.144
+      ],
+      "stdout": "q=2: split and conjugate theta pairs 0, 1\n  H(1,1) point count 3\nq=4: split and conjugate theta pairs 3, 0\n  H(1,1) point count 9\nq=8: split and conjugate theta pairs 3, 4\nq=16: split and conjugate theta pairs 3, 12\n  H(1,1) point count 25\nq=32: split and conjugate theta pairs 15, 16\nq=64: split and conjugate theta pairs 39, 24\nq=128: split and conjugate theta pairs 63, 64\nq=256: split and conjugate theta pairs 111, 144\n  H(1,1) point count 289\nq=512: split and conjugate theta pairs 255, 256\nF16 reflection/norm identities: 870 affine points with nonzero denominators; 3 coefficient pairs\n"
+    },
+    {
+      "script": "papers/05_theta/VOL_I_B_SECTIONS_papers_theta_referee_check.py",
+      "source_sha256": "6698b97d80a4a91515cfdb3373f79e97722cb273e2030c2c5fdfd111a6db27f1",
+      "runs": 2,
+      "exit_codes": [
+        0,
+        0
+      ],
+      "isolated": true,
+      "identical_stdout": true,
+      "stdout_sha256": "06b18adbc8431a33f8cf973a0e0d9a439e5273fcd3344f0fd70617a3f65d55d1",
+      "elapsed_seconds": [
+        0.403,
+        0.775
+      ],
+      "stdout": "Orders 7,13,15: exact norm polynomials and all paired zero/nonzero evaluations pass.\nRabin degree-38 test, primitive-root exclusion and Jacobian order 16636 pass.\nFull enumeration of 59049 ternary symmetric 4x4 matrices: 37908 invertible.\n"
+    },
+    {
+      "script": "code/theta_checks.py",
+      "source_sha256": "56cf183a502039e1cbea79a5e60b15af87b93da759510e1bb6cd8cc02b0b93f9",
+      "runs": 2,
+      "exit_codes": [
+        0,
+        0
+      ],
+      "isolated": true,
+      "identical_stdout": true,
+      "stdout_sha256": "57ec60d31e32011c00f6a46cf97bb609b39af1972fdd28e4094c3cc90a9a839d",
+      "elapsed_seconds": [
+        0.315,
+        0.205
+      ],
+      "stdout": "{\n  \"divisor_norms\": [\n    {\n      \"order\": 13,\n      \"x\": 6,\n      \"y\": 8,\n      \"conjugate_value\": 6,\n      \"all_norm_coefficients_match\": true,\n      \"altered_constant_rejected\": true\n    },\n    {\n      \"order\": 15,\n      \"x\": 4,\n      \"y\": 2,\n      \"conjugate_value\": 2,\n      \"all_norm_coefficients_match\": true,\n      \"altered_constant_rejected\": true\n    }\n  ],\n  \"primitive_root_obstruction\": {\n    \"candidate_orders\": {\n      \"191\": 95,\n      \"229\": 76,\n      \"419\": 418,\n      \"457\": 76,\n      \"571\": 114,\n      \"647\": 323\n    },\n    \"repeated_difference_2\": [\n      [\n        1,\n        418\n      ],\n      [\n        71,\n        69\n      ],\n      [\n        350,\n        348\n      ]\n    ]\n  },\n  \"ordinary_curve\": {\n    \"field_sizes\": [\n      2,\n      4,\n      128\n    ],\n    \"curve_counts\": [\n      3,\n      3,\n      129\n    ],\n    \"jacobian_128\": 16636,\n    \"order_of_2_mod_4159\": 2079\n  },\n  \"centralizer\": {\n    \"residue_prime\": 3,\n    \"centralizer_mod_3\": 48,\n    \"centralizer_mod_9\": 2834352,\n    \"special_linear_control_rejected\": true\n  },\n  \"square_level_density\": {\n    \"symmetric_total\": 59049,\n    \"symmetric_nonsingular\": 37908,\n    \"alternating_total\": 729,\n    \"alternating_nonsingular\": 468,\n    \"same_alternating_fraction\": true,\n    \"uniform_GLintensity_control_rejected\": true\n  },\n  \"extra_examples\": {\n    \"seven\": {\n      \"order\": 7,\n      \"x\": 1,\n      \"y\": 2,\n      \"conjugate_value\": 3,\n      \"all_norm_coefficients_match\": true,\n      \"altered_constant_rejected\": true\n    },\n    \"pauly_parameter_equation\": true,\n    \"inert_residue_orders\": {\n      \"7\": 24,\n      \"11\": 60,\n      \"13\": 84\n    }\n  }\n}\n"
+    },
+    {
+      "script": "code/theta_rational_tests.py",
+      "source_sha256": "8f3e3c47616125118a4ace019737e988a220bbc1aef4560f88899654d4db46e1",
+      "runs": 2,
+      "exit_codes": [
+        0,
+        0
+      ],
+      "isolated": true,
+      "identical_stdout": true,
+      "stdout_sha256": "3fbf97f6472750fe8a1119147914a08aec48cc9bfacb86771a6960801d2ba008",
+      "elapsed_seconds": [
+        0.037,
+        0.064
+      ],
+      "stdout": "{\n  \"three_primary\": {\n    \"point_counts\": [\n      4,\n      4\n    ],\n    \"jacobian_degree_20\": 1099812538656,\n    \"three_valuation\": 4\n  },\n  \"rank_one\": [\n    {\n      \"m\": 1,\n      \"points\": 6,\n      \"factors_e\": {\n        \"2\": 2\n      },\n      \"factors_h\": {\n        \"7\": 1\n      },\n      \"eligible\": [],\n      \"bound\": 1\n    },\n    {\n      \"m\": 2,\n      \"points\": 28,\n      \"factors_e\": {\n        \"2\": 3,\n        \"3\": 1\n      },\n      \"factors_h\": {\n        \"3\": 1,\n        \"7\": 1\n      },\n      \"eligible\": [\n        3\n      ],\n      \"bound\": 9\n    },\n    {\n      \"m\": 3,\n      \"points\": 60,\n      \"factors_e\": {\n        \"2\": 2,\n        \"19\": 1\n      },\n      \"factors_h\": {\n        \"7\": 2\n      },\n      \"eligible\": [\n        19\n      ],\n      \"bound\": 19\n    },\n    {\n      \"m\": 4,\n      \"points\": 256,\n      \"factors_e\": {\n        \"2\": 4,\n        \"3\": 1,\n        \"5\": 1\n      },\n      \"factors_h\": {\n        \"3\": 1,\n        \"7\": 1,\n        \"13\": 1\n      },\n      \"eligible\": [\n        3,\n        5,\n        13\n      ],\n      \"bound\": 13\n    },\n    {\n      \"m\": 5,\n      \"points\": 996,\n      \"factors_e\": {\n        \"2\": 2,\n        \"241\": 1\n      },\n      \"factors_h\": {\n        \"7\": 1,\n        \"151\": 1\n      },\n      \"eligible\": [],\n      \"bound\": 1\n    },\n    {\n      \"m\": 6,\n      \"points\": 3976,\n      \"factors_e\": {\n        \"2\": 3,\n        \"3\": 3,\n        \"19\": 1\n      },\n      \"factors_h\": {\n        \"3\": 4,\n        \"7\": 2\n      },\n      \"eligible\": [\n        3,\n        19\n      ],\n      \"bound\": 81\n    },\n    {\n      \"m\": 7,\n      \"points\": 16764,\n      \"factors_e\": {\n        \"2\": 2,\n        \"4159\": 1\n      },\n      \"factors_h\": {\n        \"7\": 2,\n        \"337\": 1\n      },\n      \"eligible\": [],\n      \"bound\": 1\n    },\n    {\n      \"m\": 8,\n      \"points\": 66016,\n      \"factors_e\": {\n        \"2\": 5,\n        \"3\": 1,\n        \"5\": 1,\n        \"137\": 1\n      },\n      \"factors_h\": {\n        \"3\": 1,\n        \"7\": 1,\n        \"13\": 1,\n        \"241\": 1\n      },\n      \"eligible\": [\n        3,\n        5,\n        13\n      ],\n      \"bound\": 13\n    },\n    {\n      \"m\": 9,\n      \"points\": 260340,\n      \"factors_e\": {\n        \"2\": 2,\n        \"19\": 2,\n        \"181\": 1\n      },\n      \"factors_h\": {\n        \"7\": 2,\n        \"73\": 2\n      },\n      \"eligible\": [\n        19,\n        181\n      ],\n      \"bound\": 361\n    }\n  ],\n  \"generator_certificate\": {\n    \"log_threshold\": 60,\n    \"ratio_upper_bound\": \"35291/90000\",\n    \"nonunit\": 2,\n    \"first_omitted_unit\": 7\n  }\n}\n"
+    },
+    {
+      "script": "code/theta_twist_orders.py",
+      "source_sha256": "c5333c25f8bb324c4e88f9d1713830152bc6017129bc95f46fa4469273808724",
+      "runs": 2,
+      "exit_codes": [
+        0,
+        0
+      ],
+      "isolated": true,
+      "identical_stdout": true,
+      "stdout_sha256": "b2ba7896ba612a6bc959414325bb692b04344f1c3ac630adccc23c5a1ddf33ac",
+      "elapsed_seconds": [
+        1.672,
+        1.905
+      ],
+      "stdout": "{\n  \"field_polynomial\": \"0x11b\",\n  \"rational_points\": 256,\n  \"jacobian_order\": 65520,\n  \"generator\": [\n    [\n      237,\n      80,\n      1\n    ],\n    [\n      207,\n      106\n    ]\n  ],\n  \"point_image_counts\": [\n    44,\n    19,\n    18,\n    18,\n    16,\n    19,\n    16,\n    16,\n    19,\n    16,\n    18,\n    18,\n    19\n  ],\n  \"reduced_prym_polynomial\": [\n    1,\n    0,\n    0,\n    0,\n    1,\n    0,\n    0,\n    0,\n    0,\n    0,\n    0,\n    0,\n    1\n  ],\n  \"first_fixed_degrees\": [\n    7,\n    91,\n    91,\n    91,\n    91,\n    91,\n    91,\n    91,\n    91,\n    91,\n    91,\n    91,\n    91\n  ]\n}\n"
+    },
+    {
+      "script": "code/theta_pointed_covers.py",
+      "source_sha256": "a69f67b46c0e8fc556749955ecf9e0c40ab2b85425e7e3f8b41b7a22525a34e0",
+      "runs": 2,
+      "exit_codes": [
+        0,
+        0
+      ],
+      "isolated": true,
+      "identical_stdout": true,
+      "stdout_sha256": "b831e90e4d214d9ff7c1a6f1a673224555187b9f1b212d92146eaa4d8b71aa71",
+      "elapsed_seconds": [
+        0.056,
+        0.05
+      ],
+      "stdout": "{\n  \"status\": \"PASS\",\n  \"scope\": \"Exact finite arithmetic consistency checks; the geometric proof is separately read, not formally verified.\",\n  \"F4_convention\": \"omega=2, omega^2=3, omega^2+omega+1=0\",\n  \"elliptic_points\": [\n    \"O\",\n    [\n      0,\n      0\n    ],\n    [\n      0,\n      1\n    ],\n    [\n      1,\n      2\n    ],\n    [\n      1,\n      3\n    ],\n    [\n      2,\n      2\n    ],\n    [\n      2,\n      3\n    ],\n    [\n      3,\n      2\n    ],\n    [\n      3,\n      3\n    ]\n  ],\n  \"group_structure\": \"C3 x C3; exhaustive addition and associativity check passed\",\n  \"basis_Q_R\": [\n    [\n      0,\n      0\n    ],\n    [\n      1,\n      2\n    ]\n  ],\n  \"a_Q\": 1,\n  \"a_minus_Q_minus_Q\": 1,\n  \"a_minus_Q\": 2,\n  \"branch_fibre_closed_degrees\": {\n    \"Q\": [\n      1,\n      1,\n      1\n    ],\n    \"minus_Q\": [\n      3\n    ]\n  },\n  \"point_counts_over_F4_power_m\": [\n    {\n      \"m\": 1,\n      \"field_order\": 4,\n      \"E\": 9,\n      \"D\": 8\n    },\n    {\n      \"m\": 2,\n      \"field_order\": 16,\n      \"E\": 9,\n      \"D\": 16\n    },\n    {\n      \"m\": 3,\n      \"field_order\": 64,\n      \"E\": 81,\n      \"D\": 80\n    }\n  ],\n  \"H_D_coefficients_ascending\": [\n    1,\n    3,\n    4,\n    8,\n    16,\n    48,\n    64\n  ],\n  \"L_chi_mod2_coefficients_ascending_in_F4\": [\n    1,\n    3,\n    2\n  ],\n  \"L_chi_inverse_mod2_coefficients_ascending_in_F4\": [\n    1,\n    2,\n    3\n  ],\n  \"H_primitive_mod2_coefficients_ascending\": [\n    1,\n    1,\n    0,\n    1,\n    1\n  ],\n  \"H_upstairs_mod2_coefficients_ascending\": [\n    1,\n    0,\n    1,\n    1,\n    0,\n    1\n  ],\n  \"primitive_class_number_parity\": 0\n}\n"
+    },
+    {
+      "script": "code/primitive_referee/check.py",
+      "source_sha256": "0f809902b53cabcc807b04419a90095a129a9b56e6206c612c1ffa1acedfb413",
+      "runs": 2,
+      "exit_codes": [
+        0,
+        0
+      ],
+      "isolated": true,
+      "identical_stdout": true,
+      "stdout_sha256": "ab46ba9c24a258cfd7924b54108f1e32c5bb79b4f841f90000a977b21a1b4e1e",
+      "elapsed_seconds": [
+        2.433,
+        2.227
+      ],
+      "stdout": "Over F4 the eliminated polynomials have no geometric admissible root for each of 27 triples.\nOver F8, beta represented by 2, admissible (d,t) for (beta^2,beta,beta): [(2, 3), (3, 2)]\ne=19 admitted conductors: [3, 191, 229, 361, 419, 457, 571, 573, 647, 687, 955, 1083, 1145, 1257, 1371]\nupper bound for bad parameters: 125350411840\nlower bound for good parameters: 149527495100\n"
+    }
+  ]
+}

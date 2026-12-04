@@ -1,0 +1,283 @@
+{
+ "F4_all_saturated_gcd_constant": true,
+ "F4_rows": [
+  {
+   "abc": [
+    1,
+    1,
+    1
+   ],
+   "deg_saturated_gcd": 0,
+   "degF": 4,
+   "degG": 35
+  },
+  {
+   "abc": [
+    1,
+    1,
+    2
+   ],
+   "deg_saturated_gcd": 0,
+   "degF": 5,
+   "degG": 35
+  },
+  {
+   "abc": [
+    1,
+    1,
+    3
+   ],
+   "deg_saturated_gcd": 0,
+   "degF": 5,
+   "degG": 35
+  },
+  {
+   "abc": [
+    1,
+    2,
+    1
+   ],
+   "deg_saturated_gcd": 0,
+   "degF": 5,
+   "degG": 35
+  },
+  {
+   "abc": [
+    1,
+    2,
+    2
+   ],
+   "deg_saturated_gcd": 0,
+   "degF": 4,
+   "degG": 35
+  },
+  {
+   "abc": [
+    1,
+    2,
+    3
+   ],
+   "deg_saturated_gcd": 0,
+   "degF": 5,
+   "degG": 35
+  },
+  {
+   "abc": [
+    1,
+    3,
+    1
+   ],
+   "deg_saturated_gcd": 0,
+   "degF": 5,
+   "degG": 35
+  },
+  {
+   "abc": [
+    1,
+    3,
+    2
+   ],
+   "deg_saturated_gcd": 0,
+   "degF": 5,
+   "degG": 35
+  },
+  {
+   "abc": [
+    1,
+    3,
+    3
+   ],
+   "deg_saturated_gcd": 0,
+   "degF": 4,
+   "degG": 35
+  },
+  {
+   "abc": [
+    2,
+    1,
+    1
+   ],
+   "deg_saturated_gcd": 0,
+   "degF": 4,
+   "degG": 35
+  },
+  {
+   "abc": [
+    2,
+    1,
+    2
+   ],
+   "deg_saturated_gcd": 0,
+   "degF": 5,
+   "degG": 35
+  },
+  {
+   "abc": [
+    2,
+    1,
+    3
+   ],
+   "deg_saturated_gcd": 0,
+   "degF": 5,
+   "degG": 35
+  },
+  {
+   "abc": [
+    2,
+    2,
+    1
+   ],
+   "deg_saturated_gcd": 0,
+   "degF": 5,
+   "degG": 35
+  },
+  {
+   "abc": [
+    2,
+    2,
+    2
+   ],
+   "deg_saturated_gcd": 0,
+   "degF": 4,
+   "degG": 35
+  },
+  {
+   "abc": [
+    2,
+    2,
+    3
+   ],
+   "deg_saturated_gcd": 0,
+   "degF": 5,
+   "degG": 35
+  },
+  {
+   "abc": [
+    2,
+    3,
+    1
+   ],
+   "deg_saturated_gcd": 0,
+   "degF": 5,
+   "degG": 35
+  },
+  {
+   "abc": [
+    2,
+    3,
+    2
+   ],
+   "deg_saturated_gcd": 0,
+   "degF": 5,
+   "degG": 35
+  },
+  {
+   "abc": [
+    2,
+    3,
+    3
+   ],
+   "deg_saturated_gcd": 0,
+   "degF": 4,
+   "degG": 35
+  },
+  {
+   "abc": [
+    3,
+    1,
+    1
+   ],
+   "deg_saturated_gcd": 0,
+   "degF": 4,
+   "degG": 35
+  },
+  {
+   "abc": [
+    3,
+    1,
+    2
+   ],
+   "deg_saturated_gcd": 0,
+   "degF": 5,
+   "degG": 35
+  },
+  {
+   "abc": [
+    3,
+    1,
+    3
+   ],
+   "deg_saturated_gcd": 0,
+   "degF": 5,
+   "degG": 35
+  },
+  {
+   "abc": [
+    3,
+    2,
+    1
+   ],
+   "deg_saturated_gcd": 0,
+   "degF": 5,
+   "degG": 35
+  },
+  {
+   "abc": [
+    3,
+    2,
+    2
+   ],
+   "deg_saturated_gcd": 0,
+   "degF": 4,
+   "degG": 35
+  },
+  {
+   "abc": [
+    3,
+    2,
+    3
+   ],
+   "deg_saturated_gcd": 0,
+   "degF": 5,
+   "degG": 35
+  },
+  {
+   "abc": [
+    3,
+    3,
+    1
+   ],
+   "deg_saturated_gcd": 0,
+   "degF": 5,
+   "degG": 35
+  },
+  {
+   "abc": [
+    3,
+    3,
+    2
+   ],
+   "deg_saturated_gcd": 0,
+   "degF": 5,
+   "degG": 35
+  },
+  {
+   "abc": [
+    3,
+    3,
+    3
+   ],
+   "deg_saturated_gcd": 0,
+   "degF": 4,
+   "degG": 35
+  }
+ ],
+ "F8_control_saturated_gcd": [
+  6,
+  1,
+  1
+ ],
+ "F8_control_t=beta+1_is_root": true,
+ "brute_F16_hits": [],
+ "brute_F64_hits": []
+}

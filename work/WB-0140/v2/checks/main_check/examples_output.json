@@ -1,0 +1,74 @@
+{
+ "order13": [
+  {
+   "norm_identity": true,
+   "R_on_curve": true,
+   "F(R)": 0,
+   "F(iota R)=u": true
+  },
+  {
+   "norm_identity": true,
+   "R_on_curve": true,
+   "F(R)": 0,
+   "F(iota R)=u": true
+  },
+  {
+   "norm_identity": true,
+   "R_on_curve": true,
+   "F(R)": 0,
+   "F(iota R)=u": true
+  },
+  {
+   "norm_identity": true,
+   "R_on_curve": true,
+   "F(R)": 0,
+   "F(iota R)=u": true
+  }
+ ],
+ "order13_powers_of_2_mod_13": [
+  1,
+  2,
+  4,
+  8,
+  3,
+  6,
+  12,
+  11,
+  9,
+  5,
+  10,
+  7
+ ],
+ "order15": {
+  "norm_identity": true,
+  "R_on_curve": true,
+  "F(R)": 0,
+  "F(iota R)=z": true,
+  "r^4": 2
+ },
+ "order7": {
+  "norm_identity": true,
+  "R_on_curve": true
+ },
+ "order4159": {
+  "t": [
+   2,
+   1,
+   -7,
+   -11,
+   17,
+   61,
+   -7,
+   -251
+  ],
+  "#J(F128)": 16636,
+  "4*4159": 16636,
+  "4159_prime": true,
+  "2^2079": 1,
+  "2^693": 2554,
+  "2^297": 1245,
+  "2^189": 102,
+  "2079_factor_ok": true,
+  "weil_lower_over_4": 3.965728752538098
+ }
+}

@@ -1,0 +1,5 @@
+Conductor inequality: 191 229 361 419 457 571 573 647 687 955 1083 1257 1371
+After packet test: {191: 133086336, 229: 229171540}
+After unordered abscissa incidences: {191: 33267936, 229: 57290700}
+Good parameters >= 274787348304
+Saturated quintic gcd over F4: one for 27 of 27 triples
