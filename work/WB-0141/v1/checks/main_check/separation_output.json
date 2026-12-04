@@ -1,0 +1,20 @@
+{
+ "3": {
+  "enumerated": "31/162",
+  "paper_formula": "31/162",
+  "equal": true,
+  "at_least_1/(2l)": true
+ },
+ "5": {
+  "enumerated": "381/2500",
+  "paper_formula": "381/2500",
+  "equal": true,
+  "at_least_1/(2l)": true
+ },
+ "7": {
+  "enumerated": "1723/14406",
+  "paper_formula": "1723/14406",
+  "equal": true,
+  "at_least_1/(2l)": true
+ }
+}

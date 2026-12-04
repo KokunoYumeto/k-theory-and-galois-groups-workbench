@@ -1,0 +1,28 @@
+{
+  "date": "2026-12-03",
+  "model": "GPT-6 Astra (OpenAI), ChatGPT Pro mode",
+  "old_source_sha256": "1d29e32d43e9ffc322004f5afce90cca8f820b17363f1d873037912a7d5ae02d",
+  "new_source_sha256": "405b777da679aa483eab449be5980a4d832b5ceb9b72b08cac85c54368ac35d5",
+  "old_statement_count": 82,
+  "new_statement_count": 85,
+  "existing_statement_changes": [],
+  "added_statement_tags": [
+    "lem-recon-finite-extension",
+    "prop-recon-central-obstruction",
+    "cor-recon-one-generator-negative"
+  ],
+  "old_proof_count": 75,
+  "new_proof_count": 78,
+  "old_proofs_missing_or_changed": [],
+  "new_proof_count_difference": 3,
+  "statement_kind_counts": {
+    "definition": 1,
+    "theorem": 28,
+    "corollary": 8,
+    "lemma": 30,
+    "proposition": 15,
+    "remark": 2,
+    "question": 1
+  },
+  "missing_direct_proof_locators": []
+}

@@ -1,0 +1,20 @@
+{
+  "completed_at_utc": "2026-12-03T11:00:35.179784+00:00",
+  "model": "GPT-6 Astra (OpenAI), ChatGPT Pro mode",
+  "deriving_agent": "review_s6_123",
+  "arithmetic_checker": "root",
+  "geometry_checker": "review_s6_45_aut",
+  "manuscript_proof_exposure": false,
+  "targets": [
+    "thm-recon-jardenreconstructionintro",
+    "thm-recon-two-line",
+    "thm-recon-finitely-generated"
+  ],
+  "records": {
+    "RECON_ARITHMETIC_BLIND_REVIEW.md": "6a6ecc4506f33b8a10fe55854f67522e089ce07ca7a2ce02e5c50dabad5fe6af",
+    "RECON_GEOMETRIC_BLIND_REVIEW.md": "e025c54e5cd9c1c24bac13bc0d8ae693f533cb5be8fee3939b31fd32d891860d",
+    "RECON_GEOMETRIC_TARGETED_CHECK.md": "e3f31a1adc853e3ad364eba8ddafd2e989d87da823cf57a85da43b44274fe4a0",
+    "RECON_ARITHMETIC_SOURCE_AUDIT.tsv": "781ab658ee8c9af210c726a899de956e5c408c3b9cb0d9f5c93cb46a144e06e1",
+    "RECON_MAIN_THEOREMS_REPROOF_STATUS.md": "9bec33da346024d72f2d6c1273980f9787bed27b71f093d0e429a1771f9a4107"
+  }
+}

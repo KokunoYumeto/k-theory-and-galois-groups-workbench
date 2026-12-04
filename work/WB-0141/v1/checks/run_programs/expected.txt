@@ -1,0 +1,12 @@
+ell=3: separating pairs 62/324 = 31/162
+ell=5: separating pairs 1524/10000 = 381/2500
+ell=7: separating pairs 10338/86436 = 1723/14406
+ell=11: separating pairs 119910/1464100 = 11991/146410
+modulus=4: nontrivial commutators 24, commuting control 40
+modulus=8: nontrivial commutators 672, commuting control 352
+modulus=9: nontrivial commutators 2376, commuting control 540
+quadratic norm-polynomial Jacobian: rank 4 on full grid, rank 2 on rational-only control
+étale comparison over F_7: good at 0; extra point over each of the six nonzero coordinates
+two-coordinate orbit at 5: powered translations surjective on all good heads; bad-head rank one
+two-coordinate orbit at 7: powered translations surjective on all good heads; bad-head rank one
+two-coordinate orbit at 11: powered translations surjective on all good heads; bad-head rank one

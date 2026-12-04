@@ -1,0 +1,8 @@
+{
+  "frozen_at_utc": "2026-12-03T10:43:58.266708+00:00",
+  "reviewer": "GPT-6 Astra (OpenAI), ChatGPT Pro mode; review_s6_123",
+  "record_sha256": "e025c54e5cd9c1c24bac13bc0d8ae693f533cb5be8fee3939b31fd32d891860d",
+  "manuscript_proof_exposure": false,
+  "scope": "Full generalized-Albanese R(k) bridge reconstructed using explicitly verified published interfaces; separate root targeted check pending. Arithmetic frozen independently at10:27:37UTC.",
+  "external_exposure": "Detailed in record Section0 and SOURCE_AUDIT.tsv; no Paper04 proof text read."
+}

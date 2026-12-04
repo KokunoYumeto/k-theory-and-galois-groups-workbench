@@ -1,0 +1,4 @@
+Quadratic projection x^2=t, output x+t: B(Z)=(Z-t)^2-t.
+Five conjugates of a fifth root of two determine the squared norm; the cubic coefficient is -4t.
+The cleared logarithmic-derivative equation has degree at most four; its leading coefficient is -c.
+Constant-root control: (Z-1)(Z-t) and (Z-3)(Z-t) have the same logarithmic derivative.

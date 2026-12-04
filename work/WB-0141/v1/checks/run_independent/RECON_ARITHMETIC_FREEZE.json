@@ -1,0 +1,9 @@
+{
+  "frozen_at_utc": "2026-12-03T10:27:37.181371+00:00",
+  "reviewer": "GPT-6 Astra (OpenAI), ChatGPT Pro mode; review_s6_123",
+  "statement_packet": "RECON_ARITHMETIC_STATEMENTS_ONLY.tex",
+  "statement_packet_sha256": "eccf03cd573242fbc74efa420a798fcf031d4725c0acff07e60cc5731425ae2c",
+  "record_sha256": "6a6ecc4506f33b8a10fe55854f67522e089ce07ca7a2ce02e5c50dabad5fe6af",
+  "manuscript_proof_exposure": false,
+  "scope": "Scalar integrality, exact torsion range, and arithmetic nonvanishing independently reconstructed and separately targeted-checked by root. Kummer faithfulness uses named JP and AT interfaces pending own fresh primary verification. R(E) bridge not yet reconstructed."
+}
