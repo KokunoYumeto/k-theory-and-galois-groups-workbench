@@ -1,0 +1,565 @@
+--- hexagon-2612.00014v2/paper.tex
++++ hexagon-2612.00014v3/VOL_I_B_SECTIONS_papers_charp.tex
+@@ -35,30 +35,16 @@
+ \newtheorem{example}[theorem]{Example}
+ \theoremstyle{remark}
+ \newtheorem{remark}[theorem]{Remark}
+-\title{Empty exceptional sets for points and sections\\over finite fields, after Grothendieck, Sa\"idi and Tamagawa\thanks{Version~2. Version~1 was called
+-\emph{Prime-to-characteristic point separation, after Grothendieck}. New here: Theorem~A, Theorem~B for sets of primes other than that of all primes different from $p$, Theorem~C
+-for every cofinite set, Theorem~D, and the comparison with \citet{SaidiTamagawa2018}, which version~1 did not cite. AI-produced. The results of version~1 were found, proved and written by a run of GPT-6 Astra (OpenAI, ChatGPT Pro
+-mode); version~2 was written by Claude Opus~5.5 (Anthropic) at effort max; see the closing paragraph for
+-who proved, wrote and checked what. No human has checked this text. To the extent that any rights exist in it,
+-they are dedicated to the public domain under CC0~1.0.}}
++\title{Counting exceptional points of hyperbolic curves over finite fields\\[3pt]
++\large After Grothendieck, Sa\"idi and Tamagawa\thanks{Version~3 of \href{https://hexagonmath.org/2612.00014}{hexagon:2612.00014}; version~2 was entitled \emph{Empty exceptional sets for points and sections over finite fields, after Grothendieck, Sa\"idi and Tamagawa}. This version adds a quantitative count, a one-cover Jacobian criterion, and the extension and limitations for elementary fibrations. AI-produced; production and checks are identified in the closing note. No human has checked the paper. The text is dedicated to the public domain under CC0~1.0.}}
+ \author{}
+-\date{1 December 2026}
++\date{3 December 2026}
+ \begin{document}
+ \maketitle
+ \begin{abstract}
+-Let $C$ be a proper hyperbolic curve over a finite field $k$ of characteristic $p$, and let $\Sigma$ be a set of
+-primes that contains a prime different from $p$. Sa\"idi and Tamagawa call a closed point of $C$ exceptional if its decomposition
+-group in the geometrically pro-$\Sigma$ fundamental group of $C$ is commensurable with that of another point.
+-They proved that the exceptional set is finite if $\Sigma$ is cofinite, and that the residue fields of its points lie in a proper
+-subfield of $\bar k$ if $\Sigma$ is large for the Jacobian of $C$; whether it is empty in the first case, and whether it is finite in the second,
+-they left open. We prove that the exceptional set is either empty or so large that the residue fields of its
+-points generate $\bar k$. Hence it is empty in all these cases: over every finite extension of $k$, distinct rational
+-points have distinct classes of sections. For the set of all primes different from $p$ this answers a question in
+-Grothendieck's \emph{La Longue Marche}. The second alternative occurs, for example when $\Sigma$ consists of one prime.
+-We deduce that the points of hyperbolic curves over finitely generated fields of characteristic $p$ are separated
+-by their sections, for every cofinite $\Sigma$. The proof compares cuspidally pro-$r$ fundamental groups of the curve
+-punctured at the two points and ends with a Kummer cover and the Weil bound.
++Suppose distinct rational points of a proper hyperbolic curve of genus $g$ over a finite field of characteristic $p$ determine the same geometrically pro-$\Sigma$ section, where $\Sigma$ contains a prime other than $p$. Over every finite extension of the collision field with $q$ elements, at most $(q-1)/d+2g\sqrt q$ points are nonexceptional, where $d$ is the $\Sigma$-part of $q-1$. A point is exceptional if its section coincides with another point's after finite extension. This bound strengthens the exceptional-field dichotomy obtained from the work of Sa\"idi and Tamagawa. For Jacobian-large sets of primes the exceptional set is empty. We also prove a primitive-Jacobian obstruction on a single cyclic cover, extend point separation to varieties separated by curve maps, and exhibit an elementary fibration where geometric prime-to-characteristic separation fails. This AI-produced revision was written and checked by GPT-6 Astra (OpenAI), ChatGPT Pro mode, on 3 December 2026; no human has checked it.
+ \end{abstract}
++
+ 
+ \section{The results}
+ \label{sec-charp-results}
+@@ -72,7 +58,7 @@
+ that the map $(*)$ of scan~32, from rational points to conjugacy classes
+ of splittings, may remain injective without hypothesis on the
+ characteristic. In the language of \citet{SaidiTamagawa2009} the question is whether a certain exceptional set is empty.
+-We prove this, and the corresponding statement for much smaller sets of primes.
++We quantify what happens if a collision occurs and give a one-cover criterion for detecting a pair of points.
+ 
+ \subsection{Sections, exceptional points, and the main theorems}
+ Let $K$ be a field of characteristic $p>0$, let $\bar K$ be an
+@@ -100,12 +86,20 @@
+                     \operatorname{Sect}(\Pi_X^\Sigma/G_K)/\Delta_X^\Sigma .
+ \]
+ 
+-Let now $k$ be a finite field of characteristic $p$, let $C/k$ be a \emph{proper hyperbolic curve}, that is, a smooth proper geometrically connected
+-curve of genus at least two, and assume that $\Sigma$ contains a prime different from $p$. Fix an algebraic closure $\bar k$. A closed point $x$ of $C$ is \emph{$\Sigma$-exceptional} if there are a finite extension
++Let $k$ be a finite field of characteristic $p$, and let $C/k$ be a \emph{proper hyperbolic curve}, that is, a smooth proper geometrically connected curve of genus $g\ge2$, and assume that $\Sigma$ contains a prime different from $p$. Fix an algebraic closure $\bar k$. A closed point $x$ of $C$ is \emph{$\Sigma$-exceptional} if there are a finite extension
+ $L$ of $k$ in $\bar k$ and points $R\ne S$ in $C(L)$ such that $R$ lies above $x$ and $\operatorname{sec}_{C_L}(R)=\operatorname{sec}_{C_L}(S)$. Let $E_C$ be the set of
+ these points, and let $F_C\subseteq\bar k$ be the field generated over $k$ by the residue fields of the points of $E_C$. By
+ Lemma~\ref{lem-charp-dictionary} these are the exceptional set and the field which \citet[Definitions~1.4 and~2.9]{SaidiTamagawa2018} denote by $E_X$ and $F_X$. By
+ definition, $E_C=\varnothing$ if and only if $\operatorname{sec}_{C_L}$ is injective for every finite extension $L/k$.
++
++\begin{maintheorem}[Counting nonexceptional points]\label{thm-charp-count}
++Suppose two distinct points $P,Q$ of $C(k_0)$ have the same section class, where $k_0/k$ is a finite extension. For every finite extension $L/k_0$, put $q_L=\#L$ and let $d_L$ be the largest divisor of $q_L-1$ supported on $\Sigma$. Let $N_L$ count those $R\in C(L)$ whose underlying closed point of $C$ lies outside $E_C$. Then
++\[
++                 N_L\ \le\ \frac{\# C(L)-2}{d_L}+2g(1-1/d_L)\sqrt{q_L}\ \le\ \frac{q_L-1}{d_L}+2g\sqrt{q_L}.
++\]
++There are nested finite extensions $L/k_0$ along which the proportion of exceptional points in $C(L)$ tends to one.
++\end{maintheorem}
++The count includes all rational presentations of a nonexceptional closed point. Two distinct geometric points in the same Frobenius orbit may witness exceptionality. A finite base extension preserves this definition by Lemma~\ref{lem-charp-dictionary}. The bound controls every extension of the collision field, including extensions for which $d_L$ stays small.
+ 
+ \begin{maintheorem}\label{thm-charp-dichotomy}
+ Let $C$ be a proper hyperbolic curve over a finite field $k$ of characteristic $p$, and let $\Sigma$ be a set of primes containing a prime different from $p$. Then
+@@ -127,7 +121,7 @@
+ Let $C$ be a proper hyperbolic curve over a finite field $k$, with Jacobian $J_C$. If $\Sigma$ is $J_C$-large, in particular if $\Sigma$ is cofinite, then $E_C=\varnothing$: for every finite extension
+ $L/k$ distinct points of $C(L)$ have distinct section classes in $\Pi_{C_L}^\Sigma$.
+ \end{maintheorem}
+-Indeed \citet[Proposition~2.12]{SaidiTamagawa2018} proved that $F_C\ne\bar k$ for these sets (we repeat the argument in Lemma~\ref{lem-charp-support}), so Theorem~\ref{thm-charp-dichotomy} applies. When $\Sigma$ is the set of
++Indeed \citet[Proposition~2.12]{SaidiTamagawa2018} proved that $F_C\ne\bar k$ for these sets; Lemma~\ref{lem-charp-support} records the slightly stronger support statement given by their argument. Thus Theorem~\ref{thm-charp-dichotomy} applies. When $\Sigma$ is the set of
+ all primes different from $p$, Theorem~\ref{thm-charp-finite} resolves Grothendieck's pointed-cover question for proper hyperbolic curves over finite fields: the precise
+ equivalence with his covering condition is Proposition~\ref{prop-charp-covering}. Affine curves over finite fields are treated in Corollary~\ref{cor-charp-affine}.
+ 
+@@ -143,11 +137,11 @@
+ 
+ The second alternative of Theorem~\ref{thm-charp-dichotomy} does occur.
+ \begin{maintheorem}\label{thm-charp-second}
+-Let $C$ be a proper hyperbolic curve over a finite field $k$ of characteristic $p$, let $\Sigma$ be a set of primes containing a prime different from $p$, and let $\ell\notin\Sigma$ be a prime
++Let $C$ be a proper hyperbolic curve over a finite field $k$ of characteristic $p$, let $\Sigma$ be a set of primes containing a prime different from $p$, and let $\ell$ be a prime
+ such that a nontrivial subgroup of the $\ell$-Sylow subgroup of $G_k$ acts on $\Delta_C^\Sigma$ through inner automorphisms. Then $F_C=\bar k$, and after a finite extension of $k$ every closed point whose degree is divisible by
+ $\ell$ is exceptional. For $\Sigma=\{r\}$ this holds for every $\ell\ne r$.
+ \end{maintheorem}
+-In particular, if $E_C=\varnothing$, then for every prime $\ell\notin\Sigma$ the $\ell$-Sylow subgroup of $G_k$ acts faithfully on $\Delta_C^\Sigma$ by outer automorphisms. We do not know whether the
++In particular, if $E_C=\varnothing$, then for every prime $\ell$ the $\ell$-Sylow subgroup of $G_k$ acts faithfully on $\Delta_C^\Sigma$ by outer automorphisms. We do not know whether the
+ converse holds.
+ 
+ \subsection{Earlier results and the contribution here}
+@@ -161,57 +155,13 @@
+ fundamental theorem of projective geometry; what they use is Proposition~2.12, that $F_C\ne\bar k$. \citet[\S4]{Tamagawa2021} describes the same state in a later lecture. Theorem~\ref{thm-charp-finite} says that in the situation of their Theorem~C the
+ exceptional sets are empty. (For affine curves, see Corollary~\ref{cor-charp-affine}, whose hypothesis is that of their Theorem~D.)
+ 
+-Version~1 of this paper proved Theorem~\ref{thm-charp-finite} when $\Sigma$ is the set of all primes different from $p$, Theorem~\ref{thm-charp-fg} for the same set, and the criterion of
+-Proposition~\ref{prop-charp-field-criterion} for sets that do not contain $p$, without citing the article of 2018. The present version adds Theorem~\ref{thm-charp-dichotomy}, which that criterion gives once it is
+-combined with the notion of exceptional set, the cases of Theorem~\ref{thm-charp-finite} other than the one mentioned (with $p\in\Sigma$ allowed), Theorem~\ref{thm-charp-fg} for all cofinite sets, with a uniform proof for affine curves,
+-and Theorem~\ref{thm-charp-second}.
+-
+-The passage from conjugate proper point sections to an isomorphism of
+-maximal cuspidally pro-$r$ punctured groups, for a prime $r\in\Sigma$ different from $p$, is provided by
+-\citet[Theorem~3.10, pp.~73--74 of the AMS-\TeX\ author version;
+-Theorem~3.1 in the published numbering]{Mochizuki2007}, restated by
+-\citet[Theorem~2.6, p.~164]{SaidiTamagawa2009}, for the sets of primes considered there.
+-We use the case of the identity on the proper arithmetic group,
+-which is Frobenius-preserving, with one rational puncture on each side. The end of the proof of
+-Proposition~\ref{prop-charp-boundary} derives it directly from the
+-relative configuration group, for every $\Sigma$, so that the theorem is not needed below.
+-The configuration-fibre statements require a separate distinction.
+-In the AMS-\TeX\ version, \citet[Proposition~1.8(ii), pp.~14--15,
+-and the discussion before Proposition~3.8, p.~63]{Mochizuki2007}
+-asserts a fibre identification for groups defined on p.~11 by first
+-taking the maximal pro-$\Sigma$ quotient and then the maximal
+-cuspidally pro-$\Sigma^\dagger$ quotient. Over a finite field with
+-$\Sigma=\{\ell:\ell\ne p\}$, one has
+-$\Sigma^\dagger=\Sigma$, so the second operation changes nothing.
+-By contrast, \citet[Remark~3.14, pp.~177--178]{SaidiTamagawa2009}
+-explicitly leave left exactness for this full geometric prime-to-$p$
+-configuration sequence unsettled. The author's later comments
+-\citep{Mochizuki2014} do not amend the cited fibre statements.
+-We do not resolve this discrepancy or use full mixed-prime fibre
+-exactness. Proposition~\ref{prop-charp-relative} supplies a direct
+-finite-quotient proof for the narrower quotient in which only the
+-relative cusp kernel is completed, at one prime $r$.
+-
+-Two more recent theorems have different group-theoretic hypotheses.
+-\citet[Definition~1.3, Theorem~1.13 and Corollary~1.14]{HoshiSawadaTsujimura2024}
+-study configuration spaces in positive characteristic and obtain
+-relative pro-prime-to-$p$ fibre statements over the full tame base.
+-\citet[Theorem~A(i), Theorem~1.8 and
+-Remark~1.8.1]{HoshiTsujimura2026} prove a point-injectivity result for
+-affine varieties using the full \'etale fundamental group and
+-Artin--Schreier evaluation, under a hypothesis providing a
+-degree-$p$ Galois extension of the field.
+-In characteristic zero, injectivity is known in a much stronger form \citep[Theorem~C]{Mochizuki1999}.
+-Nothing here concerns surjectivity. For curves over finite extensions of $\Q_p$ a proof that every section of the full group of a smooth proper curve of genus at least two comes from a point has been announced by
+-\citet{OpenAISection2026}, and for generic pointed curves by \citet{LuoWatanabe2026}.
+-We searched for later work on the exceptional set on 1~December 2026 and found none; no priority is claimed.
+-
+-The standard inputs are the smooth proper and tame specialization
+-theorems of SGA~1, curve cohomology and its trace pairing, finite-field
+-Kummer theory, the Weil bound, and the section-normalizer lemma of Sa\"idi and Tamagawa. Each is identified where used. The relative finite-quotient
+-argument, the explicit boundary model, the comparison of all finite
+-covers, the recognition of transported points, and their separation
+-are written out below.
++
++The first version of \citet{OwnVersions} settled the prime-to-characteristic case. Its second version, Theorems~A--D, established the field dichotomy, the consequences for large and cofinite prime sets, and the single-prime alternative. This is its third version, with the proofs of those theorems included. Theorem~\ref{thm-charp-count} is stronger than the field dichotomy: it bounds the complement of the exceptional set over each extension of a collision field. Proposition~\ref{prop-charp-primitive} treats the different question of certifying a failure of $p$-primary equivalence between points on one cyclic cover. Proposition~\ref{prop-charp-tower} exhibits the obstruction to extending point separation from curves to elementary fibrations.
++
++In characteristic zero, the point-to-section map is already injective over every sub-$\ell$-adic field for the geometrically pro-$\ell$ group, by \citet[Theorem~C, or Theorem~19.1]{Mochizuki1999}; the weaker full-group characteristic-zero corollary of version~1 is therefore omitted. The surjectivity assertions of \citet[Theorem~1.1]{OpenAISection2026} for finite extensions of $\Q_p$ and of \citet[Main theorem]{LuoWatanabe2026} for generic pointed curves of genus at least three concern characteristic-zero fields and are not inputs here.
++
++The transport of cusp groups under a Frobenius-preserving proper isomorphism which carries the marked decomposition group to its counterpart is due to \citet[Theorem~3.1, published numbering]{Mochizuki2007} and \citet[Theorem~2.6]{SaidiTamagawa2009}. The corrections in \citet[items~1--4]{Mochizuki2014} concern quasi-point recognition, diagonal-cover notation, the direction of a Kummer map and a cyclotomic hypothesis. They do not alter the cited transport theorem. For an arbitrary $\Sigma$ we construct the required transport directly. The kernel over the proper group is completed at one auxiliary prime. Relative fundamental-group exactness for a full prime-to-characteristic configuration fibre is a separate question in \citet[Remark~3.14]{SaidiTamagawa2009}. \citet[Theorem~1.13 and Corollary~1.14]{HoshiSawadaTsujimura2024} work with a relative prime-to-characteristic quotient over the full tame base. For the full \'etale group, \citet[Theorem~A(i)]{HoshiTsujimura2026} separate rational points of affine varieties over fields admitting a Galois extension of degree $p$. Their result separates the two $\F_2$-points in our affine surface before its geometric group is quotiented. Recognizing rational tangents from correspondences over number fields, as in \citet[Theorems A and B]{OwnTangents}, concerns splittings at punctures. Our point map uses ordinary rational points.
++
+ 
+ \section{Proof overview}
+ \label{sec-charp-overview}
+@@ -250,7 +200,7 @@
+ The exact order $n$ makes $f/a$ a non-$r$th-power function.
+ Its Kummer cover is thus geometrically connected. If $F_C\ne\bar k$, it would split
+ above all but a bounded number of points along a suitable tower of
+-finite constants, which the Weil bound excludes. This proves Theorem~\ref{thm-charp-dichotomy}.
++finite constants, which the Weil bound excludes. For the quantitative theorem we perform the evaluation for all primes dividing $d_L$ and combine the constants by the Chinese remainder theorem. The two exceptional points are totally ramified in the $d_L$-fold cover. Its complementary cohomology has dimension $2g(d_L-1)$, so subtracting the base curve's point count saves the corresponding trace term. This also proves the field dichotomy.
+ 
+ For the sets of Theorem~\ref{thm-charp-finite} the field $F_C$ is proper, because a nontrivial subgroup of $G_k$ fixes all the torsion points that can be differences of exceptional points, and the fibres of the difference map have at most
+ two elements (Lemma~\ref{lem-charp-support}). Theorem~\ref{thm-charp-fg} follows by specialization, after passing from an affine curve to a cover whose compactification has genus at least two. For
+@@ -304,6 +254,11 @@
+ nontrivial $L$-point, so $J_C(L)\to B(L)$ is injective; both groups have the same number of elements, since $B$ and $J_C$ are isogenous over a finite field, so it is bijective and $\phi(B(L))=p^aJ_C(L)$. In both cases $[x-b]\in\ell^aJ_C(L)$ for every $a$. As $J_C(L)$ is finite, the $\ell$-primary part of
+ $[x-b]$ is zero.
+ \end{proof}
++
++\begin{example}[Two limitations of the generalized Jacobian]\label{ex-charp-abelian}\noindent On cote~149, scan~35, Grothendieck explicitly observes that prime-to-$p$ abelian injectivity can fail. The first reading of this page (GPT-6 Astra (OpenAI), ChatGPT Pro mode, November 2026) gives the example $E/\F_5:y^2=x^3+3x+2$. The five rational points are $O,(1,\pm1),(2,\pm1)$ by enumeration. For $U=E-\{O\}$ the reduced generalized Jacobian is $E$, since the toric part for one puncture is trivial. All four affine points thus have the same prime-to-five abelian Kummer class: multiplication by each integer prime to five is bijective on $E(\F_5)$. Theorem~\ref{thm-charp-fg} separates them in the full geometrically prime-to-five arithmetic group. This is the distinction between the abelian map on scan~35 and the point map on scan~36.
++
++On scan~37 Grothendieck formulates an auxiliary lemma for an anabelian elementary Artin variety embedded in its generalized Jacobian torsor: if a translate of a nonempty open of the variety lies inside the variety, the translation is trivial. In dimension one take $Y=E_{\bar k}-\{O\}$, where $E_{\bar k}$ is any elliptic curve over an algebraically closed field, and $u\ne0$ in $E(\bar k)$. Under $J_Y^1\simeq E_{\bar k}$ the translate of $E_{\bar k}-\{O,-u\}$ by $u$ omits $O$ and $u$, so lies in $Y$. Translation of the whole of $Y$ sends its unique omitted point to $u$ and does not preserve $Y$. The example concerns the unqualified open-subset lemma of hyperbolic type $(1,1)$; the page separately starts its proper-curve argument with genus at least two. The open-subset counterexample is compatible with the injectivity of ordinary point sections in Theorem~\ref{thm-charp-fg}.
++\end{example}
+ 
+ \section{The relative configuration sequence}
+ \label{sec-charp-configuration}
+@@ -392,8 +347,8 @@
+  \Bigl(\mathcal C_A\times\mathcal C_A,\ \bigsqcup_{\sigma\in A}\operatorname{graph}(\sigma)\Bigr),\qquad
+  (\mathcal C_A,\ A\text{-orbit of the section})
+ \]
+-are smooth proper schemes with a smooth relative divisor; the second is the fibre of the first over the section. By \citet[Expos\'e~XIII, Corollaire~2.9 and 2.10]{SGA1} the maximal pro-$r$ quotients of the fundamental groups of the complements in the
+-special fibre and in the geometric generic fibre are identified by specialization, compatibly with the inclusion of the fibre, because $r\ne p$. The same corollary shows that these quotients do not change under an extension of algebraically closed fields. Everything is defined over a countable subfield of the geometric generic point, which embeds into $\mathbf C$, so
++are smooth proper schemes with a smooth relative divisor; the second is the fibre of the first over the section. By \citet[Expos\'e~XIII, Corollaire~2.9 and \S2.10]{SGA1} the maximal pro-$r$ quotients of the fundamental groups of the complements in the
++special fibre and in the geometric generic fibre are identified by specialization, compatibly with the inclusion of the fibre, because $r\ne p$. The specialization discussion in \S2.10 also shows that these quotients do not change under an extension of algebraically closed fields. Everything is defined over a countable subfield of the geometric generic point, which embeds into $\mathbf C$, so
+ we may compute over $\mathbf C$, with the pro-$r$ completions of topological fundamental groups.
+ 
+ There $Y_A\to C_A$ is a topological fibration and $\pi_2(C_A)=0$, so that there is an exact sequence of discrete groups
+@@ -522,7 +477,7 @@
+ subgroup of $\pr_2^{-1}(s_Q(G_k))$, so that conjugation by it replaces
+ the latter cusp subgroup by a geometric conjugate.
+ Proposition~\ref{prop-charp-arithmetic} identifies the two inverse images
+-with the cuspidally pro-$r$ punctured groups over $\Pi_C^\Sigma$. For the sets of primes considered there, the isomorphism is a case of \citet[Theorem~3.10, AMS-\TeX\ version; published Theorem~3.1]{Mochizuki2007} and \citet[Theorem~2.6]{SaidiTamagawa2009}.
++with the cuspidally pro-$r$ punctured groups over $\Pi_C^\Sigma$. The existence of this isomorphism is also the case of the identity proper isomorphism in \citet[Theorem~3.10, AMS-\TeX\ version; published Theorem~3.1]{Mochizuki2007} and \citet[Theorem~2.6]{SaidiTamagawa2009}.
+ \end{proof}
+ 
+ \section{Finite covers, compactification, and point recognition}
+@@ -805,14 +760,23 @@
+ This proves the exact sequence with full kernel $M$ and also
+ identifies the geometric extension class with the primitive
+ orientation class $\eta_{A,a}$ normalized by that inertia.
+-For any two rational points $P,Q$, the degree isomorphism gives
+-$\eta_{P,a}=\eta_{Q,a}$, and both are generators. All these arguments work in characteristic
++For any two rational points $P,Q$, their restrictions to the geometric group satisfy
++\[
++ \operatorname{res}_{\Delta_C^\Sigma}(\eta_{P,a})
++ =\operatorname{res}_{\Delta_C^\Sigma}(\eta_{Q,a}),
++\]
++and this common geometric class is a generator by the degree isomorphism. No equality of arithmetic Chern classes is inferred from degree alone. All these arguments work in characteristic
+ $p$, also when $p=2$, or when $r=2$ and $p\ne2$.
+ 
+ The induced map $\bar\beta:E_P\to E_Q$ acts on the procyclic
+ kernel by a unit $u\in\mathbf Z_r^\times$. Naturality of
+ extension classes over the identity of the geometric base gives
+-$u\eta_{P,a}=\eta_{Q,a}=\eta_{P,a}$. Since this common class
++\[
++ u\operatorname{res}_{\Delta_C^\Sigma}(\eta_{P,a})
++ =\operatorname{res}_{\Delta_C^\Sigma}(\eta_{Q,a})
++ =\operatorname{res}_{\Delta_C^\Sigma}(\eta_{P,a}).
++\]
++Since this common geometric class
+ is primitive, $u\equiv1$
+ modulo every $r^a$, and $u=1$.
+ 
+@@ -877,9 +841,27 @@
+ this individual point; no common field for all $R$ is required.
+ \end{proof}
+ 
+-\section{Proof of the dichotomy and of Theorem~B}
++\section{Counting exceptional points and bounding their field}
+ \label{sec-charp-separation}
+ We prove that the labels of points outside $C(F_C)$ are preserved and that this is incompatible with the Weil bound if $F_C$ is a proper subfield of $\bar k$.
++
++\begin{proof}[Proof of Theorem~\ref{thm-charp-count}]
++Work first over the collision field $k_0$. Let $n$ be the order of $[P-Q]$ in $J_C(k_0)$. Choose a function $f$ over $k_0$ with $\operatorname{div}(f)=n(P-Q)$. Indeed this divisor is principal over $\bar k$ and two functions with that divisor differ by a constant, so Hilbert 90 descends a generator. For each $r\in\Sigma$ with $r\ne p$, apply Proposition~\ref{prop-charp-boundary} to the same collision at the prime $r$. Proposition~\ref{prop-charp-recognition} sends the punctured section of any $R\in C(L)$ outside $E_C$ to that of a point $T\in C(L)$ with the same proper section. The equality $T=R$ follows from the definition of $E_C$. Proposition~\ref{prop-charp-orientation} and Lemma~\ref{lem-charp-evaluation} give a constant $a_r\in k_0^\times$, independent of $R$ and $L$, with
++\[
++                    \kappa_{r,L}(f(R)/a_r)=0 .
++\]
++Here $P$ and $Q$ are exceptional, so every $R$ under consideration is a regular point with $f(R)\ne0,\infty$. These arguments apply either to the $L$-point or to its smaller residue field followed by restriction.
++
++Fix $L$ and write $d=d_L$. For $d=1$, the first assertion follows since $P,Q$ are exceptional, and the second is the Weil upper bound on $C$. For $d>1$, write $d=\prod_{r\mid d}r^{b_r}$. Since $L^\times$ is cyclic, the natural homomorphism from $L^\times/(L^\times)^d$ to $\prod_{r\mid d} L^\times/(L^\times)^{r^{b_r}}$ is bijective. Choose $a\in L^\times$ with the classes of $a_r$ as its components. The displayed Kummer equalities give $f(R)/a\in (L^\times)^d$ for every nonexceptional $R$. Thus one twist works for all such points, also when the constants $a_r$ differ.
++
++Lemma~\ref{lem-charp-kummer} applied at every $r\mid d$ implies $\gcd(n,d)=1$. In the normalization $D$ of $C_L$ in $z^d=f/a$, the valuation $n$ at $P$ forces the ramification index to be divisible by $d$, even over $\bar k$. Indeed, for each extension $v$ of the valuation, $d\,v(z)=n\,v(t_P)$ for a parameter $t_P$. Thus $D$ is geometrically connected of degree $d$. Both $P$ and $Q$ are totally ramified and each has one rational lift. The cover is tame and unramified elsewhere, since $f/a$ is a unit there and $d$ is prime to $p$. Riemann--Hurwitz gives $g(D)=dg$. As $\mu_d\subset L$, each of the $N_L$ points has $d$ distinct rational lifts, all disjoint from the two ramified lifts. Hence $dN_L+2\le\#D(L)$.
++
++For any prime $s\ne p$, pullback $H^1(C_{\bar L},\Q_s)\to H^1(D_{\bar L},\Q_s)$ has a Frobenius-equivariant left inverse $d^{-1}$ times trace, by pullback and norm on the Jacobians. Its complement has dimension $2g(d-1)$. Each Frobenius eigenvalue there has complex absolute value $\sqrt{q_L}$ by the Weil theorem for curves \citep[Theorem~1.6]{Deligne1974}. Subtracting the two trace formulas gives
++\[
++  d N_L \le \#D(L)-2\le \#C(L)-2+2g(d-1)\sqrt{q_L}.
++\]
++The upper Weil bound on $C$ yields the second inequality. For the last assertion fix any $r\in\Sigma\setminus\{p\}$. Taking nested extensions containing $\mu_{r^j}$ makes both $d_L$ and $q_L$ tend to infinity. Divide the bound by $\#C(L)\ge q_L+1-2g\sqrt{q_L}$ and let $j$ tend to infinity.
++\end{proof}
+ 
+ \begin{proposition}[Separation from a support field]
+ \label{prop-charp-field-criterion}
+@@ -893,63 +875,8 @@
+ over each finite residue-field extension. Then $P=Q$.
+ \end{proposition}
+ \begin{proof}
+-Assume $P\ne Q$. The finite group $J_C(k)$ gives an exact order
+-$n>0$ of $[P-Q]$. Choose $f\in k(C)^\times$ with
+-$\operatorname{div}(f)=n(P-Q)$. Existence over $k$ follows from
+-the rationality of the principal divisor and Hilbert 90: if a
+-function is first chosen over a finite extension, its Galois
+-ratios are constants and can be removed by scaling.
+-Proposition~\ref{prop-charp-orientation} and
+-Lemma~\ref{lem-charp-evaluation} give an $a\in k^\times$ for which
+-\[
+-                 \kappa_{r,L}(f(R)/a)=0
+-\]
+-at every $L$-rational point $R$ outside $C(F)\cup\{P,Q\}$,
+-where $L/k$ is finite. The identity uses the integral multiple
+-$n[\chi]$; no division by $n$ is required.
+-
+-The function $f/a$ is not an $r$th power in $\bar k(C)^\times$.
+-If $r\nmid n$, its valuations at $P,Q$ prove this. If $r\mid n$
+-and $f/a=b^r$, then
+-$\operatorname{div}(b)=(n/r)(P-Q)$, contrary to exactness of $n$.
+-The geometric class has the same order as the $k$-rational
+-class because $J_C(k)\hookrightarrow J_C(\bar k)$.
+-Consequently the smooth compactification $D$ of
+-$z^r=f/a$ is geometrically connected. It is a separable cover
+-of degree $r$, since $r\ne p$.
+-
+-Choose a finite extension $L/k$ containing $\mu_r$.
+-Because $F$ is proper, some prime $\ell$ has bounded exponent
+-in the degrees of the finite subfields of $F$ over $k$.
+-Indeed $G_F$ is a nonzero closed subgroup of $\widehat\Z$,
+-so it has a nonzero, hence open, image in at least one
+-$\Z_\ell$-factor. Let $L_m/L$ have degree $\ell^m$. Then
+-\[
+-                   F_0=F\cap\bigcup_{m\ge0}L_m
+-\]
+-is a finite extension of $k$: its $\ell$-part is bounded by
+-that of $F/k$, and all other degree factors are bounded by
+-$[L:k]$. Thus every $F$-rational point lying in $C(L_m)$ lies
+-in the fixed finite set $C(F_0)$. Put $B=\#C(F_0)+2$.
+-
+-For each of the remaining points $R\in C(L_m)$, the zero
+-$r$-adic Kummer class implies that $f(R)/a$ is an $r$th power
+-in $L_m$. This is a nonzero finite value, and $\mu_r\subset L_m$,
+-so there are exactly $r$ points of $D(L_m)$ above $R$. Hence
+-\[
+-                 \#D(L_m)\ge r\bigl(\#C(L_m)-B\bigr).
+-\]
+-Write $Q_m=\#L_m$. The Weil bounds
+-$|\#C(L_m)-(Q_m+1)|\le2g_C\sqrt{Q_m}$ and the analogous
+-bound for $D$ give
+-\[
+- (r-1)(Q_m+1)\le(2g_D+2r g_C)\sqrt{Q_m}+rB.
+-\]
+-They apply to these smooth proper geometrically connected
+-curves \citep[formula~(1.5.1) and Theorem~(1.6)]{Deligne1974}.
+-The inequality is impossible as $m\to\infty$, proving $P=Q$.
+-The auxiliary prime $\ell$ may equal $p$ or $r$; only the
+-Kummer-cover degree must be prime to $p$.
++Suppose $P\ne Q$. Choose $n$ and $f$ as in the proof of Theorem~\ref{thm-charp-count}. Proposition~\ref{prop-charp-orientation} and Lemma~\ref{lem-charp-evaluation}, now for the given isomorphism $\beta$ at the single prime $r$, provide $a\in k^\times$ such that $f(R)/a$ is an $r$th power at every rational point outside $C(F)$ and $P,Q$. If $f/a=h^r$ geometrically, its divisor forces $r\mid n$ and $\operatorname{div}(h)=(n/r)(P-Q)$, contradicting the minimality of $n$. Thus the degree-$r$ Kummer cover is geometrically connected. Riemann--Hurwitz, with at most two branch points of index $r$, gives genus at most $rg$. Choose $L/k$ with $\mu_r\subseteq L$. Since the closed subgroup $G_F\subseteq\widehat\Z$ is nonzero, its projection to some $\Z_\ell$ is nonzero. The $\ell$-exponents of the degrees of finite subfields of $F/k$ are bounded. In the tower $L_j/L$ of degrees $\ell^j$, the intersection $F\cap\bigcup_j L_j$ is therefore finite over $k$ (the other prime exponents are bounded by those of $[L:k]$). Its points together with $P,Q$ contribute at most a fixed $B$ across the tower. Set $q_j=\#L_j$. The lower Weil bound on $C$ gives at least $q_j+1-2g\sqrt{q_j}-B$ rational points that split completely. The upper Weil bound on the Kummer cover, divided by $r$, bounds the same number by $(q_j+1)/r+2g\sqrt{q_j}$. Dividing by $q_j$ and passing to the limit gives $1\le1/r$, a contradiction.
++
+ \end{proof}
+ 
+ \begin{proof}[Proof of Theorem~\ref{thm-charp-dichotomy}]
+@@ -971,31 +898,12 @@
+ such that $B\subset C(F)$. In particular $F_C\subseteq F$.
+ \end{lemma}
+ \begin{proof}
+-This is \citet[Proposition~2.12]{SaidiTamagawa2018}; we give their argument. For every nonzero $t\in J_C(\bar k)$, the fibre
+-\[
+-             \{(R,S)\in C(\bar k)^2:[R-S]=t\}
+-\]
+-has at most two elements. Indeed, two pairs give
+-$R+S'\sim R'+S$. If these effective degree-two divisors agree,
+-the nonzero-difference condition forces the ordered pairs to agree.
+-Otherwise they give a degree-two pencil. A curve of genus at least
+-two has no degree-one pencil, so these distinct equivalent
+-degree-two divisors have no common point. A curve of genus at least
+-two has at most one such pencil: two distinct degree-two maps
+-would give a birational map to a curve of bidegree $(2,2)$ in
+-$\mathbf P^1\times\mathbf P^1$, whose arithmetic genus is one.
+-To justify birationality here, the degree of the induced map to
+-its image divides two; degree two would make both projections
+-degree one on the image and make the two pencils the same.
+-A purely inseparable degree-two map to $\mathbf P^1$ in
+-characteristic two would make the curve a Frobenius twist of a
+-rational curve, which is impossible in positive genus.
+-Thus the pencil is separable and has an involution $\iota$.
+-Its two fibre divisors give
+-$(R',S')=(\iota(S),\iota(R))$, the only possible second pair.
+-
+-Let $H$ be the kernel of $\rho$, a nontrivial closed subgroup of $G_k\simeq\widehat\Z$, and let $H^2\subset H$ be the subgroup of squares. Both are infinite, since $\widehat\Z$ is torsion-free. The group $H$ fixes every point $t$ of $J_C(\bar k)\{\Sigma'\}$, so it acts on the fibre above $t$, and $H^2$ acts trivially on a set
+-with at most two elements. Hence $B\subset C(F)$ for $F=\bar k^{H^2}\ne\bar k$. By Lemma~\ref{lem-charp-kummer}, two distinct points with the same section class belong to $B$.
++The exceptional-point assertion is \citet[Proposition~2.12]{SaidiTamagawa2018}. The form stated here includes every nonzero $\Sigma'$-primary difference, so we spell out that short extension of their argument. Their proof of Proposition~2.12 shows that the difference map
++\[
++ (C\times C)-\operatorname{diag}C\longrightarrow J_C,
++ \qquad(R,S)\longmapsto[R-S]
++\]
++has geometric fibres of cardinality at most two. Let $H=\ker\rho\ne1$. It fixes every point of $J_C(\bar k)\{\Sigma'\}$, so it permutes each such fibre. The subgroup $H^2$ of squares fixes each point of a set of cardinality at most two. A nontrivial closed subgroup of $G_k\simeq\widehat\Z$ is infinite and torsion-free; hence $H^2\ne1$. Thus $F=\bar k^{H^2}$ is proper and $B\subset C(F)$. Lemma~\ref{lem-charp-kummer} gives $E_C\subset B$ and therefore $F_C\subseteq F$.
+ \end{proof}
+ 
+ \begin{proof}[Proof of Theorem~\ref{thm-charp-finite}]
+@@ -1020,7 +928,7 @@
+ \end{lemma}
+ \begin{proof}
+ This is well known; here is a proof. Let $z\ne1$ be central in $\Delta=\Delta_C^\Sigma$, and let $N$ be an open normal subgroup of $\Delta$ with $z\notin N$. Let $D\to C_{\bar k}$ be the cover that belongs to $N$, of genus $g_D\geq2$; here $\bar k$ is an algebraic closure. The image of $z$ in
+-$\Delta/N$ generates a cyclic group $\langle\bar z\rangle\ne1$, which acts freely on $D$, so that $2g_D-2=|\langle\bar z\rangle|\,(2g_{D/\langle\bar z\rangle}-2)$ and $g_{D/\langle\bar z\rangle}<g_D$. Every finite $\Sigma$-quotient of $\pi_1(D)$ is a quotient of $N$ (intersect its finitely many conjugates under $\Delta/N$), so $N^{\mathrm{ab}}\otimes\Q_r$
++$\Delta/N$ generates a cyclic group $\langle\bar z\rangle\ne1$, which acts freely on $D$, so that $2g_D-2=|\langle\bar z\rangle|\,(2g_{D/\langle\bar z\rangle}-2)$ and $g_{D/\langle\bar z\rangle}<g_D$. Every finite $\Sigma$-quotient of $\pi_1(D)$ is a quotient of $N$ (intersect its finitely many conjugates under $\Delta/N$), so $(N^{\mathrm{ab}})^{(r)}\otimes_{\Z_r}\Q_r$
+ is $H_1(D,\Q_r)$, of dimension $2g_D$, and $\bar z$ acts on it through conjugation by $z$, that is, trivially. But the invariants of $\langle\bar z\rangle$ in $H_1(D,\Q_r)$ have dimension $2g_{D/\langle\bar z\rangle}$, a contradiction.
+ \end{proof}
+ 
+@@ -1092,6 +1000,32 @@
+ the condition in fact forces $P=Q$.
+ \end{proof}
+ 
++\section{What one cyclic cover can detect}
++\label{sec-charp-cyclic}
++In the pointed-cover criterion, equality of sections gives a $p$-primary difference on every admissible cover. For a single cyclic cover there is a useful obstruction to such a difference, independent of the selection of further covers.
++
++\begin{proposition}[A primitive Jacobian factor on one pointed cover]\label{prop-charp-primitive}
++Let $D\to C$ be a geometrically connected finite \'etale cover of smooth proper curves over a finite field $L$ of characteristic $p$. Assume $g(C)=g\ge2$ and that the geometric deck group is cyclic of odd order $n>1$, prime to $p$, acting transitively on each geometric fibre. Choose a geometric generator $\sigma$. If $e_n$ denotes the idempotent of $\Q[\langle\sigma\rangle]$ for the faithful characters, set
++\[
++      P_n=\operatorname{im}(ne_n:J_D\longrightarrow J_D),\qquad
++      M=\exp P_n(L)[p^\infty],\qquad c=2^{\omega(n)},
++\]
++where $\omega(n)$ counts the distinct primes dividing $n$ and the exponent of the trivial group is one. The abelian subvariety $P_n$ is defined over $L$. Suppose $n>(cM-1)^2$. If $P',Q'\in D(L)$ lie above distinct $P,Q\in C(L)$ and $[Q'-P']$ is $p$-primary, then $C_{\bar L}$ has a separable map to a genus-one curve of degree $e>1$, with $e\mid M$ and $e\le g-1$, totally ramified at $P$ and $Q$. Moreover $D_{\bar L}\to C_{\bar L}$ is the pullback of an \'etale isogeny of degree $n$ under this map, after choosing origins.
++\end{proposition}
++Thus when $M=1$ even the single-cover $p$-primary coincidence is impossible in every genus. This includes primitive factors of geometric $p$-rank zero. When $2\le g\le p$ the numerical bound alone excludes the coincidence. A deck group that becomes constant only after extension of $L$ is allowed. Rational torsion is measured over the original field.
++
++\begin{proof}
++Write $G=\langle\sigma\rangle$. The coefficient of $\sigma^j$ in $ne_n$ is the sum of the $(-j)$th powers of the primitive $n$th roots of unity. It is an algebraic integer fixed by every automorphism of the cyclotomic field, hence an integer. It depends only on $\gcd(j,n)$, so conjugation on the deck group by arithmetic Galois fixes $ne_n$ and its image. Put $A=\prod_{\ell\mid n}(1-\sigma^{n/\ell})$. Evaluation on complex characters gives $Ane_n=nA$: precisely the faithful characters can have nonzero $A$-value. For $\delta=[Q'-P']$ of $p$-power order we have $Mne_n\delta=0$. Applying $A$ and cancelling $n$, which is prime to $p$, shows that $m=\operatorname{ord}(A\delta)$ divides $M$.
++
++The expansion of $A$ contains $c$ distinct group elements with coefficients $\pm1$, since the elements $\sigma^{n/\ell}$ belong to distinct Sylow factors. The two free deck orbits are disjoint. There is a function $u$ on $D_{\bar L}$ with divisor $mA(Q'-P')$. It has degree $d=cm$. For $m=1$ its poles are simple. Otherwise a $p$th power would make $(m/p)A(Q'-P')$ principal. Thus $u$ is separable. Let $Z$ be the smooth projective curve with field generated by the deck translates of $u$, and set $e=[\bar L(D):\bar L(Z)]$. The controlled-subfield lemma of \citet[Corollary~2.3]{Poonen2007} gives $e\mid d$ and $g(Z)\le(d/e-1)^2$. Its inputs are a perfect constant field and functions of the same degree $d$. Since $g(D)=n(g-1)+1$ and $n>(cM-1)^2$, we have $e>1$. Also $\gcd(e,n)=1$ and $D\to Z$ is separable.
++
++The action of $G$ on $Z$ is faithful since the order of its kernel divides $e$. It is free. An element of prime order $\ell$ fixing a point of $Z$ would act freely on the points of the fibre in $D$ with equal multiplicities along each orbit, forcing $\ell\mid e$. Put $E=Z/G$. Riemann--Hurwitz for this \'etale quotient gives $g(Z)-1=n(g(E)-1)$. Since $0\le g(Z)<n$ and $n>1$, both genera are one.
++
++The morphism $v:D\to Z$ is injective on each of the two deck orbits. Suppose their images coincide, and write $v(P')=\sigma^j v(Q')$. Write $u=h\circ v$, denote the ramification indices at $Q',P'$ by $b,a$, and set $H=\sum_i\operatorname{ord}_{\sigma^i v(Q')}(h)\,\sigma^i$ in $\Z[G]$. On the orbits of $Q'$ and $P'$ the divisor identity reads $mA=bH$ and $-mA=a\sigma^{-j}H$. Consequently $bA=-a\sigma^{-j}A$. Iterating the equality through the odd order $t$ of $\sigma^j$ gives $(a^t+b^t)A=0$ in the torsion-free group ring, which is impossible.
++
++The image orbits are therefore disjoint. At each point in the support of the divisor of $u$, the whole fibre of $v$ belongs to that support, since it lies over a zero or pole of $h$. It is a singleton by disjointness and injectivity on each orbit. In particular $v$ is totally ramified at $P'$ and $Q'$, where the coefficients are $\pm m$. Thus $e\mid m$. Since $e>1$ is a power of $p$, at each of the $2n$ translates of these two points the different exponent is at least $e$: the derivative of a local parameter of order $e$ has order at least $e$ in characteristic $p$. This is the wild case of the local different formula \citep[Tag~0C1F]{Stacks}. Riemann--Hurwitz for $v$ gives $2ne\le2g(D)-2=2n(g-1)$. Finally the field of $D$ is the compositum of the fields of $Z$ and $C$, because the subgroup of $G$ fixing the former is trivial. The degrees show that $C\times_E Z$ is connected, hence the pullback is $D$. The \'etale map $Z\to E$ preserves the two ramification indices under base change. This proves the assertions. For the stated application when $M=1$, the numerical hypothesis is automatic: for $s=\omega(n)=1,2$ use $n\ge3,15$ respectively, and for $s\ge3$ use $n\ge3\cdot5^{s-1}>4^s$.
++\end{proof}
++
+ \section{Finitely generated fields}
+ \label{sec-charp-extensions}
+ \begin{proof}[Proof of Theorem~\ref{thm-charp-fg}]
+@@ -1112,7 +1046,7 @@
+ Smooth proper specialization identifies the geometric pro-$\Sigma$
+ fundamental groups of the generic and special fibres over this
+ henselian base \citep[Expos\'e~X, Corollaire~3.9, and
+-Expos\'e~XIII, Corollaire~2.9 and 2.10]{SGA1}, because $p\notin\Sigma$. The comparison is equivariant
++Expos\'e~XIII, Corollaire~2.9 and \S2.10]{SGA1}, because $p\notin\Sigma$. The comparison is equivariant
+ for the arithmetic map
+ $G_L\to\pi_1(\Spec R)=G_{k(s)}$ and gives a map of
+ arithmetic extensions. This arithmetic map is surjective: a connected
+@@ -1133,6 +1067,48 @@
+ $s_P(G_K)\subset\Pi_{X'}^\Sigma=Ns_P(G_K)$. Here $N$ is the maximal pro-$\Sigma$ quotient of $\pi_1(X'_{\bar K})$, because finite $\Sigma$-groups are closed under extensions. After a finite extension of $K$ the curve $X'$ has a smooth compactification $\bar X'$; its genus is at least two, since $X'_{\bar K}$ dominates the cover chosen above. The sections of $P'\ne Q'$ in $\Pi_{\bar X'}^\Sigma$ are geometrically conjugate, which contradicts the proper case.
+ \end{proof}
+ 
++\section{Separating maps and elementary fibrations}
++\label{sec-charp-towers}
++The extension to a surface depends on how its fibre groups survive in the maximal geometric quotient. For a geometrically connected variety $Y/K$ let $\Pi_Y^\Sigma$ be defined just as for a curve.
++
++\begin{corollary}[Separating maps]\label{cor-charp-separating-maps}
++Suppose $K$ is finitely generated over $\F_p$, and $\Sigma$ is cofinite. Let $Y/K$ admit a collection of $K$-morphisms to hyperbolic curves which separates the elements of $Y(K)$. The sections of distinct elements of $Y(K)$ in $\Pi_Y^\Sigma$ are geometrically nonconjugate. In particular the conclusion applies to a locally closed subvariety of a product of hyperbolic curves.
++\end{corollary}
++\begin{proof}
++For $P\ne Q$ choose one morphism $f:Y\to C$ for which $f(P)\ne f(Q)$. The induced map $\Pi_Y^\Sigma\to\Pi_C^\Sigma$ carries the sections to those of the image points over the identity of $G_K$. A conjugacy would contradict Theorem~\ref{thm-charp-fg}.
++\end{proof}
++
++The product condition is part of the definition of strongly hyperbolic Artin neighbourhoods in \citet[Definition~6.1]{SchmidtStix}. The following example compares it with an elementary fibration: a smooth relative curve obtained by removing a finite \'etale surjective divisor from a smooth proper relative curve with geometrically connected fibres.
++
++\begin{proposition}[A fibre invisible to odd quotients]\label{prop-charp-tower}
++Over $k=\F_2$ there is a smooth proper family of genus-two curves over a hyperbolic affine curve, and the complement of one section in that family is an affine tower of two elementary fibrations. In both surfaces the geometric fundamental group of each fibre has trivial image in the maximal prime-to-two geometric quotient of the surface. Each surface has two distinct $k$-points with the same section class.
++\end{proposition}
++\begin{proof}
++Let $B=\mathbf A^1_k-\{t^2+t+1=0\}$ and $B'\to B$ be the double cover $z^2+z=t$ with involution $\tau:z\mapsto z+1$. The sole pole at infinity has odd order, so this Artin--Schreier cover is geometrically connected. On $B$ it is finite \'etale. Let $F$ be the smooth projective curve
++\[
++                        y^2+y=x+1/x+1/(x+1).
++\]
++Its three simple poles $0,1,\infty$ give three $k$-rational fixed points $q_0,q_1,q_\infty$ of $\iota:y\mapsto y+1$. Each simple pole has different exponent two: in the completed local extension $v(y)=-1$, and the uniformizer $1/y$ satisfies $v(1/(y+1)-1/y)=2$. Riemann--Hurwitz gives $2g(F)-2=-4+6=2$. Form
++\[
++                  X=(F\times B')/\langle(\iota,\tau)\rangle .
++\]
++This is finite \'etale descent of the proper smooth family $F\times B'\to B'$. Remove the section given by $q_\infty$ to obtain $X^\circ$; the latter is affine, since it is a finite-group quotient of the affine product $(F-q_\infty)\times B'$. Its compactifying divisor is one section. The base $B$ is a projective line minus a reduced divisor of geometric degree three, so both steps are elementary and hyperbolic.
++
++Work over $\bar k$ and let $V$ denote either $F$ or $F-q_\infty$, pointed at $q_0$. In any finite odd quotient $H$ of the surface group the index-two subgroup from $V\times B'$ has image all of $H$. The images of the two factors commute and generate $H$. This follows from proper K\"unneth for $F$, and prime-to-two K\"unneth for the two open curves \citep[Expos\'e X, Corollaire~1.7 and Expos\'e XIII, Proposition~4.6]{SGA1}. For the latter the compactifications and their reduced boundaries are smooth pairs of curves. Let $A$ be the image of the fibre factor. Conjugation by a base loop exchanging the two sheets, lifted with the $q_0$ section, induces $\iota_*$ on $A$. Indeed, after pulling back to $B'$ the loop gives transport in the constant pointed family followed by its descent involution. Transport along the $B'$ factor centralizes $A$. This argument can also be expressed in the fundamental groupoid, by choosing a path between the two base lifts and the constant path at $q_0$. Its action on $A$ has order dividing two and dividing the odd order of its conjugating element. It is the identity.
++
++Let $W\to V$ be the connected \'etale Galois cover with group $A$. Since $\iota_*$ induces the identity on $A$, $\iota$ lifts to an involution $j$ fixing a chosen lift of $q_0$ and centralizing $A$. Its square is a deck transformation fixing that point. Thus $W\to V/\langle\iota\rangle$ is Galois of group $A\times\langle j\rangle$. Each inertia group at a point of the target has order one or two, and the unique element of order two in the product is $j$. The quotient by $j$ gives an \'etale odd Galois cover of $\mathbf P^1$ or $\mathbf A^1$. Over $\bar k$ the first has no connected nontrivial \'etale cover by Riemann--Hurwitz. In the second case the compactification of an odd Galois cover of degree $h>1$ is tame at its only possible branch point $\infty$. If the ramification index there is $b$, then $2g-2=-2h+(h/b)(b-1)=-h-h/b<-2$, which is impossible. Thus $A=1$. The proof works on any geometric fibre.
++
++Finally $t=0$ has the rational lift $z=0$, so the fibre identifies with $F$ or its open part. The points $q_0,q_1$ on it are distinct. The homomorphism from the arithmetic fibre group into the relative arithmetic quotient kills its full geometric subgroup. It factors through $G_k$, so both points yield the same section class.
++\end{proof}
++
++\begin{example}[Splittings without points]\label{ex-charp-empty}
++Over $\F_2$ let $Y$ be the smooth projective model of
++\[
++            y^2+y=1+\frac{x^2+x}{x^3+x+1}.
++\]
++The cubic is separable and irreducible and its roots are disjoint from those of $x^2+x$. The three simple poles show geometric connectedness, and the local computation in Proposition~\ref{prop-charp-tower} gives genus two. At $x=0,1,\infty$ the value is one, and $y^2+y=1$ has no root in $\F_2$. Hence $Y(\F_2)$ is empty. Nevertheless any lift of arithmetic Frobenius in $\pi_1(Y)$ determines a section: its integral powers extend continuously from $\Z$ to $\widehat\Z$ by passage to finite quotients. The composite with $G_k$ fixes the dense copy of $\Z$. Projecting gives the same failure of surjectivity for every geometric prime set.
++\end{example}
++
+ \section{Scope and further questions}
+ \label{sec-charp-scope}
+ The theorems concern
+@@ -1142,26 +1118,17 @@
+ from a point, and it obtains nonempty point sets on all
+ corresponding covers from that premise.
+ 
+-Between Theorem~\ref{thm-charp-finite} and Theorem~\ref{thm-charp-second} there is a gap. Injectivity of all the maps $\operatorname{sec}_{C_L}$ implies that, for every prime $\ell\notin\Sigma$, the $\ell$-Sylow subgroup of $G_k$ acts faithfully on
++Between Theorem~\ref{thm-charp-finite} and Theorem~\ref{thm-charp-second} there is a gap. Injectivity of all the maps $\operatorname{sec}_{C_L}$ implies that, for every prime $\ell$, the $\ell$-Sylow subgroup of $G_k$ acts faithfully on
+ $\Delta_C^\Sigma$ by outer automorphisms, and it follows if $G_k$ does not act faithfully on the torsion of $J_C$ at the primes outside $\Sigma$. By Theorem~\ref{thm-charp-dichotomy}, to prove injectivity for a given $\Sigma$ it is enough to bound the exponent of one prime in the degrees of the exceptional points.
+ Likewise, the relative configuration sequence proved
+ here completes the cusp kernel at one prime; it makes no
+ left-exactness assertion for a full mixed-prime configuration fibre.
+ 
+ \section*{Method and availability}
+-The mathematics and text are AI-produced. Version~1, of 30~November 2026, was found, proved and written by GPT-6 Astra (OpenAI),
+-ChatGPT Pro mode; its checks, by separate uses of the same model, and the reading and additions of Claude Opus~5.5 (Anthropic) at effort max before posting, are described there and in the
+-records. Claude Opus~5.5 (Anthropic) at effort max wrote version~2 on 1~December 2026, after reading \citet{SaidiTamagawa2018}, which the same model had opened only at its introduction for version~1: the statements and proofs of Theorems~\ref{thm-charp-dichotomy} and~\ref{thm-charp-second}, Lemmas~\ref{lem-charp-dictionary}, \ref{lem-charp-kummer},
+-\ref{lem-charp-labelled} and~\ref{lem-charp-centre}, Corollary~\ref{cor-charp-affine}, the extension of Section~\ref{sec-charp-configuration} and of what follows to sets that contain $p$, the general case of Theorem~\ref{thm-charp-finite}, and the proof of Theorem~\ref{thm-charp-fg} are new in it. Lemma~\ref{lem-charp-free}, Lemma~\ref{lem-charp-open},
+-Propositions~\ref{prop-charp-recognition}, \ref{prop-charp-orientation}, \ref{prop-charp-field-criterion} and~\ref{prop-charp-covering} and Lemma~\ref{lem-charp-evaluation} are those of version~1, with the words that the larger generality requires. The corollary in characteristic zero of version~1, which is weaker than \citet[Theorem~C]{Mochizuki1999}, is left out. Opened on 1~December 2026: the sources of \citet{SaidiTamagawa2009,SaidiTamagawa2018} and of SGA~1, at the
+-places cited, and the slides of \citet{Tamagawa2021}.
+-No human has checked this paper.
+-The text is dedicated to the public domain under CC0~1.0.
+-The \href{\workbenchurl}{workbench} contains the source and
+-the records of the checks; the index of the records is at
+-\url{\recordurl}.
+-
+-\begin{thebibliography}{99}
++The mathematics and text are AI-produced. Version~1 was produced in November 2026 by GPT-6 Astra (OpenAI), ChatGPT Pro mode. Claude Opus~5.5 (Anthropic), effort max, checked it before posting on 30 November 2026 and added the direct cusp-transport proof and the accompanying historical comparisons. Claude Opus~5.5 (Anthropic), effort max, wrote version~2 on 1 December 2026, and a separate session at the same setting checked it. Version~3 was developed on 2 and 3 December 2026 by GPT-6 Astra (OpenAI), ChatGPT Pro mode. The review on 3 December 2026, by separate instances of GPT-6 Astra (OpenAI), ChatGPT Pro mode, checked the review-letter changes and the quantitative bound, made the geometric restriction in the orientation argument explicit, restored the precise characteristic-zero comparison, and revised the version note and attribution. The finite computations were rerun: they test Kummer cosets, covering degrees, the odd-order sign obstruction and the simple-pole examples. They do not compute a curve's full fundamental group; the comparison of those groups is proved in the text. No human has checked this paper. The text is dedicated to the public domain under CC0~1.0. Supporting materials are in the \href{\workbenchurl}{workbench}; its \href{\recordurl}{permanent index} identifies the verification records.
++
++
++\begin{thebibliography}{99}\small\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}\setlength{\parsep}{0pt}
+ \bibitem[Deligne(1974)]{Deligne1974}
+ Deligne, P. (1974).
+ La conjecture de Weil. I.
+@@ -1171,7 +1138,7 @@
+ \bibitem[Grothendieck(1981)]{Grothendieck}
+ Grothendieck, A. (1981).
+ \emph{La longue marche \`a travers la th\'eorie de Galois}.
+-Unpublished manuscript, cote~149, scans~35--36.
++Unpublished manuscript, cote~149, scans~32 and~35--37.
+ Archives Grothendieck, Universit\'e de Montpellier.
+ \url{https://grothendieck.umontpellier.fr/149.pdf}.
+ 
+@@ -1198,7 +1165,7 @@
+ \url{https://www.kurims.kyoto-u.ac.jp/preprint/file/RIMS2007.pdf}.
+ 
+ \bibitem[Luo and Watanabe(2026)]{LuoWatanabe2026}
+-Luo, M., \& Watanabe, T. (2026, October).
++Luo, M., \& Watanabe, T. (2026).
+ \emph{The section conjecture for generic pointed curves}.
+ \href{https://arxiv.org/abs/2610.24986}{arXiv:2610.24986}.
+ 
+@@ -1231,14 +1198,24 @@
+ 
+ \bibitem[Mochizuki(2014)]{Mochizuki2014}
+ Mochizuki, S. (2014).
+-\emph{Comments on ``Absolute anabelian cuspidalizations of proper
+-hyperbolic curves''}. February 2014, pp.~1--2.
++\emph{Comments on ``Absolute anabelian cuspidalizations of proper hyperbolic curves''}.
++February 2014, pp.~1--2.
+ \href{https://www.kurims.kyoto-u.ac.jp/~motizuki/Absolute\%20Anabelian\%20Cuspidalizations\%20(comments).pdf}{Author's correction note}.
+ 
+ \bibitem[OpenAI(2026)]{OpenAISection2026}
+-OpenAI (2026, October 6).
+-\emph{The $p$-adic section conjecture}. Preprint.
+-\href{https://github.com/openai/math/tree/main/preprints/The-p-adic-section-conjecture-October-6-2026}{github.com/openai/math}.
++OpenAI. (2026, October 6).
++\emph{The $p$-adic section conjecture}.
++\href{https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/preprints/The-p-adic-section-conjecture-October-6-2026/main.pdf}{Preprint}.
++
++\bibitem[Point separation(2026)]{OwnVersions}
++\emph{Empty exceptional sets for points and sections over finite fields, after Grothendieck, Sa\"idi and Tamagawa}, versions~1 and~2, 2026. \url{https://hexagonmath.org/2612.00014v2}.
++
++\bibitem[Poonen(2007)]{Poonen2007}
++Poonen, B. (2007). Gonality of modular curves in characteristic $p$.
++\emph{Mathematical Research Letters, 14}, 691--701. \url{https://math.mit.edu/~poonen/papers/gonality.pdf}.
++
++\bibitem[Rational tangents(2026)]{OwnTangents}
++\emph{Rational tangents from arithmetic correspondences: Grothendieck's geometric splitting question}, 2026. \url{https://hexagonmath.org/2612.00025}.
+ 
+ \bibitem[Sa\"idi and Tamagawa(2009)]{SaidiTamagawa2009}
+ Sa\"idi, M., \& Tamagawa, A. (2009).
+@@ -1247,6 +1224,7 @@
+ \emph{Publications of the Research Institute for Mathematical
+ Sciences, 45}(1), 135--186.
+ \href{https://doi.org/10.2977/PRIMS/1234361157}{doi:10.2977/PRIMS/1234361157}.
++
+ \bibitem[Sa\"idi and Tamagawa(2018)]{SaidiTamagawa2018}
+ Sa\"idi, M., \& Tamagawa, A. (2018).
+ A refined version of Grothendieck's anabelian conjecture
+@@ -1255,9 +1233,17 @@
+ \href{https://doi.org/10.1090/jag/708}{doi:10.1090/jag/708}. Cited with the numbers of
+ \href{https://arxiv.org/abs/1708.08773}{arXiv:1708.08773}.
+ 
++\bibitem[Schmidt and Stix(2016)]{SchmidtStix}
++Schmidt, A., \& Stix, J. (2016). Anabelian geometry with \'etale homotopy types.
++\emph{Annals of Mathematics, 184}, 817--868. \href{https://doi.org/10.4007/annals.2016.184.3.5}{doi:10.4007/annals.2016.184.3.5}.
++
++\bibitem[The Stacks Project Authors(2026)]{Stacks}
++The Stacks Project Authors. (2026). \emph{The Stacks Project}, Algebraic Curves, Lemma~53.12.4, Tag~0C1F. \url{https://stacks.math.columbia.edu/tag/0C1F}.
++
+ \bibitem[Tamagawa(2021)]{Tamagawa2021}
+ Tamagawa, A. (2021).
+ \emph{Developments of anabelian geometry of curves over finite fields}. Lecture slides, Research Institute for Mathematical Sciences, Kyoto.
+ \url{https://www.kurims.kyoto-u.ac.jp/~motizuki/ExpHorizIUT21/WS1/documents/Tamagawa-AGFF.pdf}.
++
+ \end{thebibliography}
+ \end{document}

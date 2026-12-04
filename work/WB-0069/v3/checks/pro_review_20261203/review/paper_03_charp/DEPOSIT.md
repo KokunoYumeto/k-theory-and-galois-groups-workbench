@@ -1,0 +1,19 @@
+# Counting exceptional points of hyperbolic curves over finite fields
+
+## After Grothendieck, Saïdi and Tamagawa
+
+**Subject:** Arithmetic and anabelian geometry. MSC 14G15, 14H30, 11G20.
+
+**Abstract:** Suppose distinct rational points of a proper hyperbolic curve of genus g over a finite field of characteristic p determine the same geometrically pro-Σ section, where Σ contains a prime other than p. Over every finite extension of the collision field with q elements, at most (q−1)/d+2g√q points are nonexceptional, where d is the Σ-part of q−1. A point is exceptional if its section coincides with another point's after finite extension. This bound strengthens the exceptional-field dichotomy obtained from the work of Saïdi and Tamagawa. For Jacobian-large sets of primes the exceptional set is empty. We also prove a primitive-Jacobian obstruction on a single cyclic cover, extend point separation to varieties separated by curve maps, and exhibit an elementary fibration where geometric prime-to-characteristic separation fails. This AI-produced revision was written and checked by GPT-6 Astra (OpenAI), ChatGPT Pro mode, on 3 December 2026; no human has checked it.
+
+**Keywords:** point sections; exceptional decomposition groups; finite fields; pro-Σ fundamental groups; cuspidalization; Kummer covers; cyclic Prym factors; Artin–Schreier covers.
+
+**Version:** Version 3 of hexagon:2612.00014, following the public v2 posted on 2 December 2026. It includes the four qualitative v2 theorems, the primitive-factor results of the earlier characteristic-p work and the explicit surface examples. Hexagon:2612.00025 on rational tangents remains separate. The title footnote and CHANGES.md supply the public version note. This sheet does not assign a new identifier.
+
+**Contribution and known inputs:** Grothendieck's cote 149, scans 32 and 35–37, supplies the question and its distinction from abelian point separation. Saïdi and Tamagawa supply the normalizer, exceptional-point framework and large-prime-set support field. Mochizuki supplies the known cuspidalization and characteristic-zero comparison. The count uses Deligne's Frobenius bounds; the one-cover obstruction uses Poonen's controlled-subfield theorem and the Stacks different estimate. Relative configuration groups are compared precisely with Hoshi, Sawada and Tsujimura; the full-étale affine result of Hoshi and Tsujimura distinguishes the surface example before the geometric quotient.
+
+**Intended readers:** M. Saïdi and A. Tamagawa for exceptional decomposition groups; S. Mochizuki for cuspidalization; Y. Hoshi, K. Sawada and S. Tsujimura for positive-characteristic configuration groups and Artin–Schreier detection; B. Poonen for controlled function subfields; arithmetic geometers studying point sections and towers of hyperbolic curves.
+
+**Method and credit:** AI-produced. GPT-6 Astra (OpenAI), ChatGPT Pro mode, produced v1 in November 2026. Claude Opus 5.5 (Anthropic), effort max, reviewed it before posting on 30 November and added the direct cusp-transport proof and historical comparisons. Claude Opus 5.5 (Anthropic), effort max, wrote v2 on 1 December, with a separate session at the same setting checking it. Version 3 was developed by GPT-6 Astra (OpenAI), ChatGPT Pro mode, on 2 and 3 December 2026. The present stage checked the two letters and full integrated proofs, separately checked the count, transport, orientation correction and support argument, and reran the finite program from delivered inputs. The current records distinguish those events from earlier check histories. No human has verified the manuscript. The text is dedicated to the public domain under CC0 1.0.
+
+**Addresses:** https://hexagonmath.org/2612.00014 ; https://github.com/KokunoYumeto/k-theory-and-galois-groups-workbench ; https://github.com/KokunoYumeto/mathematics-workbenches .

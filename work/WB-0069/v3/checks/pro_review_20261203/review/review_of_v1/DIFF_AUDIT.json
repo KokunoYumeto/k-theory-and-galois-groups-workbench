@@ -1,0 +1,14 @@
+{
+  "letter": "E_IB_04_CHARP",
+  "review_date": "2026-12-03",
+  "diff_sha256": "41893eae081c926cf1f4483834d3990cad1cf3d8039e68b15acb634c8bff248c",
+  "hunks": 19,
+  "named_points": 5,
+  "verdict_rows": 24,
+  "coverage": "one row per diff hunk and every CHANGES.tsv point",
+  "verdict_counts": {
+    "accept": 22,
+    "hold": 0,
+    "revise": 2
+  }
+}

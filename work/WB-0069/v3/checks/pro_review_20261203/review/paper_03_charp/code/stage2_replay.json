@@ -1,0 +1,16 @@
+{
+  "date_utc": "2026-12-03T08:27:45.359386+00:00",
+  "command": "python3 check_charp.py",
+  "initial_files": [
+    "check_charp.py",
+    "expected.txt"
+  ],
+  "exit_code": 0,
+  "stdout": "Kummer model over F_61: 720 degree/twist pairs, fibres, genus, Weil and local CRT passed.\nFalse controls detected: degree 2 unramified genus 3; disconnected count 124.\nPrimitive signed orbit: all 52 odd degrees 3..105 passed; degree 6 fails under translation by 3.\nF_2 examples: split base fibre at 0, pointless curve fibre sizes [0,0,0]; constant twist [2,2,2].\n",
+  "stderr": "",
+  "matches_expected": true,
+  "sha256": {
+    "check_charp.py": "027319b70c5d39d6c5a1ddcd691ceb9d31824fe0a1e9a2ed38b4d9d3c07d0653",
+    "expected.txt": "2e426d316bc9cb602ecc65ecbb4d7cbf144f2adb6bf281ea24ee21d45c9fba45"
+  }
+}

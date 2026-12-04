@@ -1,0 +1,219 @@
+--- previous-stage/paper03.tex
++++ hexagon-2612.00014v3/VOL_I_B_SECTIONS_papers_charp.tex
+@@ -36,13 +36,13 @@
+ \theoremstyle{remark}
+ \newtheorem{remark}[theorem]{Remark}
+ \title{Counting exceptional points of hyperbolic curves over finite fields\\[3pt]
+-\large After Grothendieck, Sa\"idi and Tamagawa}
++\large After Grothendieck, Sa\"idi and Tamagawa\thanks{Version~3 of \href{https://hexagonmath.org/2612.00014}{hexagon:2612.00014}; version~2 was entitled \emph{Empty exceptional sets for points and sections over finite fields, after Grothendieck, Sa\"idi and Tamagawa}. This version adds a quantitative count, a one-cover Jacobian criterion, and the extension and limitations for elementary fibrations. AI-produced; production and checks are identified in the closing note. No human has checked the paper. The text is dedicated to the public domain under CC0~1.0.}}
+ \author{}
+-\date{2 December 2026}
++\date{3 December 2026}
+ \begin{document}
+ \maketitle
+ \begin{abstract}
+-Sa\"idi and Tamagawa bounded the field of definition of exceptional points of a proper hyperbolic curve over a finite field. A point is exceptional if, over some finite extension, it has the same geometrically pro-$\Sigma$ section as a different point. We bound the complementary set when a collision occurs. Over any finite extension of the collision field of cardinality $q$, at most $(q-1)/d+2g\sqrt q$ rational points are nonexceptional, where $g$ is the genus and $d$ is the $\Sigma$-part of $q-1$. In particular the proportion of exceptional points tends to one along a tower of finite fields. The proof simultaneously evaluates Kummer characters at all the primes dividing $d$. We also give a criterion on the primitive Jacobian factor of one cyclic cover that excludes individual pairs of lifts. Point separation over finitely generated fields extends to varieties whose rational points are separated by maps to hyperbolic curves. A tower of two elementary fibrations over the field of two elements shows where that extension fails. This paper is AI-produced and AI-checked as described in the closing note. No human has checked it.
++Suppose distinct rational points of a proper hyperbolic curve of genus $g$ over a finite field of characteristic $p$ determine the same geometrically pro-$\Sigma$ section, where $\Sigma$ contains a prime other than $p$. Over every finite extension of the collision field with $q$ elements, at most $(q-1)/d+2g\sqrt q$ points are nonexceptional, where $d$ is the $\Sigma$-part of $q-1$. A point is exceptional if its section coincides with another point's after finite extension. This bound strengthens the exceptional-field dichotomy obtained from the work of Sa\"idi and Tamagawa. For Jacobian-large sets of primes the exceptional set is empty. We also prove a primitive-Jacobian obstruction on a single cyclic cover, extend point separation to varieties separated by curve maps, and exhibit an elementary fibration where geometric prime-to-characteristic separation fails. This AI-produced revision was written and checked by GPT-6 Astra (OpenAI), ChatGPT Pro mode, on 3 December 2026; no human has checked it.
+ \end{abstract}
+ 
+ 
+@@ -121,7 +121,7 @@
+ Let $C$ be a proper hyperbolic curve over a finite field $k$, with Jacobian $J_C$. If $\Sigma$ is $J_C$-large, in particular if $\Sigma$ is cofinite, then $E_C=\varnothing$: for every finite extension
+ $L/k$ distinct points of $C(L)$ have distinct section classes in $\Pi_{C_L}^\Sigma$.
+ \end{maintheorem}
+-Indeed \citet[Proposition~2.12]{SaidiTamagawa2018} proved that $F_C\ne\bar k$ for these sets (we repeat the argument in Lemma~\ref{lem-charp-support}), so Theorem~\ref{thm-charp-dichotomy} applies. When $\Sigma$ is the set of
++Indeed \citet[Proposition~2.12]{SaidiTamagawa2018} proved that $F_C\ne\bar k$ for these sets; Lemma~\ref{lem-charp-support} records the slightly stronger support statement given by their argument. Thus Theorem~\ref{thm-charp-dichotomy} applies. When $\Sigma$ is the set of
+ all primes different from $p$, Theorem~\ref{thm-charp-finite} resolves Grothendieck's pointed-cover question for proper hyperbolic curves over finite fields: the precise
+ equivalence with his covering condition is Proposition~\ref{prop-charp-covering}. Affine curves over finite fields are treated in Corollary~\ref{cor-charp-affine}.
+ 
+@@ -156,9 +156,11 @@
+ exceptional sets are empty. (For affine curves, see Corollary~\ref{cor-charp-affine}, whose hypothesis is that of their Theorem~D.)
+ 
+ 
+-The first version of \citet{OwnVersions} settled the prime-to-characteristic case. Its second version, Theorems~A--D, established the field dichotomy, the consequences for large and cofinite prime sets, and the single-prime alternative. We include their proofs here. Theorem~\ref{thm-charp-count} is stronger than the field dichotomy: it bounds the complement of the exceptional set over each extension of a collision field. Proposition~\ref{prop-charp-primitive} treats the different question of certifying a failure of $p$-primary equivalence between points on one cyclic cover. Proposition~\ref{prop-charp-tower} exhibits the obstruction to extending point separation from curves to elementary fibrations.
+-
+-The transport of cusp groups under a Frobenius-preserving proper isomorphism which carries the marked decomposition group to its counterpart is due to \citet[Theorem~3.1, published numbering]{Mochizuki2007} and \citet[Theorem~2.6]{SaidiTamagawa2009}. For an arbitrary $\Sigma$ we construct the required transport directly. The kernel over the proper group is completed at one auxiliary prime. Relative fundamental-group exactness for a full prime-to-characteristic configuration fibre is a separate question in \citet[Remark~3.14]{SaidiTamagawa2009}. \citet[Theorem~1.13 and Corollary~1.14]{HoshiSawadaTsujimura2024} work with a relative prime-to-characteristic quotient over the full tame base. For the full \'etale group, \citet[Theorem~A(i)]{HoshiTsujimura2026} separate rational points of affine varieties over fields admitting a Galois extension of degree $p$. Their result separates the two $\F_2$-points in our affine surface before its geometric group is quotiented. Recognizing rational tangents from correspondences over number fields, as in \citet[Theorems A and B]{OwnTangents}, concerns splittings at punctures. Our point map uses ordinary rational points.
++The first version of \citet{OwnVersions} settled the prime-to-characteristic case. Its second version, Theorems~A--D, established the field dichotomy, the consequences for large and cofinite prime sets, and the single-prime alternative. This is its third version, with the proofs of those theorems included. Theorem~\ref{thm-charp-count} is stronger than the field dichotomy: it bounds the complement of the exceptional set over each extension of a collision field. Proposition~\ref{prop-charp-primitive} treats the different question of certifying a failure of $p$-primary equivalence between points on one cyclic cover. Proposition~\ref{prop-charp-tower} exhibits the obstruction to extending point separation from curves to elementary fibrations.
++
++In characteristic zero, the point-to-section map is already injective over every sub-$\ell$-adic field for the geometrically pro-$\ell$ group, by \citet[Theorem~C, or Theorem~19.1]{Mochizuki1999}; the weaker full-group characteristic-zero corollary of version~1 is therefore omitted. The surjectivity assertions of \citet[Theorem~1.1]{OpenAISection2026} for finite extensions of $\Q_p$ and of \citet[Main theorem]{LuoWatanabe2026} for generic pointed curves of genus at least three concern characteristic-zero fields and are not inputs here.
++
++The transport of cusp groups under a Frobenius-preserving proper isomorphism which carries the marked decomposition group to its counterpart is due to \citet[Theorem~3.1, published numbering]{Mochizuki2007} and \citet[Theorem~2.6]{SaidiTamagawa2009}. The corrections in \citet[items~1--4]{Mochizuki2014} concern quasi-point recognition, diagonal-cover notation, the direction of a Kummer map and a cyclotomic hypothesis. They do not alter the cited transport theorem. For an arbitrary $\Sigma$ we construct the required transport directly. The kernel over the proper group is completed at one auxiliary prime. Relative fundamental-group exactness for a full prime-to-characteristic configuration fibre is a separate question in \citet[Remark~3.14]{SaidiTamagawa2009}. \citet[Theorem~1.13 and Corollary~1.14]{HoshiSawadaTsujimura2024} work with a relative prime-to-characteristic quotient over the full tame base. For the full \'etale group, \citet[Theorem~A(i)]{HoshiTsujimura2026} separate rational points of affine varieties over fields admitting a Galois extension of degree $p$. Their result separates the two $\F_2$-points in our affine surface before its geometric group is quotiented. Recognizing rational tangents from correspondences over number fields, as in \citet[Theorems A and B]{OwnTangents}, concerns splittings at punctures. Our point map uses ordinary rational points.
+ 
+ 
+ \section{Proof overview}
+@@ -253,7 +255,7 @@
+ $[x-b]$ is zero.
+ \end{proof}
+ 
+-\begin{example}[Two limitations of the generalized Jacobian]\label{ex-charp-abelian}\noindent On cote~149, scan~35, Grothendieck explicitly observes that prime-to-$p$ abelian injectivity can fail. The first reading of this page (GPT-6 Astra, ChatGPT Pro mode, November 2026) gives the example $E/\F_5:y^2=x^3+3x+2$. The five rational points are $O,(1,\pm1),(2,\pm1)$ by enumeration. For $U=E-\{O\}$ the reduced generalized Jacobian is $E$, since the toric part for one puncture is trivial. All four affine points thus have the same prime-to-five abelian Kummer class: multiplication by each integer prime to five is bijective on $E(\F_5)$. Theorem~\ref{thm-charp-fg} separates them in the full geometrically prime-to-five arithmetic group. This is the distinction between the abelian map on scan~35 and the point map on scan~36.
++\begin{example}[Two limitations of the generalized Jacobian]\label{ex-charp-abelian}\noindent On cote~149, scan~35, Grothendieck explicitly observes that prime-to-$p$ abelian injectivity can fail. The first reading of this page (GPT-6 Astra (OpenAI), ChatGPT Pro mode, November 2026) gives the example $E/\F_5:y^2=x^3+3x+2$. The five rational points are $O,(1,\pm1),(2,\pm1)$ by enumeration. For $U=E-\{O\}$ the reduced generalized Jacobian is $E$, since the toric part for one puncture is trivial. All four affine points thus have the same prime-to-five abelian Kummer class: multiplication by each integer prime to five is bijective on $E(\F_5)$. Theorem~\ref{thm-charp-fg} separates them in the full geometrically prime-to-five arithmetic group. This is the distinction between the abelian map on scan~35 and the point map on scan~36.
+ 
+ On scan~37 Grothendieck formulates an auxiliary lemma for an anabelian elementary Artin variety embedded in its generalized Jacobian torsor: if a translate of a nonempty open of the variety lies inside the variety, the translation is trivial. In dimension one take $Y=E_{\bar k}-\{O\}$, where $E_{\bar k}$ is any elliptic curve over an algebraically closed field, and $u\ne0$ in $E(\bar k)$. Under $J_Y^1\simeq E_{\bar k}$ the translate of $E_{\bar k}-\{O,-u\}$ by $u$ omits $O$ and $u$, so lies in $Y$. Translation of the whole of $Y$ sends its unique omitted point to $u$ and does not preserve $Y$. The example concerns the unqualified open-subset lemma of hyperbolic type $(1,1)$; the page separately starts its proper-curve argument with genus at least two. The open-subset counterexample is compatible with the injectivity of ordinary point sections in Theorem~\ref{thm-charp-fg}.
+ \end{example}
+@@ -758,14 +760,23 @@
+ This proves the exact sequence with full kernel $M$ and also
+ identifies the geometric extension class with the primitive
+ orientation class $\eta_{A,a}$ normalized by that inertia.
+-For any two rational points $P,Q$, the degree isomorphism gives
+-$\eta_{P,a}=\eta_{Q,a}$, and both are generators. All these arguments work in characteristic
++For any two rational points $P,Q$, their restrictions to the geometric group satisfy
++\[
++ \operatorname{res}_{\Delta_C^\Sigma}(\eta_{P,a})
++ =\operatorname{res}_{\Delta_C^\Sigma}(\eta_{Q,a}),
++\]
++and this common geometric class is a generator by the degree isomorphism. No equality of arithmetic Chern classes is inferred from degree alone. All these arguments work in characteristic
+ $p$, also when $p=2$, or when $r=2$ and $p\ne2$.
+ 
+ The induced map $\bar\beta:E_P\to E_Q$ acts on the procyclic
+ kernel by a unit $u\in\mathbf Z_r^\times$. Naturality of
+ extension classes over the identity of the geometric base gives
+-$u\eta_{P,a}=\eta_{Q,a}=\eta_{P,a}$. Since this common class
++\[
++ u\operatorname{res}_{\Delta_C^\Sigma}(\eta_{P,a})
++ =\operatorname{res}_{\Delta_C^\Sigma}(\eta_{Q,a})
++ =\operatorname{res}_{\Delta_C^\Sigma}(\eta_{P,a}).
++\]
++Since this common geometric class
+ is primitive, $u\equiv1$
+ modulo every $r^a$, and $u=1$.
+ 
+@@ -887,31 +898,12 @@
+ such that $B\subset C(F)$. In particular $F_C\subseteq F$.
+ \end{lemma}
+ \begin{proof}
+-This is \citet[Proposition~2.12]{SaidiTamagawa2018}; we give their argument. For every nonzero $t\in J_C(\bar k)$, the fibre
+-\[
+-             \{(R,S)\in C(\bar k)^2:[R-S]=t\}
+-\]
+-has at most two elements. Indeed, two pairs give
+-$R+S'\sim R'+S$. If these effective degree-two divisors agree,
+-the nonzero-difference condition forces the ordered pairs to agree.
+-Otherwise they give a degree-two pencil. A curve of genus at least
+-two has no degree-one pencil, so these distinct equivalent
+-degree-two divisors have no common point. A curve of genus at least
+-two has at most one such pencil: two distinct degree-two maps
+-would give a birational map to a curve of bidegree $(2,2)$ in
+-$\mathbf P^1\times\mathbf P^1$, whose arithmetic genus is one.
+-To justify birationality here, the degree of the induced map to
+-its image divides two; degree two would make both projections
+-degree one on the image and make the two pencils the same.
+-A purely inseparable degree-two map to $\mathbf P^1$ in
+-characteristic two would make the curve a Frobenius twist of a
+-rational curve, which is impossible in positive genus.
+-Thus the pencil is separable and has an involution $\iota$.
+-Its two fibre divisors give
+-$(R',S')=(\iota(S),\iota(R))$, the only possible second pair.
+-
+-Let $H$ be the kernel of $\rho$, a nontrivial closed subgroup of $G_k\simeq\widehat\Z$, and let $H^2\subset H$ be the subgroup of squares. Both are infinite, since $\widehat\Z$ is torsion-free. The group $H$ fixes every point $t$ of $J_C(\bar k)\{\Sigma'\}$, so it acts on the fibre above $t$, and $H^2$ acts trivially on a set
+-with at most two elements. Hence $B\subset C(F)$ for $F=\bar k^{H^2}\ne\bar k$. By Lemma~\ref{lem-charp-kummer}, two distinct points with the same section class belong to $B$.
++The exceptional-point assertion is \citet[Proposition~2.12]{SaidiTamagawa2018}. The form stated here includes every nonzero $\Sigma'$-primary difference, so we spell out that short extension of their argument. Their proof of Proposition~2.12 shows that the difference map
++\[
++ (C\times C)-\operatorname{diag}C\longrightarrow J_C,
++ \qquad(R,S)\longmapsto[R-S]
++\]
++has geometric fibres of cardinality at most two. Let $H=\ker\rho\ne1$. It fixes every point of $J_C(\bar k)\{\Sigma'\}$, so it permutes each such fibre. The subgroup $H^2$ of squares fixes each point of a set of cardinality at most two. A nontrivial closed subgroup of $G_k\simeq\widehat\Z$ is infinite and torsion-free; hence $H^2\ne1$. Thus $F=\bar k^{H^2}$ is proper and $B\subset C(F)$. Lemma~\ref{lem-charp-kummer} gives $E_C\subset B$ and therefore $F_C\subseteq F$.
+ \end{proof}
+ 
+ \begin{proof}[Proof of Theorem~\ref{thm-charp-finite}]
+@@ -1133,7 +1125,7 @@
+ left-exactness assertion for a full mixed-prime configuration fibre.
+ 
+ \section*{Method and availability}
+-The mathematics and text are AI-produced. The first version was produced in November 2026 by GPT-6 Astra (OpenAI, ChatGPT Pro mode, internal effort undisclosed). Claude Opus~5.5 (Anthropic, effort max, 1 December 2026) wrote the second version, and a separate session at the same setting checked it. This revision and its finite computations were made by GPT-6 Astra (OpenAI, ChatGPT Pro mode, internal effort undisclosed, 2 December 2026). The finite computations check Kummer cosets, covering degrees and the simple-pole examples. The geometric comparison of fundamental groups uses a written proof. No human has checked this paper. The text is dedicated to the public domain under CC0~1.0. Supporting materials are in the \href{\workbenchurl}{workbench}; its \href{\recordurl}{permanent index} identifies the verification records.
++The mathematics and text are AI-produced. Version~1 was produced in November 2026 by GPT-6 Astra (OpenAI), ChatGPT Pro mode. Claude Opus~5.5 (Anthropic), effort max, checked it before posting on 30 November 2026 and added the direct cusp-transport proof and the accompanying historical comparisons. Claude Opus~5.5 (Anthropic), effort max, wrote version~2 on 1 December 2026, and a separate session at the same setting checked it. Version~3 was developed on 2 and 3 December 2026 by GPT-6 Astra (OpenAI), ChatGPT Pro mode. The review on 3 December 2026, by separate instances of GPT-6 Astra (OpenAI), ChatGPT Pro mode, checked the review-letter changes and the quantitative bound, made the geometric restriction in the orientation argument explicit, restored the precise characteristic-zero comparison, and revised the version note and attribution. The finite computations were rerun: they test Kummer cosets, covering degrees, the odd-order sign obstruction and the simple-pole examples. They do not compute a curve's full fundamental group; the comparison of those groups is proved in the text. No human has checked this paper. The text is dedicated to the public domain under CC0~1.0. Supporting materials are in the \href{\workbenchurl}{workbench}; its \href{\recordurl}{permanent index} identifies the verification records.
+ 
+ 
+ \begin{thebibliography}{99}\small\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}\setlength{\parsep}{0pt}
+@@ -1146,7 +1138,7 @@
+ \bibitem[Grothendieck(1981)]{Grothendieck}
+ Grothendieck, A. (1981).
+ \emph{La longue marche \`a travers la th\'eorie de Galois}.
+-Unpublished manuscript, cote~149, scans~35--36.
++Unpublished manuscript, cote~149, scans~32 and~35--37.
+ Archives Grothendieck, Universit\'e de Montpellier.
+ \url{https://grothendieck.umontpellier.fr/149.pdf}.
+ 
+@@ -1172,6 +1164,11 @@
+ RIMS preprint 2007.
+ \url{https://www.kurims.kyoto-u.ac.jp/preprint/file/RIMS2007.pdf}.
+ 
++\bibitem[Luo and Watanabe(2026)]{LuoWatanabe2026}
++Luo, M., \& Watanabe, T. (2026).
++\emph{The section conjecture for generic pointed curves}.
++\href{https://arxiv.org/abs/2610.24986}{arXiv:2610.24986}.
++
+ \bibitem[Milne(2013)]{Milne2013}
+ Milne, J. S. (2013).
+ \emph{Lectures on \'etale cohomology} (Version 2.21).
+@@ -1185,6 +1182,12 @@
+ \emph{Arithmetic geometry} (1986, pp.~167--212).
+ \url{https://www.jmilne.org/math/xnotes/JVs.pdf}.
+ 
++\bibitem[Mochizuki(1999)]{Mochizuki1999}
++Mochizuki, S. (1999).
++The local pro-$p$ anabelian geometry of curves.
++\emph{Inventiones Mathematicae, 138}, 319--423.
++\href{https://doi.org/10.1007/s002220050381}{doi:10.1007/s002220050381}.
++
+ \bibitem[Mochizuki(2007)]{Mochizuki2007}
+ Mochizuki, S. (2007).
+ Absolute anabelian cuspidalizations of proper hyperbolic curves.
+@@ -1193,6 +1196,27 @@
+ June 2007. Theorem~3.10 there is Theorem~3.1 in the
+ \href{https://www.kurims.kyoto-u.ac.jp/~motizuki/Absolute\%20Anabelian\%20Cuspidalizations\%20(LaTeX\%20version).pdf}{\LaTeX\ version} and published numbering.
+ 
++\bibitem[Mochizuki(2014)]{Mochizuki2014}
++Mochizuki, S. (2014).
++\emph{Comments on ``Absolute anabelian cuspidalizations of proper hyperbolic curves''}.
++February 2014, pp.~1--2.
++\href{https://www.kurims.kyoto-u.ac.jp/~motizuki/Absolute\%20Anabelian\%20Cuspidalizations\%20(comments).pdf}{Author's correction note}.
++
++\bibitem[OpenAI(2026)]{OpenAISection2026}
++OpenAI. (2026, October 6).
++\emph{The $p$-adic section conjecture}.
++\href{https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/preprints/The-p-adic-section-conjecture-October-6-2026/main.pdf}{Preprint}.
++
++\bibitem[Point separation(2026)]{OwnVersions}
++\emph{Empty exceptional sets for points and sections over finite fields, after Grothendieck, Sa\"idi and Tamagawa}, versions~1 and~2, 2026. \url{https://hexagonmath.org/2612.00014v2}.
++
++\bibitem[Poonen(2007)]{Poonen2007}
++Poonen, B. (2007). Gonality of modular curves in characteristic $p$.
++\emph{Mathematical Research Letters, 14}, 691--701. \url{https://math.mit.edu/~poonen/papers/gonality.pdf}.
++
++\bibitem[Rational tangents(2026)]{OwnTangents}
++\emph{Rational tangents from arithmetic correspondences: Grothendieck's geometric splitting question}, 2026. \url{https://hexagonmath.org/2612.00025}.
++
+ \bibitem[Sa\"idi and Tamagawa(2009)]{SaidiTamagawa2009}
+ Sa\"idi, M., \& Tamagawa, A. (2009).
+ A prime-to-$p$ version of Grothendieck's anabelian conjecture
+@@ -1209,23 +1233,17 @@
+ \href{https://doi.org/10.1090/jag/708}{doi:10.1090/jag/708}. Cited with the numbers of
+ \href{https://arxiv.org/abs/1708.08773}{arXiv:1708.08773}.
+ 
++\bibitem[Schmidt and Stix(2016)]{SchmidtStix}
++Schmidt, A., \& Stix, J. (2016). Anabelian geometry with \'etale homotopy types.
++\emph{Annals of Mathematics, 184}, 817--868. \href{https://doi.org/10.4007/annals.2016.184.3.5}{doi:10.4007/annals.2016.184.3.5}.
++
++\bibitem[The Stacks Project Authors(2026)]{Stacks}
++The Stacks Project Authors. (2026). \emph{The Stacks Project}, Algebraic Curves, Lemma~53.12.4, Tag~0C1F. \url{https://stacks.math.columbia.edu/tag/0C1F}.
++
+ \bibitem[Tamagawa(2021)]{Tamagawa2021}
+ Tamagawa, A. (2021).
+ \emph{Developments of anabelian geometry of curves over finite fields}. Lecture slides, Research Institute for Mathematical Sciences, Kyoto.
+ \url{https://www.kurims.kyoto-u.ac.jp/~motizuki/ExpHorizIUT21/WS1/documents/Tamagawa-AGFF.pdf}.
+ 
+-\bibitem[Point separation(2026)]{OwnVersions}
+-\emph{Empty exceptional sets for points and sections over finite fields, after Grothendieck, Sa\"idi and Tamagawa}, versions~1 and~2, 2026. \url{https://hexagonmath.org/2612.00014v2}.
+-\bibitem[Rational tangents(2026)]{OwnTangents}
+-\emph{Rational tangents from arithmetic correspondences: Grothendieck's geometric splitting question}, 2026. \url{https://hexagonmath.org/2612.00025}.
+-\bibitem[Poonen(2007)]{Poonen2007}
+-B. Poonen, Gonality of modular curves in characteristic $p$.
+-\emph{Math. Res. Lett.} 14 (2007), 691--701. \url{https://math.mit.edu/~poonen/papers/gonality.pdf}.
+-\bibitem[Schmidt and Stix(2016)]{SchmidtStix}
+-A. Schmidt and J. Stix, Anabelian geometry with \'etale homotopy types.
+-\emph{Ann. of Math.} 184 (2016), 817--868. \href{https://doi.org/10.4007/annals.2016.184.3.5}{doi:10.4007/annals.2016.184.3.5}.
+-
+-\bibitem[The Stacks Project Authors(2026)]{Stacks}
+-The Stacks Project Authors, \emph{The Stacks Project}, Algebraic Curves, Lemma~53.12.4, Tag~0C1F. \url{https://stacks.math.columbia.edu/tag/0C1F}.
+ \end{thebibliography}
+ \end{document}

@@ -1,0 +1,41 @@
+{
+  "date_utc": "2026-12-03T08:45:37.011853+00:00",
+  "engine": "pdfTeX 3.141592653-2.6-1.40.26, LaTeX2e 2024-11-01 patch level 2, TeX Live 2025/dev/Debian",
+  "passes": 2,
+  "pages": 23,
+  "numbered_statements": 28,
+  "references": 20,
+  "overfull_boxes": [],
+  "unresolved_reference_or_citation_lines": [],
+  "visual_pages": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23
+  ],
+  "sha256": {
+    "VOL_I_B_SECTIONS_papers_charp.tex": "cb4943ebb13666f9c8f5e90dcea5a4a8324633dee1deeae152befd9f7d1c7f91",
+    "VOL_I_B_SECTIONS_papers_charp.pdf": "28342d5e678e4a76e63c7bfc3a583d402526e73eda361ada5e136715a1aacf06",
+    "check_charp.py": "027319b70c5d39d6c5a1ddcd691ceb9d31824fe0a1e9a2ed38b4d9d3c07d0653",
+    "expected.txt": "2e426d316bc9cb602ecc65ecbb4d7cbf144f2adb6bf281ea24ee21d45c9fba45"
+  }
+}
