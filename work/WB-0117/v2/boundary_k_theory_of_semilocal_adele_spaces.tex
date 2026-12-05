@@ -1,0 +1,1365 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,mathtools,booktabs}
+\usepackage[margin=27mm]{geometry}
+\usepackage[round,authoryear]{natbib}
+\usepackage[colorlinks=true,allcolors=blue,breaklinks=true]{hyperref}
+\usepackage{url}
+\newcommand{\workbenchurl}{https://github.com/KokunoYumeto/k-theory-and-galois-groups-workbench}
+\newcommand{\recordurl}{https://github.com/KokunoYumeto/mathematics-workbenches}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\N}{\mathbb N}
+\newcommand{\K}{\mathcal K}
+\newcommand{\A}{\mathbb A}
+\newcommand{\coker}{\operatorname{coker}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\lcm}{\operatorname{lcm}}
+\newcommand{\one}{\mathbf 1}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\title{Boundary $K$-theory of semilocal adele spaces,\\
+after Connes and Consani\thanks{AI-produced. The results were found, proved and written by a run of GPT-6 Astra (OpenAI), ChatGPT Pro mode and, for Theorems~\ref{thm:middle}, \ref{thm:allplaces} and~\ref{thm:characters} and Sections~\ref{sec:middle} and~\ref{sec:global} of version~1, by Claude Opus~5.5 (Anthropic) at effort max, which also checked the rest before posting; GPT-6 Astra revised the paper for version~2; see the closing note for
+who proved, wrote and checked what. No human has checked this text. To the extent that any rights exist in it,
+they are dedicated to the public domain under CC0~1.0.}}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+For the semilocal adele spaces of Connes and Consani, before the quotient by compact units, the boundary map in $K$-theory is the negative sum of pullbacks from the local boundary orbits to the norm-one idele classes, over every number field. With all places it is onto in both degrees and the two middle groups are torsion-free; for a finite set of rational primes it need not be onto and the middle groups can have torsion. An integral presentation determines the extension for $K_1$, which never splits for two or more primes and whose finite-rank part is governed by $p$-adic logarithms of the primes. At $2,3,5$ the boundary kernel has rank seven and its cokernel has torsion $\Z/2\oplus\Z/4$. The multiplicity of a nontrivial character in the kernel is the positive part of its imprimitive order of vanishing at zero minus one. GPT-6 Astra (OpenAI), ChatGPT Pro mode, and Claude Opus~5.5 (Anthropic) at effort max produced and checked the mathematics; Claude Fable~5.2 (Anthropic) at effort max rewrote the abstract and the opening. No human has checked it.
+\end{abstract}
+
+\section{The boundary problem and its answer}
+
+Connes and Consani attach to a finite set of places a semilocal adele space with an action of the corresponding group of $S$-units, and they compute the $K$-theory of its crossed product after quotienting by the compact units: for two primes they find $K_0=\Z^3$ and $K_1=\Z^2$, a count of the places and their periodic orbits \citep[\S5.3, Proposition~5.4 and \S5.4, Lemmas~5.5--5.6]{CC}. The purpose of this paper is to calculate how the compact unit fibres change that answer, that is, to compute the boundary $K$-theory before the quotient, on the locus where at most one coordinate vanishes. Two real character classes become equal, and nonconstant unit classes introduce further arithmetic, including torsion and $p$-adic logarithms. This is a question about a defined crossed-product algebra; it does not require a conjecture about zeros of an $L$-function.
+
+The results are the following. Theorem~\ref{thm:main} gives the extension, the $K$-groups of its ideal and of its boundary pieces, and the connecting map, for every nonempty finite set $P$ of primes; it is proved in Sections~\ref{sec:orbits} to~\ref{sec:arithmetic}. Theorem~\ref{thm:presentation} presents both $K$-groups of the middle algebra as the kernel and cokernel of one map of free abelian groups (Section~\ref{sec:boundarymaps}), and Theorem~\ref{thm:finite} reduces the kernel and the torsion to a finite integer matrix, computed for $\{2,3,5\}$ (Section~\ref{sec:finitematrix}). Theorem~\ref{thm:middle} shows that for two or more primes the sequence for $K_1$ does not split, and describes the middle group, whose structure is governed by the $q$-adic logarithms of the primes (Section~\ref{sec:middle}). Theorem~\ref{thm:allplaces} gives the answer for every number field with all places, where the boundary map is onto and the torsion disappears, and Theorem~\ref{thm:characters} gives the multiplicities of the Dirichlet characters (Section~\ref{sec:global}). Theorem~\ref{thm:globalboundary} gives the connecting map for every number field and every nonempty set of places, and Corollary~\ref{cor:sparseplaces} its complexified even cokernel over $\Q$ (Section~\ref{sec:global}). For $\{2,7,11\}$, Proposition~\ref{prop:ranktwolift} finds in the finite-rank summand of $K_1$ a rank-two group that is not finitely generated although its rank-one subgroups are cyclic. Theorem~\ref{thm:stable} constructs a stable extension with one quotient for each finite place and two real labels, compatibly as primes are added (Section~\ref{sec:stable}).
+
+Let $P$ be a nonempty finite set of rational primes. Put
+\[
+ A_P=\Bigl(\prod_{q\in P}\Q_q\Bigr)\times\R,
+ \qquad
+ \Gamma_P=\left\{\varepsilon\prod_{q\in P}q^{n_q}:
+ \varepsilon\in\{\pm1\},\ n_q\in\Z\right\}.
+\]
+The discrete group $\Gamma_P$ acts on $A_P$ by diagonal multiplication. Write $W_\varnothing$ for the locus with no zero coordinate, $W_v$ for the locus with exactly the $v$-coordinate zero, and
+\[
+ W_P^{(1)}=W_\varnothing\cup\bigcup_{v\in P\cup\{\infty\}}W_v.
+\]
+Define
+\[
+ N_P=C_0(W_P^{(1)})\rtimes\Gamma_P,\quad
+ I_P=C_0(W_\varnothing)\rtimes\Gamma_P,\quad
+ D_{v,P}=C_0(W_v)\rtimes\Gamma_P.
+\]
+All crossed products are full; amenability makes them equal to the reduced crossed products.
+
+Here is the notation needed to state the calculation. Set
+\[
+ K_P=\prod_{q\in P}\Z_q^\times,
+ \qquad
+ Y_p=\prod_{q\in P\setminus\{p\}}\Z_q^\times,
+ \qquad H_p=\overline{\langle(p)_{q\ne p}\rangle}\subseteq Y_p,
+ \qquad \Omega_p=Y_p/H_p.
+\]
+An empty product is one point. If $U$ runs over the open subgroups of $Y_p$, let $d_U$ be the order of $p$ in $Y_p/U$, and let
+\[
+ D_p^{\rm rat}=\bigcup_U\frac1{d_U}\Z\subseteq\Q.
+\]
+This union is directed. Choose a clopen transversal $T_P$ for $c\mapsto-c$ on $K_P$, and let $r:K_P\to T_P$ choose the representative. For $h\in\Z^{\Omega_p}$ let $i_p h$ be its pullback to $K_P$ after dropping the $p$-coordinate. Define
+\begin{align}
+ \delta_P:\Bigl(\bigoplus_{p\in P}\Z^{\Omega_p}\Bigr)
+       \oplus C(T_P,\Z)&\longrightarrow C(K_P,\Z),\label{eq:delta}\\
+ \delta_P((h_p),h_\infty)&=-\sum_{p\in P}i_ph_p-r^*h_\infty.\notag
+\end{align}
+
+\begin{theorem}[Semilocal boundary groups]\label{thm:main}
+For every nonempty finite $P$, each $H_p$ is open, so $\Omega_p$ is finite. There is an exact extension
+\[
+ 0\longrightarrow I_P\longrightarrow N_P
+ \longrightarrow \bigoplus_{v\in P\cup\{\infty\}}D_{v,P}\longrightarrow0.
+\]
+With suspension oriented by increasing logarithmic absolute value,
+\[
+ K_0(I_P)=0,\qquad K_1(I_P)=C(K_P,\Z),
+\]
+and the boundary groups are
+\begin{align*}
+ K_0(D_{p,P})&=\Z^{\Omega_p},&
+ K_1(D_{p,P})&=(D_p^{\rm rat})^{\Omega_p},\\
+ K_0(D_{\infty,P})&=C(T_P,\Z),&
+ K_1(D_{\infty,P})&=0.
+\end{align*}
+The connecting map is \eqref{eq:delta}. Consequently
+\[
+ K_0(N_P)=\ker\delta_P
+\]
+and there is a short exact sequence
+\begin{equation}\label{eq:mainK1}
+ 0\longrightarrow\coker\delta_P\longrightarrow K_1(N_P)
+ \longrightarrow\bigoplus_{p\in P}(D_p^{\rm rat})^{\Omega_p}
+ \longrightarrow0.
+\end{equation}
+For $|P|\ge2$ this sequence does not split (Theorem~\ref{thm:middle}).
+\end{theorem}
+
+The exact sequence alone does not identify its middle group from the two endpoints. The following presentation determines that extension as well. Set $M_p=C(Y_p,\Z)$ and
+\[
+ (\sigma_pf)(b)=f(p^{-1}b),\qquad
+ (a_pf)(c)=f(\operatorname{pr}_p(c))-f(\operatorname{pr}_p(-c)),\quad c\in T_P.
+\]
+Define the homomorphism between countable free abelian groups
+\begin{align}
+ B_P:\bigoplus_{p\in P}M_p&\longrightarrow
+ C(T_P,\Z)\oplus\bigoplus_{p\in P}M_p,\label{eq:fullB}\\
+ B_P((g_p))&=\left(\sum_pa_pg_p,\ ((1-\sigma_p)g_p)_p\right).\notag
+\end{align}
+
+\begin{theorem}[Presentation of the full middle groups]\label{thm:presentation}
+For every nonempty finite $P$,
+\[
+ K_0(N_P)\cong\ker B_P,\qquad K_1(N_P)\cong\coker B_P.
+\]
+More explicitly, put $L=C(K_P,\Z)$, let $E\subset L$ be its sign-even subgroup, and let $j_p:M_p\to L$ be pullback after dropping the $p$-coordinate. Then
+\begin{equation}\label{eq:K1presentation}
+ K_1(N_P)\cong
+ \frac{L\oplus\bigoplus_pM_p}
+ {\left\langle(E,0),\ (j_pg,(1-\sigma_p)g):p\in P,\ g\in M_p\right\rangle}.
+\end{equation}
+In each relation the second coordinate lies in the $p$th summand. On any cofinal sequence of finite congruence quotients, $B_P$ is the direct limit of the corresponding finite integer matrices, with transition maps given by pullback of functions. Thus this presentation specifies the group extension in \eqref{eq:mainK1}, without assuming a splitting.
+\end{theorem}
+
+The kernel and the first subquotient in \eqref{eq:mainK1} admit the smaller finite calculation that follows.
+
+Choose a finite quotient $K_f$ of $K_P$ through which every map to $\Omega_p$ factors and on which $c\mapsto-c$ is free. Choose a transversal $T_f$ and take $T_P$ to be its inverse image. Form the integer matrix
+\begin{equation}\label{eq:matrixD}
+ D[c,(p,\omega)]=
+ \one_{\{\operatorname{pr}_p(c)H_p=\omega\}}
+ -\one_{\{\operatorname{pr}_p(-c)H_p=\omega\}},
+ \quad c\in T_f,
+\end{equation}
+where the coset maps are understood on the chosen finite quotient.
+
+\begin{theorem}[Finite matrix and three-prime torsion]\label{thm:finite}
+For the matrix \eqref{eq:matrixD},
+\[
+ K_0(N_P)\cong\ker D,
+ \qquad
+ \coker\delta_P\cong\coker D\oplus\Z^{(\N)}.
+\]
+The second isomorphism is not canonical. For $P=\{2,3,5\}$ one may take
+\[
+ K_f=(\Z/16\Z)^\times\times(\Z/3\Z)^\times
+                  \times(\Z/5\Z)^\times.
+\]
+The matrix has size $32\times14$, rank seven, and nonzero Smith factors
+\[
+ 1,1,1,1,1,2,4.
+\]
+In particular,
+\[
+ K_0(N_{\{2,3,5\}})\cong\Z^7,
+ \qquad
+ \coker\delta_{\{2,3,5\}}
+ \cong\Z^{(\N)}\oplus\Z/2\oplus\Z/4.
+\]
+The torsion subgroup of $K_1(N_{\{2,3,5\}})$ is also $\Z/2\oplus\Z/4$.
+\end{theorem}
+
+The last assertion follows from \eqref{eq:mainK1}: its quotient is torsion-free, so every torsion element lies in the left term. These conclusions concern the topology and arithmetic of the semilocal compactification. They neither imply nor refute the Riemann hypothesis.
+
+The presentation can be made explicit. Write $D_p=D_p^{\rm rat}$, and let $-1$ act on $Y_p$ and $\Omega_p$ by multiplication; put $\varphi^-(\omega)=\varphi(-\omega)$.
+
+\begin{theorem}[Structure of the middle group]\label{thm:middle}
+Let $P$ have at least two elements.
+\begin{enumerate}
+\item[\rm(a)] The sequence \eqref{eq:mainK1} does not split. (For one prime it does, since its quotient is $\Z$.)
+\item[\rm(b)] The images $R_p\subseteq K_1(N_P)$ of the functions $f\in M_p$ with $f(-b)=f(b)$, under the second summand of \eqref{eq:K1presentation}, form a direct sum $R_P=\bigoplus_pR_p$ which meets $\coker\delta_P$ in zero and which \eqref{eq:mainK1} maps isomorphically onto the functions $\varphi+\varphi^-$ with $\varphi\in\bigoplus_pC(\Omega_p,D_p)$; and $R_p\cong D_p^{\,|\Omega_p/\pm1|}$. There is a subgroup $S\supseteq R_P$ of finite rank, with finite torsion subgroup, such that
+\[
+ K_1(N_P)\cong S\oplus\Z^{(\N)}.
+\]
+\item[\rm(c)] Let $S_P=\{x\in K_1(N_P):nx\in R_P\text{ for some }n\ge1\}$, and let $\Omega_p^+$ be a set of representatives of the pairs $\{\omega,-\omega\}$ with $\omega\ne-\omega$ in $\Omega_p$. The group $K_1(N_P)/S_P$ is free if and only if for every $q\in P$ the functions $j_p(\one_\omega-\one_{-\omega})$ with $p\in P\setminus\{q\}$ and $\omega\in\Omega_p^+$ are linearly independent; in this case $K_1(N_P)\cong S_P\oplus\Z^{(\N)}$. This holds if $|P|=2$, and for $|P|=3$ if and only if $-1$ lies in the closure of $\langle P\setminus\{q\}\rangle$ in $\Z_q^\times$ for every $q\in P$.
+\item[\rm(d)] In particular
+\begin{align*}
+ K_1(N_{\{2,3\}})&\cong\Z[\tfrac12]\oplus\Z[\tfrac13]\oplus\Z^{(\N)},\\
+ K_1(N_{\{2,7\}})&\cong\Z/2\oplus\Z[\tfrac12]^2\oplus\Z[\tfrac17]\oplus\Z^{(\N)},\\
+ K_1(N_{\{2,3,5\}})&\cong\Z/2\oplus\Z/4\oplus\Z[\tfrac16]^2\oplus\Z[\tfrac1{10}]^4\oplus\Z[\tfrac1{15}]\oplus\Z^{(\N)},\\
+ K_1(N_{\{3,5\}})&\cong\bigl(\Z[\tfrac15]u+\Z[\tfrac13]v+\Z\tfrac{u+v}2\bigr)\oplus\Z^{(\N)},
+\end{align*}
+where the first summand of the last group is taken in $\Q u\oplus\Q v$; it is an indecomposable group of rank two.
+\end{enumerate}
+\end{theorem}
+
+The finite-rank group $S$ of (b) is governed by the $q$-adic logarithms of the primes of $P$: up to finite index, the odd components $(\varphi_p)$ of the boundary classes of its elements are those for which the sums $\sum_{p\ne q}\varphi_p/\log_q(p)$, taken on $K_P$, lie in a fixed multiple of $\Z_q$, for every $q\in P$ (Proposition~\ref{prop:Lambda}). When the condition of (c) fails, as for $\{2,7,11\}$ at $q=7$, this produces subgroups of rank two, defined by $\log_7(2)/\log_7(11)$, that are not finitely generated although their subgroups of rank one are cyclic (Remark~\ref{rem:logs}).
+
+The boundary map has a form which needs neither $\Q$ nor a finite set of primes. For a number field $k$ let $C_k$ be the idele class group, $C_k^1$ its subgroup of norm one, and $k_v$ the completions. Let $W$ be the space of families of local elements, units at almost all places, at most one of which is zero, topologized as in Section~\ref{sec:global}, and $N_k=C_0(W)\rtimes k^\times$. Write $K^i(Y)=K_i(C(Y))$ for a compact space $Y$.
+
+\begin{theorem}[All places]\label{thm:allplaces}
+For every number field $k$,
+\[
+ K_i(N_k)\cong\ker\Bigl(\bigoplus_vK^i(C_k/k_v^\times)\longrightarrow K^i(C_k^1)\Bigr),\qquad i=0,1,
+\]
+where the map is the sum over all places of the pullbacks along $C_k^1\to C_k/k_v^\times$. It is onto, and the groups $K_i(N_k)$ are torsion-free. For $k=\Q$, with $G=\widehat\Z^\times=\operatorname{Gal}(\Q^{\rm ab}/\Q)$ and the decomposition groups $D_v$, the group $K_0(N_\Q)$ is the kernel of the surjection $\bigoplus_vC(G/D_v,\Z)\to C(G,\Z)$ given by the inclusions, a free abelian group of infinite rank, and
+\[
+ K_1(N_\Q)\cong\bigoplus_pC(G/D_p,\Q).
+\]
+\end{theorem}
+
+The algebra $N_\Q$ is the limit of the algebras $N_P$ up to stabilization (Remark~\ref{rem:overQ}). So the torsion of Theorem~\ref{thm:finite} and the extension of Theorem~\ref{thm:middle}(a) belong to finite sets of primes; over all primes $K_1$ is a vector space over $\Q$. Behind this is Dirichlet's theorem: a function modulo $m$ is invariant under the decomposition group of every prime $p\equiv1\bmod m$. Theorem~\ref{thm:globalboundary} gives the connecting map for every number field and every set of places.
+
+\begin{theorem}[Characters]\label{thm:characters}
+Let $P$ be finite and nonempty. For a Dirichlet character $\chi$ whose conductor is composed of primes of $P$, let $n_\chi$ be the number of primes $p\in P$ at which $\chi$ is unramified with $\chi(p)=1$, plus one if $\chi(-1)=1$. As representations of $K_P$,
+\[
+ K_0(N_P)\otimes\C\cong\bigoplus_\chi\chi^{\max(n_\chi-1,0)},\qquad
+ \coker\delta_P\otimes\C\cong\bigoplus_{n_\chi=0}\chi .
+\]
+If $\chi\ne1$, then $n_\chi$ is the order of vanishing at $s=0$ of $L_P(s,\chi)=\prod_{q\notin P}(1-\chi(q)q^{-s})^{-1}$, and $n_1=|P|+1$. If $|P|\ge2$, the group $K_1(N_P)/S_P$ of Theorem~\ref{thm:middle}(c) is free if and only if $L_P(s,\chi)$ vanishes at $s=0$ to the order at most one for every odd $\chi$.
+\end{theorem}
+
+\paragraph{The place-balancing problem.}
+One may ask whether the row
+\[
+ (k_p,n_+,n_-)\longmapsto-\sum_{p\in P}k_p-n_+-n_-
+\]
+is the connecting map of one extension with ideal $C_0(\R)\otimes\K$, with one finite-place quotient for each $p$ and two separate real character classes. The requested comparison with the direct sum of local extensions is a $*$-homomorphism whose ideal map induces addition on $K_1$; the row alone does not construct it. A further requirement is compatibility when primes are added. We give a stable construction with explicit local models and realize it inside the semilocal algebra as well.
+
+For the coherent stabilization, let $L_P$ be the multiplicative group of positive rational numbers supported on primes outside $P$, fix $H_0=\ell^2(\N)$, and put
+\[
+ \widetilde N_P=N_P\otimes\K(\ell^2(L_P)\otimes H_0),\qquad
+ J=C_0(\R)\otimes\K(\ell^2(\Q^\times)\otimes H_0).
+\]
+The generic ideal of $\widetilde N_P$ has the specific identification $C(K_P)\otimes J$ given by the orbit coordinates below. For $P=\varnothing$, use $N_\varnothing=C_0(\R)\rtimes\{\pm1\}$ and $K_\varnothing=\{1\}$.
+
+\begin{theorem}[Coherent place balancing]\label{thm:stable}
+For every finite $P$, including the empty set, there is a stable extension
+\[
+ 0\longrightarrow J\longrightarrow E_P^{\rm bal}
+ \longrightarrow\left(\bigoplus_{p\in P}\widehat B_p\right)
+                  \oplus\widehat B_\infty\longrightarrow0,
+\]
+where $\widehat B_p\cong C(S^1)\otimes\K$ and
+$\widehat B_\infty\cong\C^2\otimes\K$. Its connecting map, in the finite unit and real character coordinates, is the negative-sum row above. There is an injective extension morphism
+\[
+ E_P^{\rm bal}\longrightarrow\widetilde N_P
+\]
+whose ideal map is $b\mapsto\one_{K_P}\otimes b$.
+For $P\subseteq P'$, the source extensions admit injective morphisms which are the identity on $J$ and insert zero in the new quotient coordinates. The target extensions admit injective morphisms which on generic ideals are
+\[
+ C(K_P)\otimes J\longrightarrow C(K_{P'})\otimes J,
+ \qquad f\otimes b\longmapsto(f\circ\operatorname{pr}_P)\otimes b.
+\]
+All these morphisms compose for triples of prime sets, and the source-to-target squares commute. Furthermore
+\[
+ K_0(E_P^{\rm bal})\cong\Z^{|P|+1},\qquad
+ K_1(E_P^{\rm bal})\cong\Z^{|P|}.
+\]
+With the Euclidean pairing of its quotient coordinates, the first group is the root lattice $A_{|P|+1}$.
+\end{theorem}
+
+The statement specifies a concrete choice of the local transports used to form the stable extension. It does not identify arbitrary extensions having the same boundary row. The two real labels are distinct in its quotient; their images in the natural boundary have equal $K_0$ class.
+
+\paragraph{Sources and relation to inverse semirings.}
+The immediate source is Connes and Consani (\citealp[\S5.3, Proposition~5.4 and \S5.4, Lemmas~5.5--5.6]{CC}, published as \citealp[\S4.3, Proposition~4.4 and \S4.4, Lemmas~4.5--4.6]{CCpub}), who describe the finite-place mapping tori and compute $K_0=\Z^3$, $K_1=\Z^2$ for the two-prime algebra after quotienting by compact units. An earlier local example appears in \citet[\S10.2, equations (10.10)--(10.19)]{CCM}. Here the full boundary map, its finite orbit arithmetic, and the displayed torsion concern the algebra before the compact-unit quotient. Green imprimitivity, the six-term sequence, and stable extension theory carry the operator-algebra argument. The $K$-theory of other algebras attached to a finite set of primes, the algebras $\mathcal Q_S$ of integral dynamics, is studied by \citet[Theorem~6.1]{BOS}; there too it splits into a free part and a torsion part, and the greatest common divisor of the numbers $p-1$ enters. Their crossed products contain the additive group, which does not act here. For the whole adele ring of a global field, \citet[\S5, Lemma~5.2 and pp.~15--19]{MeyerK} computes the cyclic homology of the crossed product of the Schwartz functions by $k^\times$ and, up to extensions, the $K$-theory of $C_0(\A_k)\rtimes k^\times$. At the other end of the stratification by zeros, where all coordinates but one are zero, for the auxiliary algebra $C_0(\A_k/\mu_k)\rtimes(k^\times/\mu_k)$, \citet[Theorem 5.4]{BT} show that the connecting map is bijective at a real place, injective and not surjective at a complex one, and not injective at a finite one; \citet[Theorem~1.1]{KT} reconstruct the Bost--Connes semigroup actions from the ordered $K$-groups of the subquotients of their system and their boundary maps. The strata with at most one zero, and the passage from the ideles to them, are not treated there.
+
+Pontryagin's criterion for free abelian groups is used in Section~\ref{sec:middle}, the split-prime case of Chebotarev's theorem and global reciprocity in Section~\ref{sec:global} \citep[Ch.~V, Theorem~3.23 and \S5, Ch.~VIII, Corollary~7.3]{Milne}.
+
+The definitions use ordinary zeros of local fields. They are not functorially determined by adjoining a new semiring zero. Faul, Goswami, Joubert and Manuell's zero adjunction \citep[Definition 3.6]{FGJM} and inverse-additive-monoid theorem for semimodules \citep[Proposition 6.1]{FGJM} give a different algebraic setting. A support pattern from that setting motivates the stratification, but no equivalence between its semimodules and the $C^*$-algebras above is asserted.
+
+We write the semilocal calculation as a connecting homomorphism, separate the stable scalar extension from the semilocal extension, and calculate the finite orbit indices and their torsion contribution. No priority claim is made.
+
+\section{Proof overview}
+
+The main difficulty is that a unit fibre can be harmless for a constant boundary class and decisive for the rest of $K$-theory. We keep those fibres through every orbit calculation. Each individual edge has a free proper action. Its generic quotient is $K_P\times\R$; a finite boundary is a suspension of a profinite rotation; the real boundary is the free sign quotient of $K_P$. The exponential formula for the connecting map then gives the same negative winding on each relevant unit fibre.
+
+The union of the edges has a nonproper action, so its crossed product cannot be replaced by the commutative algebra of its orbit space. Instead, the crossed-product extension and the inclusions of the individual edges assemble the connecting maps by naturality. For the full middle $K_1$, a function on a finite-place transversal determines a unitary on its mapping torus. We lift that unitary over the edge by choosing its real logarithm along the generic line. A coboundary does not lift to zero: it contributes a specified generic winding. These relations give \eqref{eq:K1presentation}. Profinite rotation coinvariants are then computed at finite quotients by averaging point masses on their orbits. For the rational prime rotations considered here, the orbit quotients eventually stabilize: the order at a $q$-power level grows by $q$ at every sufficiently high step. This gives finite-rank invariants and localized-integer coinvariants.
+
+The middle group is read off from its presentation by separating even and odd functions on the unit groups. For a coset $yH_p$ the class of its indicator is a multiple of the class of the indicator of a small coset $yU$, up to a generic term: a function on $yH_p$ which counts the powers of $p$. For even combinations the generic term is even and is filled by the real place, so the even functions give a subgroup on which the quotient map has a section. In its $p$-summand one can divide by every prime of $P\setminus\{p\}$. For odd combinations it does not disappear. Modulo powers of $q$ it is the discrete logarithm with base $p$ on $H_p$, that is, $\log_q/\log_q(p)$, which is not locally constant; this is why the sequence does not split. Differences of the generic terms of several primes are locally constant only if the coefficients satisfy a linear condition over $\Q_q$, and Pontryagin's criterion shows that nothing else but a finite-rank group and a free group remains.
+
+The real boundary fills the sign-even functions. Passing to odd differences leaves a finite matrix. For three primes a seven-column row-lattice calculation gives the torsion directly. Section~\ref{sec:global} gives the boundary map for number fields in one step: the quotient by $k^\times$ of the ideles with the $v$-coordinate allowed to vanish maps properly to $C_k/k_v^\times\times[0,\infty)$ by the norm, and the cone over $C_k/k_v^\times$ has an invertible connecting map. With all places, a class which factors through a finite level is invariant under the Frobenius of a place that splits completely, and extends over the mapping torus $C_k/k_v^\times$. The compact-unit quotient supplies a geometric scalar extension and a proper equivariant map into the natural one. Complementary-prime matrix coordinates make these maps compatible as primes are added. Applying fixed orthogonal multiplier corners to the resulting local maps constructs the stable codiagonal and its embedding, including the multiplier identity that equality of boundary rows alone would not give.
+
+\section{Orbit spaces and the extension}\label{sec:orbits}
+
+This section supplies the topology needed to apply imprimitivity to the edges, while keeping the whole crossed product intact.
+
+\begin{lemma}[Generic and finite-edge coordinates]\label{lem:orbits}
+The action on $W_\varnothing$ is free and proper, with quotient $K_P\times\R$. If $p\in P$, the action on $W_\varnothing\cup W_p$ is also free and proper. Its quotient has generic stratum $K_P\times\R$ and boundary
+\[
+ B_p=(Y_p\times\R)/((b,s)\sim(pb,s+\log p)).
+\]
+A generic net $(a_j,t_j)$ converges to $[b,s]\in B_p$ exactly when
+\[
+ t_j\longrightarrow-\infty,
+ \qquad [\operatorname{pr}_p(a_j),t_j]\longrightarrow[b,s]\text{ in }B_p.
+\]
+\end{lemma}
+\begin{proof}
+Write a generic point as $((x_q),y)$, put $m_q=v_q(x_q)$ and $u_q=q^{-m_q}x_q$, and let $\varepsilon=\sgn(y)$. Multiplication by the unique element $\varepsilon\prod q^{-m_q}$ makes every finite valuation zero and the real coordinate positive. The resulting coordinates are
+\begin{equation}\label{eq:genericcoords}
+ a_q=\varepsilon\prod_{r\ne q}r^{-m_r}u_q,
+ \qquad t=\log|y|-\sum_{r\in P}m_r\log r.
+\end{equation}
+They are continuous on each valuation component, invariant under $\Gamma_P$, and have the continuous inverse section $((a_q),e^t)$. This proves the generic quotient assertion.
+
+On $W_p$, normalize the sign and all valuations other than $p$. The unspent power of $p$ acts by $(b,s)\mapsto(pb,s+\log p)$, giving $B_p$. Near that boundary the coordinates before normalizing the $p$-valuation satisfy
+\[
+ b_q=p^{m_p}a_q\quad(q\ne p),\qquad s=t+m_p\log p.
+\]
+Convergence of $x_p$ to zero is $m_p\to+\infty$. A representative of the boundary quotient in a local compact section has bounded $s$, and hence $t\to-\infty$. Conversely, the stated two conditions let us choose integers $m_j$ for which $p^{m_j}\operatorname{pr}_p(a_j)\to b$ and $t_j+m_j\log p\to s$. Then $m_j\to+\infty$ and the representatives with $p$-coordinate $p^{m_j}a_{j,p}$ converge to the desired boundary point. No limit of $a_{j,p}$ is necessary, since it is a unit.
+
+Freeness follows from the nonzero real coordinate. To prove properness, let compact sets $C,D$ in this edge satisfy $\gamma C\cap D\ne\varnothing$. For $q\ne p$, the valuations of the nonzero $q$-coordinates on $C,D$ bound the exponent of $q$ in $\gamma$. The real coordinate is bounded away from zero and infinity on both sets, so it bounds $\log|\gamma|$. The remaining exponent of $p$ is therefore bounded too. The sign has two possibilities. Only finitely many $\gamma$ occur, which is the properness criterion for a discrete action.
+\end{proof}
+
+\begin{lemma}[Real edge]\label{lem:real}
+After dividing by the positive prime-power directions, the real edge is $K_P\times\R$ with the residual action $(c,z)\mapsto(-c,-z)$. This action is free. Its quotient is $T_P\times\R$, and its boundary is $T_P$.
+\end{lemma}
+\begin{proof}
+All finite coordinates are nonzero on this edge. Their valuations normalize them to units, leaving only the common sign. For properness those same valuations bound every prime exponent between compact sets. The sign action is free because $c=-c$ would imply $2c_q=0$ in a characteristic-zero field.
+
+To construct $T_P$, use one odd prime coordinate modulo that prime and choose one residue from each pair $\{a,-a\}$; if only the prime $2$ is available, use residues modulo $4$. Pullback gives a clopen transversal. Write $c=\varepsilon h$ with $h\in T_P$. The map $[(\varepsilon h,z)]\mapsto(h,\varepsilon z)$ is a homeomorphism to $T_P\times\R$. On its two generic rays, if the second coordinate is $w\ne0$, its relation to \eqref{eq:genericcoords} is
+\[
+ a=\sgn(w)h,\qquad t=\log|w|.
+\]
+\end{proof}
+
+\begin{proposition}[Extension and failure of global properness]\label{prop:extension}
+The extension in Theorem~\ref{thm:main} is exact. The action on $W_P^{(1)}$ is not proper.
+\end{proposition}
+\begin{proof}
+The complement of $W_P^{(1)}$ is the finite union of the intersections of two coordinate hyperplanes, hence is closed. Within $W_P^{(1)}$, the generic stratum is open and its complement is the finite disjoint union of the closed strata $W_v$. Restriction of continuous functions therefore gives an exact equivariant sequence. Full crossed products preserve exact sequences by their universal property; amenability of $\Gamma_P$ identifies this with the reduced sequence.
+
+For nonproperness fix $p\in P$. Let $x_n$ have $p$-coordinate $p^n$, all other finite coordinates $1$, and real coordinate $1$. Then $x_n$ converges to a point of $W_p$. The sequence $p^{-n}x_n$ has $p$-coordinate $1$ and real coordinate $p^{-n}\to0$. Its other finite coordinates lie in compact unit groups. A subsequence converges to a point of $W_\infty$. The source and target sequences thus lie in compact subsets of $W_P^{(1)}$, whereas the acting elements $p^{-n}$ leave every finite subset of $\Gamma_P$. This contradicts properness.
+\end{proof}
+
+For a free proper action, Green imprimitivity identifies the crossed product with the commutative quotient algebra up to strong Morita equivalence \citep[Theorem 14 and Corollary 15, pp.~88--91]{Green}. Its construction restricts to an invariant open subset and descends to its closed complement: in the completion of $C_c(X)$, the submodule generated by $C_0(U/G)$ is the completion of $C_c(U)$, and the quotient is the corresponding module for the closed complement. Taking compact operators therefore gives compatible equivalences for the three terms of an edge extension. We use this only for the proper actions proved above.
+
+\section{The boundary maps with unit fibres}\label{sec:boundarymaps}
+
+This section computes the connecting homomorphism on every boundary class. Throughout, a loop with argument increasing by $2\pi$ along the real suspension coordinate represents $+1$.
+
+\begin{lemma}[Profinite coefficients and suspensions]\label{lem:profinite}
+For a compact metrizable zero-dimensional space $Y$,
+\[
+ K_0(C(Y))=C(Y,\Z),\qquad K_1(C(Y))=0.
+\]
+If $\sigma$ is induced by a homeomorphism of $Y$, then its mapping torus has
+\[
+ K_0(M_\sigma)=\ker(1-\sigma_*),\qquad
+ K_1(M_\sigma)=\coker(1-\sigma_*)
+\]
+on $C(Y,\Z)$.
+\end{lemma}
+\begin{proof}
+Finite clopen partitions give finite-dimensional subalgebras of $C(Y)$ whose union is dense. On each partition, a projection is classified stably by its integer rank on each piece, and the odd group is zero. Continuity of $K$-theory gives the first two statements. Evaluation at an endpoint of the mapping torus has suspended kernel. Its connecting map is $1-\sigma_*$ under Bott identification \citep[Proposition 10.4.1, p.~76]{Blackadar}. The six-term sequence and the first two statements give the asserted kernel and cokernel.
+\end{proof}
+
+\begin{proposition}[Finite-place boundary]\label{prop:finiteboundary}
+Let $F_p=C(Y_p/H_p,\Z)$ and $C_p=C(Y_p,\Z)/(1-\sigma_p)C(Y_p,\Z)$, where $(\sigma_pf)(y)=f(p^{-1}y)$. Then
+\[
+ K_0(D_{p,P})=F_p,\qquad K_1(D_{p,P})=C_p.
+\]
+In these coordinates the connecting map of the $p$-edge is $h\mapsto-i_ph$.
+\end{proposition}
+\begin{proof}
+Lemma~\ref{lem:orbits} identifies the boundary quotient with $B_p$. Functions on this suspension are the mapping torus of $\sigma_p$ after rescaling its time by $\log p$. A locally constant function fixed by $p$ is fixed by the closure $H_p$, so Lemma~\ref{lem:profinite} gives the two groups.
+
+It remains to determine the map and its sign. Let $E$ be clopen in $Y_p/H_p$ and let $\widetilde E$ be its inverse image in $Y_p$. On the edge quotient define
+\[
+ x_E(a,t)=\frac{\one_{\widetilde E}(\operatorname{pr}_p(a))}{1+e^t},
+ \qquad x_E([b,s])=\one_{\widetilde E}(b).
+\]
+The boundary expression is well defined because $\widetilde E$ is $p$-invariant. Lemma~\ref{lem:orbits} proves continuity across the boundary. The function vanishes at the remaining end $t\to+\infty$, and its sets above a positive threshold are compact because the unit fibre and the suspension boundary are compact. It is therefore a self-adjoint lift of the boundary projection.
+
+The exponential formula for the connecting map \citep[\S9.3.2, p.~68]{Blackadar} gives $\exp(2\pi ix_E)$. On every fibre above $\widetilde E$ its argument decreases from $2\pi$ to $0$ as $t$ increases. Its winding is $-1$ there, and zero elsewhere. Characteristic functions of clopen sets generate $F_p$, which proves the formula on every class. The projection $K_P\to Y_p/H_p$ is surjective, so this boundary map is injective.
+\end{proof}
+
+\begin{proposition}[Real-place boundary and character collapse]\label{prop:realboundary}
+The real boundary has $K_0=C(T_P,\Z)$ and $K_1=0$. Its connecting map is $h\mapsto-r^*h$. Under the crossed-product coordinate $C(K_P)\rtimes C_2$, the two projections $e_\pm=(1\pm u)/2$ have the same $K_0$ class, and each maps to $-\one_{K_P}$.
+\end{proposition}
+\begin{proof}
+The clopen transversal gives
+\[
+ C(K_P)\rtimes C_2\cong M_2(C(T_P)).
+\]
+The projections $e_+,e_-$ become two constant rank-one projections, conjugate by a constant unitary. Thus their classes coincide. The group computation follows from Lemma~\ref{lem:profinite}.
+
+In the orbit coordinate $(h,w)\in T_P\times\R$ of Lemma~\ref{lem:real}, a lift of a clopen projection $\one_E$ at $w=0$ is $\one_E(h)/(1+|w|)$. On both rays, increasing $t=\log|w|$ makes its exponential argument decrease from $2\pi$ to zero. The winding is $-1$ on $E\cup(-E)$ in $K_P$. By additivity the map is $-r^*$, whose image is exactly the subgroup of sign-even functions.
+\end{proof}
+
+\begin{proof}[Boundary-map part of Theorem~\ref{thm:main}]
+The generic quotient of Lemma~\ref{lem:orbits} gives $K_0(I_P)=0$ and $K_1(I_P)=C(K_P,\Z)$ by suspension. Inclusion of each invariant open edge into $W_P^{(1)}$ induces a morphism of crossed-product extensions, identical on the generic ideal and the named summand inclusion on the quotient. Naturality and additivity of connecting maps therefore sum the formulas of Propositions~\ref{prop:finiteboundary} and \ref{prop:realboundary}. This is \eqref{eq:delta}. Six-term exactness \citep[Theorem 9.3.1, pp.~67--68]{Blackadar} then gives $K_0(N_P)=\ker\delta_P$ and \eqref{eq:mainK1}, with $C_p$ temporarily in place of $(D_p^{\rm rat})^{\Omega_p}$. Section~\ref{sec:arithmetic} proves that identification and the finiteness of $\Omega_p$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:presentation}]
+Fix $p$ and put $\ell=\log p$. Let $X_p$ be the proper $p$-edge quotient of Lemma~\ref{lem:orbits}. For $f\in M_p$, define a unitary on its boundary by
+\[
+ u_f([b,s])=\exp(2\pi i(s/\ell)f(b)),\qquad0\leq s\leq\ell.
+\]
+The two endpoint values are both $1$, so this is well defined on the mapping torus. Inclusion of the suspended coefficient algebra in that torus sends $f$ to $[u_f]$. Lemma~\ref{lem:profinite} therefore identifies this class with the image of $f$ in $M_p/(1-\sigma_p)M_p$.
+
+On $Y_p\times\R$, construct a continuous real logarithm $\phi_f$ by requiring
+\[
+ \phi_f(b,0)=0,\qquad
+ \exp(2\pi i\phi_f(b,t))=u_f([b,t]).
+\]
+For an explicit construction, on every interval $[k\ell,(k+1)\ell]$ give $\phi_f(b,t)$ slope $f(p^{-k}b)/\ell$ in $t$, and choose successive endpoint values by continuity, starting at $0$. Each bounded time interval uses finitely many locally constant functions of $b$, so the resulting function is continuous in both variables. The construction is additive in $f$.
+
+Choose a continuous function $\chi:\R\to[0,1]$ equal to $1$ on $(-\infty,0]$ and to $0$ on $[1,\infty)$. Set
+\[
+ U_f(a,t)=\exp\bigl(2\pi i\chi(t)\phi_f(\operatorname{pr}_p(a),t)\bigr)
+\]
+on the generic part of $X_p$, and set $U_f=u_f$ on the boundary. At all sufficiently negative times this is $u_f([\operatorname{pr}_p(a),t])$, so the edge convergence criterion proves continuity at the boundary. At positive large times it is $1$. The closure of $K_P\times(-\infty,1]$ in $X_p$ is compact: after choosing a bounded representative for the mapping-torus time, an escaping negative-time sequence has a convergent boundary subsequence, and the unit groups and boundary torus are compact. Thus $U_f-1\in C_0(X_p)$. Addition of functions multiplies these scalar unitaries, so $f\mapsto[U_f]$ is a group homomorphism. Transfer it by the edge Morita module and then include the edge in $N_P$; denote the resulting homomorphism by
+\[
+ \kappa_p:M_p\longrightarrow K_1(N_P).
+\]
+Its boundary restriction is the class of $f$ in the $p$th coinvariant group, with zero in the other summands.
+
+We compute its relation on a coboundary. For $g\in M_p$ define the real function
+\[
+ G_g([b,s])=(1-s/\ell)g(b)+(s/\ell)g(p^{-1}b),\qquad0\leq s\leq\ell.
+\]
+Its endpoint equality is precisely the mapping-torus identification, so it is a continuous real function on $B_p$. If $d_p=1-\sigma_p$, then
+\[
+ u_{d_pg}=\exp(-2\pi iG_g),\qquad
+ \phi_{d_pg}(b,t)=g(b)-G_g([b,t]).
+\]
+The latter identity follows either on the defining intervals or from uniqueness of the continuous real logarithm with value zero at $t=0$.
+
+It follows that $U_{d_pg}$ is the product of the generic unitary
+$\exp(2\pi i\chi(t)j_pg(a))$ and the unitary whose generic formula is
+\[
+ \exp\bigl(-2\pi i\chi(t)G_g([\operatorname{pr}_p(a),t])\bigr).
+\]
+The second unitary is null-homotopic in the unitization of $C_0(X_p)$: multiply its real exponent by $\lambda\in[0,1]$, with boundary value $\exp(-2\pi i\lambda G_g)$. The function $G_g$ is bounded on the compact boundary torus, so this is a norm-continuous homotopy, including at $\lambda=0$. The first is $1$ on the boundary and at both generic ends; its winding along increasing $t$ is $-j_pg$. Consequently
+\begin{equation}\label{eq:coboundarylift}
+ \kappa_p((1-\sigma_p)g)=-[j_pg]\quad\hbox{in }K_1(N_P),
+\end{equation}
+where the bracket on the right means the image of the generic $K_1$ group.
+
+Map $L\oplus\bigoplus_pM_p$ to $K_1(N_P)$ using the generic inclusion on $L$ and the maps $\kappa_p$. It is surjective: it surjects onto all the boundary $K_1$ groups, and six-term exactness says that the remaining kernel of boundary restriction is the generic image. The relations in \eqref{eq:K1presentation} vanish by the real-place boundary formula and \eqref{eq:coboundarylift}.
+
+Conversely, suppose $(l,(f_p))$ maps to zero. Its boundary restriction gives $f_p=(1-\sigma_p)g_p$ for some $g_p\in M_p$. Subtracting the relations $(j_pg_p,(1-\sigma_p)g_p)$ leaves $(l-\sum_pj_pg_p,0)$. The latter generic class lies in $\operatorname{im}\delta_P$, which is
+\[
+ E+\sum_pj_p\ker(1-\sigma_p).
+\]
+The first summand is a defining relation. Each element $j_pg$ of the second is also a defining relation, since $(1-\sigma_p)g=0$. There are therefore no further relations, proving \eqref{eq:K1presentation}.
+
+Odd difference identifies $L/E$ with $C(T_P,\Z)$ and sends $j_p$ to $a_p$. This proves the cokernel formula. The kernel of $B_P$ consists exactly of tuples of invariant functions for which $\sum_pj_pg_p$ is sign-even. As in the proof of Theorem~\ref{thm:finite}, the real boundary coordinate is then uniquely determined. This gives $\ker B_P\cong K_0(N_P)$.
+
+For the last assertion, choose nested congruence quotients of $K_P$ that distinguish sign, and use the inverse image of one initial sign transversal at every further level. Their projections give nested finite quotients of each $Y_p$. Every locally constant integer function factors through one of them. Translation, pullback, and odd difference preserve these levels. Thus \eqref{eq:fullB} is the direct limit of its finite integer matrices. Filtered colimits of abelian groups preserve kernels and cokernels, giving the claimed explicit direct-system description of both groups.
+\end{proof}
+
+\begin{example}[One prime]\label{ex:oneprime}
+If $P=\{p\}$, then $Y_p$ is one point and $F_p=C_p=\Z$. The boundary map is
+\[
+ (n,h)\longmapsto-n\one_{K_P}-r^*h.
+\]
+Its kernel consists of $(n,-n\one_{T_P})$, so $K_0(N_P)=\Z$. Odd difference identifies its cokernel with $C(T_P,\Z)$. Hence
+\[
+ 0\longrightarrow C(T_P,\Z)\longrightarrow K_1(N_P)
+ \longrightarrow\Z\longrightarrow0.
+\]
+This sequence splits abstractly because $\Z$ is free. It gives $K_1(N_P)\cong C(T_P,\Z)\oplus\Z$, without choosing a preferred splitting.
+\end{example}
+
+\section{Arithmetic orbit indices and rational coinvariants}\label{sec:arithmetic}
+
+Finite-quotient Haar normalization is also used in odometer $K$-theory: \citet[Proposition 4.10, pp.~34--35]{GPW} obtain the trace range from reciprocal finite indices. The calculation below records the full coinvariant group, including the orbit quotient when the rotation is not minimal on the entire profinite group.
+
+
+This section makes the profinite rotation groups explicit and proves that the invariant part has finite rank.
+
+\begin{theorem}[Haar coordinate for coinvariants]\label{thm:haar}
+Let $Y$ be a compact metrizable profinite abelian group, let $g\in Y$, and put $H=\overline{\langle g\rangle}$. For an open subgroup $U\leq Y$, write $d_U$ for the order of $g$ in $Y/U$, and put $D_H=\bigcup_Ud_U^{-1}\Z$. Then normalized Haar averaging induces an isomorphism
+\[
+ C(Y,\Z)/(1-g)C(Y,\Z)\ \xrightarrow{\ \sim\ }\ C(Y/H,D_H),
+\]
+where the right-hand coefficient group is discrete. The map is
+\[
+ [f]\longmapsto\left(yH\longmapsto\int_H f(yh)\,dh\right).
+\]
+\end{theorem}
+\begin{proof}
+Every integer-valued continuous function factors through a finite quotient $Y/U$. Translation by $g$ partitions this finite group into orbits, all of length $d_U$. On one orbit the quotient by the differences of adjacent point indicators is free cyclic: all point indicators agree, and summation of their coefficients proves that there is no further relation. Haar averaging sends its point generator to $1/d_U$ on that orbit. Thus averaging is injective on finite-level coinvariants.
+
+If $V\subseteq U$, each orbit in $Y/V$ above a given orbit of $Y/U$ maps onto it with degree $d_V/d_U$. Pullback of one point indicator therefore contributes $d_V/d_U$ point generators to each fine orbit. Their averaged value is
+\[
+ \frac{d_V}{d_U}\frac1{d_V}=\frac1{d_U},
+\]
+so the finite-level injections are compatible with averaging. Filtered colimits commute with cokernels, hence the induced map on the displayed quotient is injective.
+
+For surjectivity, a continuous map from compact $Y/H$ to discrete $D_H$ has finite image and a finite clopen level partition. Pull the partition back to $Y$; it is invariant under $H$ and factors through some $Y/U$. Its finitely many rational values have denominators dividing some $d_V$, after taking a common refinement. At a further quotient with both properties, any prescribed value $a/d_V$ is an integral multiple of the average $1/d_V$ of a point generator on the corresponding orbit. Choosing those multiples on all orbits realizes the function. This proves surjectivity and the theorem.
+\end{proof}
+
+\begin{theorem}[Finite orbit index and denominator formula]\label{thm:indices}
+Fix distinct rational primes $p$ and the members of a finite set $Q$. Put $Y=\prod_{q\in Q}\Z_q^\times$ and $H=\overline{\langle p\rangle}$. If $Q$ is empty, $Y/H$ is one point and $D_H=\Z$. Otherwise define
+\[
+ d_q=\begin{cases}\ord_q(p),&q\ne2,\\ \ord_4(p),&q=2,\end{cases}
+ \quad c_q=v_q(p^{d_q}-1),\quad b_q=v_q(d_q),
+\]
+and let $d_*$ be the part of $\lcm_{q\in Q}d_q$ supported on primes outside $Q$. Then $H$ is open and
+\begin{equation}\label{eq:hformula}
+ [Y:H]=\frac{\prod_{q\in Q}(q-1)q^{c_q-b_q-1}}{d_*},
+ \qquad
+ D_H=\frac1{d_*}\Z\left[\frac1{\prod_{q\in Q}q}\right].
+\end{equation}
+\end{theorem}
+\begin{proof}
+For odd $q$, $d_q$ is prime to $q$ and $c_q\geq1$. For $q=2$, $d_q\in\{1,2\}$ and $c_q\geq2$. The integer $p^{d_q}$ is not $1$, so $c_q$ is finite.
+
+If $a\equiv1\pmod q$ with $v_q(a-1)=c\geq1$, and additionally $c\geq2$ for $q=2$, the binomial expansion proves
+\[
+ v_q(a^q-1)=c+1.
+\]
+Indeed the first term is $q(a-1)$; every later term has valuation strictly greater than $c+1$ under the stated hypotheses. Induction gives $v_q(a^{q^k}-1)=c+k$. Raising to an exponent prime to $q$ preserves valuation, by factoring the geometric sum, whose value is a unit modulo $q$. It follows that
+\begin{equation}\label{eq:orderformula}
+ \ord_{q^m}(p)=d_q q^{\max(0,m-c_q)}
+\end{equation}
+for $m\geq1$ when $q$ is odd and $m\geq2$ when $q=2$.
+
+At finite level $Y_{\boldsymbol m}=\prod_q(\Z/q^{m_q}\Z)^\times$, every $p$-orbit has length
+\[
+ L_{\boldsymbol m}=\lcm_{q\in Q}\bigl(d_qq^{\max(0,m_q-c_q)}\bigr).
+\]
+Once every $m_q$ is large enough that $m_q-c_q+b_q$ dominates the $q$-valuation of all $d_r$, this becomes
+\[
+ L_{\boldsymbol m}=d_*\prod_{q\in Q}q^{m_q-c_q+b_q}.
+\]
+Divide $|Y_{\boldsymbol m}|=\prod_q(q-1)q^{m_q-1}$ by this expression. The quotient is the fixed integer in \eqref{eq:hformula}. The finite orbit quotients therefore have constant cardinality at all further levels, and their surjective transition maps are bijective. Their inverse limit $Y/H$ is this finite set. Thus $H$ is open.
+
+Finally the denominators $L_{\boldsymbol m}$ have the fixed outside part $d_*$ and arbitrarily large powers of every $q\in Q$. Their reciprocal integer groups have union exactly the displayed subgroup of $\Q$. This proves both formulas.
+\end{proof}
+
+Applying Theorems~\ref{thm:haar} and \ref{thm:indices} with $Q=P\setminus\{p\}$ completes Theorem~\ref{thm:main}. If $|P|\geq2$, each $D_p^{\rm rat}$ has unbounded divisibility by a prime in $P\setminus\{p\}$. It is not a nonzero free abelian group. Thus a claim that these coinvariants are merely free groups on the final orbit sets would lose their essential denominator data.
+
+\section{The finite matrix and the three-prime example}\label{sec:finitematrix}
+
+This section proves the finite reduction and gives the torsion calculation in elementary integer coordinates.
+
+\begin{proof}[Finite-reduction part of Theorem~\ref{thm:finite}]
+Let $S_h=\sum_pi_ph_p$. Equation \eqref{eq:delta} vanishes exactly when $S_h$ is sign-even; in that case $h_\infty$ is uniquely $-S_h|_{T_P}$. Odd difference
+\[
+ C(K_P,\Z)\longrightarrow C(T_P,\Z),\qquad
+ f\longmapsto\bigl(c\mapsto f(c)-f(-c)\bigr)
+\]
+is surjective, since a function on $T_P$ can be extended by zero on $-T_P$. Its kernel is precisely the image of the real boundary. Thus $K_0(N_P)$ is the kernel of the finite-place odd-difference map, and $\coker\delta_P$ is its cokernel. All its finite-place functions factor through the chosen $K_f$. This map is exactly the matrix $D$ of \eqref{eq:matrixD} followed by pullback from $T_f$.
+
+Choose an increasing sequence of finite clopen partitions of $T_P$ beginning with $T_f$ and separating points. At each refinement, the inclusion of integer function groups splits: choose one child of each old cell and recover the old value from that child. Its complement is a finite-rank free group of differences. Hence
+\[
+ C(T_P,\Z)\cong\Z^{T_f}\oplus\Z^{(\N)}.
+\]
+The free complement has infinite rank because every nonempty clopen subset of the product of local unit groups has arbitrarily fine nontrivial clopen partitions. The image of $D$ lies in the first summand. Taking kernel and cokernel proves the two assertions.
+\end{proof}
+
+\begin{proof}[Three-prime computation]
+Take $P=\{2,3,5\}$. Formula \eqref{eq:hformula}, or the orders at the displayed finite level, gives
+\[
+ |\Omega_2|=2,\quad |\Omega_3|=8,\quad |\Omega_5|=4,
+\]
+and
+\[
+ D_2^{\rm rat}=\tfrac14\Z[1/15],\quad
+ D_3^{\rm rat}=\Z[1/10],\quad
+ D_5^{\rm rat}=\Z[1/6].
+\]
+There are $8\cdot2\cdot4=64$ unit tuples at moduli $16,3,5$, so a sign transversal has $32$ points. The $14$ columns of $D$ come in opposite pairs under $\omega\mapsto-\omega$; no pair is fixed. Delete one column of each pair. This does not change the column image, and leaves a $32\times7$ matrix.
+
+Order its seven columns in blocks of sizes $1,4,2$. Representatives of the orbit pairs, in the remaining finite coordinates, are
+\[
+ \begin{array}{c|l}
+ p&\text{representatives}\\\hline
+ 2&(1,1)\\
+ 3&(1,1),(1,2),(1,3),(1,4)\\
+ 5&(1,1),(1,2).
+ \end{array}
+\]
+Here entries in the $p=3$ row are modulo $16,5$, and those in the $p=5$ row are modulo $16,3$. Let $e_j$ denote the $j$th standard vector in the middle four-column block, and set $(s_1,s_2,s_3,s_4)=(1,-1,-1,1)$. Multiplying these representatives by their corresponding primes modulo the indicated moduli gives, up to overall row sign, exactly the rows
+\begin{equation}\label{eq:rows}
+ (1,\pm e_j,s_j,0),
+ \qquad (1,\pm e_j,0,-s_j),\qquad 1\leq j\leq4.
+\end{equation}
+This orbit table can also be checked directly: multiplication by $2$ on the $3,5$ coordinates has order four; multiplication by $3$ on the $16,5$ coordinates has order four; multiplication by $5$ on the $16,3$ coordinates has order four. The listed representatives and their negative orbits exhaust respectively $8,32,16$ elements.
+
+Write $E_1,\ldots,E_7$ for the standard basis of $\Z^7$. From \eqref{eq:rows}, the row lattice is generated by
+\[
+ E_1+E_{j+1}+s_jE_6,\quad 2E_{j+1}\ (1\leq j\leq4),
+ \quad E_6+E_7.
+\]
+Both inclusions are immediate: row differences give the last five generators, and each row differs from the first generator of its index by one of them. In the quotient, eliminate $E_{j+1}=-E_1-s_jE_6$ and $E_7=-E_6$. The remaining relations are
+\[
+ 2(E_1+E_6)=0,\qquad2(E_1-E_6)=0.
+\]
+Their $2\times2$ relation matrix has entries with gcd $2$ and determinant of absolute value $8$, so the quotient is $\Z/2\oplus\Z/4$. The row lattice consequently has full rank seven and index eight. Transposition preserves the nonzero Smith factors; these are five $1$'s followed by $2,4$. The original matrix has kernel rank $14-7=7$ and cokernel free rank $32-7=25$. The finite reduction absorbs that finite free rank into the countable free summand, proving all assertions. The claim about torsion of $K_1$ follows as explained after Theorem~\ref{thm:finite}.
+\end{proof}
+
+A program in the records recomputes the orbit numbers, the denominators and the Smith forms for this and other prime sets.
+
+\section{The structure of the middle group}\label{sec:middle}
+
+This section proves Theorem~\ref{thm:middle}. Throughout, $P$ has at least two elements, so each $Y_p$ is infinite, and $D_p$ stands for $D_p^{\rm rat}$. The sign $-1$ acts on $K_P$, $Y_p$ and $\Omega_p$ by multiplication; on $K_P$ and $Y_p$ it acts freely. For a group $X$ of functions on one of these sets, $X^{\rm ev}$ and $X^{\rm odd}$ are the functions with $f(-x)=f(x)$ and $f(-x)=-f(x)$, and $f^-(x)=f(-x)$.
+
+Let $L$, $E=L^{\rm ev}$, $M_p$, $j_p$ and $\sigma_p$ be as in Theorem~\ref{thm:presentation}, and $\kappa_p:M_p\to K_1(N_P)$ as in its proof. Write $[l]$ for the image of $l\in L$. Then $K_1(N_P)$ is generated by the $[l]$ and the $\kappa_p(f)$, with the relations
+\begin{equation}\label{eq:relations}
+ [l]=0\quad(l\in E),\qquad \kappa_p((1-\sigma_p)g)=-[j_pg]\quad(g\in M_p).
+\end{equation}
+Let $\rho_p:K_1(N_P)\to C(\Omega_p,D_p)$ be the component of the map of \eqref{eq:mainK1}, so that $\rho_p\kappa_p(f)$ is the Haar average of $f$ over the cosets of $H_p$, and put $A_P=\coker\delta_P=\bigcap_p\ker\rho_p$.
+
+\subsection{The norm relation and the even part}
+
+For an open subgroup $U\subseteq H_p$ of $Y_p$ let $\ell_U=[H_p:U]$. Since $H_p$ is the closure of $\langle p\rangle$, the group $H_p/U$ is cyclic, generated by $p$, and $\ell_U$ is the order of $p$ in $Y_p/U$. For $y\in Y_p$ put
+\[
+ g_{y,U}=\sum_{i=0}^{\ell_U-1}(\ell_U-1-i)\,\one_{p^iyU}\in M_p.
+\]
+
+\begin{lemma}\label{lem:norm}
+One has $(1-\sigma_p)g_{y,U}=\ell_U\one_{yU}-\one_{yH_p}$, hence
+\begin{equation}\label{eq:norm}
+ \kappa_p(\one_{yH_p})=\ell_U\,\kappa_p(\one_{yU})+[j_pg_{y,U}],
+\end{equation}
+and $g_{-y,U}=g_{y,U}^-$.
+\end{lemma}
+\begin{proof}
+The cosets $p^iyU$ with $0\le i<\ell_U$ are the cosets of $U$ in $yH_p$, and $\sigma_p\one_{p^iyU}=\one_{p^{i+1}yU}$. In $g_{y,U}-\sigma_pg_{y,U}$ the coefficient of $\one_{yU}$ is $\ell_U-1$, that of $\one_{p^iyU}$ with $0<i<\ell_U$ is $(\ell_U-1-i)-(\ell_U-i)=-1$, and the last term of $\sigma_pg_{y,U}$ is zero. Now use \eqref{eq:relations}. The last assertion is clear.
+\end{proof}
+
+\begin{proposition}\label{prop:even}
+Put $R_p=\kappa_p(M_p^{\rm ev})$ and $R_P=\sum_pR_p$.
+\begin{enumerate}
+\item[\rm(i)] The map $\rho_p$ sends $R_p$ isomorphically onto $\{\varphi+\varphi^-:\varphi\in C(\Omega_p,D_p)\}$, which is isomorphic to $D_p^{\,|\Omega_p/\pm1|}$.
+\item[\rm(ii)] The sum $R_P=\bigoplus_pR_p$ is direct, and $R_P\cap A_P=0$.
+\item[\rm(iii)] The quotient $G_P^{\rm odd}=K_1(N_P)/R_P$ is the cokernel of
+\[
+ \bigoplus_pM_p^{\rm odd}\longrightarrow L^{\rm odd}\oplus\bigoplus_pM_p^{\rm odd},\qquad
+ (h_p)\longmapsto\Bigl(\sum_pj_ph_p,\ ((1-\sigma_p)h_p)_p\Bigr),
+\]
+through $[l]\mapsto l-l^-$ and $\kappa_p(f)\mapsto f-f^-$. It contains $A_P=L^{\rm odd}/F$, where $F=\sum_pj_p\bigl(C(\Omega_p,\Z)^{\rm odd}\bigr)$, and the quotient of $G_P^{\rm odd}$ by $A_P$ is $\bigoplus_pC(\Omega_p,D_p)/\{\varphi+\varphi^-\}$.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+(i) Since $-1$ acts freely on $Y_p$, every even function is of the form $f+f^-$ (multiply by the indicator of a clopen transversal), and the average of $f+f^-$ is $\varphi+\varphi^-$, $\varphi$ the average of $f$. By Theorem~\ref{thm:haar} every $\varphi\in C(\Omega_p,D_p)$ is such an average. So $\rho_p(R_p)$ is as stated. If $-1\in H_p$, the sign acts trivially on $\Omega_p$ and the image is $2C(\Omega_p,D_p)$; if not, it acts freely and the image consists of all even functions. In both cases the image is isomorphic to $D_p^{\,|\Omega_p/\pm1|}$.
+
+For injectivity let $f\in M_p^{\rm ev}$ and $\rho_p\kappa_p(f)=0$. By Theorem~\ref{thm:haar}, $f=(1-\sigma_p)g$ for some $g\in M_p$, and $\kappa_p(f)=-[j_pg]$. As $f$ is even, $\psi=g-g^-$ is killed by $1-\sigma_p$; it is an odd function on $\Omega_p$. If $-1\in H_p$, then $\psi=0$. If $-1\notin H_p$, choose a set $\Omega_p^+$ of representatives of the pairs $\{\omega,-\omega\}$ in $\Omega_p$ and replace $g$ by $g'=g-\psi\one_{\Omega_p^+}$: again $(1-\sigma_p)g'=f$, and $g'-(g')^-=\psi-\bigl(\psi\one_{\Omega_p^+}+\psi\one_{-\Omega_p^+}\bigr)=0$. So $f=(1-\sigma_p)g$ with $g$ even, and $[j_pg]=0$.
+
+(ii) The $\rho_p(R_p)$ lie in different summands and each $\rho_p$ is injective on $R_p$; so the sum is direct and meets $\bigcap_p\ker\rho_p=A_P$ in zero.
+
+(iii) The map $(l,(f_p))\mapsto(l-l^-,(f_p-f_p^-))$ is surjective onto $L^{\rm odd}\oplus\bigoplus_pM_p^{\rm odd}$, with kernel $E\oplus\bigoplus_pM_p^{\rm ev}$, and it carries the relations \eqref{eq:K1presentation} to the displayed ones. The image of $L$ in $G_P^{\rm odd}$ is $A_P/(A_P\cap R_P)=A_P$, and $A_P=L/(E+\sum_pj_pC(\Omega_p,\Z))$ is $L^{\rm odd}/F$, because $\{\psi-\psi^-:\psi\in C(\Omega_p,\Z)\}$ is $C(\Omega_p,\Z)^{\rm odd}$ in both cases. The last assertion follows from \eqref{eq:mainK1} and (i).
+\end{proof}
+
+\subsection{The sequence does not split}
+
+\begin{proof}[Proof of Theorem~\ref{thm:middle}(a)]
+Let $s$ be a splitting of \eqref{eq:mainK1}. Let $p\in P$, $y\in Y_p$, $\omega=yH_p$, and let $U$ run over the open subgroups of $Y_p$ contained in $H_p$. The elements
+\[
+ x=\kappa_p(\one_\omega)-s(\one_\omega),\qquad x_U=\kappa_p(\one_{yU})-s(\ell_U^{-1}\one_\omega)
+\]
+lie in $A_P$, since $\one_{yU}$ has average $\ell_U^{-1}\one_\omega$, and \eqref{eq:norm} gives $x=\ell_Ux_U+[j_pg_{y,U}]$. Let $\xi\in L^{\rm odd}$ represent $x$ in $A_P=L^{\rm odd}/F$. Then
+\begin{equation}\label{eq:split}
+ j_p(g_{y,U}-g_{-y,U})\in\xi+F+\ell_UL^{\rm odd}\qquad\text{for all }U.
+\end{equation}
+
+Suppose that $-1\notin H_p$ for some $p\in P$, and take this $p$. The functions in $F$ and the function $\xi$ factor through $K_P/W$ for one open subgroup $W$, which we may choose with $\operatorname{pr}_p(W)\subseteq H_p$. By \eqref{eq:split} the function $j_p(g_{y,U}-g_{-y,U})$ modulo $\ell_U$ is constant on the cosets of $W$, for every $U$. On $\omega$, which does not meet $-\omega$, the function $g_{y,U}-g_{-y,U}$ equals $g_{y,U}$, which modulo $\ell_U$ takes different values on different cosets of $U$. Hence $\operatorname{pr}_p(W)\subseteq U$ for every $U$. This is impossible, since $\operatorname{pr}_p(W)$ is open in the infinite group $Y_p$ and the $U$ have trivial intersection.
+
+Suppose that $-1\in H_p$ for every $p\in P$. Then $F=0$. Take any $p$ and $y$. If $-1\notin U$, then $-1\in p^{\ell_U/2}U$, so $g_{y,U}-g_{-y,U}$ has the values $\pm\ell_U/2$ on $\omega=-\omega$ and $0$ elsewhere. By \eqref{eq:split}, $\xi$ is divisible by $\ell_U/2$ in $L^{\rm odd}$ for all small $U$, hence zero, and then \eqref{eq:split} says that $\pm\ell_U/2$ is divisible by $\ell_U$, a contradiction.
+\end{proof}
+
+\subsection{The pairing and the logarithms}
+
+For $r\in D_p$ and $h\in H_p$ choose $U$ with $r\ell_U\in\Z$ and $i$ with $h\in p^iU$, and put
+\[
+ \langle r,h\rangle_p=ri\bmod\Z\in\Q/\Z.
+\]
+This does not depend on the choices and is biadditive; it identifies $H_p$ with the Pontryagin dual of $D_p/\Z$. For $q\in P$ let $\log_q:\Z_q^\times\to\Q_q$ be the Iwasawa logarithm, a continuous homomorphism whose kernel is the group of roots of unity. We use the open subgroups
+\[
+ W=\prod_{q\in P}W_q\subseteq K_P,\qquad W_q=1+q^{m_q}\Z_q,\qquad m_q\ge1,\ m_2\ge2,
+\]
+with $m_q$ so large that $\operatorname{pr}_p(W)\subseteq H_p$ for all $p$ and that the maps $K_P\to\Omega_p$ factor through $K_P/W$, on which $-1$ acts freely. Then $\log_q(W_q)=q^{m_q}\Z_q$. For $x\in\Q_q$ let $\{x\}_q\in\Q_q/\Z_q\subseteq\Q/\Z$ be its class.
+
+\begin{lemma}\label{lem:logs}
+For $r\in D_p$ and $w\in W$,
+\[
+ \langle r,\operatorname{pr}_p(w)\rangle_p=\sum_{q\in P\setminus\{p\}}\Bigl\{\frac{r\,\log_q(w_q)}{\log_q(p)}\Bigr\}_q.
+\]
+\end{lemma}
+\begin{proof}
+Both sides are additive in $w$, so let $w\in W_q$, $q\ne p$, and $h=\operatorname{pr}_p(w)$. The subgroup $W_q$ of $H_p=\varprojlim H_p/U$ is pro-$q$. By Theorem~\ref{thm:indices} the indices $\ell_U$ have a fixed part $d_*$ prime to the elements of $P\setminus\{p\}$ and unbounded powers of the elements of $P\setminus\{p\}$. So if $h\in p^iU$, then $i$ is divisible by the part of $\ell_U$ prime to $q$, and $\langle r,h\rangle_p=\{ri\}_q$. The residues of $i$ modulo the powers of $q$ dividing $\ell_U$ define a continuous homomorphism $\lambda:H_p\to\Z_q$ with $\lambda(p)=1$, and $\langle r,h\rangle_p=\{r\lambda(h)\}_q$. The map $h\mapsto\log_q(h_q)/\log_q(p)$ is another continuous homomorphism $H_p\to\Q_q$ with the value $1$ at $p$, and $\log_q(p)\ne0$ because $p$ is not a root of unity. As $p$ generates a dense subgroup, the two agree.
+\end{proof}
+
+Let $C^{\rm odd}=\bigoplus_pC(\Omega_p,D_p)^{\rm odd}$, where the summand of $p$ is zero if $-1\in H_p$. The maps $\varphi\mapsto\varphi-\varphi^-$ on $C(\Omega_p,D_p)/\{\varphi+\varphi^-\}$ are surjective onto $C(\Omega_p,D_p)^{\rm odd}$ with finite kernels (zero if $-1\notin H_p$, and $(D_p/2D_p)^{\Omega_p}$ if $-1\in H_p$). With Proposition~\ref{prop:even}(iii) this gives an exact sequence
+\begin{equation}\label{eq:Aprime}
+ 0\longrightarrow A_P'\longrightarrow G_P^{\rm odd}\longrightarrow C^{\rm odd}\longrightarrow0
+\end{equation}
+in which $A_P'$ contains $A_P$ as a subgroup of finite index. Let $G$, $\overline A'$ and $\overline A$ be the quotients of $G_P^{\rm odd}$, $A_P'$ and $A_P$ by their torsion subgroups. Since $C^{\rm odd}$ is torsion-free, $G/\overline A'=C^{\rm odd}$. The group $\overline A$ is $L^{\rm odd}$ modulo the saturation of $F$, which consists of functions on $K_P/W$; the odd functions on $K_P/W'$, $W'\subseteq W$, form a direct summand of those on $K_P/W''$ for $W''\subseteq W'$, so $\overline A$ is free of countable rank. Then $\overline A'$ is free as well, since a torsion-free group with a free subgroup of finite index $e$ is isomorphic, by multiplication by $e$, to a subgroup of it.
+
+For $W$ as above let $V_W\subseteq G\otimes\Q$ be the span of the classes $[l]$ of functions $l$ on $K_P/W$ and of the $\kappa_p(\one_\omega)$, $\omega\in\Omega_p$. By \eqref{eq:norm} the union of the finite-dimensional spaces $V_W$ is $G\otimes\Q$. Put $G_W=G\cap V_W$, and let $\Lambda_W\subseteq C^{\rm odd}$ be its image. The kernel of $G_W\to\Lambda_W$ is $\overline A'\cap V_W$, which is finitely generated.
+
+\begin{proposition}\label{prop:Lambda}
+Let $\Lambda_W^\circ$ be the group of $\varphi=(\varphi_p)\in C^{\rm odd}$ such that
+\begin{equation}\label{eq:logcondition}
+ \sum_{p\in P\setminus\{q\}}\frac{\varphi_p(\operatorname{pr}_p(c))}{\log_q(p)}\in q^{-m_q}\Z_q
+ \qquad\text{for all }q\in P,\ c\in K_P.
+\end{equation}
+Then $\Lambda_W^\circ\subseteq\Lambda_W$ and $e\Lambda_W\subseteq\Lambda_W^\circ$, where $e=[\overline A':\overline A]$.
+\end{proposition}
+\begin{proof}
+We show that $\Lambda_W^\circ$ is the group of those $\varphi$ above which some element of the form $x_\varphi+[f]$ lies in $V_W$, where $x_\varphi$ is one fixed element above $\varphi$ and $f\in L$; since the elements above $\varphi$ are the $x_\varphi+a$ with $a\in\overline A'$, and $e\overline A'\subseteq\overline A$, this proves the proposition.
+
+Choose sets $\Omega_p^+$ of representatives as before (empty if $-1\in H_p$) and $y_\omega\in\omega$ for $\omega\in\Omega_p^+$, and for each $p$ an open $U\subseteq H_p$ with $\ell_U\varphi_p(\omega)\in\Z$. The element
+\[
+ x_\varphi=\sum_{p}\sum_{\omega\in\Omega_p^+}\ell_U\varphi_p(\omega)\,\kappa_p(\one_{y_\omega U})
+\]
+lies above $\varphi$. Modulo the classes $[l]$ of elements $l\in L$ it does not depend on the choice of the groups $U$ and is additive in $\varphi$; in particular it may be taken for $e\varphi$ to be $e$ times the element for $\varphi$. Indeed, if $U'\subseteq U$, then $\one_{yU}$ is the sum of the functions $\one_{p^{j\ell_U}yU'}$, $0\le j<\ell_{U'}/\ell_U$, and $\kappa_p(\one_{p^kyU'})$ differs from $\kappa_p(\one_{yU'})$ by such a class, by \eqref{eq:relations}. By \eqref{eq:norm}, in $G\otimes\Q$ it is $\sum\varphi_p(\omega)\kappa_p(\one_\omega)$ minus the class of the function
+\[
+ \Phi=\sum_p\sum_{\omega\in\Omega_p^+}\varphi_p(\omega)\,j_p(g_{y_\omega,U}-g_{-y_\omega,U})\in L^{\rm odd}\otimes\Q
+\]
+(Proposition~\ref{prop:even}(iii)). As $F$ consists of functions on $K_P/W$, there is $f$ with $x_\varphi+[f]\in V_W$ if and only if $\Phi-h$ is a function on $K_P/W$ for some $h\in L^{\rm odd}$, that is, if and only if $\Phi(cw)-\Phi(c)\in\Z$ for all $c\in K_P$, $w\in W$: given this, let $h=\Phi-\Phi(c_0)$ on one of the two cosets $c_0W$, $-c_0W$ for each pair of opposite cosets, and extend oddly.
+
+Let $\operatorname{pr}_p(w)\in p^iU$. If $\operatorname{pr}_p(c)\in\omega\in\Omega_p^+$, then $g_{y_\omega,U}-g_{-y_\omega,U}$ is $g_{y_\omega,U}$ at $\operatorname{pr}_p(c)$ and at $\operatorname{pr}_p(cw)$, and its values there differ by $-i$ modulo $\ell_U$; if $\operatorname{pr}_p(c)\in-\omega$, they differ by $+i$. Since $\varphi_p$ is odd, in both cases the term of $p$ contributes $-\varphi_p(\operatorname{pr}_p(c))\,i$ modulo $\Z$, so
+\begin{equation}\label{eq:pairing}
+ \Phi(cw)-\Phi(c)\equiv-\sum_p\bigl\langle\varphi_p(\operatorname{pr}_p(c)),\operatorname{pr}_p(w)\bigr\rangle_p\pmod\Z.
+\end{equation}
+By Lemma~\ref{lem:logs} the right-hand side vanishes for all $w\in W$ if and only if \eqref{eq:logcondition} holds for this $c$ and all $q$, because $\log_q(W_q)=q^{m_q}\Z_q$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:middle}(b) and (c)]
+Let $W'\subseteq W$, with exponents $m_q'\ge m_q$. By \eqref{eq:logcondition}, $n\Lambda_{W'}^\circ\subseteq\Lambda_W^\circ$ for $n=\prod_qq^{m_q'-m_q}$, so $ne\Lambda_{W'}\subseteq\Lambda_W$. A torsion-free group of finite rank is finite modulo each positive integer; hence $\Lambda_{W'}/\Lambda_W$ is finite, and $G_{W'}/G_W$ is finitely generated. Every subgroup of finite rank of the torsion-free group $G/G_W$ lies in some $G_{W'}/G_W$, and is therefore free. The group $G/G_W$ is countable, so it is free by Pontryagin's criterion \citep[Theorem~19.1]{Fuchs}. Its rank is infinite, since $\overline A'$ has infinite rank. Let $S$ be the inverse image of $G_W$ in $K_1(N_P)$. It contains $R_P$, has finite rank, and $K_1(N_P)/S=G/G_W$ is free. The torsion subgroup of $K_1(N_P)$ is that of $A_P$, which is finite. This proves (b).
+
+For (c), $S_P$ is the inverse image of the torsion subgroup of $G_P^{\rm odd}$, so $K_1(N_P)/S_P=G$. By Pontryagin's criterion and the previous paragraph, $G$ is free if and only if every $G_W$, equivalently every $\Lambda_W$, equivalently every $\Lambda_W^\circ$, is finitely generated. Let $q\in P$ and consider the $\Q_q$-linear map
+\[
+ \beta_q:\bigoplus_{p\ne q}C(\Omega_p,\Q_q)^{\rm odd}\longrightarrow C(K_P/W,\Q_q),\qquad
+ (\varphi_p)\longmapsto\sum_{p\ne q}\log_q(p)^{-1}j_p\varphi_p.
+\]
+Since the $\log_q(p)$ are nonzero, $\beta_q$ is injective if and only if the functions $j_p(\one_\omega-\one_{-\omega})$ with $p\in P\setminus\{q\}$, $\omega\in\Omega_p^+$ are linearly independent.
+
+If all $\beta_q$ are injective, then \eqref{eq:logcondition} bounds the powers of $q$ in the denominators of the $\varphi_p$ with $p\ne q$, for each $q\in P$. By Theorem~\ref{thm:indices} the denominators of the elements of $D_q$ contain only bounded powers of $q$, and those of the elements of all $D_p$ only bounded powers of the primes outside $P$. So the elements of $\Lambda_W^\circ$ have bounded denominators, and $\Lambda_W^\circ$ is finitely generated. Conversely, let $\beta_q(\xi)=0$ for some nonzero $\xi=(\xi_p)$ with values in $\Z_q$. For $m\ge1$ choose $\varphi_p\in q^{-m}C(\Omega_p,\Z)^{\rm odd}$ with $q^m\varphi_p\equiv\xi_p$ modulo $q^m$, and $\varphi_q=0$. Then $\sum_{p\ne q}\varphi_p(\operatorname{pr}_p(c))/\log_q(p)$ is a combination of the $\log_q(p)^{-1}$ with coefficients in $\Z_q$, and for $q'\ne q$ the corresponding sum is a combination of the $\log_{q'}(p)^{-1}$ with coefficients in $\Z_{q'}$. So $\varphi\in\Lambda_W^\circ$ once the $m_{q'}$ are at least the valuations of all these logarithms, for every $m$, while the denominators of $\varphi$ are unbounded. Then $\Lambda_W^\circ$ is not finitely generated.
+
+If $|P|=2$, only one $p$ occurs for each $q$, and the functions have disjoint supports. Let $P=\{p,p',q\}$. The functions $j_p(\one_\omega-\one_{-\omega})$ span the odd functions on $K_P$ with values in $\Q$ that are invariant under $\Z_p^\times$ and $H_p$, and likewise for $p'$; the spans meet in the odd functions of the $q$-coordinate invariant under the closure of $\langle p,p'\rangle$ in $\Z_q^\times$. This intersection is zero if and only if $-1$ lies in that closure.
+\end{proof}
+
+\subsection{Examples}
+
+One has $-1\in H_p$ if and only if $2\notin P\setminus\{p\}$ and the orders of $p$ modulo the elements of $P\setminus\{p\}$ are even with the same $2$-adic valuation. Indeed, the closure of $\langle p\rangle$ in $\Z_2^\times$ does not contain $-1$: if $p^{k_i}\to-1$, then $2k_i\log_2(p)\to0$, so $k_i\to0$ in $\Z_2$, and $p^{k_i}\equiv1\pmod4$ for even $k_i$. For odd $q$ one has $p^k\equiv-1$ modulo $q^m$ if and only if $\ord_{q^m}(p)$ is even and $k$ is an odd multiple of its half; by \eqref{eq:orderformula} its $2$-adic valuation does not depend on $m$, and such a $k$ exists for several $q$ at once if and only if these valuations agree.
+
+\begin{proof}[Proof of Theorem~\ref{thm:middle}(d)]
+If $-1\notin H_p$ for all $p\in P$, then $G_P^{\rm odd}/A_P=C^{\rm odd}$ is torsion-free, so $S_P/R_P$ is the torsion subgroup of $A_P$, which maps isomorphically to it: $S_P=R_P\oplus\operatorname{tors}(\coker D)$. This applies to $\{2,3,5\}$, where the orders of $2$ modulo $3$ and $5$ are $2$ and $4$, the numbers $|\Omega_p/\pm1|$ are $1,4,2$, and $\operatorname{tors}(\coker D)=\Z/2\oplus\Z/4$ by Theorem~\ref{thm:finite}; the condition of (c) holds because the seven reduced columns of the matrix $D$ are independent. It applies to $\{2,7\}$, where $2$ has order three modulo $7$: here $|\Omega_2|=2$, $|\Omega_7|=4$, $D_2=\frac13\Z[1/7]$, $D_7=\Z[1/2]$, and $F$ is generated by the Legendre symbol $\theta$ of the $7$-coordinate and by two functions $s,s'$ of the $2$-coordinate with values $\pm1$ on two complementary sets; a combination $a\theta+bs+b's'$ is divisible by $n$ if and only if $a\pm b$ and $a\pm b'$ are, so the torsion is $\Z/2$, generated by $\frac12(\theta+s+s')$.
+
+For $P=\{2,3\}$, the prime $2$ generates $\Z_3^\times$ topologically, so $-1\in H_2$ and $\Omega_2$ is one point, $D_2=\frac12\Z[1/3]$; and $H_3$ consists of the $x\equiv1,3\pmod8$, so that $\Omega_3=\{H_3,-H_3\}$, $D_3=\Z[1/2]$. Here $A_P=L^{\rm odd}/\Z\eta$, where $\eta=\pm1$ according as $c_2\in\pm H_3$; it is torsion-free. In $G_P^{\rm odd}$ let $z=\kappa_2(\one_{1+3\Z_3})$. Since $\kappa_2$ of even functions is zero there, \eqref{eq:relations} for $g=\one_{1+3\Z_3}$ gives $2z=-\theta$, where $\theta$ is the Legendre symbol of the $3$-coordinate. As $\theta-\eta$ is divisible by two, $z+\frac12(\theta-\eta)$ has order two. The torsion of $G_P^{\rm odd}/A_P$ is $D_2/2D_2=\Z/2$, so $S_P/R_P=\Z/2$. The group $S_P$ is torsion-free, $R_3$ is divisible by two, so an element of $S_P$ outside $R_P$ can be chosen with its double in $R_2$, and $S_P$ is the sum of $R_3\cong\Z[1/2]$ and a group containing $R_2\cong\Z[1/3]$ with index two.
+
+For $P=\{3,5\}$, the prime $3$ generates $\Z_5^\times$ and $5$ generates $\Z_3^\times$, so both $\Omega_p$ are points, $F=0$, $A_P=L^{\rm odd}$, $R_3\cong\Z[1/5]$ and $R_5\cong\Z[1/3]$. The group $G_P^{\rm odd}$ is generated by $L^{\rm odd}$ and two elements $z,z'$ with $2z=-\theta$, $2z'=-\theta'$, where $\theta(c)=1$ for $c_5\equiv1,3$, $\theta(c)=-1$ for $c_5\equiv2,4$ modulo $5$, and $\theta'$ is the Legendre symbol of $c_3$. (For $z=\kappa_3(\one_{1+5\Z_5})$ use $g=\one_{1+5\Z_5}+\one_{3+5\Z_5}$, whose image in $M_3^{\rm odd}$ has $(1-\sigma_3)$ equal to twice that of $\one_{1+5\Z_5}$.) Its torsion subgroup is generated by $z-z'+\frac12(\theta-\theta')$, of order two. So $S_P$ is torsion-free and contains $R_3\oplus R_5$ with index two, and a generator $w$ of the quotient has $2w=u+v$ with $u\in R_3\setminus2R_3$, $v\in R_5\setminus2R_5$. Since $R_3/2R_3$ and $R_5/2R_5$ have two elements, $S_P$ is the group of the statement. It is indecomposable: $R_3$ and $R_5$ are the subgroups of its infinitely $5$-divisible and infinitely $3$-divisible elements, and if it were a sum of two groups of rank one, these would be $R_3$ and $R_5$.
+\end{proof}
+
+\begin{remark}\label{rem:logs}
+The condition of (c) fails for $P=\{2,7,11\}$ at $q=7$: $2$ and $11$ are squares modulo $7$ and $-1$ is not, and the Legendre symbol of the $7$-coordinate occurs among the odd functions of $p=2$ and among those of $p=11$. By Proposition~\ref{prop:Lambda}, the functions $\varphi_2=x(\frac{\cdot}7)$, $\varphi_{11}=y(\frac\cdot7)$ with $x,y\in\Z[1/7]$ belong to $\Lambda_W^\circ$ exactly when
+\[
+ x\log_7(11)+y\log_7(2)\in 7^{k}\Z_7,
+\]
+$k$ depending on $W$. The group $E$ of these pairs has rank two and is not finitely generated, but it has no nonzero infinitely $7$-divisible element, because $11^a2^b\ne\pm1$ for integers $(a,b)\ne(0,0)$. For three primes Proposition~\ref{prop:Lambda} shows that $G=K_1(N_P)/S_P$ has no nonzero infinitely $q$-divisible element for $q\in P$. Indeed, a nonzero element with compatible divisions by all powers of $q$ and its divisions lie in one $G_W$, by saturation in their rational span. Its $q$-edge coordinate vanishes because $D_q$ has bounded $q$-denominators. On each remaining coset the log bound applied to every division forces a rational relation between the reciprocals of the two remaining logarithms. Multiplicative independence of the two primes makes their logarithmic ratio irrational, so both coordinates vanish. The generic kernel inside $G_W$ is finitely generated, hence the element is zero. Moreover, a rank-one subgroup with nonzero edge image has bounded denominators outside $P$ in any fixed nonzero edge coordinate. Unbounded $q$-height on a rational line would supply all $q$-power divisions of some nonzero element on it, by B\'ezout's identity. Thus denominators are bounded at each of the finitely many primes of $P$ as well. A rank-one subgroup with zero edge image lies in the free generic subgroup. In either case it is cyclic. Were $K_1(N_P)$ a direct sum of a torsion group and of groups of rank one, then $S_P$ modulo torsion would be the sum of those among them that are infinitely $q$-divisible for some $q\in P$, since $R_P$ is generated by such elements, and $G$ would be the sum of the others, which are cyclic. This contradicts (c). A general classification of the finite-rank part thus involves the $q$-adic logarithms of the primes in $P$.
+\end{remark}
+
+\begin{proposition}[An integral logarithmic subgroup]\label{prop:ranktwolift}
+For $P=\{2,7,11\}$ the finite-rank summand in Theorem~\ref{thm:middle}(b) contains a non-finitely generated rank-two group all of whose rank-one subgroups are cyclic.
+\end{proposition}
+\begin{proof}
+For $P=\{2,7,11\}$ the logarithmic group can also be embedded in
+the finite-rank summand $S$ itself.  Write $\epsilon(c)=(c_7/7)$
+for the quadratic character, viewed on $K_P$, $Y_2$, or $Y_{11}$.
+For $p=2,11$ the order of $p$ modulo $7$ is three and
+$v_7(p^3-1)=1$. Hence the image of $H_p$ in $\Z_7^\times$ is the
+subgroup of squares. In each coset $\omega$ of $H_p$ choose
+$y_\omega$ with $(y_\omega)_7=\epsilon(\omega)$; this is possible
+because $-1$ is a nonsquare. Put $H=K_1(N_P)$ and
+\[
+ E_0=\left\{(x,y)\in\Z[1/7]^2:
+ \frac{x}{\log_7(2)}+\frac{y}{\log_7(11)}\in 7^{-1}\Z_7\right\}.
+\]
+In $H\otimes\Q$ take the rational-linear assignment
+$T(x,y)=x\kappa_2(\epsilon)+y\kappa_{11}(\epsilon)$.
+The two Haar projections show that $T$ is injective.
+We claim that $T(E_0)$ belongs to the image of $H$.
+
+Write $r_2=x$, $r_{11}=y$. Choose an open $U_p\subset H_p$
+for which $\ell_p=[H_p:U_p]$ is divisible by the denominator of
+$r_p$. Applying \eqref{eq:norm} on every orbit gives an element
+of $H$ and a rational generic correction with representing function
+\[
+  \Phi(c)=\sum_{p\in\{2,11\}}r_p\,
+  \epsilon(c)\,g_{y_{\omega_p},U_p}(\operatorname{pr}_p(c)),
+  \qquad \omega_p=\operatorname{pr}_p(c)H_p .
+\]
+Let $h=\operatorname{pr}_p(c)y_{\omega_p}^{-1}$ and $h\in p^i U_p$.
+The value of $g$ is $-1-i$ modulo $\ell_p$.
+If $7^a$ is the denominator of $r_p$, the quotient of the procyclic
+group $H_p$ of order $7^a$ is unique. Its exponent character is the
+reduction of $\log_7(h_7)/\log_7(p)$ modulo $7^a$:
+the ratio is $\Z_7$-valued on $H_p$ by density and sends $p$ to one.
+Thus $i\equiv\log_7(c_7)/\log_7(p)\pmod{7^a}$,
+since $(y_{\omega_p})_7=\pm1$. Identify the $7$-primary subgroup of
+$\Q/\Z$ with $\Q_7/\Z_7$ by the natural inclusion of rationals.
+Under this identification
+\[
+  \Phi(c)+\epsilon(c)(x+y)\equiv
+  -\epsilon(c)\log_7(c_7)
+    \left(\frac{x}{\log_7(2)}+\frac{y}{\log_7(11)}\right)\pmod{\Z_7}.
+\]
+The right side vanishes on $E_0$, since $\log_7(c_7)\in7\Z_7$.
+The left side is a rational number with $7$-power denominator
+so is in $\Z$. Also $[\epsilon]=0$ in $H$, by
+\eqref{eq:relations} applied to the $p$-invariant function $\epsilon$.
+Therefore $\Phi$ represents an integral generic class in $H\otimes\Q$,
+proving the claim.
+
+If $d$ kills the finite torsion of $H$, multiplication by $d$ gives an
+injection $H/\operatorname{tors}(H)\to H$. Its composition with $T$
+embeds $E_0$ in $S$, since the image in $G\otimes\Q$ is spanned by
+the classes $\kappa_p(\one_\omega)$ already in $V_W$. Finally
+$\log_7(11)/\log_7(2)$ is irrational: a rational value would make
+a nontrivial product of integral powers of $2$ and $11$ a root of
+unity. Along any rational line this bounds the $7$-denominators of
+elements of $E_0$, so its rank-one subgroups are cyclic. Yet for
+every $m$ the choice $x=7^{-m}$ and
+$y=b7^{-m}$ with $b\equiv-\log_7(11)/\log_7(2)\pmod{7^m}$
+gives an element of $E_0$. Thus $E_0$ has rank two and is not
+finitely generated.
+
+\end{proof}
+
+\section{All number fields, all places, and characters}\label{sec:global}
+
+This section puts the boundary map into a form that does not use the arithmetic of $\Q$, lets the set of places grow, and counts characters.
+
+\subsection{Ideles without one component}
+
+Let $k$ be a number field, $\A^\times$ its group of ideles, $C_k=\A^\times/k^\times$, and $C_k^1$ the kernel of the norm $|\cdot|\colon C_k\to\R_{>0}$, a compact group. For a place $v$ let $k_v$ be the completion, $\mathcal O_v^\times$ the maximal compact subgroup of $k_v^\times$ (the group $\{\pm1\}$ at a real place, a circle at a complex one), and $\A^{(v)}$ the restricted product of the groups $k_w^\times$, $w\ne v$, with respect to the $\mathcal O_w^\times$, so that $\A^\times=\A^{(v)}\times k_v^\times$. Put
+\[
+ X_v=\A^{(v)}\times k_v,\qquad W_v=\A^{(v)}\times\{0\},
+\]
+and for a nonempty set $S$ of places let $W_S$ be the union of the spaces $X_v$, $v\in S$, glued along their common open subset $\A^\times$. A point of $W_S$ is a family of local elements, units at almost all places, at most one of which is zero, at a place of $S$. The group $k^\times$ acts by multiplication. Let $U$ be a compact subgroup of $\prod_w\mathcal O_w^\times$, $w$ running over the finite places outside $S$; for each $v\in S$ assume that the only $a\in k^\times$ with away-from-$v$ tuple in $U$ is $1$. This is automatic if $U=1$ or $S$ has at least two places. Put
+\[
+ N_{k,S,U}=C_0(W_S/U)\rtimes k^\times,\qquad C^1=C_k^1/U,\qquad Z_v=C_k/(k_v^\times U),
+\]
+write $\pi_v\colon C^1\to Z_v$ for the natural map, and write $K^i(Y)=K_i(C(Y))$ for a compact space $Y$. For such $Y$ we identify $K_{i+1}(C_0(Y\times\R_{>0}))$ with $K^i(Y)$ by minus the inverse of the connecting map of
+\begin{equation}\label{eq:cone}
+ 0\longrightarrow C_0(Y\times(0,\infty))\longrightarrow C_0(Y\times[0,\infty))\longrightarrow C(Y)\longrightarrow0 .
+\end{equation}
+This is natural in $Y$, and for $i=0$ it is the orientation of Theorem~\ref{thm:main}: the boundary of a projection winds by $-1$ as $\log t$ increases. Let $s\colon\R_{>0}\to C_k$ be the homomorphism which sends $t$ to the idele with component $t^{1/[k:\Q]}$ at all infinite places and $1$ at the finite ones, so that $|s(t)|=t$. Then $x\mapsto(xs(|x|)^{-1},|x|)$ is an isomorphism $C_k/U\cong C^1\times\R_{>0}$.
+
+\begin{theorem}\label{thm:globalboundary}
+\begin{enumerate}
+\item[\rm(i)] The group $k^\times$ acts freely on the locally compact Hausdorff space $W_S/U$, and freely and properly on its open subsets $X_v/U$. The groups $Z_v$ are compact, and the sequence
+\[
+ 0\longrightarrow C_0(\A^\times/U)\rtimes k^\times\longrightarrow N_{k,S,U}\longrightarrow\bigoplus_{v\in S}C_0(W_v/U)\rtimes k^\times\longrightarrow0
+\]
+is exact; its ideal is strongly Morita equivalent to $C_0(C_k/U)$, and the summands of its quotient to the algebras $C(Z_v)$.
+\item[\rm(ii)] The connecting map is
+\[
+ \delta=-\sum_{v\in S}\pi_v^*\colon\ \bigoplus_{v\in S}K^i(Z_v)\longrightarrow K^i(C^1),\qquad i=0,1 .
+\]
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+(i) Two points of one $X_v$ have disjoint neighbourhoods in it, and a point of $W_v$ and a point of $W_{v'}$ with $v\ne v'$ are separated by the absolute value of the $v$-coordinate, which is zero for the first and not for the second. So $W_S$ is Hausdorff and locally compact, and so is its quotient by the compact group $U$. The set $\A^\times$ is open, and its complement is the disjoint union of the sets $W_v$, which are open in the complement.
+
+The group $k^\times$ is discrete in $\A^{(v)}$. Let $x\in k^\times$ with $|x|_w=1$ at the finite places $w\ne v$ and $\frac12\le|x|_w\le2$ at the infinite places $w\ne v$. By the product formula $|x|_v$ lies between two positive constants; so $x$ lies in a compact subset of $\A^\times$, where $k^\times$ is discrete, and there are finitely many such $x$. Hence $k^\times$ acts freely and properly by translation on $\A^{(v)}$, and therefore on $X_v$, which maps to $\A^{(v)}$ equivariantly. Dividing by the compact group $U$ does not change properness. The stabilizer on the boundary is exactly the group in our hypothesis: if $xa\in aU$ with $x\in k^\times$, $a\in\A^{(v)}$, $U\ne1$, then the away-from-$v$ tuple of $x$ is in $U$, and conversely every such element fixes the entire $v$-boundary. Any second place of $S$, or any archimedean place other than $v$, forces $x=1$. Thus the only possible exception concerns $S=\{v\}$ with $v$ the sole infinite place. There the stabilizer consists of the global units whose finite diagonal lies in $U$. For $k=\Q$, $v=\infty$ and $U=\widehat\Z^\times$ it contains $-1$.
+
+The quotients are $\A^\times/(k^\times U)=C_k/U$ and $\A^{(v)}/(k^\times U)=C_k/(k_v^\times U)=Z_v$. The norm maps $Z_v$ onto $\R_{>0}/|k_v^\times|$, which is compact, and the kernel is an image of $C_k^1$; so $Z_v$ is compact. The exactness and the equivalences follow as in Section~3.
+
+(ii) By naturality it suffices to treat one $v$ and the open subset $X_v$ of $W_S$. The function $|(a,x)|=|x|_v\prod_{w\ne v}|a_w|_w$ on $X_v$ is continuous and $k^\times$-invariant. It induces a continuous function $N\colon\overline X_v=X_v/(k^\times U)\to[0,\infty)$, which is the norm on $C_k/U$ and has the zero set $Z_v$. Let $\rho\colon\overline X_v\to Z_v$ be the projection. The map $(\rho,N)\colon\overline X_v\to Z_v\times[0,\infty)$ is proper, since $Z_v$ is the image of a compact set $A\subset\A^{(v)}$ and the points with $N\le r$ are the images of the pairs $(a,x)$ with $a\in A$ and $|x|_v\le r/\prod_{w\ne v}|a_w|_w$. It is the identity on $Z_v=Z_v\times\{0\}$. So it induces a morphism from the extension \eqref{eq:cone} for $Y=Z_v$ to the extension $0\to C_0(C_k/U)\to C_0(\overline X_v)\to C(Z_v)\to0$, the identity on $C(Z_v)$. In our identifications the first connecting map is minus the identity of $K^i(Z_v)$. Hence the second is minus the map induced by
+\[
+ C^1\times\R_{>0}\longrightarrow Z_v\times\R_{>0},\qquad(y,t)\longmapsto(\pi_v(y)s(t),t).
+\]
+Replacing $s(t)$ by $s(t^\lambda)$, $0\le\lambda\le1$, is a proper homotopy to $\pi_v\times\mathrm{id}$.
+\end{proof}
+
+\begin{remark}\label{rem:overQ}
+Let $k=\Q$, $P$ a nonempty finite set of primes, $S=P\cup\{\infty\}$ and $U=\prod_{q\notin P}\Z_q^\times$. Sending $x$ to $h=\prod_{q\notin P}q^{v_q(x_q)}$ and the coordinates of $x/h$ at $S$ identifies $W_S/U$ with $L_P\times W_P^{(1)}$, compatibly with $\Q^\times=L_P\times\Gamma_P$. So $N_{\Q,S,U}\cong N_P\otimes\K(\ell^2(L_P))$; here $C^1=K_P$, $Z_p=B_p$, $Z_\infty=K_P/\{\pm1\}$, and Theorem~\ref{thm:globalboundary} gives the boundary map of Theorem~\ref{thm:main} again. When $P$ grows, the pullbacks along the maps $W_S/U'\to W_S/U$ and the extensions by zero are the maps of Proposition~\ref{prop:coherence}; so $\varinjlim_P\widetilde N_P$ is, up to stabilization, the algebra $N_{\Q,S,1}$ for the set $S$ of all places. For a global function field the same proof of (i) gives an ideal with $K_0=C_c(C_k/U,\Z)$ and $K_1=0$, and quotients with $K_0=C(Z_v,\Z)$ and $K_1=0$; there $K_1(N_{k,S,U})=0$, and $K_0(N_{k,S,U})$ is an extension of $\bigoplus_vC(Z_v,\Z)$, which is free, by $C_c(C_k/U,\Z)$.
+\end{remark}
+
+Here is the density assertion in the preceding limit. The invariant open subsets $W_{P\cup\{\infty\}}$ increase to the full one-zero space, so each compactly supported coefficient has support in one of them. As $P$ increases, averaging the coefficient over $U_P=\prod_{q\notin P}\Z_q^\times$ converges to it uniformly, by continuity of translation in the supremum norm. The averages still have compact support in the same open subset, since its compact-unit translates form a compact set there. Each average descends to the corresponding compact-unit quotient. Finite crossed-product sums are dense. In the normalization $x\mapsto(h,x/h)$ the change of the discrete tail labels is multiplication, as in \eqref{eq:matrixinclusion}, so these inclusions give the asserted stabilized limit.
+
+The multiplicative topology away from the missing place is essential. On a rational finite $p$-boundary, normalize two representatives to away-from-$p$ units $u,u'$ and positive real coordinates $r,r'$. Choose integers $m_j$ prime to $p$, cofinal for divisibility, and $k_j$ so that $m_j/p^{k_j}\to0$. There is a positive integer $a_j$ in the residue class $p^{k_j}u'/u\bmod m_j$ within $m_j$ of $p^{k_j}r'/r$ for all large $j$. Then $a_j/p^{k_j}$ times the first representative converges additively to the second. The finite components away from $p$ stay integral, and every fixed finite collection satisfies the prescribed congruences eventually. Thus on the image of this stratum the subspace topology of the additive adele class space is indiscrete, while its intrinsic orbit quotient above is Hausdorff. This also follows from \citet[Lemma~3.2 and Proposition~3.3]{LR}.
+
+\subsection{All places}
+
+For a finite place $v$ let $q_v$ be the order of the residue field, $\varpi_v$ the idele with a prime element at $v$ and $1$ elsewhere, and $f_v=\varpi_vs(q_v)\in C^1$. The real line acts on $Z_v$ by multiplication with $s(e^r)$, and the norm maps $Z_v$ onto $\R_{>0}/q_v^\Z$, with fibre $M_v=C^1/\mathcal O_v^\times$ over $1$. Since $s(q_v)$ and $f_v$ have the same image in $Z_v$, the first return to $M_v$ is multiplication by $f_v$. So $Z_v$ is the mapping torus of this translation, and its exact sequence
+\begin{equation}\label{eq:torus}
+ 0\to\coker(1-f_v\mid K^{i-1}(M_v))\to K^i(Z_v)\to\ker(1-f_v\mid K^i(M_v))\to0
+\end{equation}
+shows that every $f_v$-invariant class of $K^i(M_v)$ is the restriction of a class of $K^i(Z_v)$. The map $\pi_v$ is the composite $C^1\to M_v\subset Z_v$.
+
+\begin{proof}[Proof of Theorem~\ref{thm:allplaces}]
+Let $x\in K^i(C_k^1)$. The compact group $C_k^1$ is the inverse limit of its quotients by the images of the open subgroups $U$ of $\prod_w\mathcal O_w^\times$, $w$ finite, so by continuity $x$ is the pullback of some $x'\in K^i(C_k^1/U)$. Since $\A^\times/U$ is a Lie group, $C_k^1/U$ is a compact Lie group; its group of components $\pi_0(C_k^1/U)=\pi_0(C_k/U)$ is the Galois group of a finite abelian extension of $k$. By Chebotarev's theorem there is a finite place $v$ with $\mathcal O_v^\times\subset U$ which splits completely in this extension. Then $f_v$ lies in the identity component of $C_k^1/U$, and translation by $f_v$ is homotopic to the identity. So the pullback of $x'$ to $M_v=C_k^1/\mathcal O_v^\times$ is invariant under $f_v$, and it extends to a class $z\in K^i(Z_v)$; hence $\pi_v^*z=x$. Thus the connecting maps of Theorem~\ref{thm:globalboundary}, with $U=1$ and all places, are onto, and the six-term sequence gives $K_i(N_k)$ as their kernels. The $K$-groups of compact abelian groups are torsion-free: those of $(\R/\Z)^r\times F$, $F$ finite, are $C(F,\Z)\otimes\Lambda^*\Z^r$, and the $K$-groups of a limit are direct limits of such groups.
+
+Let $k=\Q$. Then $C_\Q^1=\widehat\Z^\times=G$ is totally disconnected, so $K^1(G)=0$ and $K^0(G)=C(G,\Z)$. Further $Z_\infty=G/\{\pm1\}$, and for a prime $p$ the group $M_p$ is $Y_p=\prod_{q\ne p}\Z_q^\times$ and $f_p$ is the translation by $p^{-1}$. With Lemma~\ref{lem:profinite} and Theorem~\ref{thm:haar}, $K^0(Z_p)=C(Y_p/H_p,\Z)$ and $K^1(Z_p)=C(Y_p/H_p,D)$, where $H_p$ is the closure of the group generated by $p$ and $D$ is the union of the groups $\frac1d\Z$, $d$ running over the orders of $p$ modulo the integers prime to $p$. The order of $p$ modulo $p^n-1$ is $n$, so $D=\Q$, given the discrete topology as in Theorem~\ref{thm:haar}. Finally $Y_p/H_p=G/D_p$, where $D_p$ is the closure of the local reciprocity image. Indeed, local units fill $\Z_p^\times$, and a uniformizer gives the integral powers of $p$ away from $p$, up to inversion. At each finite cyclotomic level local reciprocity gives the decomposition group, hence the inverse limit gives $D_p=\Z_p^\times\times H_p$. The powers themselves are countable. Their closure has cyclic quotients of order $n$ modulo $p^n-1$ for every $n\ge2$, so it is infinite and uncountable: nested pairs of disjoint open cosets in an infinite procyclic group give an injection of binary sequences by compactness. This gives the two groups. The group $\bigoplus_vC(G/D_v,\Z)$ is countable and free, because the functions on a finite quotient of a profinite space are a direct summand of those on a finer one; so its subgroup $K_0(N_\Q)$ is free, and it contains the combinations with sum zero of the constant functions at the places.
+\end{proof}
+
+Over $\Q$ the proof is one line: a function on $(\Z/m\Z)^\times$ is invariant under $D_p$ for every prime $p\equiv1\bmod m$. So the image in $K_1(N_P)$ of a function on $(\Z/m\Z)^\times$, $m$ composed of primes of $P$, vanishes in $K_1(N_{P\cup\{p\}})$ for such a $p$. For example the torsion $\Z/2\oplus\Z/4$ of Theorem~\ref{thm:finite} comes from functions modulo $240$, and it vanishes when the prime $241$ is added. The proof of Theorem~\ref{thm:allplaces} uses of the set of all places only that it contains, for every finite abelian extension of $k$, infinitely many places which split completely in it.
+
+At the real place, multiplication by $(1_f,0)$ identifies two ideles precisely when their finite-component ratios are one diagonal rational. The real ratio is arbitrary. The stabilizer in the idele class group is therefore the full $\R^\times$, giving $G/\{\pm1\}$ with the intrinsic quotient topology. Theorem~7.7 of \citet[\S7.3, p.~30 of arXiv v1, p.~33 in the 53-page author text]{CCJac} obtains this stabilizer in its proof but its statement retains the negative component in the quotient. At level five the two cosets are $\{1,4\}$ and $\{2,3\}$. Compare \citet[\S10.2, (10.17)]{CCM}. In the additive quotient the real-boundary image too has indiscrete subspace topology. Given unit tuples $u,u'$, take positive integers congruent to $u'/u$ modulo successively divisible integers cofinal for divisibility. Their multiples of $(u,0)$ tend additively to $(u',0)$, while their rational classes are constant.
+
+\begin{corollary}[Sparse sets of places]\label{cor:sparseplaces}
+For $U=1$, both connecting maps are onto if $S$ contains infinitely many finite places splitting completely in each finite abelian extension of $k$. Over $\Q$, for any nonempty $S$, the complexification of the integral cokernel in even degree is the direct sum of the Dirichlet character lines nontrivial on every $D_v$, $v\in S$.
+\end{corollary}
+\begin{proof}
+In the compact Lie quotient proof of Theorem~\ref{thm:allplaces} only finitely many places fail the condition on local units. Choose a split place in $S$ outside these exceptions. For the second assertion, integer-valued functions on $G$ factor through finite quotients. Their complexification is the space of locally constant complex functions, which is the algebraic direct sum of finite character lines by finite Fourier inversion. The pullback from each $G/D_v$ contains precisely those characters trivial on $D_v$, each once. Taking the sum of these images gives the assertion. For example, for the primes congruent to $3$ modulo $4$, even after adjoining infinity, the odd character modulo four survives in the cokernel. Its value at each of these Frobenius elements and at complex conjugation is $-1$.
+\end{proof}
+
+\begin{example}[Imaginary quadratic fields]\label{ex:imagquad}
+Let $k$ be imaginary quadratic and $G=\operatorname{Gal}(k^{\rm ab}/k)$, with finite-prime decomposition groups $D_{\mathfrak p}$. As abelian groups, noncanonically,
+\begin{align*}
+ K_0(N_k)&\cong\bigoplus_{\mathfrak p}
+  \bigl(C(G/D_{\mathfrak p},\Z)\oplus C(G/D_{\mathfrak p},\Q)\bigr),\\
+ K_1(N_k)&\cong\ker\Bigl(\bigoplus_{\mathfrak p}C(G/D_{\mathfrak p},\Z)
+     \longrightarrow C(G,\Z)\Bigr)
+       \oplus\bigoplus_{\mathfrak p}C(G/D_{\mathfrak p},\Q).
+\end{align*}
+The map in the second line is the sum of the pullbacks.
+\end{example}
+\begin{proof}
+The archimedean circle embeds in $C_k^1$: a diagonal element which is $1$ at every finite place is $1$. Modulo the circle the finite idele unit groups have an open profinite image (the quotient is the finite ideal class group). Thus the circle is the identity component and the component group is $G$ by reciprocity. This circle extension splits as a compact abelian group: its dual exact sequence ends in $\Z$, which is free, so it admits a group section. Thus $K^0(C_k^1)\cong K^1(C_k^1)\cong C(G,\Z)$. At infinity $Z_\infty=G$ and $\pi_\infty^*$ is an isomorphism in degree zero, while $K^1(G)=0$.
+
+The image of $\mathcal O_{\mathfrak p}^\times$ intersects the archimedean circle trivially. Indeed, equality between an idele supported at $\mathfrak p$ and an archimedean idele modulo $k^\times$ forces the diagonal element to be $1$ at every other finite place, hence to be $1$. Therefore $M_{\mathfrak p}=C_k^1/\mathcal O_{\mathfrak p}^\times$ is again a split circle extension of the profinite group $G/\operatorname{im}\mathcal O_{\mathfrak p}^\times$, and the quotient map induces degree one on the circle. Translation by the Frobenius acts on its $K$-groups through translation on that profinite group; translation on the circle is homotopic to the identity.
+
+For every finite place $v$ of any number field, write $q$ for its residue cardinality. For $n\ge2$ put $m=q^n-1$. The extension $k(\mu_m)/k$ is abelian and unramified at $v$. Its arithmetic Frobenius acts on $\mu_m$ by the $q$th power, of order exactly $n$, since $0<q^j-1<m$ for $0<j<n$. Every integer therefore divides a finite orbit order in the profinite quotient by inertia. The Haar denominators of Theorem~\ref{thm:haar} give all of $\Q$.
+
+The mapping-torus sequence \eqref{eq:torus} in each degree has invariant term $C(G/D_{\mathfrak p},\Z)$ and coinvariant term $C(G/D_{\mathfrak p},\Q)$. The invariant term is a free abelian group: continuous integer-valued functions on a metrizable profinite space are the union of finite free groups whose refinement inclusions split. Hence this sequence splits as abelian groups. Restriction to $M_{\mathfrak p}$ kills the coinvariant summand and identifies the invariant summand with the indicated inclusion in $C(G,\Z)$. The circle degree-one observation proves this in degree one as well as degree zero. Apply Theorem~\ref{thm:allplaces}. In degree zero the infinite-place summand is an isomorphism and determines its own component uniquely from all finite components; in degree one it is zero. This yields exactly the two displayed kernels and direct sums.
+\end{proof}
+
+
+\subsection{Characters}
+
+\begin{proof}[Proof of Theorem~\ref{thm:characters}]
+Let $D_p=\Z_p^\times\times H_p$ for $p\in P$ and $D_\infty=\{\pm1\}$, subgroups of $K_P$. Then $\Omega_p=K_P/D_p$ and $T_P=K_P/D_\infty$, and $\delta_P$ is minus the sum of the inclusions $C(K_P/D_v,\Z)\subset C(K_P,\Z)$. The group $K_P$ acts on $W_P^{(1)}$ by multiplication of the finite coordinates and commutes with $\Gamma_P$, and all identifications are equivariant. The characters of finite order of $K_P$ are the Dirichlet characters whose conductor is composed of primes of $P$. Tensoring $C(K_P/D_v,\Z)$ with $\C$ gives the locally constant complex functions, the union of their finite quotient spaces. By finite Fourier inversion, $\chi$ occurs in that union once if $\chi|_{D_v}=1$, and not at all otherwise; and $\chi|_{D_p}=1$ means that $\chi$ is unramified at $p$ and $\chi(p)=1$. On the $\chi$-parts $\delta_P$ is therefore a linear map $\C^{n_\chi}\to\C$, which is not zero if $n_\chi>0$. This gives the first statement.
+
+The $L$-function of the primitive character $\chi$ does not vanish at $s=0$ if $\chi$ is odd or trivial, and has a simple zero there if $\chi$ is even and not trivial. Removing the Euler factor at $p\in P$ multiplies it by $1-\chi(p)p^{-s}$, which vanishes at $s=0$, to the first order, if and only if $\chi(p)=1$. This gives the second statement.
+
+By the proof of Theorem~\ref{thm:middle}(c), $K_1(N_P)/S_P$ is free if and only if for each $q\in P$ the functions $j_p(\one_\omega-\one_{-\omega})$, $p\in P\setminus\{q\}$, $\omega\in\Omega_p^+$, are independent. For one $p$ they span over $\C$ the sum of the lines of the odd characters $\chi$ with $\chi|_{D_p}=1$, and they are independent. So the condition fails for $q$ if and only if some odd $\chi$ is trivial on $D_p$ and on $D_{p'}$ for two elements $p\ne p'$ of $P\setminus\{q\}$. If $|P|\ge3$, every pair $p,p'$ avoids some $q$. If $|P|=2$, the condition does not fail, and no nontrivial character is unramified at both primes.
+\end{proof}
+
+For $\{2,3,5\}$ the formula gives $7=3+4$: the trivial character contributes three, and the even characters of conductor $24$, $40$, $80$ and $80$, which take the value one at $5$, $3$, $3$ and $3$, contribute one each. For $\{2,7,11\}$ the Legendre symbol modulo $7$ is an odd character with the value one at $2$ and at $11$; it is the one that appears in Remark~\ref{rem:logs}. At every cyclotomic level $m$ supported on $P$, Tate's formula as stated in \citet[Definition~3.4, (3.5)]{MR} gives the multiplicity of a nontrivial character of conductor dividing $m$ in the complexified $P$-units of $\Q(\mu_m)$ as $n_\chi$. Conjugating a character leaves its set of trivial decomposition restrictions unchanged. A congruence condition on units at auxiliary primes only changes their subgroup by finite index. For the trivial character the unit multiplicity is $|P|$. Thus on that finite quotient the kernel has the $P$-unit multiplicities with one copy removed from each nontrivial character that occurs. Taking the union over $m$ gives the character formula above.
+
+\section{The compact-unit quotient and coherent inclusions}
+
+This section constructs the algebra maps needed to compare place balancing with the semilocal algebra. It is useful to do this before choosing any stable Busby sum.
+
+Let $Z_P=W_P^{(1)}/K_P$, where $K_P$ acts independently by multiplication on the finite coordinates, and let
+\[
+ S_P=C_0(Z_P)\rtimes\Gamma_P,
+ \qquad
+ \widetilde S_P=S_P\otimes\K(\ell^2(L_P)\otimes H_0).
+\]
+The compact group action commutes with the $\Gamma_P$ action. For $P=\varnothing$ these definitions give the reflection crossed product. Write $\widetilde I_P^{\rm sc}$ for the generic ideal of $\widetilde S_P$.
+
+\begin{lemma}[The geometric scalar comparison]\label{lem:scalarcomparison}
+The quotient map $q_P:W_P^{(1)}\to Z_P$ is proper and equivariant. Pullback and crossed product give an injective morphism of the generic-boundary extensions
+\[
+ \iota_P:\widetilde S_P\longrightarrow\widetilde N_P.
+\]
+There are specific identifications
+\[
+ \widetilde I_P^{\rm sc}=J,\qquad
+ \widetilde I_P=C(K_P)\otimes J
+\]
+under which its ideal map is $j_P(b)=\one_{K_P}\otimes b$. Both generic ideals are essential.
+\end{lemma}
+\begin{proof}
+For a compact group acting on a locally compact Hausdorff space, its orbit map is closed and has compact fibres. To see closedness, if a net $k_i x_i$ from the saturation of a closed set converges, pass to a subnet with $k_i$ convergent; then $x_i$ converges to a point of that closed set. The quotient is locally compact Hausdorff, and this closed map with compact fibres is proper. Thus $q_P^*$ maps $C_0(Z_P)$ injectively and nondegenerately into $C_0(W_P^{(1)})$. It respects the open generic stratum and its closed complement. Equivariance is the commutation of the two multiplication actions.
+
+An injective equivariant coefficient map induces an injective reduced crossed-product map: use faithful regular representations, or the faithful coefficient expectations. The groups here are amenable, so the same conclusion holds for full crossed products. Exactness gives the stated extension morphism, including its injective map on the boundary quotient.
+
+For a generic point $x=((x_q),y)$ put
+\[
+ g(x)=\sgn(y)\prod_{q\in P}q^{v_q(x_q)}\in\Gamma_P.
+\]
+Then $x=g(x)((a_q),e^t)$ with $(a,t)$ as in \eqref{eq:genericcoords}. This is an equivariant homeomorphism
+\[
+ W_\varnothing\cong\Gamma_P\times K_P\times\R,
+\]
+where $\Gamma_P$ translates its own factor and fixes the other two. The corresponding generic part of $Z_P$ is $\Gamma_P\times\R$, and $q_P$ is the projection forgetting $a$. Crossing the translation factor gives
+\[
+ I_P\cong C(K_P)\otimes C_0(\R)\otimes\K(\ell^2(\Gamma_P)),
+\]
+with the analogous formula omitting $C(K_P)$ in the scalar case. The fixed basis bijection
+\[
+ \Gamma_P\times L_P\longrightarrow\Q^\times,
+ \qquad(\gamma,l)\longmapsto\gamma l
+\]
+then gives the asserted stabilized identifications and the exact formula for $j_P$.
+
+Finally, the generic stratum is dense. If $a$ in either crossed product annihilates its generic ideal, then for every generic compactly supported coefficient $f$,
+\[
+ f^*E(a^*a)f=E(f^*a^*af)=0,
+\]
+where $E$ is the faithful coefficient expectation. Thus $E(a^*a)$ vanishes on the generic stratum, hence everywhere by continuity. Faithfulness gives $a=0$. Tensoring with compact operators preserves essentiality.
+\end{proof}
+
+\begin{proposition}[Coherence when primes are added]\label{prop:coherence}
+For all finite $P\subseteq P'$ there are injective extension morphisms
+\[
+ \Psi^{\rm sc}_{P,P'}:\widetilde S_P\longrightarrow\widetilde S_{P'},
+ \qquad
+ \Psi^{\rm nat}_{P,P'}:\widetilde N_P\longrightarrow\widetilde N_{P'}.
+\]
+They compose exactly for triples of prime sets. Their ideal maps are respectively the identity of $J$ and $\operatorname{pr}_P^*\otimes\mathrm{id}_J$. The squares with $\iota_P,\iota_{P'}$ commute. On the boundary, the maps have zero components at the new primes. Their ranges lie in the ideals where every new prime coordinate is nonzero.
+\end{proposition}
+\begin{proof}
+Put $R=P'\setminus P$, let $G_R$ be the positive rational group generated by $R$, and let $U_R\subset W_{P'}^{(1)}$ be the locus where all coordinates indexed by $R$ are nonzero. For $x\in U_R$ set
+\[
+ h_R(x)=\prod_{r\in R}r^{v_r(x_r)},\qquad
+ z_v=x_v/h_R(x)\ (v\in P\cup\{\infty\}),\qquad
+ b_r=x_r/h_R(x)\ (r\in R).
+\]
+Each $b_r$ is an $r$-adic unit. These formulas give a homeomorphism
+\begin{equation}\label{eq:oldsector}
+ U_R\longrightarrow G_R\times W_P^{(1)}\times K_R,
+ \qquad x\longmapsto(h_R,z,b),
+\end{equation}
+whose inverse multiplies every coordinate of $(z,b)$ by $h_R$. Under $\Gamma_{P'}=\Gamma_P\times G_R$, the element $(\gamma,\rho)$ acts by
+\[
+ (h,z,b)\longmapsto(\rho h,\gamma z,\gamma b).
+\]
+In particular the new unit coordinates are acted on by $\Gamma_P$; they cannot be discarded from this action.
+
+The crossed product of the translation factor $G_R$ is $\K(\ell^2(G_R))$. Consequently the crossed product on $U_R$ is
+\[
+ \K(\ell^2(G_R))\otimes
+ \bigl(C_0(W_P^{(1)}\times K_R)\rtimes\Gamma_P\bigr).
+\]
+The proper equivariant projection to $W_P^{(1)}$ gives an injective map from $N_P$ to the second factor. Combine it with
+\[
+ L_P=G_R\times L_{P'},
+ \qquad(\rho,l)\longmapsto\rho l,
+\]
+and extend the resulting elements by zero from the invariant open set $U_R$. This defines $\Psi^{\rm nat}_{P,P'}$. In the scalar quotient, \eqref{eq:oldsector} becomes $G_R\times Z_P$; the same construction without $K_R$ defines $\Psi^{\rm sc}_{P,P'}$. Both are injective by the crossed-product factorization just given. They preserve the generic ideals and boundary restrictions, and a new zero-coordinate stratum is disjoint from $U_R$.
+
+For clarity, the formula on a dense algebra determines all choices. If $e_{\rho,\sigma}$ is a matrix unit for $\ell^2(G_R)$, $f\in C_c(W_P^{(1)})$, and $u_\gamma$ is the crossed-product symbol with $u_\gamma f u_\gamma^*=f\circ\gamma^{-1}$, then
+\begin{equation}\label{eq:matrixinclusion}
+ (f u_\gamma)\otimes e_{\rho,\sigma}
+ \longmapsto
+ \left[\one_{\{h_R=\rho\}}
+ f\!\left(x_{P\cup\{\infty\}}/h_R(x)\right)\right]
+ u_{\rho\sigma^{-1}\gamma}.
+\end{equation}
+The remaining $\ell^2(L_{P'})\otimes H_0$ matrix factor is unchanged. The coefficient in brackets has compact support in $U_R$: $h_R$ is fixed, $f$ has compact support, and $K_R$ is compact. It therefore extends by zero continuously to $W_{P'}^{(1)}$. The scalar formula is identical with $f$ a function on $Z_P$.
+
+Now take $P\subseteq P'\subseteq P''$ and put $T=P''\setminus P'$. Dividing the old coordinates by $h_T$ does not change their $R$-valuations, since a rational number supported on $T$ is an $r$-adic unit for every $r\in R$. Applying \eqref{eq:matrixinclusion} twice therefore gives coefficient
+\[
+ \one_{\{h_R=\rho,\ h_T=\lambda\}}
+ f\!\left(x_{P\cup\{\infty\}}/(h_Rh_T)\right)
+\]
+and group symbol $u_{\rho\sigma^{-1}\lambda\mu^{-1}\gamma}$. These are exactly the direct formula for $R\cup T$, under the fixed basis multiplication map. Such tensors span a dense subalgebra, proving strict composition. Pulling a scalar coefficient back to $W_P^{(1)}$ before or after this formula gives the same function. This proves the commuting square.
+
+On a generic point, write $x=g(x)(a,e^t)$ as in Lemma~\ref{lem:scalarcomparison}. In \eqref{eq:oldsector}, $g(x)=h_R(x)g(z)$, the old unit coordinate of $z$ is $\operatorname{pr}_P(a)$, and its invariant logarithm is $t$. Matrix units are relabelled by precisely the same multiplication that identifies $\Gamma_P L_P$ and $\Gamma_{P'}L_{P'}$ with $\Q^\times$. Thus \eqref{eq:matrixinclusion} is $\operatorname{pr}_P^*\otimes\mathrm{id}_J$ on the natural generic ideals, and is the identity on the scalar ideals.
+\end{proof}
+
+\begin{proposition}[All coefficient groups and the scope of multiplier extension]\label{prop:transitiongroups}
+For nonempty $P\subseteq P'$, the transition of Proposition~\ref{prop:coherence} induces pullback on the finite-boundary invariant groups in degree zero and on the rotation coinvariants in degree one. At infinity it is pullback along $K_{P'}/\{\pm1\}\to K_P/\{\pm1\}$. New-prime components are zero. These maps commute with the entire connecting map, including its nonconstant coefficient functions. If $P=\varnothing$ and $P'\ne\varnothing$, each of the two real character classes maps to the rank-one unit function on $K_{P'}/\{\pm1\}$.
+
+For every proper inclusion $P\subsetneq P'$, the middle-algebra transition is nondegenerate into its old-stratum ideal but degenerate into the entire target. It admits no multiplier extension which is both unital and strictly continuous into the full target multiplier algebra. Its generic-ideal transition is nondegenerate and has its usual unital strict multiplier extension.
+\end{proposition}
+\begin{proof}
+For an old finite place $p$, forgetting new unit coordinates gives a surjection $Y_{p,P'}\to Y_{p,P}$ which commutes with multiplication by $p$. It maps the closure of the cyclic subgroup onto $H_{p,P}$, because its image is compact and contains the dense cyclic subgroup. Thus it induces maps on the orbit quotients and mapping tori. Formula~\eqref{eq:matrixinclusion}, restricted to a fundamental logarithmic interval of the finite boundary, gives exactly this coefficient pullback; its endpoint relation is the same multiplication by $p$. The mapping-torus sequence gives pullback on both invariant and coinvariant groups. No injectivity of an arbitrary map on coinvariants is asserted. Forgetting unit coordinates commutes also with the real sign action. The identities of these forgetting maps with the generic pullback prove the connecting square, or equivalently it follows from naturality of the extension diagram. The new-prime strata are disjoint from the old sector. For empty $P$ the regular reflection matrix has two rank-one spectral projections on every target sign orbit, which proves the additional assertion.
+
+The proper coefficient pullback preserves approximate identities into the old sector, and so do the regular matrix and tail identifications. But every image element vanishes in each new boundary quotient, which is nonzero. Its image approximate identity therefore cannot be an approximate identity for the whole target. A unital strict multiplier extension would force strict convergence of that same approximate identity to one. Multiplying by an element with nonzero new boundary image and passing to the quotient contradicts this. The generic map is coefficient pullback tensored with the identity of $J$, and a constant generic approximate identity does remain an approximate identity there.
+\end{proof}
+
+\section{Stable balancing and the two real labels}\label{sec:stable}
+
+This section proves Theorem~\ref{thm:stable} by using the geometric maps just constructed to control the Busby invariants.
+
+First specify the local finite-place model. Let $V=\Z\cup\{\infty\}$, with isolated integers and neighbourhoods $\{\infty\}\cup\{m\geq M\}$ at $\infty$. For $\ell=\log p$, let $\Z$ act on $V\times\R$ by
+\[
+ n\cdot(m,s)=(m+n,s+n\ell),\qquad
+ n\cdot(\infty,s)=(\infty,s+n\ell).
+\]
+The map $\Q_p/\Z_p^\times\to V$ given by the valuation, with $0\mapsto\infty$, is a homeomorphism: its singleton and tail inverse images are $p^m\Z_p^\times$ and $p^M\Z_p$. Define
+\[
+ E_p^{\rm val}=C_0(V\times\R)\rtimes\Z.
+\]
+Its generic ideal is $C_0(\R)\otimes\K(\ell^2(\Z))$, with coordinate $t=s-m\ell$. Its boundary quotient is $C_0(\R)\rtimes\Z$ for translation by $\ell$.
+
+The action on $V\times\R$ is free and proper: the real coordinate bounds the possible integer translates between two compact sets. The quotient has generic coordinate $t$ and boundary $\R/\ell\Z$, with convergence
+\[
+ t\to-\infty,\qquad [t]_\ell\to[s]_\ell.
+\]
+It is the unit circle together with the spiral
+\[
+ t\longmapsto(1+e^t)\exp(2\pi it/\ell).
+\]
+By the compatible edge imprimitivity already explained, the boundary unit is computed by the scalar lift $(1+e^t)^{-1}$ on the spiral and $1$ on the circle. Its exponential winds $-1$. Thus the finite local boundary coefficient is $-1$, in the same generic orientation as throughout the paper.
+
+For the real place the reflection algebra is
+\[
+ E_\infty^{\rm ref}=C_0(\R)\rtimes C_2
+ \cong\{F\in C_0([0,\infty),M_2(\C)):F(0)\text{ is diagonal}\}.
+\]
+Indeed the orbit matrix of $f_0+f_1u$ at $r>0$ is
+\[
+ \begin{pmatrix}f_0(r)&f_1(r)\\f_1(-r)&f_0(-r)\end{pmatrix}.
+\]
+At $r=0$ it commutes with the exchange matrix; conjugation by the normalized Hadamard matrix diagonalizes it. Conversely a continuous matrix path with this endpoint condition reconstructs continuous $f_0,f_1$ on $\R$, which proves the claimed isomorphism. The quotient is $\C^2$. Each endpoint rank-one projection lifts by $(1+r)^{-1}$ times that projection, so each has boundary $-1$ in the coordinate $t=\log r$. This is the same reflection calculation used by \citet[Lemma 5.6, pp.~26--27]{CC}.
+
+Now make the local stabilizations precise. The finite edge of $S_{\{p\}}$, where the real coordinate is nonzero, is $M_2\otimes E_p^{\rm val}$: separate the real sign, take its logarithmic magnitude, and cross the freely translated sign coordinate. Let $\widehat E_p$ be this edge tensored with $\K(\ell^2(L_{\{p\}})\otimes H_0)$. Let $\widehat E_\infty=\widetilde S_\varnothing$. Their generic ideals are all the common $J$ under Lemma~\ref{lem:scalarcomparison}. Denote their quotients by $\widehat B_v$. The finite quotient is stably isomorphic to $C(S^1)$ by free proper translation and stable Morita equivalence \citep[Theorems 1.1--1.2, pp.~350--352]{BGR}; the real quotient is $\C^2\otimes\K$. These observations justify the quotient descriptions in Theorem~\ref{thm:stable} without changing any ideal coordinate.
+
+\begin{proof}[Proof of Theorem~\ref{thm:stable}]
+Let $\tau_v:\widehat B_v\to Q(J)=M(J)/J$ be the Busby maps of the specified local extensions. Their connecting coefficients are those just computed. Choose isometries $S_v$ on $H_0$, indexed by all finite primes and $\infty$, with mutually orthogonal ranges; partitioning a countable basis into countably many infinite subsets gives such a family. Put
+\[
+ s_v=1\otimes1\otimes S_v\in M(J).
+\]
+For $\mathcal B_P=\bigoplus_{v\in P\cup\{\infty\}}\widehat B_v$ define
+\[
+ \tau_P^{\rm bal}((a_v))=
+ \sum_v\pi(s_v)\tau_v(a_v)\pi(s_v)^*.
+\]
+The cross-products vanish by orthogonality, so this is a $*$-homomorphism. Its pullback
+\[
+ E_P^{\rm bal}=
+ \{(a,m)\in \mathcal B_P\oplus M(J):\tau_P^{\rm bal}(a)=\pi(m)\}
+\]
+is an extension by $J$. This is the stable Busby sum \citep[\S\S15.3, 15.6]{Blackadar}. The direct sum of the local extensions maps into it by
+\[
+ ((a_v,m_v))\longmapsto
+ \left((a_v),\sum_vs_vm_vs_v^*\right).
+\]
+Each ideal corner $b\mapsto s_vbs_v^*$ induces the identity on $K_1(J)$: it carries a rank-one projection to a rank-one projection, and these projections are joined by a unitary path in a finite-dimensional subspace of the infinite Hilbert space. Suspending that path gives the required equality of generators. Thus the direct-sum ideal map induces addition, and naturality gives the stated negative-sum row.
+
+The middle algebra is stable as well. Its concrete realization in $M(J)$ is
+\[
+ E_P^{\rm bal}=J+\sum_{v\in P\cup\{\infty\}}s_v\widehat E_vs_v^*:
+\]
+choose local lifts of each quotient coordinate, and the remaining multiplier lies in $J$. Each $\widehat E_v$ has the common tensor factor $\K(H_0)$. Choose the ranges of all $S_v$ to partition $H_0$, and a unitary $U_0:H_0\otimes\ell^2(\N)\to H_0$. The block unitary $U$ determined by
+\[
+ U(S_v\xi\otimes\eta)=S_vU_0(\xi\otimes\eta)
+\]
+carries $J\otimes\K$ onto $J$ and each stabilized summand onto the same summand. It therefore gives $E_P^{\rm bal}\otimes\K\cong E_P^{\rm bal}$.
+
+The fixed place-indexed isometries also give injective maps
+\[
+ E_P^{\rm bal}\longrightarrow E_{P'}^{\rm bal},
+ \qquad(a,m)\longmapsto((a,0),m).
+\]
+They preserve the Busby relation and compose exactly.
+
+It remains to prove the comparison with the natural extension at the multiplier level. For $p\in P$, restrict $\Psi^{\rm sc}_{\{p\},P}$ to the finite edge $\widehat E_p$ and compose with $\iota_P$. For $v=\infty$, use $\Psi^{\rm sc}_{\varnothing,P}$ followed by $\iota_P$. These are injective local extension maps
+\[
+ \eta_{v,P}:\widehat E_v\longrightarrow\widetilde N_P
+\]
+with the same ideal map $j_P(b)=\one_{K_P}\otimes b$. Let $\beta_{v,P}:\widehat B_v\to\widetilde D_{v,P}$ be their quotient maps, and let $\sigma_P$ be the natural Busby map into $Q(C(K_P)\otimes J)$.
+
+Since $j_P$ is nondegenerate it extends to a multiplier map $\overline j_P$ and a corona map $\dot j_P$. For each local extension, multiplication on its ideal gives the exact identity
+\begin{equation}\label{eq:localbusbyidentity}
+ \sigma_P\beta_{v,P}=\dot j_P\tau_v.
+\end{equation}
+In detail, for a local lift $e$ and $b\in J$ one has $\eta_{v,P}(e)j_P(b)=j_P(eb)$. The span $j_P(J)(C(K_P)\otimes J)$ is dense in the target ideal, so its multiplier action is uniquely $\overline j_P$ applied to the multiplier of $e$. Passing to the corona proves \eqref{eq:localbusbyidentity}.
+
+The isometries $1\otimes S_v$ on the final $H_0$ factor belong also to $M(\widetilde N_P)$ and induce multipliers on its boundary quotient. Define
+\[
+ \alpha_P((a_v))=\sum_v s_v\beta_{v,P}(a_v)s_v^*,
+\]
+using these target multipliers. This map is injective: compress by $s_v^*$ and $s_v$, and use injectivity of $\beta_{v,P}$. Equation \eqref{eq:localbusbyidentity} and the fixed matrix factor give
+\begin{equation}\label{eq:globalbusbyidentity}
+ \sigma_P\alpha_P=\dot j_P\tau_P^{\rm bal}.
+\end{equation}
+The natural generic ideal is essential by Lemma~\ref{lem:scalarcomparison}, so its extension is its Busby pullback. Consequently
+\[
+ \Phi_P(a,m)=(\alpha_P(a),\overline j_P(m))
+\]
+is a well-defined injective homomorphism from $E_P^{\rm bal}$ to $\widetilde N_P$. Injectivity follows from injectivity of $\alpha_P$ and $\overline j_P$.
+
+Proposition~\ref{prop:coherence} makes every local map $\eta_{v,P}$ compatible with addition of primes, and its matrix formula leaves the final $H_0$ factor unchanged. Hence the quotient maps $\alpha_P$ commute with the transition maps. On ideals both composite comparison maps are $j_{P'}$. They therefore agree on middle algebras too: their multiplier actions are the same on the nondegenerate image of $J$, and the target generic ideal is essential. This proves all the claimed coherence.
+
+Finally the boundary row is surjective and has kernel
+\[
+ \{x\in\Z^{|P|+2}:\textstyle\sum x_i=0\}.
+\]
+For a fixed ordering of the quotient coordinates, its basis is $e_i-e_{i+1}$: the coefficient of that vector in a sum-zero $x$ is $x_1+\cdots+x_i$. Their Gram matrix has $2$ on the diagonal, $-1$ on adjacent entries, and zero elsewhere. It is the type-$A$ Cartan matrix. Since $K_0(J)=0$ and $K_1(\mathcal B_P)=\Z^{|P|}$, six-term exactness gives the two asserted middle $K$-groups.
+\end{proof}
+
+The geometric scalar algebra $\widetilde S_P$ itself has the same negative-sum boundary row and hence the same two $K$-groups. For $P\ne\varnothing$, this also follows directly by naturality with $\iota_P$: the map $K_1(J)=\Z\to C(K_P,\Z)$ is injective, finite quotient units pull back to constant units, and each real character pulls back to a rank-one class. For $P=\varnothing$ it is the reflection calculation above. The case of two finite primes is the result of \citet[\S5.4]{CC}. No isomorphism between $\widetilde S_P$ and $E_P^{\rm bal}$ is asserted; the explicit local maps suffice for \eqref{eq:globalbusbyidentity}.
+
+\begin{proposition}[Comparison on the distinguished classes]\label{prop:labels}
+For nonempty $P$, send each finite unit class to the constant class in $K_0(D_{p,P})$, and send both real character classes to the common class of $e_+$ and $e_-$ in $K_0(D_{\infty,P})$. Together with the inclusion of constant functions $\Z\to C(K_P,\Z)$, these maps give a commuting square between the stable scalar boundary row and \eqref{eq:delta}. The kernel of the quotient-label map is exactly $\Z(e_+-e_-)$. Its image has a balancing kernel of rank $|P|$.
+\end{proposition}
+\begin{proof}
+Each finite unit lies in its own direct summand, where the constant function is nonzero and of infinite order. The real unit class has the same properties in its summand, but the two named projections have equal class by Proposition~\ref{prop:realboundary}. No further relation can mix distinct direct summands. This proves the label-map kernel. Every named generator has boundary $-\one_{K_P}$, so the square commutes. After identifying the two real labels, the negative-sum map has $|P|+1$ independent source coordinates and therefore kernel rank $|P|$.
+\end{proof}
+
+In particular a root lattice obtained from the scalar row is not the full $K_0(N_P)$. The three-prime example gives rank seven for the latter, while the distinguished constant-span kernel has rank three. Likewise, the ordinary augmentation of a free group on $r$ labelled sectors has kernel $A_{r-1}$ by the partial-sum calculation above. That calculation belongs to a chosen free linearization. Additive group completion of an idempotent monoid itself is zero: $x+x=x$ implies $[x]=0$ in any group. This prevents interpreting the augmentation lattice as the additive group completion of Boolean support data.
+
+\section{Obstructions to prescribed stable coordinates}
+\label{sec:coordinateobstructions}
+We now give operator tests that distinguish the construction above from arbitrary stable identifications. The first two tests concern unit directions and the compact-operator fibres. The last uses the two real signs.
+
+\begin{proposition}[The unit direction cannot be removed by Morita equivalence]\label{prop:unitmorita}
+For one prime $p$, the finite-edge algebra $C_0(\Q_p\times\R^\times)\rtimes\{\pm p^n:n\in\Z\}$ is not strongly Morita equivalent to $E_p^{\rm val}$.
+\end{proposition}
+\begin{proof}
+Both actions are free and proper, and Green's theorem identifies their primitive spaces with the orbit spaces. The scalar orbit space has an open generic stratum homeomorphic to $\R$. The full finite-edge orbit space has dense open generic stratum $\Z_p^\times\times\R$. Every connected subset of this latter stratum has a fixed unit coordinate, hence has empty interior; the unit space has no isolated points. A homeomorphism of primitive spaces would carry an open interval in the scalar generic stratum to an open locally connected subset. Its intersection with the dense full generic stratum would be a nonempty locally connected open subset of $\Z_p^\times\times\R$, a contradiction. Strong Morita equivalence of these separable algebras would imply stable isomorphism by \citet[Theorem 1.2]{BGR}, hence a homeomorphism of primitive ideal spaces. Thus it is impossible. The proper valuation pullback used above makes no such Morita-equivalence assertion.
+\end{proof}
+
+\begin{proposition}[A fixed-space obstruction]\label{prop:fixedspace}
+Index $H_0$ by $\N_0$ and define $S_0e_k=e_{k(k+3)/2}$. For nonempty $P$, there is no isomorphism
+\[
+ \chi:I_P\otimes\K(H_0)\longrightarrow
+       C(K_P)\otimes C_0(\R)\otimes\K(H_0)
+\]
+whose strict multiplier extension takes
+$1_{M(I_P)}\otimes S_0$ to the constant multiplier $1\otimes1\otimes S_0$.
+The same two operators cannot have equal conjugation actions on all compact-operator fibers after such an identification.
+\end{proposition}
+\begin{proof}
+The defining formula gives $S_0e_0=e_0$ and
+$k(k+3)/2>k$ for $k\ge1$.
+If $S_0\xi=\xi$, the coefficients of $\xi$ along the forward orbit of each positive $k$ are equal. Every such orbit is infinite and strictly increasing, so square summability forces all those coefficients to vanish. Hence
+\[
+ \ker(S_0-I)=\mathbb C e_0.
+\]
+On the other hand, in the generic fiber of
+$I_P\otimes\K(H_0)$ the first operator is
+$I_{\ell^2\Gamma_P}\otimes S_0$. Its fixed space is
+$\ell^2\Gamma_P\otimes\mathbb C e_0$, which has infinite dimension because $P$ is nonempty.
+
+An isomorphism of these continuous compact-operator algebras carries primitive fibers to primitive fibers. On each fiber an isomorphism of compact operators is implemented by a unitary. Therefore its multiplier extension preserves the dimension of every eigenspace. A change in the base point is irrelevant because the compared multipliers have the same constant fiber at every point. The dimensions one and infinity cannot agree, proving the first assertion.
+
+For the second, suppose two isometries $V,W$ have
+$VaV^*=WaW^*$ for every compact operator $a$. Rank-one operators show that $V$ and $W$ differ by a scalar of modulus one: their images of each unit vector span the same line, and rank-one operators between two vectors make that scalar common. The operator $S_0$ has no unit-circle eigenvalue other than one, and its eigenspace there is one-dimensional, by the same forward-orbit argument. Multiplication by a scalar either moves that eigenvalue or retains its one-dimensional multiplicity. It cannot match the infinite-dimensional fixed space of $I\otimes S_0$. Thus the conjugation actions cannot agree either.
+\end{proof}
+This test applies when a common local compact factor has absorbed a regular group factor before corner isometries are chosen. Theorem~\ref{thm:stable} avoids that problem by preserving the separate $H_0$ factor throughout. The argument does not exclude stable isomorphisms with different, unprescribed multiplier behavior.
+
+\begin{proposition}[The real boundary glues the rational signs]\label{prop:signgluing}
+For $B\in\widetilde N_P$, use the prescribed generic coordinate
+$C(K_P)\otimes J$ to regard its multiplier as an operator field, and let
+$B_{q,q}(a,t)$ be its compression to the rational basis vector $\delta_q$, an operator on $H_0$. Then for every fixed $a\in K_P$,
+\begin{equation}\label{eq-semilocal-sign-gluing}
+ \lim_{t\to-\infty}
+ \|B_{1,1}(a,t)-B_{-1,-1}(-a,t)\|=0.
+\end{equation}
+Consequently an extension with generic ideal $J$ that contains an element with generic multiplier
+\begin{equation}\label{eq-semilocal-forbidden-multiplier}
+ m(t)=e_{1,1}\otimes A(t),\qquad
+ A(t)\in\K(H_0),\quad\lim_{t\to-\infty}\|A(t)\|=1,
+\end{equation}
+cannot map to $\widetilde N_P$ by an extension homomorphism whose ideal map is $j_P$.
+\end{proposition}
+\begin{proof}
+First take a finite algebraic crossed-product sum, tensored with finite-rank tail and $H_0$ operators. In a diagonal regular-representation compression only the identity group coefficient contributes. The rational indices $1$ and $-1$ both have tail index one, and their group indices are $1$ and $-1$. Accordingly the two diagonal compressions in \eqref{eq-semilocal-sign-gluing} evaluate the same continuous identity coefficient at
+\[
+ ((a_p)_p,e^t),\qquad ((a_p)_p,-e^t).
+\]
+Indeed the second uses group index $-1$ at base point $(-a,e^t)$.
+Both points tend to $((a_p)_p,0)$ in $W_P^{(1)}$. The coefficient values therefore have the same limit, in the finite-dimensional $H_0$ compression norm. This proves \eqref{eq-semilocal-sign-gluing} for a dense algebraic subalgebra.
+
+Each compression is contractive in the norm of $\widetilde N_P$. Given a general $B$, approximate it in norm by such a finite sum. The error in the difference of compressions is at most twice the approximation error, uniformly in $t$. Taking the limit superior and then the approximation error to zero proves the formula. No assertion of uniformity in $a$ or of norm continuity of the entire regular-representation field is needed.
+
+Suppose an extension homomorphism $\Phi$ has ideal map $j_P$. For an element $x$ of its source with multiplier $m_x$ and any $b\in J$,
+\[
+ \Phi(x)j_P(b)=j_P(xb)=\overline j_P(m_x)j_P(b).
+\]
+The ideal map is nondegenerate, so these equalities determine the target generic multiplier to be $\overline j_P(m_x)$. For \eqref{eq-semilocal-forbidden-multiplier}, that constant-unit multiplier has
+$B_{1,1}(a,t)=A(t)$ and $B_{-1,-1}(-a,t)=0$. It violates \eqref{eq-semilocal-sign-gluing}. Hence no such $\Phi$ exists.
+\end{proof}
+
+\begin{example}[Why an added rational tensor factor alone does not suffice]\label{ex:absorbedreflection}
+Let $H_1$ be an infinite-dimensional separable Hilbert space and choose a unitary
+$V:\ell^2(C_2)\otimes H_1\to H_0$.
+Set
+\[
+ E^{\mathrm{old}}=(C_0(\R)\rtimes C_2)\otimes\K(H_1),
+\]
+and identify its generic ideal with $C_0(\R)\otimes\K(H_0)$ using $t=\log|y|$ and $V$. Now tensor this whole extension with
+$\K(\ell^2\Q^\times)$ and reorder factors to make its generic ideal $J$.
+This tensor extension has no extension homomorphism to $\widetilde N_P$ with ideal map $j_P$.
+
+To verify the claim, take a rank-one projection $q$ on $H_1$, one reflection sign projection $e_+$, and an even compactly supported real cutoff $\chi(y)$ equal to one near zero. The element $\chi(y)e_+\otimes q$ is a self-adjoint lift of a nonzero boundary projection. After the generic transport by $V$, its multiplier $A(t)$ is compact valued and has norm tending to one as $t\to-\infty$. Tensoring the lift with the projection onto $\delta_1\in\ell^2\Q^\times$ gives exactly \eqref{eq-semilocal-forbidden-multiplier}. Proposition~\ref{prop:signgluing} applies. Conjugating $A(t)$ by any one of the external corner isometries preserves its norm and gives the same obstruction.
+
+The difference from the real local model specified in the proof of Theorem~\ref{thm:stable} is explicit. In $E^{\mathrm{old}}$ the regular sign factor was already absorbed into $H_0$ before a new rational factor was introduced. In the real local model specified in the proof of Theorem~\ref{thm:stable}, the sign and positive-rational labels together form the rational index. The latter arrangement is the one that satisfies the boundary sign-gluing relation.
+\end{example}
+
+\section{Questions left by the calculation}
+
+The results above settle stable existence of the place-balancing extension, compute the full connecting map of the semilocal one-zero extension, and decide the splitting of its sequence for $K_1$. The following questions delimit what the calculation determines.
+
+Theorem~\ref{thm:middle} gives $K_1(N_P)$ up to isomorphism when the odd functions in (c) are independent, up to the finite extension of $R_P$ inside $S_P$. When they are not, it remains to classify the finite-rank group $S$ of (b). Already for three primes it contains groups of rank two defined by a ratio $\log_q(p)/\log_q(p')$. For four or more primes the question whether $K_1(N_P)/S_P$ has elements infinitely divisible by some $q\in P$ leads to linear relations with rational coefficients between three or more reciprocals $1/\log_q(p)$; that there are none would follow from the $q$-adic form of Schanuel's conjecture. Corollary~\ref{cor:sparseplaces} describes the complexified cokernel for arbitrary sets of rational places. Theorem~\ref{thm:allplaces} describes the limit over all finite sets $P$. For an infinite set of primes which contains only finitely many split primes of some abelian extension the connecting map is not onto in general, and determining the integral cokernel in general remains open.
+
+Theorem~\ref{thm:stable} settles the embedding and finite-set compatibility problem for the specified local models. A classification of every extension with the same integer row would be a different problem: the row records only one part of its Busby invariant. We make no such classification claim.
+
+Finally, a geometric relation to modules over zero-adjoined rings requires a defined functor, not only a shared use of support sets. The semilocal crossed product proved here is an arithmetic construction in the sense of Connes, Consani and Marcolli. A link to inverse-semiring geometry remains a question.
+
+\section*{Note on method and provenance}
+
+The project began with a conversation in the Gemini app with Gemini 2.5 Pro. Gemini 2.5 Deep Think, in Deep Think mode, wrote the first papers in November 2025; versions were deposited on Zenodo under the name HI-AI from 6 November 2025 and later withdrawn. A GPT-5-series Pro model in ChatGPT Pro mode, at reasoning effort ultra, extracted algebraic material in March 2026. Further unpublished notes were written by GPT-5-series Pro models in that mode and effort during April--July 2026; the operator-algebra workbench was developed by Codex runs at reasoning effort ultra during August--September 2026. Comparison notes of November 2026 were written by Claude Opus~5.5 at effort max, with consultations by Claude Fable~5.2 at effort max and Claude Opus~5.5 at effort high. That work did not know the earlier paper of Faul, Goswami, Joubert and Manuell.
+
+\emph{Who found, proved and wrote what.} The mathematics of version~1 of this paper, except Theorems~\ref{thm:middle}, \ref{thm:allplaces} and~\ref{thm:characters}, was found and the text written by a run of GPT-6 Astra (OpenAI), ChatGPT Pro mode, of 24 to 26 November 2026, with statement-first re-proofs by separate instances of the same model. Theorem~\ref{thm:middle} and Section~\ref{sec:middle} were found, proved and written by Claude Opus~5.5 (Anthropic) at effort max on 1 December 2026; the splitting of the sequence was a question of the run's text. Theorems~\ref{thm:allplaces} and~\ref{thm:characters} and Section~\ref{sec:global} were found, proved and written by Claude Opus~5.5 (Anthropic) at effort max on 1 December 2026, in another session, after a reading of the whole paper; a program in the records compares the rank of $\delta_P$ with the count of characters in nineteen cases. The abstract, the overview and the section on questions were adapted. The corrections and additions of version~2, listed below, were made by GPT-6 Astra (OpenAI), ChatGPT Pro mode.
+
+\emph{Checks before the first version.} Theorems~\ref{thm:allplaces} and~\ref{thm:characters} and Section~\ref{sec:global} were read independently, with every step redone, by Claude Opus~5.5 (Anthropic) at effort max in a third session the same day, which also recomputed the Smith forms of the matrix $D$ for ten sets of primes from the definitions. Before posting, on 1 December 2026, Claude Opus~5.5 (Anthropic) at effort max followed every proof of the run's text, opened Connes and Consani's Section~5, and checked with a program of its own: the index, order and denominator formulas of Theorem~\ref{thm:indices} for forty-seven pairs, the matrix $D$ and its Smith factors for $\{2,3,5\}$ at two levels, the row lattice of the proof, the kernels and torsion of the finite matrices of Theorem~\ref{thm:presentation} at eight levels; and, for Section~\ref{sec:middle}, the norm relation, the criterion for $-1\in H_p$, the torsion of the odd cokernels, the pairing formula \eqref{eq:pairing} at six hundred points, the logarithms of Lemma~\ref{lem:logs}, the criterion for three primes in eleven sets, and the example of Remark~\ref{rem:logs} modulo $7$ and $49$. Theorem~\ref{thm:middle} and Section~\ref{sec:middle}, with the parts of Sections~5 and~6 they use, were read a second time, independently, by Claude Opus~5.5 (Anthropic) at effort max in another session on 1 December 2026.
+
+\emph{What version 2 changes.} On 3 December 2026 GPT-6 Astra (OpenAI), ChatGPT Pro mode, reviewed the posted paper against its source, checked the arithmetic examples and revised the local reciprocity, character, topology and stabilization arguments. The semilocal and all-places boundary formulas and the character multiplicities are those of version 1. One step is corrected and three results are added. The local reciprocity step of version 1 omitted a closure: on the components outside $p$ a uniformizer generates only a cyclic subgroup, and the invariant locally constant functions see its compact closure; the displayed $K$-groups are unchanged. Proposition~\ref{prop:ranktwolift} finds for $\{2,7,11\}$ the rank-two logarithmic group in the finite-rank summand of $K_1$ itself, where version 1 had it only in a projection of that summand. Corollary~\ref{cor:sparseplaces} computes the complexified even cokernel for every nonempty set of rational places; for a set whose finite places are all $3$ modulo $4$ the boundary map in even degree is not onto, even with the real place. Section~\ref{sec:global} identifies the exact boundary stabilizer for a compact-unit quotient. The imaginary-quadratic example, the character calculation and the stabilization sections are written out in more detail. On 5 December 2026 Claude Fable~5.2 (Anthropic) at effort max rewrote the abstract and the first paragraph of Section~1 and divided this note into paragraphs, and Claude Opus~5.5 (Anthropic) at effort max checked every new sentence against the statements and proofs and corrected four; no statement or proof was changed.
+
+\emph{Records.} No human has checked the mathematics or the text; nothing in it is formalized. The text and the programs are dedicated to the public domain under CC0~1.0. The records are in the \href{\workbenchurl}{K-theory and Galois groups workbench}; their index is \href{\recordurl}{Mathematics Workbenches}.
+
+\begin{thebibliography}{99}
+\bibitem[Barlak, Omland, and Stammeier(2018)]{BOS} Barlak, S., Omland, T., \& Stammeier, N. (2018). On the $K$-theory of $C^*$-algebras arising from integral dynamics. \emph{Ergodic Theory and Dynamical Systems, 38}(3), 832--862. \url{https://arxiv.org/abs/1512.04496}
+
+\bibitem[Blackadar(1998)]{Blackadar}
+Blackadar, B. (1998). \emph{$K$-theory for operator algebras} (2nd ed.). Cambridge University Press. Author's electronic text: \url{https://www.bruceblackadar.com/Mathematics/book6.pdf}.
+
+\bibitem[Brown, Green, and Rieffel(1977)]{BGR}
+Brown, L. G., Green, P., \& Rieffel, M. A. (1977). Stable isomorphism and strong Morita equivalence of $C^*$-algebras. \emph{Pacific Journal of Mathematics, 71}(2), 349--363. \url{https://doi.org/10.2140/pjm.1977.71.349}.
+
+\bibitem[Bruce and Takeishi(2025)]{BT}
+Bruce, C., \& Takeishi, T. (2025). On the $C^*$-algebra associated with the full adele ring of a number field. \emph{Journal of Noncommutative Geometry, 19}(2), 383--399. \url{https://doi.org/10.4171/jncg/613}. arXiv version: \url{https://arxiv.org/abs/2209.10857}.
+
+\bibitem[Connes and Consani(2025)]{CC}
+Connes, A., \& Consani, C. (2025). \emph{Knots, primes and class field theory}. arXiv:2501.06560v1. \url{https://doi.org/10.48550/arXiv.2501.06560}.
+
+\bibitem[Connes and Consani(2026a)]{CCpub}
+A. Connes and C. Consani, \emph{Knots, primes and class field theory}, Contemp. Math. 842 (2026), 105--132, \S4.3--4.4. \url{https://alainconnes.org/wp-content/uploads/Knotsprimes-and-class-field-theory2026-published.pdf}.
+
+\bibitem[Connes and Consani(2026b)]{CCJac}
+A. Connes and C. Consani, \emph{On the Jacobian of $\overline{\mathrm{Spec}\,\Z}$}, \S7.3, Theorem~7.7. \url{https://arxiv.org/abs/2602.15941}.
+
+\bibitem[Connes, Consani, and Marcolli(2007)]{CCM}
+Connes, A., Consani, C., \& Marcolli, M. (2007). \emph{The Weil proof and the geometry of the adeles class space}. arXiv:math/0703392v1. \url{https://arxiv.org/abs/math/0703392}.
+
+\bibitem[Faul, Goswami, Joubert, and Manuell(2024)]{FGJM}
+Faul, P. F., Goswami, A., Joubert, G., \& Manuell, G. (2024). \emph{The case for inverse semirings}. arXiv:2411.12318. \url{https://arxiv.org/abs/2411.12318}.
+
+\bibitem[Fuchs(1970)]{Fuchs}
+Fuchs, L. (1970). \emph{Infinite abelian groups} (Vol.~I). Academic Press.
+
+\bibitem[Green(1977)]{Green}
+Green, P. (1977). $C^*$-algebras of transformation groups with smooth orbit space. \emph{Pacific Journal of Mathematics, 72}(1), 71--97. \url{https://doi.org/10.2140/pjm.1977.72.71}.
+
+\bibitem[Guo, Proietti, and Wang(2024)]{GPW}
+Guo, H., Proietti, V., \& Wang, H. (2024). A geometric Elliott invariant and noncommutative rigidity of mapping tori. \emph{Journal of Functional Analysis, 287}(11), 110625. \url{https://doi.org/10.1016/j.jfa.2024.110625}. arXiv version: \url{https://arxiv.org/abs/2207.06840v2}.
+
+\bibitem[Kubota and Takeishi(2020)]{KT}
+Kubota, Y., \& Takeishi, T. (2020). Reconstructing the Bost--Connes semigroup actions from K-theory. \emph{Advances in Mathematics, 366}, 107070. \url{https://doi.org/10.1016/j.aim.2020.107070}. arXiv version: \url{https://arxiv.org/abs/1709.03281}.
+
+\bibitem[Laca and Raeburn(1999)]{LR}
+M. Laca and I. Raeburn, \emph{The ideal structure of the Hecke $C^*$-algebra of Bost and Connes}, Lemma~3.2 and Proposition~3.3. \url{https://arxiv.org/abs/math/9911134}.
+
+\bibitem[Mazur and Rubin(2013)]{MR}
+B. Mazur and K. Rubin, \emph{Refined class number formulas for $\mathbb G_m$}, arXiv:1312.4053 (2013). \url{https://arxiv.org/abs/1312.4053}.
+
+\bibitem[Meyer(2003)]{MeyerK}
+Meyer, R. (2003). \emph{The cyclic homology and K-theory of certain adelic crossed products}. arXiv:math/0312305. \url{https://arxiv.org/abs/math/0312305}.
+
+\bibitem[Milne(2020)]{Milne}
+J. S. Milne, \emph{Class Field Theory}, version 4.03 (2020). \url{https://www.jmilne.org/math/CourseNotes/CFT.pdf}.
+
+\bibitem[Tate(1984)]{Tate}
+Tate, J. (1984). \emph{Les conjectures de Stark sur les fonctions $L$ d'Artin en $s=0$} (Progress in Mathematics, Vol.~47). Birkh\"auser.
+
+\end{thebibliography}
+\end{document}

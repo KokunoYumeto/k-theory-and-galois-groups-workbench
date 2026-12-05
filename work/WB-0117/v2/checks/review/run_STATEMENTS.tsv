@@ -1,0 +1,35 @@
+label	kind	description	source	line	check
+thm:main	theorem	Semilocal boundary groups	paper.tex	87	CP18-157-thm:main
+thm:presentation	theorem	Presentation of the full middle groups	paper.tex	129	CP18-157-thm:presentation
+thm:finite	theorem	Finite matrix and three-prime torsion	paper.tex	154	CP18-157-thm:finite
+thm:middle	theorem	Structure of the middle group	paper.tex	184	CP18-157-thm:middle
+thm:allplaces	theorem	All places	paper.tex	208	CP18-157-thm:allplaces
+thm:characters	theorem	Characters	paper.tex	221	CP18-157-thm:characters
+thm:stable	theorem	Coherent place balancing	paper.tex	244	CP18-157-thm:stable
+lem:orbits	lemma	Generic and finite-edge coordinates	paper.tex	295	CP18-157-lem:orbits
+lem:real	lemma	Real edge	paper.tex	323	CP18-157-lem:real
+prop:extension	proposition	Extension and failure of global properness	paper.tex	335	CP18-157-prop:extension
+lem:profinite	lemma	Profinite coefficients and suspensions	paper.tex	350	CP18-157-lem:profinite
+prop:finiteboundary	proposition	Finite-place boundary	paper.tex	366	CP18-157-prop:finiteboundary
+prop:realboundary	proposition	Real-place boundary and character collapse	paper.tex	386	CP18-157-prop:realboundary
+ex:oneprime	example	One prime	paper.tex	462	CP18-157-ex:oneprime
+thm:haar	theorem	Haar coordinate for coinvariants	paper.tex	482	CP18-157-thm:haar
+thm:indices	theorem	Finite orbit index and denominator formula	paper.tex	504	CP18-157-thm:indices
+lem:norm	lemma	The structure of the middle group	paper.tex	624	CP18-157-lem:norm
+prop:even	proposition	The structure of the middle group	paper.tex	635	CP18-157-prop:even
+lem:logs	lemma	The structure of the middle group	paper.tex	687	CP18-157-lem:logs
+prop:Lambda	proposition	The structure of the middle group	paper.tex	705	CP18-157-prop:Lambda
+rem:logs	remark	The structure of the middle group	paper.tex	760	CP18-157-rem:logs
+prop:ranktwolift	proposition	An integral logarithmic subgroup	paper.tex	768	CP18-157-prop:ranktwolift
+thm:globalboundary	theorem	All number fields, all places, and characters	paper.tex	855	CP18-157-thm:globalboundary
+rem:overQ	remark	All number fields, all places, and characters	paper.tex	882	CP18-157-rem:overQ
+cor:sparseplaces	corollary	Sparse sets of places	paper.tex	908	CP18-157-cor:sparseplaces
+ex:imagquad	example	Imaginary quadratic fields	paper.tex	915	CP18-157-ex:imagquad
+lem:scalarcomparison	lemma	The geometric scalar comparison	paper.tex	961	CP18-157-lem:scalarcomparison
+prop:coherence	proposition	Coherence when primes are added	paper.tex	1004	CP18-157-prop:coherence
+prop:transitiongroups	proposition	All coefficient groups and the scope of multiplier extension	paper.tex	1063	CP18-157-prop:transitiongroups
+prop:labels	proposition	Comparison on the distinguished classes	paper.tex	1188	CP18-157-prop:labels
+prop:unitmorita	proposition	The unit direction cannot be removed by Morita equivalence	paper.tex	1201	CP18-157-prop:unitmorita
+prop:fixedspace	proposition	A fixed-space obstruction	paper.tex	1208	CP18-157-prop:fixedspace
+prop:signgluing	proposition	The real boundary glues the rational signs	paper.tex	1237	CP18-157-prop:signgluing
+ex:absorbedreflection	example	Why an added rational tensor factor alone does not suffice	paper.tex	1270	CP18-157-ex:absorbedreflection

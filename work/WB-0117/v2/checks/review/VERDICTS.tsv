@@ -1,0 +1,19 @@
+hunk	original / posted lines	change	verdict	reason	proof or locator
+1	16+1 / 17	adele macro	accept	Notation only.	§8
+2	34 / 35	credit for the added paper sections	accept	The supplied history distinguishes the separate Claude contribution. The revision names its separate check.	Title footnote and provenance
+3	42 / 43	rewritten abstract and multiplicities	revise	Use max(n−1,0), finite P and all-places scopes, and a field-length abstract.	Abstract, Thms 1.1, 1.5, 1.6
+4a	205+ / 207–221	all-places extension	accept	Cone pullback, finite Lie quotient and split-prime lifting give the kernel formulas.	§8, all-places proof
+4b	205+ / 222–230	characters and freeness	accept	Complex finite Fourier decomposition gives the count. Odd common lines give the exact failure criterion.	Thm 1.6 and proof
+5	249 / 274	comparison and novelty	revise	Specify the quotient by roots of unity in the Bruce–Takeishi algebra and the ordered data in Kubota–Takeishi.	§1 sources and SOURCES_CHECKED.tsv
+6	251 / 276	class field theory and Chebotarev	accept	Surjectivity uses the existence theorem and the split-prime density theorem at the compact Lie level.	Thm 1.5 and Milne locators
+7	265 / 290	proof overview	revise	The quoted norm map pairs the local boundary projection with the norm. Even lifts allow division only at the inverted primes.	§2 and §8
+8a	743+ / 769–815	chart, compactness, cone boundary	revise	Freeness is equivalent to the boundary stabilizer condition. The chart topology and cone homotopy have independent proofs.	Thm 8.1 and following topology argument
+8b	743+ / 816–819	finite and infinite stage identification	revise	Compact support in finite charts and averaging over the unit tail prove the limit.	Remark following Thm 8.1
+8c	743+ / 820–835	surjectivity and local decomposition groups	revise	Take the closure of the local image. Infinite procyclic closure differs from its cyclic subgroup. Real stabilizer includes both signs.	§8 all-places proof and real-fibre paragraph
+8d	743+ / 836–842	imaginary quadratic example	revise	Prove the identity-component splitting, degree-one restriction, rational denominators, and abstract splitting in both K-degrees.	§8 imaginary quadratic example
+8e	743+ / 844–855	character proof and unit comparison	revise	Complexification gives locally constant functions. A finite-level unit comparison requires conductor dividing m.	§8 characters and Mazur–Rubin (3.5)
+9	987 / 1099	open classification and sparse places	revise	The question is present in both sources. A separate lift supplies the integral subgroup. The complexified sparse cokernel is now computed.	Logarithmic subgroup proposition, sparse corollary and final questions
+10	997 / 1109	attribution and historical checks	accept	Retain historically attributed checks and append the distinct scope of the current review.	Closing note and arithmetic receipts
+11	999+ / 1112–1113	Barlak–Omland–Stammeier	accept	The comparison concerns integral dynamics with additive generators.	Theorem 6.1 and source register
+12	1005+ / 1120–1122	Bruce–Takeishi	revise	Pin down the auxiliary algebra B_K to which their theorem applies.	Bruce–Takeishi Thm 5.4
+13	1024 / 1141–1148	Kubota–Takeishi, Meyer, Tate	revise	Separate the crossed products and extent of computation. Use an inspected formula for the Tate comparison.	§1 and §8, Mazur–Rubin (3.5)
