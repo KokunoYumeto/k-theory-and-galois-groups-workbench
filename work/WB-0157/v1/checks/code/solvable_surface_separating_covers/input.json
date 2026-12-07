@@ -1,0 +1,36 @@
+{
+  "schema": "separating-cover-incidence-input-v1",
+  "selection": "Declared before execution: two full abelian covers and one quotient killing the right-hand piece; every result, including the adverse control, is retained.",
+  "cases": [
+    {
+      "id": "full_g2_h1_q2",
+      "genus": 2,
+      "left_genus": 1,
+      "modulus": 2,
+      "deck_dimension": 4,
+      "generator_images": [[1,0,0,0],[0,1,0,0],[0,0,1,0],[0,0,0,1]],
+      "role": "full_abelian_cover",
+      "expected": {"left_pieces":4,"right_pieces":4,"edges":16,"bridges":0,"every_edge_nonbridge":true}
+    },
+    {
+      "id": "full_g3_h1_q2",
+      "genus": 3,
+      "left_genus": 1,
+      "modulus": 2,
+      "deck_dimension": 6,
+      "generator_images": [[1,0,0,0,0,0],[0,1,0,0,0,0],[0,0,1,0,0,0],[0,0,0,1,0,0],[0,0,0,0,1,0],[0,0,0,0,0,1]],
+      "role": "full_abelian_cover",
+      "expected": {"left_pieces":16,"right_pieces":4,"edges":64,"bridges":0,"every_edge_nonbridge":true}
+    },
+    {
+      "id": "kill_right_g2_h1_q2",
+      "genus": 2,
+      "left_genus": 1,
+      "modulus": 2,
+      "deck_dimension": 2,
+      "generator_images": [[1,0],[0,1],[0,0],[0,0]],
+      "role": "adverse_quotient_killing_right_piece",
+      "expected": {"left_pieces":1,"right_pieces":4,"edges":4,"bridges":4,"every_edge_nonbridge":false}
+    }
+  ]
+}

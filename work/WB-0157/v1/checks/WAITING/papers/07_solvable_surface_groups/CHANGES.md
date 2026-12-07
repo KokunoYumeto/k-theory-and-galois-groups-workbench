@@ -1,0 +1,45 @@
+# Changes from the original solvable-surface article
+
+This is a new standalone deposit, not a next version of a public paper. Original standalone SHA-256: `ae70319112e78afe2cd451c4fafdc41224df789b8a76e76ec6e793edfb8dbd02`. The modular source is equivalent after expansion. Revised source: `posting_ready/AUDIT_GEOMETRY_PAPERS_20261206_07.tex`.
+
+## Mathematical scope and source corrections
+
+| Location | Kind | Original statement or treatment | Revised statement or treatment | Reason and check |
+|---|---|---|---|---|
+| Theorem 1.1; Lemmas 3.1, 3.3, 4.1 | Strengthening | Nonzero integer powers. | Regular profinite powers: every primary component is nonzero, with arbitrary nonempty Sigma. | Prime-by-prime orbit divisibility removes the integer-times-unit restriction. Separate pre-integration targeted check and protected independent re-proof. |
+| Theorem 1.2 | Strengthening; credit and citation | Integer one-puncture threshold presented without its closest prior consequence. | Credit both integer depth cases to Yamaguchi (2024), Lemmas 1.10 and 1.11(2),(3). Extend depth two to every nonzero exponent and greater depths to regular exponents. | Opened the exact primary statements/proofs; sparse boundary coefficients work without scalar cancellation. Independent re-proof and referee check. |
+| New Theorem 1.3 and Lemma 4.4 | New proved result settling the original closing question | Separating curves left for further work. | Full order at depth two; entire derived centralizer at metabelian depth for every nonzero exponent; cyclic centralizer/normalizers from depth three for regular powers. | Complementary-handle module calculation, primitive class-two target, explicit complete-bipartite cover, and compact descent. Statement-only proof frozen before author-proof exposure; further targeted check and fresh incidence replay. |
+| Separating-cover attribution | Credit and citation | No corresponding theorem in the original article. | Credit Boggi (2014), Lemma 3.10, and its use by Boggi–Zalesskii (2019), proof of Theorem 1.5. Distinguish their full pro-S normalizers from fixed derived quotients. | Primary sources opened. Independent proof was already frozen when the attribution was disclosed; post-freeze read is separately logged. |
+| New Proposition 4.3 | Scope/sharpness, with prior credit | General profinite exponent question left open. | Regularity is necessary and sufficient for the nonseparating metabelian cyclic formula. | Yamaguchi's known zero-component free obstruction, gamma lambda=lambda, and a section/retraction into the surface quotient. Alternative checked averaging proof preserved in record. |
+| New Corollary 5.2; original Proposition 5.2, now 5.3 | Strengthening | Integer free-basis/peripheral powers. | Regular profinite powers. | Closed-surface theorem restricted to the free retract, then peripheral basis elimination. |
+| Lemma 2.3 | Removed unused hypotheses | Discrete surface group or finitely generated free group. | Any discrete ambient group with the same normal finite-Sigma quotient hypothesis. | Conjugate-core proof uses only extension closure; separately checked by referee. Subsequent homology application remains restricted to surfaces/free groups. |
+| Lemma 3.1, auxiliary factor | Removed unused hypotheses | A restricted abelian factor in the translation argument. | Any profinite direct factor B. | The central cyclic coordinate acts on finite coefficient orbits independently of multiplication in B. Separate referee check. |
+| Original Corollary 5.5, now 5.6 | Strengthening | Transporter identity in the asserted integer/regular ranges. | Transporter=normalizer=element centralizer for every exponent, including zero; includes separating curves. | Primitive abelian or central coordinates and sparse boundary relation. Explicit zero case; no stronger cyclicity inferred. |
+| Proposition 6.1 | Removed unused hypotheses | Closed-surface abelian rank obstruction. | Any profinite group with finite dim H¹(G,F_ell). | Pullback of coordinate characters would contradict dimension; separate referee confirmation. |
+| Proposition 6.2 | Credit and citation; strengthening | Orientation obstruction without its pro-prime antecedent; genus at least two. | Credit Quadrelli–Weigel's valid Demushkin/Kummerian case and allow genus one. | Exact primary propositions opened. The same crossed-cocycle obstruction works for a torus. |
+| New Proposition 6.3 and following example | Mathematics: external-source correction | General-profinite Quadrelli–Weigel equality would give an invalid comparison if used without qualification. | Residual character theta^(d−1)delta^−1 has finite image dividing p−1, for d≥1 under the stated lifting condition; equality with residual triviality, pro-p, or p=2. Explicit Z3²×C2 sign counterexample. | Independent source-definition, dualizing-sign, cyclotomicity and corrected-proof checks before insertion. Dimension-one case uses H¹=Hom directly. |
+| Boggi Lemma 3.10 intermediate count | Mathematics: external-source correction | Printed nearest proof asserts at least two edges between adjacent lifted vertices. | The one-separating-curve graph is K_{q^(2h),q^(2(g−h))}, with one edge per opposite pair and edge connectivity at least four. | Direct coset proof, separate proof checks, and actual multiplicity output in two finite covers. The broader punctured lemma is not claimed to have been fully audited. |
+
+## Editorial changes
+
+| Location | Old treatment | New treatment and check |
+|---|---|---|
+| Title | Topic-list title, “Centralizers and slimness in solvable profinite surface groups”. | States the slimness finding and credits Yamaguchi, Boggi and Zalesskii; matches Theorem 1.1. |
+| Abstract | Earlier integer scope and incomplete credit split. | 185 words stating the three curve formulas, prior full-completion/integer results, exponent limits, source methods and exact AI/no-human provenance; independently read. |
+| Section 1 | Two main theorems and narrower predecessor comparison. | Three complete main theorems; exact known/new split, Boggi/BZ/CPY comparisons, and separate proof overview. |
+| Long proofs | Local motivation sometimes absent. | Concise outlines identify compactness, cellular homology, class-two and finite-cover mechanisms and credit the relevant methods. |
+| Notation | Integer exponent n in main formulas. | Regular/nonzero lambda explicitly distinguished; Z_Sigma and power maps defined before use. |
+| Surface definition | “Compact surface ... with punctures.” | Explicitly a closed oriented surface with r points removed. |
+| New separating exposition | Intermediate wording said “every abelian cover” and “closed metabelian theorem”. | Refers to “each of these abelian covers” and the “nonseparating metabelian theorem”; the actual proofs already had the correct scope. Separate newcomer check. |
+| Auxiliary wording | Implicit existence of an embedding problem; class-two target referenced collectively. | Explicit existence and “inverse limit of the class-two targets”; no theorem scope change. |
+| Title block | Internal series/volume date decoration. | Public revision date, blank author line and truthful model/effort/no-human/CC0 footnote. |
+| Method note | Missing historical files and execution history inside the article. | Mathematical checks and limits remain in the article; operational details are fully recorded in audit/computation records. Workbench and record URLs are unchanged. |
+| Alternative proofs | Integer translation and longer orientation arguments in the source. | Preserved in record/PRIOR_PROOFS.md; no established consequence discarded. |
+| Programs | Named historical checker/input/output unavailable. | New definition-based suites with declared inputs and outputs, plus isolated replay of each checker and driver. No missing bytes represented as rerun. |
+| Layout and bibliography | Original bibliography and pre-extension page flow. | Eleven primary references, three-pass pdfLaTeX build, zero undefined/rerun warnings and zero overfull boxes. All17 final pages were directly viewed; exact observations are in VISUAL_CHECK.md. |
+
+No known result is presented as a new independent theorem. The scientific article contains the full proofs of every new formula and correction; references to the records concern alternative arguments and audit evidence, not missing proof steps.
+
+## Final visual and natural-scope corrections
+
+The original Proposition 3.2 display left the B_i term outside visibly delimited summation scope. Both handle terms now appear inside the sum; the corrected expression agrees with the already checked chain-map proof and program. The visual reader and separate referee checked this literal repair. The contents list is set in a modestly smaller font and followed by a page break, keeping all entries on page 1. The referee also noted the immediate invariance of all stated formulas under continuous automorphisms of the original group; the introduction now states it with its complete justification by the characteristic derived series and preservation of continuous powers. No claim is made that arbitrary automorphisms of a quotient lift.

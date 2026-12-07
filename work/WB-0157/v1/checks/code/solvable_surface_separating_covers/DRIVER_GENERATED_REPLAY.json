@@ -1,0 +1,142 @@
+{
+  "baseline": {
+    "command_argv": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+      "-I",
+      "-B",
+      "separating_cover_incidence.py",
+      "--input",
+      "input.json",
+      "--output",
+      "results.json"
+    ],
+    "cwd": "/tmp/surface-separating-driver-2000r8cc",
+    "exit_status": 0,
+    "final_inventory": {
+      "input.json": {
+        "bytes": 1315,
+        "sha256": "a665fc0d974d8f4c2959d4051a82f92d7b7537b13cbbc7511fffad91b37a4e1e"
+      },
+      "replay.py": {
+        "bytes": 4824,
+        "sha256": "b478bb01f82be7180f0a0e87f28e3a3c2623008441b33807d37df308b0d9ca96"
+      },
+      "requirements.txt": {
+        "bytes": 110,
+        "sha256": "ac0346b3fc04128d21dd8bc50a95adca3ad2e715944047e668695979e9105864"
+      },
+      "results.json": {
+        "bytes": 177186,
+        "sha256": "ead7e635e39207e572b607a19a9e18c7270673728b5b23b51adbeb0275620aea"
+      },
+      "separating_cover_incidence.py": {
+        "bytes": 13096,
+        "sha256": "8b5d88951b68a1d40d4aec5e60864bab482524a65f2a15cc6d13afe90e4edd55"
+      }
+    },
+    "finished_utc": "2026-12-07T00:38:36.530066+00:00",
+    "initial_inventory": {
+      "input.json": {
+        "bytes": 1315,
+        "sha256": "a665fc0d974d8f4c2959d4051a82f92d7b7537b13cbbc7511fffad91b37a4e1e"
+      },
+      "replay.py": {
+        "bytes": 4824,
+        "sha256": "b478bb01f82be7180f0a0e87f28e3a3c2623008441b33807d37df308b0d9ca96"
+      },
+      "requirements.txt": {
+        "bytes": 110,
+        "sha256": "ac0346b3fc04128d21dd8bc50a95adca3ad2e715944047e668695979e9105864"
+      },
+      "separating_cover_incidence.py": {
+        "bytes": 13096,
+        "sha256": "8b5d88951b68a1d40d4aec5e60864bab482524a65f2a15cc6d13afe90e4edd55"
+      }
+    },
+    "input_hashes_unchanged": true,
+    "output_bytes": 177186,
+    "output_sha256": "ead7e635e39207e572b607a19a9e18c7270673728b5b23b51adbeb0275620aea",
+    "started_utc": "2026-12-07T00:38:36.494020+00:00",
+    "stderr_bytes": 0,
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stdout_bytes": 304,
+    "stdout_sha256": "3d75f80741e81211b5eb45efd70ae378ee1d847dda607b4a1821e0a4a5a76845"
+  },
+  "checks": {
+    "both_exit_zero": true,
+    "both_stderr_empty": true,
+    "input_hashes_unchanged": true,
+    "isolated_directory_removed_after_capture": true,
+    "isolated_final_inputs_plus_output_only": true,
+    "isolated_initial_inputs_only": true,
+    "mathematical_output_bytes_identical": true,
+    "stdout_bytes_identical": true
+  },
+  "driver_sha256": "b478bb01f82be7180f0a0e87f28e3a3c2623008441b33807d37df308b0d9ca96",
+  "effort": "Inherited from coordinating session; exact effort setting not exposed by runtime.",
+  "interpreter": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+  "isolated": {
+    "command_argv": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+      "-I",
+      "-B",
+      "separating_cover_incidence.py",
+      "--input",
+      "input.json",
+      "--output",
+      "results.json"
+    ],
+    "cwd": "/tmp/surface-separating-checker-iny06egk",
+    "exit_status": 0,
+    "final_inventory": {
+      "input.json": {
+        "bytes": 1315,
+        "sha256": "a665fc0d974d8f4c2959d4051a82f92d7b7537b13cbbc7511fffad91b37a4e1e"
+      },
+      "requirements.txt": {
+        "bytes": 110,
+        "sha256": "ac0346b3fc04128d21dd8bc50a95adca3ad2e715944047e668695979e9105864"
+      },
+      "results.json": {
+        "bytes": 177186,
+        "sha256": "ead7e635e39207e572b607a19a9e18c7270673728b5b23b51adbeb0275620aea"
+      },
+      "separating_cover_incidence.py": {
+        "bytes": 13096,
+        "sha256": "8b5d88951b68a1d40d4aec5e60864bab482524a65f2a15cc6d13afe90e4edd55"
+      }
+    },
+    "finished_utc": "2026-12-07T00:38:36.573084+00:00",
+    "initial_inventory": {
+      "input.json": {
+        "bytes": 1315,
+        "sha256": "a665fc0d974d8f4c2959d4051a82f92d7b7537b13cbbc7511fffad91b37a4e1e"
+      },
+      "requirements.txt": {
+        "bytes": 110,
+        "sha256": "ac0346b3fc04128d21dd8bc50a95adca3ad2e715944047e668695979e9105864"
+      },
+      "separating_cover_incidence.py": {
+        "bytes": 13096,
+        "sha256": "8b5d88951b68a1d40d4aec5e60864bab482524a65f2a15cc6d13afe90e4edd55"
+      }
+    },
+    "input_hashes_unchanged": true,
+    "output_bytes": 177186,
+    "output_sha256": "ead7e635e39207e572b607a19a9e18c7270673728b5b23b51adbeb0275620aea",
+    "started_utc": "2026-12-07T00:38:36.531753+00:00",
+    "stderr_bytes": 0,
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stdout_bytes": 304,
+    "stdout_sha256": "3d75f80741e81211b5eb45efd70ae378ee1d847dda607b4a1821e0a4a5a76845"
+  },
+  "limits": [
+    "Only the declared finite cases are checked.",
+    "This driver is separately rerun in a fresh directory; its outer execution is recorded by the audit coordinator or reviewer."
+  ],
+  "model": "GPT-6 Astra Pro",
+  "python_implementation": "CPython",
+  "python_version": "3.12.16",
+  "record_written_utc": "2026-12-07T00:38:36.574979+00:00",
+  "schema": "separating-cover-replay-v1"
+}

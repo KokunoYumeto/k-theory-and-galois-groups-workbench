@@ -1,0 +1,27 @@
+{
+  "completed_utc": "2026-12-07T00:44:51.216056+00:00",
+  "source_sha256": "f1083df83c4a6e06eb85324444483bad0dd1390efd5dc72e7de727a46ac807ff",
+  "pdf_sha256": "3baa439cff62d7efb3cfd104b3c4374666f856682f94785bd9e824a6ee63c2ce",
+  "pages": 17,
+  "passes": [
+    {
+      "pass": 1,
+      "started_utc": "2026-12-07T00:44:39.435262+00:00",
+      "exit_code": 0
+    },
+    {
+      "pass": 2,
+      "started_utc": "2026-12-07T00:44:43.398356+00:00",
+      "exit_code": 0
+    },
+    {
+      "pass": 3,
+      "started_utc": "2026-12-07T00:44:47.325201+00:00",
+      "exit_code": 0
+    }
+  ],
+  "undefined_or_rerun_warnings": [],
+  "overfull_boxes_pt": [],
+  "overfull_over_2pt": 0,
+  "visual_inspection": "PASS: every final page1\u201317 directly viewed; ../VISUAL_CHECK.md, SHA2566a7d8fb4baabd8801dbd50d88377137be9786820230444db9ca801a52731ae3f"
+}

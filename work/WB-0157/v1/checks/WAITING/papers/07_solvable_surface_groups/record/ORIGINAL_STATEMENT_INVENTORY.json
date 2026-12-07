@@ -1,0 +1,108 @@
+{
+  "source_sha256": "ae70319112e78afe2cd451c4fafdc41224df789b8a76e76ec6e793edfb8dbd02",
+  "modular_equals_standalone": true,
+  "statements": [
+    {
+      "original_number": "1.1",
+      "environment": "theorem",
+      "name": "Closed surfaces",
+      "label": "thm-solvable-closed-centralizers"
+    },
+    {
+      "original_number": "1.2",
+      "environment": "theorem",
+      "name": "The one-puncture threshold",
+      "label": "thm-solvable-one-boundary"
+    },
+    {
+      "original_number": "2.1",
+      "environment": "lemma",
+      "name": "Directed compact intersections",
+      "label": "lem-solvable-intersections"
+    },
+    {
+      "original_number": "2.2",
+      "environment": "lemma",
+      "name": "Homology of compact inverse systems",
+      "label": "lem-solvable-compact-homology"
+    },
+    {
+      "original_number": "2.3",
+      "environment": "lemma",
+      "name": "The topology of the finite covers",
+      "label": "lem-solvable-cover-topology"
+    },
+    {
+      "original_number": "3.1",
+      "environment": "lemma",
+      "name": "Translation in a completed group ring",
+      "label": "lem-solvable-translation"
+    },
+    {
+      "original_number": "3.2",
+      "environment": "proposition",
+      "name": "The metabelian surface module",
+      "label": "prop-solvable-surface-module"
+    },
+    {
+      "original_number": "3.3",
+      "environment": "lemma",
+      "name": "Vanishing of the metabelian fixed module",
+      "label": "lem-solvable-surface-invariants"
+    },
+    {
+      "original_number": "4.1",
+      "environment": "lemma",
+      "name": "The abelian image of a centralizer",
+      "label": "lem-solvable-abelian-centralizer"
+    },
+    {
+      "original_number": "4.2",
+      "environment": "example",
+      "name": "The closed genus hypothesis",
+      "label": "ex-solvable-closed-torus"
+    },
+    {
+      "original_number": "5.1",
+      "environment": "theorem",
+      "name": "Yamaguchi",
+      "label": "thm-solvable-free-basis"
+    },
+    {
+      "original_number": "5.2",
+      "environment": "proposition",
+      "name": "At least two punctures",
+      "label": "prop-solvable-several-boundaries"
+    },
+    {
+      "original_number": "5.3",
+      "environment": "lemma",
+      "name": "Boundary classes in abelian covers",
+      "label": "lem-solvable-boundary-covers"
+    },
+    {
+      "original_number": "5.4",
+      "environment": "example",
+      "name": "A finite witness at every prime",
+      "label": "ex-solvable-metabelian-boundary"
+    },
+    {
+      "original_number": "5.5",
+      "environment": "corollary",
+      "name": "One-sided peripheral transporters",
+      "label": "cor-solvable-transporters"
+    },
+    {
+      "original_number": "6.1",
+      "environment": "proposition",
+      "name": "The split embedding hypothesis",
+      "label": "prop-solvable-embedding-obstruction"
+    },
+    {
+      "original_number": "6.2",
+      "environment": "proposition",
+      "name": "Closed-surface orientations",
+      "label": "prop-solvable-hilbert90-obstruction"
+    }
+  ]
+}

@@ -1,0 +1,187 @@
+{
+  "status": "PRIMARY_LOCATOR_AUDIT_COMPLETE; TARGETED_INTEGRATED_CITATION_AND_CHANGED_PROOF_CHECK_PASS",
+  "created_utc": "2026-12-07T00:07:01.958758+00:00",
+  "reviewer": "/root/cyclotomic_citations; GPT-6 Astra Pro; effort inherited/not exposed",
+  "input_source": {
+    "path": "/tmp/audit_geometry_inputs/unpacked/WAITING/papers/07_solvable_surface_groups/source/standalone/paper.tex",
+    "sha256": "ae70319112e78afe2cd451c4fafdc41224df789b8a76e76ec6e793edfb8dbd02"
+  },
+  "sources": [
+    {
+      "filename": "Yamaguchi_center_2601_07112_v4.pdf",
+      "path": "/tmp/audit_geometry_inputs/sources/Yamaguchi_center_2601_07112_v4.pdf",
+      "url": "https://arxiv.org/pdf/2601.07112v4",
+      "sha256": "8d30dae8d9dda378501c7962afe4740402dea691fdc8c04b6e3bae7cec2f3ac4",
+      "bytes": 444846,
+      "inspection_status": "personally_inspected_selected_locators",
+      "locators": "PDF pp.5-13,16; Lemma1.4,Theorem1.5,Corollary1.6,Theorem2.9,Corollary2.10,paragraph before Proposition2.6; nearest finite-rank proofs",
+      "version_notes": "arXiv v4 submitted24May2026; PDF date26May2026; served HTML date24August2026 differs",
+      "pdf_pages": 16,
+      "checked_on_utc": "2026-12-07"
+    },
+    {
+      "filename": "Yamaguchi_abfaithful_2610_05634_v1.pdf",
+      "path": "/tmp/audit_geometry_inputs/sources/Yamaguchi_abfaithful_2610_05634_v1.pdf",
+      "url": "https://arxiv.org/pdf/2610.05634v1",
+      "sha256": "b064fa8589facfd64286c596087786ad2851c72e24502f793ff2e6e124f8f68e",
+      "bytes": 374753,
+      "inspection_status": "personally_inspected_selected_locators",
+      "locators": "PDF pp.9-12,14-15; Lemma5.1,Proposition5.2,Definition6.1,Lemmas6.2-6.3,Theorem6.4,Corollary6.5; proofs",
+      "version_notes": "arXiv v1 submitted4October2026; PDF date6October2026",
+      "pdf_pages": 15,
+      "checked_on_utc": "2026-12-07"
+    },
+    {
+      "filename": "Grothendieck_Longue_Marche_140_2.pdf",
+      "path": "/tmp/audit_geometry_inputs/sources/Grothendieck_Longue_Marche_140_2.pdf",
+      "url": "https://grothendieck.umontpellier.fr/140-2.pdf",
+      "sha256": "bfb3d086f4399eeaf85eaf021cbf6cfed0a0d412b1e45a33cda1fe9590a73264",
+      "bytes": 204612183,
+      "inspection_status": "personally_inspected_selected_locators",
+      "locators": "Scans118 and501 visually inspected in full; adjacent scans116-117,499-500 for context; §13bis heading at scan115 and §35 heading at scan491 visually verified. Scan501=archivepage500=manuscriptfolio254.",
+      "version_notes": "Undated archive manuscript; cote140-2; scans differ from handwritten/archival page numbering",
+      "pdf_pages": 575,
+      "checked_on_utc": "2026-12-07"
+    },
+    {
+      "filename": "GT_monoid_2611_01024_v2.pdf",
+      "path": "/tmp/audit_geometry_inputs/sources/GT_monoid_2611_01024_v2.pdf",
+      "url": "https://hexagonmath.org/pdf/2611.01024v2",
+      "sha256": "566648e3753d946ad351d428cf53e1a29306600f67a3a2f37b12af2620838237",
+      "bytes": 448040,
+      "inspection_status": "personally_inspected_selected_locators",
+      "locators": "PDF pp.3-5; TheoremE(a),Lemmas2.1-2.2 and complete E(a) proof",
+      "version_notes": "Landing version2 header25Nov2026; current history2Dec2026; PDF1Dec2026; pinned v2",
+      "pdf_pages": 10,
+      "checked_on_utc": "2026-12-07"
+    },
+    {
+      "filename": "Yamaguchi_genus0_2010_00290.pdf",
+      "path": "/tmp/audit_geometry_inputs/sources/Yamaguchi_genus0_2010_00290.pdf",
+      "url": "https://arxiv.org/pdf/2010.00290",
+      "sha256": "6dfbf40a2e9aa298f4271f45f78e68ad21818183222af1634bbbc4ee223f8840",
+      "bytes": 417294,
+      "inspection_status": "personally_inspected_selected_locators",
+      "locators": "Current v3 PDFpp.5-9; Lemmas1.1.3-1.1.5,Proposition1.1.6,Corollaries1.1.7-1.1.8,Lemma1.2.2,Remark1.2.3,Proposition1.2.4; source-proof history caveat",
+      "version_notes": "v3 submitted18February2023; Journal of Algebra629(2023)191-226; publisher PDF not yet read",
+      "pdf_pages": 24,
+      "checked_on_utc": "2026-12-07"
+    },
+    {
+      "filename": "Yamaguchi_affine_2302_09253.pdf",
+      "path": "/tmp/audit_geometry_inputs/sources/Yamaguchi_affine_2302_09253.pdf",
+      "url": "https://arxiv.org/pdf/2302.09253",
+      "sha256": "5de10687a454bc4139be048736df01990c02c787fe28f375d424e4a10db20182",
+      "bytes": 705394,
+      "inspection_status": "personally_inspected_selected_locators",
+      "locators": "Currentv1 PDFpp11,13-14; Lemma1.5 covering calculation,Lemma1.10,Lemma1.11(2),(3) and their nearest proofs; both integer threshold cases deduced explicitly. Publication metadata opened.",
+      "version_notes": "v1 submitted18February2023; JLMS109(5)(2024)e12912; publisher PDF not yet read",
+      "pdf_pages": 45,
+      "checked_on_utc": "2026-12-07"
+    },
+    {
+      "filename": "Quadrelli_Weigel_BP_2022.pdf",
+      "path": "/tmp/audit_geometry_inputs/sources/Quadrelli_Weigel_BP_2022.pdf",
+      "url": "https://link.springer.com/content/pdf/10.1007/s40993-022-00318-9.pdf",
+      "sha256": "ef723e864ee3a064bc53465aca2e4c0fd523bd6ffe39b3ac34ce20cda22edb1a",
+      "bytes": 496113,
+      "inspection_status": "personally_inspected_selected_locators",
+      "locators": "Publisher HTML §5.1 immediately before Theorem5.1 and corresponding PDF15; unique Kummerian Demushkin orientation statement",
+      "version_notes": "Research in Number Theory8(2022),article21,published2March2022",
+      "pdf_pages": 22,
+      "checked_on_utc": "2026-12-07"
+    },
+    {
+      "filename": "Quadrelli_Weigel_cyclotomic_2020.pdf",
+      "path": "/tmp/audit_geometry_inputs/sources/Quadrelli_Weigel_cyclotomic_2020.pdf",
+      "url": "https://ems.press/content/serial-article-files/26568?nt=1",
+      "sha256": "1cba362995c37ab442913b4fe7d639827298f588eac8b43f2f59e9563bf1c9bc",
+      "bytes": 424419,
+      "inspection_status": "personally_inspected_selected_locators_with_external_scope_correction",
+      "locators": "PDFpp.2,5-6,19-20,22-23; Proposition2.1 p1886,Proposition5.2 p1900,Corollary5.7 p1903; nearest proofs",
+      "version_notes": "Documenta Mathematica25(2020)1881-1916; DOI10.4171/DM/788",
+      "pdf_pages": 36,
+      "checked_on_utc": "2026-12-07",
+      "correction_record": "record/QW_ORIENTATION_SCOPE_CORRECTION.md"
+    }
+  ],
+  "limits": [
+    "No formal proof kernel replay.",
+    "Whole external works are not certified; inspected locators and their nearest proofs only.",
+    "Current author-page metadata opened; search coverage is bounded.",
+    "Older Yamaguchi proofs read in current arXiv PDFs; journal publication metadata verified, not exact journal page mapping.",
+    "Hexagon v2 primary PDF downloaded; versioned landing/history read through web service; direct HTML and native search access failed.",
+    "Yamaguchi2026a PDF and HTML display different internal dates; no full-text identity assumed."
+  ],
+  "metadata_artifacts": [
+    {
+      "file": "/tmp/audit_geometry_inputs/sources/Yamaguchi_center_landing.html",
+      "url": "https://arxiv.org/abs/2601.07112",
+      "effective_url": "https://arxiv.org/abs/2601.07112",
+      "time_utc": "2026-12-07T00:09:18.707123+00:00",
+      "sha256": "987cf8c30dfbf36cb574f75b98b00d87e979cdffc3a08ca04a83f56752fc5a4f",
+      "bytes": 39799,
+      "content_type": "text/html; charset=utf-8",
+      "metadata_extract": [
+        "eory arXiv:2601.07112 (math) [Submitted on 12 Jan 2026 ( v1 ), last revised 24 May 2026 (this version, v4)] Title: Center-freeness of finite-step solvable groups arising from anabelian geometry Authors: Naganori Yamaguchi View a PDF of the paper titled Center-freeness of finite-step solvable groups arising from anabelian geometry, by Naganori Yamaguchi View PDF HTML (experimental) Abstract: Anabelian geometry suggests that, for suitably geometric objects, their étale fundamental groups determine the geometric objects up to i",
+        "arXiv-issued DOI via DataCite Submission history From: Naganori Yamaguchi [ view email ] [v1] Mon, 12 Jan 2026 00:36:11 UTC (19 KB) [v2] Tue, 3 Feb 2026 02:59:20 UTC (20 KB) [v3] Sun, 22 Feb 2026 06:15:07 UTC (20 KB) [v4] Sun, 24 May 2026 05:53:45 UTC (21 KB) Full-text links: Access Paper: View a PDF of the paper titled Center-freeness of finite-step solvable groups arising from anabelian geometry, by Naganori Yamaguchi View PDF HTML (experimental) TeX Source view license Current browse context: math.GR < prev | next > new |"
+      ]
+    },
+    {
+      "file": "/tmp/audit_geometry_inputs/sources/Yamaguchi_center_v4_html.html",
+      "url": "https://arxiv.org/html/2601.07112v4",
+      "effective_url": "https://arxiv.org/html/2601.07112v4",
+      "time_utc": "2026-12-07T00:09:18.788052+00:00",
+      "sha256": "72ea4c88f7ece0aa13fa415bae66ca4a987acd9c20bcd16571ed43daa4ca2a79",
+      "bytes": 633084,
+      "content_type": "text/html; charset=utf-8",
+      "metadata_extract": [
+        "guchi@mail.dendai.ac.jp Date: Version of August 24, 2026 Abstract. Anabelian geometry suggests that, for suitably geometric objects, their étale fundamental groups determine the geometric objects up to isomorphism. From a group-theoretic viewpoint, this philosophy requires rigidity properties, which often follow from the center-freeness of the associated étale fundamental groups. In fact, some profinite groups arising from anabelian geometry are center-free. For any integer m ≥ 2 m\\geq 2 , we investigate how such center-free"
+      ]
+    },
+    {
+      "file": "/tmp/audit_geometry_inputs/sources/Yamaguchi_abfaithful_landing.html",
+      "url": "https://arxiv.org/abs/2610.05634",
+      "effective_url": "https://arxiv.org/abs/2610.05634",
+      "time_utc": "2026-12-07T00:09:18.771163+00:00",
+      "sha256": "390503b25e2c82d42785da68ecf260c0ce11d85adacaa5bb91073cf23d7bbd79",
+      "bytes": 38037,
+      "content_type": "text/html; charset=utf-8",
+      "metadata_extract": [
+        "eory arXiv:2610.05634 (math) [Submitted on 4 Oct 2026] Title: Ab-faithfulness of absolute Galois groups in number theory Authors: Naganori Yamaguchi View a PDF of the paper titled Ab-faithfulness of absolute Galois groups in number theory, by Naganori Yamaguchi View PDF HTML (experimental) Abstract: We prove that the absolute Galois group of every discretely valued field of mixed characteristic is ab-faithful. We also prove ab-faithfulness for higher local fields of positive dimension and give further examples using finite s",
+        "arXiv-issued DOI via DataCite Submission history From: Naganori Yamaguchi [ view email ] [v1] Sun, 4 Oct 2026 23:59:19 UTC (20 KB) Full-text links: Access Paper: View a PDF of the paper titled Ab-faithfulness of absolute Galois groups in number theory, by Naganori Yamaguchi View PDF HTML (experimental) TeX Source view license Current browse context: math.NT < prev | next > new | recent | 2026-10 Change to browse by: math References & Citations SciX Google Scholar Semantic Scholar export BibTeX citation Loading... BibTeX form"
+      ]
+    },
+    {
+      "url": "https://hexagonmath.org/2611.01024",
+      "error": "HTTP Error 403: Forbidden"
+    },
+    {
+      "url": "https://hexagonmath.org/2611.01024v2",
+      "error": "HTTP Error 403: Forbidden"
+    }
+  ],
+  "download_records": [
+    "/tmp/audit_geometry_inputs/sources/paper07_download_attempts.json",
+    "/tmp/audit_geometry_inputs/sources/paper07_extra_downloads.json",
+    "/tmp/audit_geometry_inputs/sources/paper07_QW2020_download.json",
+    "/tmp/audit_geometry_inputs/sources/paper07_landing_downloads.json"
+  ],
+  "updated_utc": "2026-12-07T00:22:31.656334+00:00",
+  "findings": [
+    "Integer once-puncture centralizer/normalizer cases are consequences of Yamaguchi2024 Lemmas1.10,1.11(2),(3).",
+    "Zero-component adverse exponents already occur in Yamaguchi2023 Lemmas1.1.3(2),1.1.5(2).",
+    "Demuškin Kummerian orientation uniqueness is prior background.",
+    "QW2020 Proposition5.2 unrestricted profinite statement needs finite residual-twist correction; valid pro-p specialization preserved."
+  ],
+  "targeted_integrated_source_check": {
+    "path": "/workspace/scratch/8c71f5d0f6c2/audit_rebuilt/deliverables/WAITING/papers/07_solvable_surface_groups/posting_ready/AUDIT_GEOMETRY_PAPERS_20261206_07.tex",
+    "bytes": 54248,
+    "sha256": "c54a3c0dc00ebefaebe95f1ff1780b567a7645fbd8c90a1605f350afe6681199",
+    "checked_at_utc": "2026-12-07T00:22:31.656334+00:00",
+    "checker": "/root/cyclotomic_citations",
+    "result": "PASS",
+    "scope": "Abstract, main-statement lead-ins, credit and exact source locators, integrated regular/nonzero exponent arguments, QW residual-character correction and counterexample, provenance and all bibliography entries. Targeted review after author-proof disclosure; no independent statement-only or formal/computational replay claimed.",
+    "evidence_record": "CITATION_AUDIT.md §8"
+  }
+}

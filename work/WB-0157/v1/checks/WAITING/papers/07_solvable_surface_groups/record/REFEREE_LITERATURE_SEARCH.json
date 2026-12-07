@@ -1,0 +1,345 @@
+{
+  "model": "GPT-6 Astra Pro",
+  "effort": "Inherited from coordinating session; exact effort setting not exposed by runtime.",
+  "review_date_utc": "2026-12-07",
+  "record_written_utc": "2026-12-07T00:24:17.468236+00:00",
+  "exact_individual_query_times_not_separately_recorded": true,
+  "candidate_sha256": "c54a3c0dc00ebefaebe95f1ff1780b567a7645fbd8c90a1605f350afe6681199",
+  "query_count": 27,
+  "queries": [
+    {
+      "number": 1,
+      "engine": "system1_search_query",
+      "q": "profinite surface group solvable quotient nonseparating centralizer slim Yamaguchi",
+      "recency_days": 3650
+    },
+    {
+      "number": 2,
+      "engine": "system1_search_query",
+      "q": "\"surface\" \"regular\" \"profinite\" \"centralizer\" solvable",
+      "recency_days": 3650
+    },
+    {
+      "number": 3,
+      "engine": "system1_search_query",
+      "q": "\"Kummerian\" \"orientation\" \"Demushkin\" Quadrelli Weigel",
+      "recency_days": 3650
+    },
+    {
+      "number": 4,
+      "engine": "system1_search_query",
+      "q": "\"surface\" \"slim\" \"solvable\" \"Yamaguchi\" 2026",
+      "recency_days": 3650
+    },
+    {
+      "number": 5,
+      "engine": "system1_search_query",
+      "q": "\"profinite\" \"nonseparating\" \"centralizer\" \"derived\"",
+      "recency_days": 3650
+    },
+    {
+      "number": 6,
+      "engine": "system1_search_query",
+      "q": "\"profinite\" \"peripheral\" \"regular\" \"solvable\"",
+      "recency_days": 3650
+    },
+    {
+      "number": 7,
+      "engine": "system1_search_query",
+      "q": "\"Profinite Groups with a Cyclotomic p-Orientation\" \"5.2\"",
+      "recency_days": 3650
+    },
+    {
+      "number": 8,
+      "engine": "system1_search_query",
+      "q": "\"Quadrelli\" \"Weigel\" \"Proposition 5.2\" erratum",
+      "recency_days": 3650
+    },
+    {
+      "number": 9,
+      "engine": "system1_search_query",
+      "q": "site:hexagonmath.org \"surface\" \"centralizers\"",
+      "recency_days": 365
+    },
+    {
+      "number": 10,
+      "engine": "system1_search_query",
+      "q": "site:hexagonmath.org \"Yamaguchi\" \"slim\"",
+      "recency_days": 365
+    },
+    {
+      "number": 11,
+      "engine": "system1_search_query",
+      "q": "\"prosoluble\" \"surface\" \"centralizers\"",
+      "recency_days": 3650
+    },
+    {
+      "number": 12,
+      "engine": "system1_search_query",
+      "q": "\"prosolvable\" \"surface\" \"centralizer\"",
+      "recency_days": 3650
+    },
+    {
+      "number": 13,
+      "engine": "system1_search_query",
+      "q": "\"finite-step\" \"surface\" \"slimness\"",
+      "recency_days": 3650
+    },
+    {
+      "number": 14,
+      "engine": "system1_search_query",
+      "q": "\"residual\" \"orientation\" \"Quadrelli\" \"Weigel\"",
+      "recency_days": 3650
+    },
+    {
+      "number": 15,
+      "engine": "system1_search_query",
+      "q": "\"surface groups\" \"centralizers\" \"solvable quotients\" 2026",
+      "recency_days": 3650
+    },
+    {
+      "number": 16,
+      "engine": "system1_search_query",
+      "q": "\"surface groups\" \"power centralizer\" profinite",
+      "recency_days": 3650
+    },
+    {
+      "number": 17,
+      "engine": "system1_search_query",
+      "q": "site:hexagonmath.org \"solvable\" \"surface\"",
+      "recency_days": 365
+    },
+    {
+      "number": 18,
+      "engine": "system1_search_query",
+      "q": "\"cyclotomic p-orientation\" correction residual",
+      "recency_days": 3650
+    },
+    {
+      "number": 19,
+      "engine": "system1_search_query",
+      "q": "\"Profinite rigidity of simple closed curves in surface groups\" Wang Xu",
+      "recency_days": 3650
+    },
+    {
+      "number": 20,
+      "engine": "system1_search_query",
+      "q": "\"Yamaguchi\" \"regular profinite\" centralizer",
+      "recency_days": 3650
+    },
+    {
+      "number": 21,
+      "engine": "system1_search_query",
+      "q": "\"surface\" \"metabelian\" \"zero\" \"centralizer\" profinite",
+      "recency_days": 3650
+    },
+    {
+      "number": 22,
+      "engine": "system1_search_query",
+      "q": "site:n-yamaguchi-0729.github.io/NYLL \"centralizer\" \"regular\"",
+      "recency_days": 3650
+    },
+    {
+      "number": 23,
+      "engine": "system1_search_query",
+      "q": "site:n-yamaguchi-0729.github.io/NYLL \"surface\" \"slim\" \"quotient\"",
+      "recency_days": 3650
+    },
+    {
+      "number": 24,
+      "engine": "system1_search_query",
+      "q": "site:hexagonmath.org \"nonseparating\" \"centralizer\"",
+      "recency_days": 365
+    },
+    {
+      "number": 25,
+      "engine": "system1_search_query",
+      "q": "\"Profinite Groups with a Cyclotomic\" erratum correction",
+      "recency_days": 3650
+    },
+    {
+      "number": 26,
+      "engine": "system1_search_query",
+      "q": "site:arxiv.org/abs/1111.2373",
+      "recency_days": 3650
+    },
+    {
+      "number": 27,
+      "engine": "system1_search_query",
+      "q": "site:arxiv.org \"2607.16147\" withdrawn",
+      "recency_days": 3650
+    }
+  ],
+  "primary_sources": [
+    {
+      "name": "Yamaguchi 2026 center-freeness",
+      "url": "https://arxiv.org/html/2601.07112v4",
+      "retrieval_refs": [
+        "turn770105786view0",
+        "turn646583804view0",
+        "turn646583804view1"
+      ],
+      "scope_read": "Theorems1.5,2.9; Corollaries1.6,2.10; Lemma1.4; paragraph before Proposition2.6. PDF and HTML inspected."
+    },
+    {
+      "name": "Yamaguchi 2026 ab-faithfulness",
+      "url": "https://arxiv.org/html/2610.05634v1",
+      "retrieval_refs": [
+        "turn770105786view1",
+        "turn348503521view6"
+      ],
+      "scope_read": "Proposition5.2; Definition6.1; Theorem6.4 and Corollary6.5."
+    },
+    {
+      "name": "Yamaguchi 2023 genus-zero",
+      "url": "https://arxiv.org/html/2010.00290v3",
+      "retrieval_refs": [
+        "turn531642190view1",
+        "turn599585149view2"
+      ],
+      "scope_read": "Lemmas1.1.3,1.1.4,1.1.5; Proposition1.1.6; Corollary1.1.7. PDF text also inspected."
+    },
+    {
+      "name": "Yamaguchi 2024 affine",
+      "url": "https://arxiv.org/html/2302.09253v1",
+      "retrieval_refs": [
+        "turn531642190view2",
+        "turn348503521view2"
+      ],
+      "scope_read": "Lemmas1.10 and1.11(2),(3), primary PDF text pp13–14 read."
+    },
+    {
+      "name": "Quadrelli–Weigel 2020",
+      "url": "https://ems.press/content/serial-article-files/26568",
+      "retrieval_refs": [
+        "turn531642190view0",
+        "turn327544665view1"
+      ],
+      "scope_read": "Proposition2.1, Section5.1 PD1–PD3 and (5.1), Proposition5.2. Publisher PDF and local text inspected."
+    },
+    {
+      "name": "Quadrelli–Weigel 2022",
+      "url": "https://link.springer.com/article/10.1007/s40993-022-00318-9",
+      "retrieval_refs": [
+        "turn531642190view3",
+        "turn599585149view3"
+      ],
+      "scope_read": "Section5.1 before Theorem5.1, explicit Demushkin orientation uniqueness."
+    },
+    {
+      "name": "Grothendieck",
+      "url": "https://grothendieck.umontpellier.fr/140-2.pdf",
+      "retrieval_refs": [],
+      "scope_read": "Web open failed; downloaded primary scan images118 and501 were actually viewed. Context §13bis and §35."
+    },
+    {
+      "name": "GT monoid v2",
+      "url": "https://hexagonmath.org/2611.01024v2",
+      "retrieval_refs": [
+        "turn348503521view3"
+      ],
+      "scope_read": "Primary landing and local primary PDF TheoremE(a), Lemmas2.1–2.2, proofE(a) read."
+    },
+    {
+      "name": "Collas–Philip–Yamaguchi 2026",
+      "url": "https://arxiv.org/html/2605.02577v1",
+      "retrieval_refs": [
+        "turn770105786view2",
+        "turn993669853view3"
+      ],
+      "scope_read": "Propositions2.21–2.23; full-group slimness and finite-derived centre-freeness distinguished."
+    },
+    {
+      "name": "Jaikin-Zapirain–Morales 2025",
+      "url": "https://link.springer.com/article/10.1007/s00029-025-01082-1",
+      "retrieval_refs": [
+        "turn599585149view0"
+      ],
+      "scope_read": "Introduction and main theorem scope: prosolvable recognition/rigidity, not fixed-depth geometric centralizers."
+    },
+    {
+      "name": "Boggi–Zalesskii 2024 version",
+      "url": "https://arxiv.org/pdf/1111.2373",
+      "retrieval_refs": [
+        "turn397175554view0"
+      ],
+      "scope_read": "Theorem2.3/Corollary2.4: geometric intersection and simple-curve detection via homology of coverings, not finite-derived centralizers."
+    },
+    {
+      "name": "NYLL free pro-p generator centralizer",
+      "url": "https://n-yamaguchi-0729.github.io/NYLL/modules/Nyll.ProCGroups.CrowellExactSequence.Applications.ProPGeneratorCentralizer/",
+      "retrieval_refs": [
+        "turn586536864view0"
+      ],
+      "scope_read": "Displayed actual theorem: free pro-p metabelian chosen-generator centralizer. Source revision8c4c1d95. No kernel compilation claimed."
+    },
+    {
+      "name": "NYLL boundary centralizer",
+      "url": "https://n-yamaguchi-0729.github.io/NYLL/modules/Nyll.AnabelianGeometry.CuspidalInertia.BoundaryInertiaCentralizer/",
+      "retrieval_refs": [
+        "turn586536864view2"
+      ],
+      "scope_read": "Displayed theorem: full geometric fundamental group, at least3 boundary places. No fixed-derived closed-surface theorem or kernel compilation claimed."
+    }
+  ],
+  "local_primary_artifacts": {
+    "Yamaguchi_center_2601_07112_v4.pdf": {
+      "path": "/tmp/audit_geometry_inputs/sources/Yamaguchi_center_2601_07112_v4.pdf",
+      "bytes": 444846,
+      "sha256": "8d30dae8d9dda378501c7962afe4740402dea691fdc8c04b6e3bae7cec2f3ac4"
+    },
+    "Yamaguchi_abfaithful_2610_05634_v1.pdf": {
+      "path": "/tmp/audit_geometry_inputs/sources/Yamaguchi_abfaithful_2610_05634_v1.pdf",
+      "bytes": 374753,
+      "sha256": "b064fa8589facfd64286c596087786ad2851c72e24502f793ff2e6e124f8f68e"
+    },
+    "Yamaguchi_genus0_2010_00290.pdf": {
+      "path": "/tmp/audit_geometry_inputs/sources/Yamaguchi_genus0_2010_00290.pdf",
+      "bytes": 417294,
+      "sha256": "6dfbf40a2e9aa298f4271f45f78e68ad21818183222af1634bbbc4ee223f8840"
+    },
+    "Yamaguchi_affine_2302_09253.pdf": {
+      "path": "/tmp/audit_geometry_inputs/sources/Yamaguchi_affine_2302_09253.pdf",
+      "bytes": 705394,
+      "sha256": "5de10687a454bc4139be048736df01990c02c787fe28f375d424e4a10db20182"
+    },
+    "Quadrelli_Weigel_cyclotomic_2020.pdf": {
+      "path": "/tmp/audit_geometry_inputs/sources/Quadrelli_Weigel_cyclotomic_2020.pdf",
+      "bytes": 424419,
+      "sha256": "1cba362995c37ab442913b4fe7d639827298f588eac8b43f2f59e9563bf1c9bc"
+    },
+    "Quadrelli_Weigel_BP_2022.pdf": {
+      "path": "/tmp/audit_geometry_inputs/sources/Quadrelli_Weigel_BP_2022.pdf",
+      "bytes": 496113,
+      "sha256": "ef723e864ee3a064bc53465aca2e4c0fd523bd6ffe39b3ac34ce20cda22edb1a"
+    },
+    "GT_monoid_2611_01024_v2.pdf": {
+      "path": "/tmp/audit_geometry_inputs/sources/GT_monoid_2611_01024_v2.pdf",
+      "bytes": 448040,
+      "sha256": "566648e3753d946ad351d428cf53e1a29306600f67a3a2f37b12af2620838237"
+    },
+    "Grothendieck_Longue_Marche_140_2.pdf": {
+      "path": "/tmp/audit_geometry_inputs/sources/Grothendieck_Longue_Marche_140_2.pdf",
+      "bytes": 204612183,
+      "sha256": "bfb3d086f4399eeaf85eaf021cbf6cfed0a0d412b1e45a33cda1fe9590a73264"
+    },
+    "Grothendieck_140_2_scan_118.png": {
+      "path": "/tmp/audit_geometry_inputs/sources/Grothendieck_140_2_scan_118.png",
+      "bytes": 1505521,
+      "sha256": "9414c663fd8df297b8b24f23a478d5f36493978cc122c2e3638a9c751f05df30"
+    },
+    "Grothendieck_140_2_scan_501.png": {
+      "path": "/tmp/audit_geometry_inputs/sources/Grothendieck_140_2_scan_501.png",
+      "bytes": 1631827,
+      "sha256": "f867e3e8599355cbf5b89e17b87f6e8f747252afb5ea125c59f3a70ce006fa2b"
+    }
+  },
+  "limits": [
+    "Literature searches are not a proof of absence of prior work.",
+    "Search snippets and AI reviews were discovery leads only; cited mathematical comparisons were checked in primary texts.",
+    "Direct DOI opens for QW2020 and QW2022 failed, but publisher PDF/full text succeeded.",
+    "Wang–Xu arXiv2607.16147 primary abstract/PDF/HTML access failed. A secondary listing suggested withdrawal; that status is not certified or used. The referenced older Boggi–Zalesskii primary PDF was read instead.",
+    "The first attempted EMS article URL8965689 resolved to an unrelated article and was discarded; the correct journal locator8965719 and PDF26568 were verified.",
+    "No claim that NYLL declarations were kernel-verified by this reviewer."
+  ]
+}

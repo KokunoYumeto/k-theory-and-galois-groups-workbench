@@ -1,0 +1,80 @@
+{
+  "model": "GPT-6 Astra Pro",
+  "effort": "Inherited from coordinating session; exact effort setting not exposed by runtime.",
+  "date_utc": "2026-12-07",
+  "record_written_utc": "2026-12-07T00:46:24.456318+00:00",
+  "exact_individual_query_times_not_separately_recorded": true,
+  "earlier_query_log": "REFEREE_LITERATURE_SEARCH.json",
+  "earlier_query_count": 27,
+  "new_query_count": 4,
+  "combined_query_count": 31,
+  "candidate_fully_read_sha256": "3fdd1590612048deeca94de70bcf38746ffa4551ab9ae454faf7b5c38b534150",
+  "final_three_change_checked_sha256": "f1083df83c4a6e06eb85324444483bad0dd1390efd5dc72e7de727a46ac807ff",
+  "queries": [
+    {
+      "q": "\"separating\" \"centralizer\" \"metabelian\" \"surface\"",
+      "engine": "system1_search_query",
+      "recency_days": 3650
+    },
+    {
+      "q": "\"separating\" \"derived\" \"centralizer\" \"profinite\"",
+      "engine": "system1_search_query",
+      "recency_days": 3650
+    },
+    {
+      "q": "\"Boggi\" \"Lemma 3.10\" \"edges\"",
+      "engine": "system1_search_query",
+      "recency_days": 3650
+    },
+    {
+      "q": "\"solvable\" \"separating\" \"centralizers\" surface",
+      "engine": "system1_search_query",
+      "recency_days": 3650
+    }
+  ],
+  "query_retrieval_reference_prefix": "turn839377105",
+  "primary_local_sources": [
+    {
+      "path": "/tmp/audit_geometry_inputs/sources/Boggi_coverings_1111_2372_v4.pdf",
+      "url": "https://arxiv.org/abs/1111.2372v4",
+      "bytes": 418695,
+      "sha256": "3d14b219861dc2b985bab1854468832d1790b36365081b997d2f431f8c6defc6",
+      "scope_read": "Lemma 3.10, physical PDF page 14, statement and complete proof."
+    },
+    {
+      "path": "/tmp/audit_geometry_inputs/sources/Boggi_Zalesskii_Magnus_1408_5419_v2.pdf",
+      "url": "https://arxiv.org/abs/1408.5419v2",
+      "bytes": 336991,
+      "sha256": "bf233af7d4396cca46fe7a3c2667b905e81c6a073c3291ed56ac61896a190b8a",
+      "scope_read": "Definition 1.1; proof of Theorem 1.5, physical PDF page 10; Proposition 3.6."
+    }
+  ],
+  "additional_primary_retrievals": [
+    {
+      "url": "https://arxiv.org/abs/1111.2372",
+      "ref": "turn839377105view1",
+      "status": "Successfully opened primary landing page."
+    },
+    {
+      "url": "https://arxiv.org/abs/1408.5419",
+      "ref": "turn839377105view0",
+      "status": "Failed; used the inspected local primary PDF.",
+      "failure": "URL https://arxiv.org/abs/1408.5419 is not accessible via this tool."
+    },
+    {
+      "url": "https://arxiv.org/html/2605.02577v1",
+      "refs": [
+        "turn286028110view0",
+        "turn587583534view0",
+        "turn587583534view2"
+      ],
+      "scope": "Propositions 2.21 and 2.23; explicit m(Delta)=0 torsion-free case and the proof."
+    }
+  ],
+  "limits": [
+    "Search results do not prove absence of earlier work.",
+    "Unrelated neighboring search results were not used as theorem evidence.",
+    "The local primary PDF gives the Boggi intermediate count; its single-curve counterexample does not refute the nonseparating conclusion or certify every multicurve case.",
+    "No independent kernel verification is claimed."
+  ]
+}

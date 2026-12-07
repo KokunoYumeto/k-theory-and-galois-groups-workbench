@@ -1,0 +1,10190 @@
+{
+  "cases": [
+    {
+      "actual": {
+        "bridges": 0,
+        "edges": 16,
+        "every_edge_nonbridge": true,
+        "left_pieces": 4,
+        "right_pieces": 4
+      },
+      "adjacent_vertex_pair_multiplicities": [
+        {
+          "edge_count": 1,
+          "left_piece": 0,
+          "right_piece": 0
+        },
+        {
+          "edge_count": 1,
+          "left_piece": 0,
+          "right_piece": 1
+        },
+        {
+          "edge_count": 1,
+          "left_piece": 0,
+          "right_piece": 2
+        },
+        {
+          "edge_count": 1,
+          "left_piece": 0,
+          "right_piece": 3
+        },
+        {
+          "edge_count": 1,
+          "left_piece": 1,
+          "right_piece": 0
+        },
+        {
+          "edge_count": 1,
+          "left_piece": 1,
+          "right_piece": 1
+        },
+        {
+          "edge_count": 1,
+          "left_piece": 1,
+          "right_piece": 2
+        },
+        {
+          "edge_count": 1,
+          "left_piece": 1,
+          "right_piece": 3
+        },
+        {
+          "edge_count": 1,
+          "left_piece": 2,
+          "right_piece": 0
+        },
+        {
+          "edge_count": 1,
+          "left_piece": 2,
+          "right_piece": 1
+        },
+        {
+          "edge_count": 1,
+          "left_piece": 2,
+          "right_piece": 2
+        },
+        {
+          "edge_count": 1,
+          "left_piece": 2,
+          "right_piece": 3
+        },
+        {
+          "edge_count": 1,
+          "left_piece": 3,
+          "right_piece": 0
+        },
+        {
+          "edge_count": 1,
+          "left_piece": 3,
+          "right_piece": 1
+        },
+        {
+          "edge_count": 1,
+          "left_piece": 3,
+          "right_piece": 2
+        },
+        {
+          "edge_count": 1,
+          "left_piece": 3,
+          "right_piece": 3
+        }
+      ],
+      "adverse_control_outcome_retained": false,
+      "boundary_image": [
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "boundary_lift_cosets": [
+        [
+          [
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        [
+          [
+            0,
+            0,
+            0,
+            1
+          ]
+        ],
+        [
+          [
+            0,
+            0,
+            1,
+            0
+          ]
+        ],
+        [
+          [
+            0,
+            0,
+            1,
+            1
+          ]
+        ],
+        [
+          [
+            0,
+            1,
+            0,
+            0
+          ]
+        ],
+        [
+          [
+            0,
+            1,
+            0,
+            1
+          ]
+        ],
+        [
+          [
+            0,
+            1,
+            1,
+            0
+          ]
+        ],
+        [
+          [
+            0,
+            1,
+            1,
+            1
+          ]
+        ],
+        [
+          [
+            1,
+            0,
+            0,
+            0
+          ]
+        ],
+        [
+          [
+            1,
+            0,
+            0,
+            1
+          ]
+        ],
+        [
+          [
+            1,
+            0,
+            1,
+            0
+          ]
+        ],
+        [
+          [
+            1,
+            0,
+            1,
+            1
+          ]
+        ],
+        [
+          [
+            1,
+            1,
+            0,
+            0
+          ]
+        ],
+        [
+          [
+            1,
+            1,
+            0,
+            1
+          ]
+        ],
+        [
+          [
+            1,
+            1,
+            1,
+            0
+          ]
+        ],
+        [
+          [
+            1,
+            1,
+            1,
+            1
+          ]
+        ]
+      ],
+      "bridge_edges": [],
+      "checks_passed": true,
+      "complete_bipartite_computed_from_incidence": true,
+      "deck_group_order": 16,
+      "declared_expected": {
+        "bridges": 0,
+        "edges": 16,
+        "every_edge_nonbridge": true,
+        "left_pieces": 4,
+        "right_pieces": 4
+      },
+      "edge_deletions": [
+        {
+          "components_after_deletion": [
+            [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7
+            ]
+          ],
+          "edge": 0,
+          "integral_cycle": {
+            "distinguished_edge_coefficient": 1,
+            "integer_incidence_boundary": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "length": 4,
+            "signed_edges": [
+              [
+                0,
+                1
+              ],
+              [
+                1,
+                -1
+              ],
+              [
+                4,
+                -1
+              ],
+              [
+                5,
+                1
+              ]
+            ]
+          },
+          "is_bridge": false
+        },
+        {
+          "components_after_deletion": [
+            [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7
+            ]
+          ],
+          "edge": 1,
+          "integral_cycle": {
+            "distinguished_edge_coefficient": 1,
+            "integer_incidence_boundary": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "length": 4,
+            "signed_edges": [
+              [
+                0,
+                -1
+              ],
+              [
+                1,
+                1
+              ],
+              [
+                4,
+                1
+              ],
+              [
+                5,
+                -1
+              ]
+            ]
+          },
+          "is_bridge": false
+        },
+        {
+          "components_after_deletion": [
+            [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7
+            ]
+          ],
+          "edge": 2,
+          "integral_cycle": {
+            "distinguished_edge_coefficient": 1,
+            "integer_incidence_boundary": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "length": 4,
+            "signed_edges": [
+              [
+                0,
+                -1
+              ],
+              [
+                2,
+                1
+              ],
+              [
+                4,
+                1
+              ],
+              [
+                6,
+                -1
+              ]
+            ]
+          },
+          "is_bridge": false
+        },
+        {
+          "components_after_deletion": [
+            [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7
+            ]
+          ],
+          "edge": 3,
+          "integral_cycle": {
+            "distinguished_edge_coefficient": 1,
+            "integer_incidence_boundary": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "length": 4,
+            "signed_edges": [
+              [
+                0,
+                -1
+              ],
+              [
+                3,
+                1
+              ],
+              [
+                4,
+                1
+              ],
+              [
+                7,
+                -1
+              ]
+            ]
+          },
+          "is_bridge": false
+        },
+        {
+          "components_after_deletion": [
+            [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7
+            ]
+          ],
+          "edge": 4,
+          "integral_cycle": {
+            "distinguished_edge_coefficient": 1,
+            "integer_incidence_boundary": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "length": 4,
+            "signed_edges": [
+              [
+                0,
+                -1
+              ],
+              [
+                1,
+                1
+              ],
+              [
+                4,
+                1
+              ],
+              [
+                5,
+                -1
+              ]
+            ]
+          },
+          "is_bridge": false
+        },
+        {
+          "components_after_deletion": [
+            [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7
+            ]
+          ],
+          "edge": 5,
+          "integral_cycle": {
+            "distinguished_edge_coefficient": 1,
+            "integer_incidence_boundary": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "length": 4,
+            "signed_edges": [
+              [
+                0,
+                1
+              ],
+              [
+                1,
+                -1
+              ],
+              [
+                4,
+                -1
+              ],
+              [
+                5,
+                1
+              ]
+            ]
+          },
+          "is_bridge": false
+        },
+        {
+          "components_after_deletion": [
+            [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7
+            ]
+          ],
+          "edge": 6,
+          "integral_cycle": {
+            "distinguished_edge_coefficient": 1,
+            "integer_incidence_boundary": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "length": 4,
+            "signed_edges": [
+              [
+                0,
+                1
+              ],
+              [
+                2,
+                -1
+              ],
+              [
+                4,
+                -1
+              ],
+              [
+                6,
+                1
+              ]
+            ]
+          },
+          "is_bridge": false
+        },
+        {
+          "components_after_deletion": [
+            [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7
+            ]
+          ],
+          "edge": 7,
+          "integral_cycle": {
+            "distinguished_edge_coefficient": 1,
+            "integer_incidence_boundary": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "length": 4,
+            "signed_edges": [
+              [
+                0,
+                1
+              ],
+              [
+                3,
+                -1
+              ],
+              [
+                4,
+                -1
+              ],
+              [
+                7,
+                1
+              ]
+            ]
+          },
+          "is_bridge": false
+        },
+        {
+          "components_after_deletion": [
+            [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7
+            ]
+          ],
+          "edge": 8,
+          "integral_cycle": {
+            "distinguished_edge_coefficient": 1,
+            "integer_incidence_boundary": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "length": 4,
+            "signed_edges": [
+              [
+                0,
+                -1
+              ],
+              [
+                1,
+                1
+              ],
+              [
+                8,
+                1
+              ],
+              [
+                9,
+                -1
+              ]
+            ]
+          },
+          "is_bridge": false
+        },
+        {
+          "components_after_deletion": [
+            [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7
+            ]
+          ],
+          "edge": 9,
+          "integral_cycle": {
+            "distinguished_edge_coefficient": 1,
+            "integer_incidence_boundary": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "length": 4,
+            "signed_edges": [
+              [
+                0,
+                1
+              ],
+              [
+                1,
+                -1
+              ],
+              [
+                8,
+                -1
+              ],
+              [
+                9,
+                1
+              ]
+            ]
+          },
+          "is_bridge": false
+        },
+        {
+          "components_after_deletion": [
+            [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7
+            ]
+          ],
+          "edge": 10,
+          "integral_cycle": {
+            "distinguished_edge_coefficient": 1,
+            "integer_incidence_boundary": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "length": 4,
+            "signed_edges": [
+              [
+                0,
+                1
+              ],
+              [
+                2,
+                -1
+              ],
+              [
+                8,
+                -1
+              ],
+              [
+                10,
+                1
+              ]
+            ]
+          },
+          "is_bridge": false
+        },
+        {
+          "components_after_deletion": [
+            [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7
+            ]
+          ],
+          "edge": 11,
+          "integral_cycle": {
+            "distinguished_edge_coefficient": 1,
+            "integer_incidence_boundary": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "length": 4,
+            "signed_edges": [
+              [
+                0,
+                1
+              ],
+              [
+                3,
+                -1
+              ],
+              [
+                8,
+                -1
+              ],
+              [
+                11,
+                1
+              ]
+            ]
+          },
+          "is_bridge": false
+        },
+        {
+          "components_after_deletion": [
+            [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7
+            ]
+          ],
+          "edge": 12,
+          "integral_cycle": {
+            "distinguished_edge_coefficient": 1,
+            "integer_incidence_boundary": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "length": 4,
+            "signed_edges": [
+              [
+                0,
+                -1
+              ],
+              [
+                1,
+                1
+              ],
+              [
+                12,
+                1
+              ],
+              [
+                13,
+                -1
+              ]
+            ]
+          },
+          "is_bridge": false
+        },
+        {
+          "components_after_deletion": [
+            [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7
+            ]
+          ],
+          "edge": 13,
+          "integral_cycle": {
+            "distinguished_edge_coefficient": 1,
+            "integer_incidence_boundary": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "length": 4,
+            "signed_edges": [
+              [
+                0,
+                1
+              ],
+              [
+                1,
+                -1
+              ],
+              [
+                12,
+                -1
+              ],
+              [
+                13,
+                1
+              ]
+            ]
+          },
+          "is_bridge": false
+        },
+        {
+          "components_after_deletion": [
+            [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7
+            ]
+          ],
+          "edge": 14,
+          "integral_cycle": {
+            "distinguished_edge_coefficient": 1,
+            "integer_incidence_boundary": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "length": 4,
+            "signed_edges": [
+              [
+                0,
+                1
+              ],
+              [
+                2,
+                -1
+              ],
+              [
+                12,
+                -1
+              ],
+              [
+                14,
+                1
+              ]
+            ]
+          },
+          "is_bridge": false
+        },
+        {
+          "components_after_deletion": [
+            [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7
+            ]
+          ],
+          "edge": 15,
+          "integral_cycle": {
+            "distinguished_edge_coefficient": 1,
+            "integer_incidence_boundary": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "length": 4,
+            "signed_edges": [
+              [
+                0,
+                1
+              ],
+              [
+                3,
+                -1
+              ],
+              [
+                12,
+                -1
+              ],
+              [
+                15,
+                1
+              ]
+            ]
+          },
+          "is_bridge": false
+        }
+      ],
+      "every_adjacent_vertex_pair_has_at_least_two_edges": false,
+      "generator_images": [
+        [
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          1
+        ]
+      ],
+      "genus": 2,
+      "gluing_incidence": [
+        {
+          "deck_label": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "degree_over_base_curve": 1,
+          "edge": 0,
+          "left_piece": 0,
+          "right_piece": 0
+        },
+        {
+          "deck_label": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "degree_over_base_curve": 1,
+          "edge": 1,
+          "left_piece": 1,
+          "right_piece": 0
+        },
+        {
+          "deck_label": [
+            0,
+            0,
+            1,
+            0
+          ],
+          "degree_over_base_curve": 1,
+          "edge": 2,
+          "left_piece": 2,
+          "right_piece": 0
+        },
+        {
+          "deck_label": [
+            0,
+            0,
+            1,
+            1
+          ],
+          "degree_over_base_curve": 1,
+          "edge": 3,
+          "left_piece": 3,
+          "right_piece": 0
+        },
+        {
+          "deck_label": [
+            0,
+            1,
+            0,
+            0
+          ],
+          "degree_over_base_curve": 1,
+          "edge": 4,
+          "left_piece": 0,
+          "right_piece": 1
+        },
+        {
+          "deck_label": [
+            0,
+            1,
+            0,
+            1
+          ],
+          "degree_over_base_curve": 1,
+          "edge": 5,
+          "left_piece": 1,
+          "right_piece": 1
+        },
+        {
+          "deck_label": [
+            0,
+            1,
+            1,
+            0
+          ],
+          "degree_over_base_curve": 1,
+          "edge": 6,
+          "left_piece": 2,
+          "right_piece": 1
+        },
+        {
+          "deck_label": [
+            0,
+            1,
+            1,
+            1
+          ],
+          "degree_over_base_curve": 1,
+          "edge": 7,
+          "left_piece": 3,
+          "right_piece": 1
+        },
+        {
+          "deck_label": [
+            1,
+            0,
+            0,
+            0
+          ],
+          "degree_over_base_curve": 1,
+          "edge": 8,
+          "left_piece": 0,
+          "right_piece": 2
+        },
+        {
+          "deck_label": [
+            1,
+            0,
+            0,
+            1
+          ],
+          "degree_over_base_curve": 1,
+          "edge": 9,
+          "left_piece": 1,
+          "right_piece": 2
+        },
+        {
+          "deck_label": [
+            1,
+            0,
+            1,
+            0
+          ],
+          "degree_over_base_curve": 1,
+          "edge": 10,
+          "left_piece": 2,
+          "right_piece": 2
+        },
+        {
+          "deck_label": [
+            1,
+            0,
+            1,
+            1
+          ],
+          "degree_over_base_curve": 1,
+          "edge": 11,
+          "left_piece": 3,
+          "right_piece": 2
+        },
+        {
+          "deck_label": [
+            1,
+            1,
+            0,
+            0
+          ],
+          "degree_over_base_curve": 1,
+          "edge": 12,
+          "left_piece": 0,
+          "right_piece": 3
+        },
+        {
+          "deck_label": [
+            1,
+            1,
+            0,
+            1
+          ],
+          "degree_over_base_curve": 1,
+          "edge": 13,
+          "left_piece": 1,
+          "right_piece": 3
+        },
+        {
+          "deck_label": [
+            1,
+            1,
+            1,
+            0
+          ],
+          "degree_over_base_curve": 1,
+          "edge": 14,
+          "left_piece": 2,
+          "right_piece": 3
+        },
+        {
+          "deck_label": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "degree_over_base_curve": 1,
+          "edge": 15,
+          "left_piece": 3,
+          "right_piece": 3
+        }
+      ],
+      "id": "full_g2_h1_q2",
+      "initial_components": [
+        [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ]
+      ],
+      "left_boundary_trace": [
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "left_boundary_word": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          -1
+        ],
+        [
+          1,
+          -1
+        ]
+      ],
+      "left_genus": 1,
+      "left_piece_cosets": [
+        [
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0,
+            0
+          ],
+          [
+            1,
+            0,
+            0,
+            0
+          ],
+          [
+            1,
+            1,
+            0,
+            0
+          ]
+        ],
+        [
+          [
+            0,
+            0,
+            0,
+            1
+          ],
+          [
+            0,
+            1,
+            0,
+            1
+          ],
+          [
+            1,
+            0,
+            0,
+            1
+          ],
+          [
+            1,
+            1,
+            0,
+            1
+          ]
+        ],
+        [
+          [
+            0,
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            1,
+            1,
+            0
+          ],
+          [
+            1,
+            0,
+            1,
+            0
+          ],
+          [
+            1,
+            1,
+            1,
+            0
+          ]
+        ],
+        [
+          [
+            0,
+            0,
+            1,
+            1
+          ],
+          [
+            0,
+            1,
+            1,
+            1
+          ],
+          [
+            1,
+            0,
+            1,
+            1
+          ],
+          [
+            1,
+            1,
+            1,
+            1
+          ]
+        ]
+      ],
+      "left_piece_image": [
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          1,
+          0,
+          0
+        ]
+      ],
+      "modulus": 2,
+      "multiplicity_claim_test_scope": "Literal finite incidence count; failure of this claim does not imply a bridge.",
+      "right_boundary_trace": [
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          1,
+          1
+        ],
+        [
+          0,
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "right_boundary_word": [
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          2,
+          -1
+        ],
+        [
+          3,
+          -1
+        ]
+      ],
+      "right_piece_cosets": [
+        [
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            1
+          ],
+          [
+            0,
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            1,
+            1
+          ]
+        ],
+        [
+          [
+            0,
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0,
+            1
+          ],
+          [
+            0,
+            1,
+            1,
+            0
+          ],
+          [
+            0,
+            1,
+            1,
+            1
+          ]
+        ],
+        [
+          [
+            1,
+            0,
+            0,
+            0
+          ],
+          [
+            1,
+            0,
+            0,
+            1
+          ],
+          [
+            1,
+            0,
+            1,
+            0
+          ],
+          [
+            1,
+            0,
+            1,
+            1
+          ]
+        ],
+        [
+          [
+            1,
+            1,
+            0,
+            0
+          ],
+          [
+            1,
+            1,
+            0,
+            1
+          ],
+          [
+            1,
+            1,
+            1,
+            0
+          ],
+          [
+            1,
+            1,
+            1,
+            1
+          ]
+        ]
+      ],
+      "right_piece_image": [
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          1,
+          1
+        ]
+      ],
+      "role": "full_abelian_cover",
+      "surface_relator_trace": [
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          1,
+          1
+        ],
+        [
+          0,
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "universal_claim_every_abelian_cover_has_only_nonbridge_lifts": true
+    },
+    {
+      "actual": {
+        "bridges": 0,
+        "edges": 64,
+        "every_edge_nonbridge": true,
+        "left_pieces": 16,
+        "right_pieces": 4
+      },
+      "adjacent_vertex_pair_multiplicities": [
+        {
+          "edge_count": 1,
+          "left_piece": 0,
+          "right_piece": 0
+        },
+        {
+          "edge_count": 1,
+          "left_piece": 0,
+          "right_piece": 1
+        },
+        {
+          "edge_count": 1,
+          "left_piece": 0,
+          "right_piece": 2
+        },
+        {
+          "edge_count": 1,
+          "left_piece": 0,
+          "right_piece": 3
+        },
+        {
+          "edge_count": 1,
+          "left_piece": 1,
+          "right_piece": 0
+        },
+        {
+          "edge_count": 1,
+          "left_piece": 1,
+          "right_piece": 1
+        },
+        {
+          "edge_count": 1,
+          "left_piece": 1,
+          "right_piece": 2
+        },
+        {
+          "edge_count": 1,
+          "left_piece": 1,
+          "right_piece": 3
+        },
+        {
+          "edge_count": 1,
+          "left_piece": 2,
+          "right_piece": 0
+        },
+        {
+          "edge_count": 1,
+          "left_piece": 2,
+          "right_piece": 1
+        },
+        {
+          "edge_count": 1,
+          "left_piece": 2,
+          "right_piece": 2
+        },
+        {
+          "edge_count": 1,
+          "left_piece": 2,
+          "right_piece": 3
+        },
+        {
+          "edge_count": 1,
+          "left_piece": 3,
+          "right_piece": 0
+        },
+        {
+          "edge_count": 1,
+          "left_piece": 3,
+          "right_piece": 1
+        },
+        {
+          "edge_count": 1,
+          "left_piece": 3,
+          "right_piece": 2
+        },
+        {
+          "edge_count": 1,
+          "left_piece": 3,
+          "right_piece": 3
+        },
+        {
+          "edge_count": 1,
+          "left_piece": 4,
+          "right_piece": 0
+        },
+        {
+          "edge_count": 1,
+          "left_piece": 4,
+          "right_piece": 1
+        },
+        {
+          "edge_count": 1,
+          "left_piece": 4,
+          "right_piece": 2
+        },
+        {
+          "edge_count": 1,
+          "left_piece": 4,
+          "right_piece": 3
+        },
+        {
+          "edge_count": 1,
+          "left_piece": 5,
+          "right_piece": 0
+        },
+        {
+          "edge_count": 1,
+          "left_piece": 5,
+          "right_piece": 1
+        },
+        {
+          "edge_count": 1,
+          "left_piece": 5,
+          "right_piece": 2
+        },
+        {
+          "edge_count": 1,
+          "left_piece": 5,
+          "right_piece": 3
+        },
+        {
+          "edge_count": 1,
+          "left_piece": 6,
+          "right_piece": 0
+        },
+        {
+          "edge_count": 1,
+          "left_piece": 6,
+          "right_piece": 1
+        },
+        {
+          "edge_count": 1,
+          "left_piece": 6,
+          "right_piece": 2
+        },
+        {
+          "edge_count": 1,
+          "left_piece": 6,
+          "right_piece": 3
+        },
+        {
+          "edge_count": 1,
+          "left_piece": 7,
+          "right_piece": 0
+        },
+        {
+          "edge_count": 1,
+          "left_piece": 7,
+          "right_piece": 1
+        },
+        {
+          "edge_count": 1,
+          "left_piece": 7,
+          "right_piece": 2
+        },
+        {
+          "edge_count": 1,
+          "left_piece": 7,
+          "right_piece": 3
+        },
+        {
+          "edge_count": 1,
+          "left_piece": 8,
+          "right_piece": 0
+        },
+        {
+          "edge_count": 1,
+          "left_piece": 8,
+          "right_piece": 1
+        },
+        {
+          "edge_count": 1,
+          "left_piece": 8,
+          "right_piece": 2
+        },
+        {
+          "edge_count": 1,
+          "left_piece": 8,
+          "right_piece": 3
+        },
+        {
+          "edge_count": 1,
+          "left_piece": 9,
+          "right_piece": 0
+        },
+        {
+          "edge_count": 1,
+          "left_piece": 9,
+          "right_piece": 1
+        },
+        {
+          "edge_count": 1,
+          "left_piece": 9,
+          "right_piece": 2
+        },
+        {
+          "edge_count": 1,
+          "left_piece": 9,
+          "right_piece": 3
+        },
+        {
+          "edge_count": 1,
+          "left_piece": 10,
+          "right_piece": 0
+        },
+        {
+          "edge_count": 1,
+          "left_piece": 10,
+          "right_piece": 1
+        },
+        {
+          "edge_count": 1,
+          "left_piece": 10,
+          "right_piece": 2
+        },
+        {
+          "edge_count": 1,
+          "left_piece": 10,
+          "right_piece": 3
+        },
+        {
+          "edge_count": 1,
+          "left_piece": 11,
+          "right_piece": 0
+        },
+        {
+          "edge_count": 1,
+          "left_piece": 11,
+          "right_piece": 1
+        },
+        {
+          "edge_count": 1,
+          "left_piece": 11,
+          "right_piece": 2
+        },
+        {
+          "edge_count": 1,
+          "left_piece": 11,
+          "right_piece": 3
+        },
+        {
+          "edge_count": 1,
+          "left_piece": 12,
+          "right_piece": 0
+        },
+        {
+          "edge_count": 1,
+          "left_piece": 12,
+          "right_piece": 1
+        },
+        {
+          "edge_count": 1,
+          "left_piece": 12,
+          "right_piece": 2
+        },
+        {
+          "edge_count": 1,
+          "left_piece": 12,
+          "right_piece": 3
+        },
+        {
+          "edge_count": 1,
+          "left_piece": 13,
+          "right_piece": 0
+        },
+        {
+          "edge_count": 1,
+          "left_piece": 13,
+          "right_piece": 1
+        },
+        {
+          "edge_count": 1,
+          "left_piece": 13,
+          "right_piece": 2
+        },
+        {
+          "edge_count": 1,
+          "left_piece": 13,
+          "right_piece": 3
+        },
+        {
+          "edge_count": 1,
+          "left_piece": 14,
+          "right_piece": 0
+        },
+        {
+          "edge_count": 1,
+          "left_piece": 14,
+          "right_piece": 1
+        },
+        {
+          "edge_count": 1,
+          "left_piece": 14,
+          "right_piece": 2
+        },
+        {
+          "edge_count": 1,
+          "left_piece": 14,
+          "right_piece": 3
+        },
+        {
+          "edge_count": 1,
+          "left_piece": 15,
+          "right_piece": 0
+        },
+        {
+          "edge_count": 1,
+          "left_piece": 15,
+          "right_piece": 1
+        },
+        {
+          "edge_count": 1,
+          "left_piece": 15,
+          "right_piece": 2
+        },
+        {
+          "edge_count": 1,
+          "left_piece": 15,
+          "right_piece": 3
+        }
+      ],
+      "adverse_control_outcome_retained": false,
+      "boundary_image": [
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "boundary_lift_cosets": [
+        [
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        [
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            1
+          ]
+        ],
+        [
+          [
+            0,
+            0,
+            0,
+            0,
+            1,
+            0
+          ]
+        ],
+        [
+          [
+            0,
+            0,
+            0,
+            0,
+            1,
+            1
+          ]
+        ],
+        [
+          [
+            0,
+            0,
+            0,
+            1,
+            0,
+            0
+          ]
+        ],
+        [
+          [
+            0,
+            0,
+            0,
+            1,
+            0,
+            1
+          ]
+        ],
+        [
+          [
+            0,
+            0,
+            0,
+            1,
+            1,
+            0
+          ]
+        ],
+        [
+          [
+            0,
+            0,
+            0,
+            1,
+            1,
+            1
+          ]
+        ],
+        [
+          [
+            0,
+            0,
+            1,
+            0,
+            0,
+            0
+          ]
+        ],
+        [
+          [
+            0,
+            0,
+            1,
+            0,
+            0,
+            1
+          ]
+        ],
+        [
+          [
+            0,
+            0,
+            1,
+            0,
+            1,
+            0
+          ]
+        ],
+        [
+          [
+            0,
+            0,
+            1,
+            0,
+            1,
+            1
+          ]
+        ],
+        [
+          [
+            0,
+            0,
+            1,
+            1,
+            0,
+            0
+          ]
+        ],
+        [
+          [
+            0,
+            0,
+            1,
+            1,
+            0,
+            1
+          ]
+        ],
+        [
+          [
+            0,
+            0,
+            1,
+            1,
+            1,
+            0
+          ]
+        ],
+        [
+          [
+            0,
+            0,
+            1,
+            1,
+            1,
+            1
+          ]
+        ],
+        [
+          [
+            0,
+            1,
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        [
+          [
+            0,
+            1,
+            0,
+            0,
+            0,
+            1
+          ]
+        ],
+        [
+          [
+            0,
+            1,
+            0,
+            0,
+            1,
+            0
+          ]
+        ],
+        [
+          [
+            0,
+            1,
+            0,
+            0,
+            1,
+            1
+          ]
+        ],
+        [
+          [
+            0,
+            1,
+            0,
+            1,
+            0,
+            0
+          ]
+        ],
+        [
+          [
+            0,
+            1,
+            0,
+            1,
+            0,
+            1
+          ]
+        ],
+        [
+          [
+            0,
+            1,
+            0,
+            1,
+            1,
+            0
+          ]
+        ],
+        [
+          [
+            0,
+            1,
+            0,
+            1,
+            1,
+            1
+          ]
+        ],
+        [
+          [
+            0,
+            1,
+            1,
+            0,
+            0,
+            0
+          ]
+        ],
+        [
+          [
+            0,
+            1,
+            1,
+            0,
+            0,
+            1
+          ]
+        ],
+        [
+          [
+            0,
+            1,
+            1,
+            0,
+            1,
+            0
+          ]
+        ],
+        [
+          [
+            0,
+            1,
+            1,
+            0,
+            1,
+            1
+          ]
+        ],
+        [
+          [
+            0,
+            1,
+            1,
+            1,
+            0,
+            0
+          ]
+        ],
+        [
+          [
+            0,
+            1,
+            1,
+            1,
+            0,
+            1
+          ]
+        ],
+        [
+          [
+            0,
+            1,
+            1,
+            1,
+            1,
+            0
+          ]
+        ],
+        [
+          [
+            0,
+            1,
+            1,
+            1,
+            1,
+            1
+          ]
+        ],
+        [
+          [
+            1,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        [
+          [
+            1,
+            0,
+            0,
+            0,
+            0,
+            1
+          ]
+        ],
+        [
+          [
+            1,
+            0,
+            0,
+            0,
+            1,
+            0
+          ]
+        ],
+        [
+          [
+            1,
+            0,
+            0,
+            0,
+            1,
+            1
+          ]
+        ],
+        [
+          [
+            1,
+            0,
+            0,
+            1,
+            0,
+            0
+          ]
+        ],
+        [
+          [
+            1,
+            0,
+            0,
+            1,
+            0,
+            1
+          ]
+        ],
+        [
+          [
+            1,
+            0,
+            0,
+            1,
+            1,
+            0
+          ]
+        ],
+        [
+          [
+            1,
+            0,
+            0,
+            1,
+            1,
+            1
+          ]
+        ],
+        [
+          [
+            1,
+            0,
+            1,
+            0,
+            0,
+            0
+          ]
+        ],
+        [
+          [
+            1,
+            0,
+            1,
+            0,
+            0,
+            1
+          ]
+        ],
+        [
+          [
+            1,
+            0,
+            1,
+            0,
+            1,
+            0
+          ]
+        ],
+        [
+          [
+            1,
+            0,
+            1,
+            0,
+            1,
+            1
+          ]
+        ],
+        [
+          [
+            1,
+            0,
+            1,
+            1,
+            0,
+            0
+          ]
+        ],
+        [
+          [
+            1,
+            0,
+            1,
+            1,
+            0,
+            1
+          ]
+        ],
+        [
+          [
+            1,
+            0,
+            1,
+            1,
+            1,
+            0
+          ]
+        ],
+        [
+          [
+            1,
+            0,
+            1,
+            1,
+            1,
+            1
+          ]
+        ],
+        [
+          [
+            1,
+            1,
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        [
+          [
+            1,
+            1,
+            0,
+            0,
+            0,
+            1
+          ]
+        ],
+        [
+          [
+            1,
+            1,
+            0,
+            0,
+            1,
+            0
+          ]
+        ],
+        [
+          [
+            1,
+            1,
+            0,
+            0,
+            1,
+            1
+          ]
+        ],
+        [
+          [
+            1,
+            1,
+            0,
+            1,
+            0,
+            0
+          ]
+        ],
+        [
+          [
+            1,
+            1,
+            0,
+            1,
+            0,
+            1
+          ]
+        ],
+        [
+          [
+            1,
+            1,
+            0,
+            1,
+            1,
+            0
+          ]
+        ],
+        [
+          [
+            1,
+            1,
+            0,
+            1,
+            1,
+            1
+          ]
+        ],
+        [
+          [
+            1,
+            1,
+            1,
+            0,
+            0,
+            0
+          ]
+        ],
+        [
+          [
+            1,
+            1,
+            1,
+            0,
+            0,
+            1
+          ]
+        ],
+        [
+          [
+            1,
+            1,
+            1,
+            0,
+            1,
+            0
+          ]
+        ],
+        [
+          [
+            1,
+            1,
+            1,
+            0,
+            1,
+            1
+          ]
+        ],
+        [
+          [
+            1,
+            1,
+            1,
+            1,
+            0,
+            0
+          ]
+        ],
+        [
+          [
+            1,
+            1,
+            1,
+            1,
+            0,
+            1
+          ]
+        ],
+        [
+          [
+            1,
+            1,
+            1,
+            1,
+            1,
+            0
+          ]
+        ],
+        [
+          [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ]
+        ]
+      ],
+      "bridge_edges": [],
+      "checks_passed": true,
+      "complete_bipartite_computed_from_incidence": true,
+      "deck_group_order": 64,
+      "declared_expected": {
+        "bridges": 0,
+        "edges": 64,
+        "every_edge_nonbridge": true,
+        "left_pieces": 16,
+        "right_pieces": 4
+      },
+      "edge_deletions": [
+        {
+          "components_after_deletion": [
+            [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15,
+              16,
+              17,
+              18,
+              19
+            ]
+          ],
+          "edge": 0,
+          "integral_cycle": {
+            "distinguished_edge_coefficient": 1,
+            "integer_incidence_boundary": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "length": 4,
+            "signed_edges": [
+              [
+                0,
+                1
+              ],
+              [
+                1,
+                -1
+              ],
+              [
+                16,
+                -1
+              ],
+              [
+                17,
+                1
+              ]
+            ]
+          },
+          "is_bridge": false
+        },
+        {
+          "components_after_deletion": [
+            [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15,
+              16,
+              17,
+              18,
+              19
+            ]
+          ],
+          "edge": 1,
+          "integral_cycle": {
+            "distinguished_edge_coefficient": 1,
+            "integer_incidence_boundary": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "length": 4,
+            "signed_edges": [
+              [
+                0,
+                -1
+              ],
+              [
+                1,
+                1
+              ],
+              [
+                16,
+                1
+              ],
+              [
+                17,
+                -1
+              ]
+            ]
+          },
+          "is_bridge": false
+        },
+        {
+          "components_after_deletion": [
+            [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15,
+              16,
+              17,
+              18,
+              19
+            ]
+          ],
+          "edge": 2,
+          "integral_cycle": {
+            "distinguished_edge_coefficient": 1,
+            "integer_incidence_boundary": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "length": 4,
+            "signed_edges": [
+              [
+                0,
+                -1
+              ],
+              [
+                2,
+                1
+              ],
+              [
+                16,
+                1
+              ],
+              [
+                18,
+                -1
+              ]
+            ]
+          },
+          "is_bridge": false
+        },
+        {
+          "components_after_deletion": [
+            [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15,
+              16,
+              17,
+              18,
+              19
+            ]
+          ],
+          "edge": 3,
+          "integral_cycle": {
+            "distinguished_edge_coefficient": 1,
+            "integer_incidence_boundary": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "length": 4,
+            "signed_edges": [
+              [
+                0,
+                -1
+              ],
+              [
+                3,
+                1
+              ],
+              [
+                16,
+                1
+              ],
+              [
+                19,
+                -1
+              ]
+            ]
+          },
+          "is_bridge": false
+        },
+        {
+          "components_after_deletion": [
+            [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15,
+              16,
+              17,
+              18,
+              19
+            ]
+          ],
+          "edge": 4,
+          "integral_cycle": {
+            "distinguished_edge_coefficient": 1,
+            "integer_incidence_boundary": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "length": 4,
+            "signed_edges": [
+              [
+                0,
+                -1
+              ],
+              [
+                4,
+                1
+              ],
+              [
+                16,
+                1
+              ],
+              [
+                20,
+                -1
+              ]
+            ]
+          },
+          "is_bridge": false
+        },
+        {
+          "components_after_deletion": [
+            [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15,
+              16,
+              17,
+              18,
+              19
+            ]
+          ],
+          "edge": 5,
+          "integral_cycle": {
+            "distinguished_edge_coefficient": 1,
+            "integer_incidence_boundary": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "length": 4,
+            "signed_edges": [
+              [
+                0,
+                -1
+              ],
+              [
+                5,
+                1
+              ],
+              [
+                16,
+                1
+              ],
+              [
+                21,
+                -1
+              ]
+            ]
+          },
+          "is_bridge": false
+        },
+        {
+          "components_after_deletion": [
+            [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15,
+              16,
+              17,
+              18,
+              19
+            ]
+          ],
+          "edge": 6,
+          "integral_cycle": {
+            "distinguished_edge_coefficient": 1,
+            "integer_incidence_boundary": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "length": 4,
+            "signed_edges": [
+              [
+                0,
+                -1
+              ],
+              [
+                6,
+                1
+              ],
+              [
+                16,
+                1
+              ],
+              [
+                22,
+                -1
+              ]
+            ]
+          },
+          "is_bridge": false
+        },
+        {
+          "components_after_deletion": [
+            [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15,
+              16,
+              17,
+              18,
+              19
+            ]
+          ],
+          "edge": 7,
+          "integral_cycle": {
+            "distinguished_edge_coefficient": 1,
+            "integer_incidence_boundary": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "length": 4,
+            "signed_edges": [
+              [
+                0,
+                -1
+              ],
+              [
+                7,
+                1
+              ],
+              [
+                16,
+                1
+              ],
+              [
+                23,
+                -1
+              ]
+            ]
+          },
+          "is_bridge": false
+        },
+        {
+          "components_after_deletion": [
+            [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15,
+              16,
+              17,
+              18,
+              19
+            ]
+          ],
+          "edge": 8,
+          "integral_cycle": {
+            "distinguished_edge_coefficient": 1,
+            "integer_incidence_boundary": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "length": 4,
+            "signed_edges": [
+              [
+                0,
+                -1
+              ],
+              [
+                8,
+                1
+              ],
+              [
+                16,
+                1
+              ],
+              [
+                24,
+                -1
+              ]
+            ]
+          },
+          "is_bridge": false
+        },
+        {
+          "components_after_deletion": [
+            [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15,
+              16,
+              17,
+              18,
+              19
+            ]
+          ],
+          "edge": 9,
+          "integral_cycle": {
+            "distinguished_edge_coefficient": 1,
+            "integer_incidence_boundary": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "length": 4,
+            "signed_edges": [
+              [
+                0,
+                -1
+              ],
+              [
+                9,
+                1
+              ],
+              [
+                16,
+                1
+              ],
+              [
+                25,
+                -1
+              ]
+            ]
+          },
+          "is_bridge": false
+        },
+        {
+          "components_after_deletion": [
+            [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15,
+              16,
+              17,
+              18,
+              19
+            ]
+          ],
+          "edge": 10,
+          "integral_cycle": {
+            "distinguished_edge_coefficient": 1,
+            "integer_incidence_boundary": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "length": 4,
+            "signed_edges": [
+              [
+                0,
+                -1
+              ],
+              [
+                10,
+                1
+              ],
+              [
+                16,
+                1
+              ],
+              [
+                26,
+                -1
+              ]
+            ]
+          },
+          "is_bridge": false
+        },
+        {
+          "components_after_deletion": [
+            [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15,
+              16,
+              17,
+              18,
+              19
+            ]
+          ],
+          "edge": 11,
+          "integral_cycle": {
+            "distinguished_edge_coefficient": 1,
+            "integer_incidence_boundary": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "length": 4,
+            "signed_edges": [
+              [
+                0,
+                -1
+              ],
+              [
+                11,
+                1
+              ],
+              [
+                16,
+                1
+              ],
+              [
+                27,
+                -1
+              ]
+            ]
+          },
+          "is_bridge": false
+        },
+        {
+          "components_after_deletion": [
+            [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15,
+              16,
+              17,
+              18,
+              19
+            ]
+          ],
+          "edge": 12,
+          "integral_cycle": {
+            "distinguished_edge_coefficient": 1,
+            "integer_incidence_boundary": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "length": 4,
+            "signed_edges": [
+              [
+                0,
+                -1
+              ],
+              [
+                12,
+                1
+              ],
+              [
+                16,
+                1
+              ],
+              [
+                28,
+                -1
+              ]
+            ]
+          },
+          "is_bridge": false
+        },
+        {
+          "components_after_deletion": [
+            [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15,
+              16,
+              17,
+              18,
+              19
+            ]
+          ],
+          "edge": 13,
+          "integral_cycle": {
+            "distinguished_edge_coefficient": 1,
+            "integer_incidence_boundary": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "length": 4,
+            "signed_edges": [
+              [
+                0,
+                -1
+              ],
+              [
+                13,
+                1
+              ],
+              [
+                16,
+                1
+              ],
+              [
+                29,
+                -1
+              ]
+            ]
+          },
+          "is_bridge": false
+        },
+        {
+          "components_after_deletion": [
+            [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15,
+              16,
+              17,
+              18,
+              19
+            ]
+          ],
+          "edge": 14,
+          "integral_cycle": {
+            "distinguished_edge_coefficient": 1,
+            "integer_incidence_boundary": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "length": 4,
+            "signed_edges": [
+              [
+                0,
+                -1
+              ],
+              [
+                14,
+                1
+              ],
+              [
+                16,
+                1
+              ],
+              [
+                30,
+                -1
+              ]
+            ]
+          },
+          "is_bridge": false
+        },
+        {
+          "components_after_deletion": [
+            [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15,
+              16,
+              17,
+              18,
+              19
+            ]
+          ],
+          "edge": 15,
+          "integral_cycle": {
+            "distinguished_edge_coefficient": 1,
+            "integer_incidence_boundary": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "length": 4,
+            "signed_edges": [
+              [
+                0,
+                -1
+              ],
+              [
+                15,
+                1
+              ],
+              [
+                16,
+                1
+              ],
+              [
+                31,
+                -1
+              ]
+            ]
+          },
+          "is_bridge": false
+        },
+        {
+          "components_after_deletion": [
+            [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15,
+              16,
+              17,
+              18,
+              19
+            ]
+          ],
+          "edge": 16,
+          "integral_cycle": {
+            "distinguished_edge_coefficient": 1,
+            "integer_incidence_boundary": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "length": 4,
+            "signed_edges": [
+              [
+                0,
+                -1
+              ],
+              [
+                1,
+                1
+              ],
+              [
+                16,
+                1
+              ],
+              [
+                17,
+                -1
+              ]
+            ]
+          },
+          "is_bridge": false
+        },
+        {
+          "components_after_deletion": [
+            [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15,
+              16,
+              17,
+              18,
+              19
+            ]
+          ],
+          "edge": 17,
+          "integral_cycle": {
+            "distinguished_edge_coefficient": 1,
+            "integer_incidence_boundary": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "length": 4,
+            "signed_edges": [
+              [
+                0,
+                1
+              ],
+              [
+                1,
+                -1
+              ],
+              [
+                16,
+                -1
+              ],
+              [
+                17,
+                1
+              ]
+            ]
+          },
+          "is_bridge": false
+        },
+        {
+          "components_after_deletion": [
+            [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15,
+              16,
+              17,
+              18,
+              19
+            ]
+          ],
+          "edge": 18,
+          "integral_cycle": {
+            "distinguished_edge_coefficient": 1,
+            "integer_incidence_boundary": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "length": 4,
+            "signed_edges": [
+              [
+                0,
+                1
+              ],
+              [
+                2,
+                -1
+              ],
+              [
+                16,
+                -1
+              ],
+              [
+                18,
+                1
+              ]
+            ]
+          },
+          "is_bridge": false
+        },
+        {
+          "components_after_deletion": [
+            [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15,
+              16,
+              17,
+              18,
+              19
+            ]
+          ],
+          "edge": 19,
+          "integral_cycle": {
+            "distinguished_edge_coefficient": 1,
+            "integer_incidence_boundary": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "length": 4,
+            "signed_edges": [
+              [
+                0,
+                1
+              ],
+              [
+                3,
+                -1
+              ],
+              [
+                16,
+                -1
+              ],
+              [
+                19,
+                1
+              ]
+            ]
+          },
+          "is_bridge": false
+        },
+        {
+          "components_after_deletion": [
+            [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15,
+              16,
+              17,
+              18,
+              19
+            ]
+          ],
+          "edge": 20,
+          "integral_cycle": {
+            "distinguished_edge_coefficient": 1,
+            "integer_incidence_boundary": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "length": 4,
+            "signed_edges": [
+              [
+                0,
+                1
+              ],
+              [
+                4,
+                -1
+              ],
+              [
+                16,
+                -1
+              ],
+              [
+                20,
+                1
+              ]
+            ]
+          },
+          "is_bridge": false
+        },
+        {
+          "components_after_deletion": [
+            [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15,
+              16,
+              17,
+              18,
+              19
+            ]
+          ],
+          "edge": 21,
+          "integral_cycle": {
+            "distinguished_edge_coefficient": 1,
+            "integer_incidence_boundary": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "length": 4,
+            "signed_edges": [
+              [
+                0,
+                1
+              ],
+              [
+                5,
+                -1
+              ],
+              [
+                16,
+                -1
+              ],
+              [
+                21,
+                1
+              ]
+            ]
+          },
+          "is_bridge": false
+        },
+        {
+          "components_after_deletion": [
+            [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15,
+              16,
+              17,
+              18,
+              19
+            ]
+          ],
+          "edge": 22,
+          "integral_cycle": {
+            "distinguished_edge_coefficient": 1,
+            "integer_incidence_boundary": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "length": 4,
+            "signed_edges": [
+              [
+                0,
+                1
+              ],
+              [
+                6,
+                -1
+              ],
+              [
+                16,
+                -1
+              ],
+              [
+                22,
+                1
+              ]
+            ]
+          },
+          "is_bridge": false
+        },
+        {
+          "components_after_deletion": [
+            [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15,
+              16,
+              17,
+              18,
+              19
+            ]
+          ],
+          "edge": 23,
+          "integral_cycle": {
+            "distinguished_edge_coefficient": 1,
+            "integer_incidence_boundary": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "length": 4,
+            "signed_edges": [
+              [
+                0,
+                1
+              ],
+              [
+                7,
+                -1
+              ],
+              [
+                16,
+                -1
+              ],
+              [
+                23,
+                1
+              ]
+            ]
+          },
+          "is_bridge": false
+        },
+        {
+          "components_after_deletion": [
+            [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15,
+              16,
+              17,
+              18,
+              19
+            ]
+          ],
+          "edge": 24,
+          "integral_cycle": {
+            "distinguished_edge_coefficient": 1,
+            "integer_incidence_boundary": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "length": 4,
+            "signed_edges": [
+              [
+                0,
+                1
+              ],
+              [
+                8,
+                -1
+              ],
+              [
+                16,
+                -1
+              ],
+              [
+                24,
+                1
+              ]
+            ]
+          },
+          "is_bridge": false
+        },
+        {
+          "components_after_deletion": [
+            [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15,
+              16,
+              17,
+              18,
+              19
+            ]
+          ],
+          "edge": 25,
+          "integral_cycle": {
+            "distinguished_edge_coefficient": 1,
+            "integer_incidence_boundary": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "length": 4,
+            "signed_edges": [
+              [
+                0,
+                1
+              ],
+              [
+                9,
+                -1
+              ],
+              [
+                16,
+                -1
+              ],
+              [
+                25,
+                1
+              ]
+            ]
+          },
+          "is_bridge": false
+        },
+        {
+          "components_after_deletion": [
+            [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15,
+              16,
+              17,
+              18,
+              19
+            ]
+          ],
+          "edge": 26,
+          "integral_cycle": {
+            "distinguished_edge_coefficient": 1,
+            "integer_incidence_boundary": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "length": 4,
+            "signed_edges": [
+              [
+                0,
+                1
+              ],
+              [
+                10,
+                -1
+              ],
+              [
+                16,
+                -1
+              ],
+              [
+                26,
+                1
+              ]
+            ]
+          },
+          "is_bridge": false
+        },
+        {
+          "components_after_deletion": [
+            [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15,
+              16,
+              17,
+              18,
+              19
+            ]
+          ],
+          "edge": 27,
+          "integral_cycle": {
+            "distinguished_edge_coefficient": 1,
+            "integer_incidence_boundary": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "length": 4,
+            "signed_edges": [
+              [
+                0,
+                1
+              ],
+              [
+                11,
+                -1
+              ],
+              [
+                16,
+                -1
+              ],
+              [
+                27,
+                1
+              ]
+            ]
+          },
+          "is_bridge": false
+        },
+        {
+          "components_after_deletion": [
+            [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15,
+              16,
+              17,
+              18,
+              19
+            ]
+          ],
+          "edge": 28,
+          "integral_cycle": {
+            "distinguished_edge_coefficient": 1,
+            "integer_incidence_boundary": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "length": 4,
+            "signed_edges": [
+              [
+                0,
+                1
+              ],
+              [
+                12,
+                -1
+              ],
+              [
+                16,
+                -1
+              ],
+              [
+                28,
+                1
+              ]
+            ]
+          },
+          "is_bridge": false
+        },
+        {
+          "components_after_deletion": [
+            [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15,
+              16,
+              17,
+              18,
+              19
+            ]
+          ],
+          "edge": 29,
+          "integral_cycle": {
+            "distinguished_edge_coefficient": 1,
+            "integer_incidence_boundary": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "length": 4,
+            "signed_edges": [
+              [
+                0,
+                1
+              ],
+              [
+                13,
+                -1
+              ],
+              [
+                16,
+                -1
+              ],
+              [
+                29,
+                1
+              ]
+            ]
+          },
+          "is_bridge": false
+        },
+        {
+          "components_after_deletion": [
+            [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15,
+              16,
+              17,
+              18,
+              19
+            ]
+          ],
+          "edge": 30,
+          "integral_cycle": {
+            "distinguished_edge_coefficient": 1,
+            "integer_incidence_boundary": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "length": 4,
+            "signed_edges": [
+              [
+                0,
+                1
+              ],
+              [
+                14,
+                -1
+              ],
+              [
+                16,
+                -1
+              ],
+              [
+                30,
+                1
+              ]
+            ]
+          },
+          "is_bridge": false
+        },
+        {
+          "components_after_deletion": [
+            [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15,
+              16,
+              17,
+              18,
+              19
+            ]
+          ],
+          "edge": 31,
+          "integral_cycle": {
+            "distinguished_edge_coefficient": 1,
+            "integer_incidence_boundary": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "length": 4,
+            "signed_edges": [
+              [
+                0,
+                1
+              ],
+              [
+                15,
+                -1
+              ],
+              [
+                16,
+                -1
+              ],
+              [
+                31,
+                1
+              ]
+            ]
+          },
+          "is_bridge": false
+        },
+        {
+          "components_after_deletion": [
+            [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15,
+              16,
+              17,
+              18,
+              19
+            ]
+          ],
+          "edge": 32,
+          "integral_cycle": {
+            "distinguished_edge_coefficient": 1,
+            "integer_incidence_boundary": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "length": 4,
+            "signed_edges": [
+              [
+                0,
+                -1
+              ],
+              [
+                1,
+                1
+              ],
+              [
+                32,
+                1
+              ],
+              [
+                33,
+                -1
+              ]
+            ]
+          },
+          "is_bridge": false
+        },
+        {
+          "components_after_deletion": [
+            [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15,
+              16,
+              17,
+              18,
+              19
+            ]
+          ],
+          "edge": 33,
+          "integral_cycle": {
+            "distinguished_edge_coefficient": 1,
+            "integer_incidence_boundary": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "length": 4,
+            "signed_edges": [
+              [
+                0,
+                1
+              ],
+              [
+                1,
+                -1
+              ],
+              [
+                32,
+                -1
+              ],
+              [
+                33,
+                1
+              ]
+            ]
+          },
+          "is_bridge": false
+        },
+        {
+          "components_after_deletion": [
+            [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15,
+              16,
+              17,
+              18,
+              19
+            ]
+          ],
+          "edge": 34,
+          "integral_cycle": {
+            "distinguished_edge_coefficient": 1,
+            "integer_incidence_boundary": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "length": 4,
+            "signed_edges": [
+              [
+                0,
+                1
+              ],
+              [
+                2,
+                -1
+              ],
+              [
+                32,
+                -1
+              ],
+              [
+                34,
+                1
+              ]
+            ]
+          },
+          "is_bridge": false
+        },
+        {
+          "components_after_deletion": [
+            [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15,
+              16,
+              17,
+              18,
+              19
+            ]
+          ],
+          "edge": 35,
+          "integral_cycle": {
+            "distinguished_edge_coefficient": 1,
+            "integer_incidence_boundary": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "length": 4,
+            "signed_edges": [
+              [
+                0,
+                1
+              ],
+              [
+                3,
+                -1
+              ],
+              [
+                32,
+                -1
+              ],
+              [
+                35,
+                1
+              ]
+            ]
+          },
+          "is_bridge": false
+        },
+        {
+          "components_after_deletion": [
+            [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15,
+              16,
+              17,
+              18,
+              19
+            ]
+          ],
+          "edge": 36,
+          "integral_cycle": {
+            "distinguished_edge_coefficient": 1,
+            "integer_incidence_boundary": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "length": 4,
+            "signed_edges": [
+              [
+                0,
+                1
+              ],
+              [
+                4,
+                -1
+              ],
+              [
+                32,
+                -1
+              ],
+              [
+                36,
+                1
+              ]
+            ]
+          },
+          "is_bridge": false
+        },
+        {
+          "components_after_deletion": [
+            [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15,
+              16,
+              17,
+              18,
+              19
+            ]
+          ],
+          "edge": 37,
+          "integral_cycle": {
+            "distinguished_edge_coefficient": 1,
+            "integer_incidence_boundary": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "length": 4,
+            "signed_edges": [
+              [
+                0,
+                1
+              ],
+              [
+                5,
+                -1
+              ],
+              [
+                32,
+                -1
+              ],
+              [
+                37,
+                1
+              ]
+            ]
+          },
+          "is_bridge": false
+        },
+        {
+          "components_after_deletion": [
+            [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15,
+              16,
+              17,
+              18,
+              19
+            ]
+          ],
+          "edge": 38,
+          "integral_cycle": {
+            "distinguished_edge_coefficient": 1,
+            "integer_incidence_boundary": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "length": 4,
+            "signed_edges": [
+              [
+                0,
+                1
+              ],
+              [
+                6,
+                -1
+              ],
+              [
+                32,
+                -1
+              ],
+              [
+                38,
+                1
+              ]
+            ]
+          },
+          "is_bridge": false
+        },
+        {
+          "components_after_deletion": [
+            [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15,
+              16,
+              17,
+              18,
+              19
+            ]
+          ],
+          "edge": 39,
+          "integral_cycle": {
+            "distinguished_edge_coefficient": 1,
+            "integer_incidence_boundary": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "length": 4,
+            "signed_edges": [
+              [
+                0,
+                1
+              ],
+              [
+                7,
+                -1
+              ],
+              [
+                32,
+                -1
+              ],
+              [
+                39,
+                1
+              ]
+            ]
+          },
+          "is_bridge": false
+        },
+        {
+          "components_after_deletion": [
+            [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15,
+              16,
+              17,
+              18,
+              19
+            ]
+          ],
+          "edge": 40,
+          "integral_cycle": {
+            "distinguished_edge_coefficient": 1,
+            "integer_incidence_boundary": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "length": 4,
+            "signed_edges": [
+              [
+                0,
+                1
+              ],
+              [
+                8,
+                -1
+              ],
+              [
+                32,
+                -1
+              ],
+              [
+                40,
+                1
+              ]
+            ]
+          },
+          "is_bridge": false
+        },
+        {
+          "components_after_deletion": [
+            [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15,
+              16,
+              17,
+              18,
+              19
+            ]
+          ],
+          "edge": 41,
+          "integral_cycle": {
+            "distinguished_edge_coefficient": 1,
+            "integer_incidence_boundary": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "length": 4,
+            "signed_edges": [
+              [
+                0,
+                1
+              ],
+              [
+                9,
+                -1
+              ],
+              [
+                32,
+                -1
+              ],
+              [
+                41,
+                1
+              ]
+            ]
+          },
+          "is_bridge": false
+        },
+        {
+          "components_after_deletion": [
+            [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15,
+              16,
+              17,
+              18,
+              19
+            ]
+          ],
+          "edge": 42,
+          "integral_cycle": {
+            "distinguished_edge_coefficient": 1,
+            "integer_incidence_boundary": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "length": 4,
+            "signed_edges": [
+              [
+                0,
+                1
+              ],
+              [
+                10,
+                -1
+              ],
+              [
+                32,
+                -1
+              ],
+              [
+                42,
+                1
+              ]
+            ]
+          },
+          "is_bridge": false
+        },
+        {
+          "components_after_deletion": [
+            [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15,
+              16,
+              17,
+              18,
+              19
+            ]
+          ],
+          "edge": 43,
+          "integral_cycle": {
+            "distinguished_edge_coefficient": 1,
+            "integer_incidence_boundary": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "length": 4,
+            "signed_edges": [
+              [
+                0,
+                1
+              ],
+              [
+                11,
+                -1
+              ],
+              [
+                32,
+                -1
+              ],
+              [
+                43,
+                1
+              ]
+            ]
+          },
+          "is_bridge": false
+        },
+        {
+          "components_after_deletion": [
+            [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15,
+              16,
+              17,
+              18,
+              19
+            ]
+          ],
+          "edge": 44,
+          "integral_cycle": {
+            "distinguished_edge_coefficient": 1,
+            "integer_incidence_boundary": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "length": 4,
+            "signed_edges": [
+              [
+                0,
+                1
+              ],
+              [
+                12,
+                -1
+              ],
+              [
+                32,
+                -1
+              ],
+              [
+                44,
+                1
+              ]
+            ]
+          },
+          "is_bridge": false
+        },
+        {
+          "components_after_deletion": [
+            [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15,
+              16,
+              17,
+              18,
+              19
+            ]
+          ],
+          "edge": 45,
+          "integral_cycle": {
+            "distinguished_edge_coefficient": 1,
+            "integer_incidence_boundary": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "length": 4,
+            "signed_edges": [
+              [
+                0,
+                1
+              ],
+              [
+                13,
+                -1
+              ],
+              [
+                32,
+                -1
+              ],
+              [
+                45,
+                1
+              ]
+            ]
+          },
+          "is_bridge": false
+        },
+        {
+          "components_after_deletion": [
+            [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15,
+              16,
+              17,
+              18,
+              19
+            ]
+          ],
+          "edge": 46,
+          "integral_cycle": {
+            "distinguished_edge_coefficient": 1,
+            "integer_incidence_boundary": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "length": 4,
+            "signed_edges": [
+              [
+                0,
+                1
+              ],
+              [
+                14,
+                -1
+              ],
+              [
+                32,
+                -1
+              ],
+              [
+                46,
+                1
+              ]
+            ]
+          },
+          "is_bridge": false
+        },
+        {
+          "components_after_deletion": [
+            [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15,
+              16,
+              17,
+              18,
+              19
+            ]
+          ],
+          "edge": 47,
+          "integral_cycle": {
+            "distinguished_edge_coefficient": 1,
+            "integer_incidence_boundary": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "length": 4,
+            "signed_edges": [
+              [
+                0,
+                1
+              ],
+              [
+                15,
+                -1
+              ],
+              [
+                32,
+                -1
+              ],
+              [
+                47,
+                1
+              ]
+            ]
+          },
+          "is_bridge": false
+        },
+        {
+          "components_after_deletion": [
+            [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15,
+              16,
+              17,
+              18,
+              19
+            ]
+          ],
+          "edge": 48,
+          "integral_cycle": {
+            "distinguished_edge_coefficient": 1,
+            "integer_incidence_boundary": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "length": 4,
+            "signed_edges": [
+              [
+                0,
+                -1
+              ],
+              [
+                1,
+                1
+              ],
+              [
+                48,
+                1
+              ],
+              [
+                49,
+                -1
+              ]
+            ]
+          },
+          "is_bridge": false
+        },
+        {
+          "components_after_deletion": [
+            [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15,
+              16,
+              17,
+              18,
+              19
+            ]
+          ],
+          "edge": 49,
+          "integral_cycle": {
+            "distinguished_edge_coefficient": 1,
+            "integer_incidence_boundary": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "length": 4,
+            "signed_edges": [
+              [
+                0,
+                1
+              ],
+              [
+                1,
+                -1
+              ],
+              [
+                48,
+                -1
+              ],
+              [
+                49,
+                1
+              ]
+            ]
+          },
+          "is_bridge": false
+        },
+        {
+          "components_after_deletion": [
+            [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15,
+              16,
+              17,
+              18,
+              19
+            ]
+          ],
+          "edge": 50,
+          "integral_cycle": {
+            "distinguished_edge_coefficient": 1,
+            "integer_incidence_boundary": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "length": 4,
+            "signed_edges": [
+              [
+                0,
+                1
+              ],
+              [
+                2,
+                -1
+              ],
+              [
+                48,
+                -1
+              ],
+              [
+                50,
+                1
+              ]
+            ]
+          },
+          "is_bridge": false
+        },
+        {
+          "components_after_deletion": [
+            [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15,
+              16,
+              17,
+              18,
+              19
+            ]
+          ],
+          "edge": 51,
+          "integral_cycle": {
+            "distinguished_edge_coefficient": 1,
+            "integer_incidence_boundary": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "length": 4,
+            "signed_edges": [
+              [
+                0,
+                1
+              ],
+              [
+                3,
+                -1
+              ],
+              [
+                48,
+                -1
+              ],
+              [
+                51,
+                1
+              ]
+            ]
+          },
+          "is_bridge": false
+        },
+        {
+          "components_after_deletion": [
+            [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15,
+              16,
+              17,
+              18,
+              19
+            ]
+          ],
+          "edge": 52,
+          "integral_cycle": {
+            "distinguished_edge_coefficient": 1,
+            "integer_incidence_boundary": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "length": 4,
+            "signed_edges": [
+              [
+                0,
+                1
+              ],
+              [
+                4,
+                -1
+              ],
+              [
+                48,
+                -1
+              ],
+              [
+                52,
+                1
+              ]
+            ]
+          },
+          "is_bridge": false
+        },
+        {
+          "components_after_deletion": [
+            [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15,
+              16,
+              17,
+              18,
+              19
+            ]
+          ],
+          "edge": 53,
+          "integral_cycle": {
+            "distinguished_edge_coefficient": 1,
+            "integer_incidence_boundary": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "length": 4,
+            "signed_edges": [
+              [
+                0,
+                1
+              ],
+              [
+                5,
+                -1
+              ],
+              [
+                48,
+                -1
+              ],
+              [
+                53,
+                1
+              ]
+            ]
+          },
+          "is_bridge": false
+        },
+        {
+          "components_after_deletion": [
+            [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15,
+              16,
+              17,
+              18,
+              19
+            ]
+          ],
+          "edge": 54,
+          "integral_cycle": {
+            "distinguished_edge_coefficient": 1,
+            "integer_incidence_boundary": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "length": 4,
+            "signed_edges": [
+              [
+                0,
+                1
+              ],
+              [
+                6,
+                -1
+              ],
+              [
+                48,
+                -1
+              ],
+              [
+                54,
+                1
+              ]
+            ]
+          },
+          "is_bridge": false
+        },
+        {
+          "components_after_deletion": [
+            [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15,
+              16,
+              17,
+              18,
+              19
+            ]
+          ],
+          "edge": 55,
+          "integral_cycle": {
+            "distinguished_edge_coefficient": 1,
+            "integer_incidence_boundary": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "length": 4,
+            "signed_edges": [
+              [
+                0,
+                1
+              ],
+              [
+                7,
+                -1
+              ],
+              [
+                48,
+                -1
+              ],
+              [
+                55,
+                1
+              ]
+            ]
+          },
+          "is_bridge": false
+        },
+        {
+          "components_after_deletion": [
+            [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15,
+              16,
+              17,
+              18,
+              19
+            ]
+          ],
+          "edge": 56,
+          "integral_cycle": {
+            "distinguished_edge_coefficient": 1,
+            "integer_incidence_boundary": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "length": 4,
+            "signed_edges": [
+              [
+                0,
+                1
+              ],
+              [
+                8,
+                -1
+              ],
+              [
+                48,
+                -1
+              ],
+              [
+                56,
+                1
+              ]
+            ]
+          },
+          "is_bridge": false
+        },
+        {
+          "components_after_deletion": [
+            [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15,
+              16,
+              17,
+              18,
+              19
+            ]
+          ],
+          "edge": 57,
+          "integral_cycle": {
+            "distinguished_edge_coefficient": 1,
+            "integer_incidence_boundary": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "length": 4,
+            "signed_edges": [
+              [
+                0,
+                1
+              ],
+              [
+                9,
+                -1
+              ],
+              [
+                48,
+                -1
+              ],
+              [
+                57,
+                1
+              ]
+            ]
+          },
+          "is_bridge": false
+        },
+        {
+          "components_after_deletion": [
+            [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15,
+              16,
+              17,
+              18,
+              19
+            ]
+          ],
+          "edge": 58,
+          "integral_cycle": {
+            "distinguished_edge_coefficient": 1,
+            "integer_incidence_boundary": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "length": 4,
+            "signed_edges": [
+              [
+                0,
+                1
+              ],
+              [
+                10,
+                -1
+              ],
+              [
+                48,
+                -1
+              ],
+              [
+                58,
+                1
+              ]
+            ]
+          },
+          "is_bridge": false
+        },
+        {
+          "components_after_deletion": [
+            [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15,
+              16,
+              17,
+              18,
+              19
+            ]
+          ],
+          "edge": 59,
+          "integral_cycle": {
+            "distinguished_edge_coefficient": 1,
+            "integer_incidence_boundary": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "length": 4,
+            "signed_edges": [
+              [
+                0,
+                1
+              ],
+              [
+                11,
+                -1
+              ],
+              [
+                48,
+                -1
+              ],
+              [
+                59,
+                1
+              ]
+            ]
+          },
+          "is_bridge": false
+        },
+        {
+          "components_after_deletion": [
+            [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15,
+              16,
+              17,
+              18,
+              19
+            ]
+          ],
+          "edge": 60,
+          "integral_cycle": {
+            "distinguished_edge_coefficient": 1,
+            "integer_incidence_boundary": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "length": 4,
+            "signed_edges": [
+              [
+                0,
+                1
+              ],
+              [
+                12,
+                -1
+              ],
+              [
+                48,
+                -1
+              ],
+              [
+                60,
+                1
+              ]
+            ]
+          },
+          "is_bridge": false
+        },
+        {
+          "components_after_deletion": [
+            [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15,
+              16,
+              17,
+              18,
+              19
+            ]
+          ],
+          "edge": 61,
+          "integral_cycle": {
+            "distinguished_edge_coefficient": 1,
+            "integer_incidence_boundary": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "length": 4,
+            "signed_edges": [
+              [
+                0,
+                1
+              ],
+              [
+                13,
+                -1
+              ],
+              [
+                48,
+                -1
+              ],
+              [
+                61,
+                1
+              ]
+            ]
+          },
+          "is_bridge": false
+        },
+        {
+          "components_after_deletion": [
+            [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15,
+              16,
+              17,
+              18,
+              19
+            ]
+          ],
+          "edge": 62,
+          "integral_cycle": {
+            "distinguished_edge_coefficient": 1,
+            "integer_incidence_boundary": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "length": 4,
+            "signed_edges": [
+              [
+                0,
+                1
+              ],
+              [
+                14,
+                -1
+              ],
+              [
+                48,
+                -1
+              ],
+              [
+                62,
+                1
+              ]
+            ]
+          },
+          "is_bridge": false
+        },
+        {
+          "components_after_deletion": [
+            [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15,
+              16,
+              17,
+              18,
+              19
+            ]
+          ],
+          "edge": 63,
+          "integral_cycle": {
+            "distinguished_edge_coefficient": 1,
+            "integer_incidence_boundary": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "length": 4,
+            "signed_edges": [
+              [
+                0,
+                1
+              ],
+              [
+                15,
+                -1
+              ],
+              [
+                48,
+                -1
+              ],
+              [
+                63,
+                1
+              ]
+            ]
+          },
+          "is_bridge": false
+        }
+      ],
+      "every_adjacent_vertex_pair_has_at_least_two_edges": false,
+      "generator_images": [
+        [
+          1,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          1
+        ]
+      ],
+      "genus": 3,
+      "gluing_incidence": [
+        {
+          "deck_label": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "degree_over_base_curve": 1,
+          "edge": 0,
+          "left_piece": 0,
+          "right_piece": 0
+        },
+        {
+          "deck_label": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            1
+          ],
+          "degree_over_base_curve": 1,
+          "edge": 1,
+          "left_piece": 1,
+          "right_piece": 0
+        },
+        {
+          "deck_label": [
+            0,
+            0,
+            0,
+            0,
+            1,
+            0
+          ],
+          "degree_over_base_curve": 1,
+          "edge": 2,
+          "left_piece": 2,
+          "right_piece": 0
+        },
+        {
+          "deck_label": [
+            0,
+            0,
+            0,
+            0,
+            1,
+            1
+          ],
+          "degree_over_base_curve": 1,
+          "edge": 3,
+          "left_piece": 3,
+          "right_piece": 0
+        },
+        {
+          "deck_label": [
+            0,
+            0,
+            0,
+            1,
+            0,
+            0
+          ],
+          "degree_over_base_curve": 1,
+          "edge": 4,
+          "left_piece": 4,
+          "right_piece": 0
+        },
+        {
+          "deck_label": [
+            0,
+            0,
+            0,
+            1,
+            0,
+            1
+          ],
+          "degree_over_base_curve": 1,
+          "edge": 5,
+          "left_piece": 5,
+          "right_piece": 0
+        },
+        {
+          "deck_label": [
+            0,
+            0,
+            0,
+            1,
+            1,
+            0
+          ],
+          "degree_over_base_curve": 1,
+          "edge": 6,
+          "left_piece": 6,
+          "right_piece": 0
+        },
+        {
+          "deck_label": [
+            0,
+            0,
+            0,
+            1,
+            1,
+            1
+          ],
+          "degree_over_base_curve": 1,
+          "edge": 7,
+          "left_piece": 7,
+          "right_piece": 0
+        },
+        {
+          "deck_label": [
+            0,
+            0,
+            1,
+            0,
+            0,
+            0
+          ],
+          "degree_over_base_curve": 1,
+          "edge": 8,
+          "left_piece": 8,
+          "right_piece": 0
+        },
+        {
+          "deck_label": [
+            0,
+            0,
+            1,
+            0,
+            0,
+            1
+          ],
+          "degree_over_base_curve": 1,
+          "edge": 9,
+          "left_piece": 9,
+          "right_piece": 0
+        },
+        {
+          "deck_label": [
+            0,
+            0,
+            1,
+            0,
+            1,
+            0
+          ],
+          "degree_over_base_curve": 1,
+          "edge": 10,
+          "left_piece": 10,
+          "right_piece": 0
+        },
+        {
+          "deck_label": [
+            0,
+            0,
+            1,
+            0,
+            1,
+            1
+          ],
+          "degree_over_base_curve": 1,
+          "edge": 11,
+          "left_piece": 11,
+          "right_piece": 0
+        },
+        {
+          "deck_label": [
+            0,
+            0,
+            1,
+            1,
+            0,
+            0
+          ],
+          "degree_over_base_curve": 1,
+          "edge": 12,
+          "left_piece": 12,
+          "right_piece": 0
+        },
+        {
+          "deck_label": [
+            0,
+            0,
+            1,
+            1,
+            0,
+            1
+          ],
+          "degree_over_base_curve": 1,
+          "edge": 13,
+          "left_piece": 13,
+          "right_piece": 0
+        },
+        {
+          "deck_label": [
+            0,
+            0,
+            1,
+            1,
+            1,
+            0
+          ],
+          "degree_over_base_curve": 1,
+          "edge": 14,
+          "left_piece": 14,
+          "right_piece": 0
+        },
+        {
+          "deck_label": [
+            0,
+            0,
+            1,
+            1,
+            1,
+            1
+          ],
+          "degree_over_base_curve": 1,
+          "edge": 15,
+          "left_piece": 15,
+          "right_piece": 0
+        },
+        {
+          "deck_label": [
+            0,
+            1,
+            0,
+            0,
+            0,
+            0
+          ],
+          "degree_over_base_curve": 1,
+          "edge": 16,
+          "left_piece": 0,
+          "right_piece": 1
+        },
+        {
+          "deck_label": [
+            0,
+            1,
+            0,
+            0,
+            0,
+            1
+          ],
+          "degree_over_base_curve": 1,
+          "edge": 17,
+          "left_piece": 1,
+          "right_piece": 1
+        },
+        {
+          "deck_label": [
+            0,
+            1,
+            0,
+            0,
+            1,
+            0
+          ],
+          "degree_over_base_curve": 1,
+          "edge": 18,
+          "left_piece": 2,
+          "right_piece": 1
+        },
+        {
+          "deck_label": [
+            0,
+            1,
+            0,
+            0,
+            1,
+            1
+          ],
+          "degree_over_base_curve": 1,
+          "edge": 19,
+          "left_piece": 3,
+          "right_piece": 1
+        },
+        {
+          "deck_label": [
+            0,
+            1,
+            0,
+            1,
+            0,
+            0
+          ],
+          "degree_over_base_curve": 1,
+          "edge": 20,
+          "left_piece": 4,
+          "right_piece": 1
+        },
+        {
+          "deck_label": [
+            0,
+            1,
+            0,
+            1,
+            0,
+            1
+          ],
+          "degree_over_base_curve": 1,
+          "edge": 21,
+          "left_piece": 5,
+          "right_piece": 1
+        },
+        {
+          "deck_label": [
+            0,
+            1,
+            0,
+            1,
+            1,
+            0
+          ],
+          "degree_over_base_curve": 1,
+          "edge": 22,
+          "left_piece": 6,
+          "right_piece": 1
+        },
+        {
+          "deck_label": [
+            0,
+            1,
+            0,
+            1,
+            1,
+            1
+          ],
+          "degree_over_base_curve": 1,
+          "edge": 23,
+          "left_piece": 7,
+          "right_piece": 1
+        },
+        {
+          "deck_label": [
+            0,
+            1,
+            1,
+            0,
+            0,
+            0
+          ],
+          "degree_over_base_curve": 1,
+          "edge": 24,
+          "left_piece": 8,
+          "right_piece": 1
+        },
+        {
+          "deck_label": [
+            0,
+            1,
+            1,
+            0,
+            0,
+            1
+          ],
+          "degree_over_base_curve": 1,
+          "edge": 25,
+          "left_piece": 9,
+          "right_piece": 1
+        },
+        {
+          "deck_label": [
+            0,
+            1,
+            1,
+            0,
+            1,
+            0
+          ],
+          "degree_over_base_curve": 1,
+          "edge": 26,
+          "left_piece": 10,
+          "right_piece": 1
+        },
+        {
+          "deck_label": [
+            0,
+            1,
+            1,
+            0,
+            1,
+            1
+          ],
+          "degree_over_base_curve": 1,
+          "edge": 27,
+          "left_piece": 11,
+          "right_piece": 1
+        },
+        {
+          "deck_label": [
+            0,
+            1,
+            1,
+            1,
+            0,
+            0
+          ],
+          "degree_over_base_curve": 1,
+          "edge": 28,
+          "left_piece": 12,
+          "right_piece": 1
+        },
+        {
+          "deck_label": [
+            0,
+            1,
+            1,
+            1,
+            0,
+            1
+          ],
+          "degree_over_base_curve": 1,
+          "edge": 29,
+          "left_piece": 13,
+          "right_piece": 1
+        },
+        {
+          "deck_label": [
+            0,
+            1,
+            1,
+            1,
+            1,
+            0
+          ],
+          "degree_over_base_curve": 1,
+          "edge": 30,
+          "left_piece": 14,
+          "right_piece": 1
+        },
+        {
+          "deck_label": [
+            0,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "degree_over_base_curve": 1,
+          "edge": 31,
+          "left_piece": 15,
+          "right_piece": 1
+        },
+        {
+          "deck_label": [
+            1,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "degree_over_base_curve": 1,
+          "edge": 32,
+          "left_piece": 0,
+          "right_piece": 2
+        },
+        {
+          "deck_label": [
+            1,
+            0,
+            0,
+            0,
+            0,
+            1
+          ],
+          "degree_over_base_curve": 1,
+          "edge": 33,
+          "left_piece": 1,
+          "right_piece": 2
+        },
+        {
+          "deck_label": [
+            1,
+            0,
+            0,
+            0,
+            1,
+            0
+          ],
+          "degree_over_base_curve": 1,
+          "edge": 34,
+          "left_piece": 2,
+          "right_piece": 2
+        },
+        {
+          "deck_label": [
+            1,
+            0,
+            0,
+            0,
+            1,
+            1
+          ],
+          "degree_over_base_curve": 1,
+          "edge": 35,
+          "left_piece": 3,
+          "right_piece": 2
+        },
+        {
+          "deck_label": [
+            1,
+            0,
+            0,
+            1,
+            0,
+            0
+          ],
+          "degree_over_base_curve": 1,
+          "edge": 36,
+          "left_piece": 4,
+          "right_piece": 2
+        },
+        {
+          "deck_label": [
+            1,
+            0,
+            0,
+            1,
+            0,
+            1
+          ],
+          "degree_over_base_curve": 1,
+          "edge": 37,
+          "left_piece": 5,
+          "right_piece": 2
+        },
+        {
+          "deck_label": [
+            1,
+            0,
+            0,
+            1,
+            1,
+            0
+          ],
+          "degree_over_base_curve": 1,
+          "edge": 38,
+          "left_piece": 6,
+          "right_piece": 2
+        },
+        {
+          "deck_label": [
+            1,
+            0,
+            0,
+            1,
+            1,
+            1
+          ],
+          "degree_over_base_curve": 1,
+          "edge": 39,
+          "left_piece": 7,
+          "right_piece": 2
+        },
+        {
+          "deck_label": [
+            1,
+            0,
+            1,
+            0,
+            0,
+            0
+          ],
+          "degree_over_base_curve": 1,
+          "edge": 40,
+          "left_piece": 8,
+          "right_piece": 2
+        },
+        {
+          "deck_label": [
+            1,
+            0,
+            1,
+            0,
+            0,
+            1
+          ],
+          "degree_over_base_curve": 1,
+          "edge": 41,
+          "left_piece": 9,
+          "right_piece": 2
+        },
+        {
+          "deck_label": [
+            1,
+            0,
+            1,
+            0,
+            1,
+            0
+          ],
+          "degree_over_base_curve": 1,
+          "edge": 42,
+          "left_piece": 10,
+          "right_piece": 2
+        },
+        {
+          "deck_label": [
+            1,
+            0,
+            1,
+            0,
+            1,
+            1
+          ],
+          "degree_over_base_curve": 1,
+          "edge": 43,
+          "left_piece": 11,
+          "right_piece": 2
+        },
+        {
+          "deck_label": [
+            1,
+            0,
+            1,
+            1,
+            0,
+            0
+          ],
+          "degree_over_base_curve": 1,
+          "edge": 44,
+          "left_piece": 12,
+          "right_piece": 2
+        },
+        {
+          "deck_label": [
+            1,
+            0,
+            1,
+            1,
+            0,
+            1
+          ],
+          "degree_over_base_curve": 1,
+          "edge": 45,
+          "left_piece": 13,
+          "right_piece": 2
+        },
+        {
+          "deck_label": [
+            1,
+            0,
+            1,
+            1,
+            1,
+            0
+          ],
+          "degree_over_base_curve": 1,
+          "edge": 46,
+          "left_piece": 14,
+          "right_piece": 2
+        },
+        {
+          "deck_label": [
+            1,
+            0,
+            1,
+            1,
+            1,
+            1
+          ],
+          "degree_over_base_curve": 1,
+          "edge": 47,
+          "left_piece": 15,
+          "right_piece": 2
+        },
+        {
+          "deck_label": [
+            1,
+            1,
+            0,
+            0,
+            0,
+            0
+          ],
+          "degree_over_base_curve": 1,
+          "edge": 48,
+          "left_piece": 0,
+          "right_piece": 3
+        },
+        {
+          "deck_label": [
+            1,
+            1,
+            0,
+            0,
+            0,
+            1
+          ],
+          "degree_over_base_curve": 1,
+          "edge": 49,
+          "left_piece": 1,
+          "right_piece": 3
+        },
+        {
+          "deck_label": [
+            1,
+            1,
+            0,
+            0,
+            1,
+            0
+          ],
+          "degree_over_base_curve": 1,
+          "edge": 50,
+          "left_piece": 2,
+          "right_piece": 3
+        },
+        {
+          "deck_label": [
+            1,
+            1,
+            0,
+            0,
+            1,
+            1
+          ],
+          "degree_over_base_curve": 1,
+          "edge": 51,
+          "left_piece": 3,
+          "right_piece": 3
+        },
+        {
+          "deck_label": [
+            1,
+            1,
+            0,
+            1,
+            0,
+            0
+          ],
+          "degree_over_base_curve": 1,
+          "edge": 52,
+          "left_piece": 4,
+          "right_piece": 3
+        },
+        {
+          "deck_label": [
+            1,
+            1,
+            0,
+            1,
+            0,
+            1
+          ],
+          "degree_over_base_curve": 1,
+          "edge": 53,
+          "left_piece": 5,
+          "right_piece": 3
+        },
+        {
+          "deck_label": [
+            1,
+            1,
+            0,
+            1,
+            1,
+            0
+          ],
+          "degree_over_base_curve": 1,
+          "edge": 54,
+          "left_piece": 6,
+          "right_piece": 3
+        },
+        {
+          "deck_label": [
+            1,
+            1,
+            0,
+            1,
+            1,
+            1
+          ],
+          "degree_over_base_curve": 1,
+          "edge": 55,
+          "left_piece": 7,
+          "right_piece": 3
+        },
+        {
+          "deck_label": [
+            1,
+            1,
+            1,
+            0,
+            0,
+            0
+          ],
+          "degree_over_base_curve": 1,
+          "edge": 56,
+          "left_piece": 8,
+          "right_piece": 3
+        },
+        {
+          "deck_label": [
+            1,
+            1,
+            1,
+            0,
+            0,
+            1
+          ],
+          "degree_over_base_curve": 1,
+          "edge": 57,
+          "left_piece": 9,
+          "right_piece": 3
+        },
+        {
+          "deck_label": [
+            1,
+            1,
+            1,
+            0,
+            1,
+            0
+          ],
+          "degree_over_base_curve": 1,
+          "edge": 58,
+          "left_piece": 10,
+          "right_piece": 3
+        },
+        {
+          "deck_label": [
+            1,
+            1,
+            1,
+            0,
+            1,
+            1
+          ],
+          "degree_over_base_curve": 1,
+          "edge": 59,
+          "left_piece": 11,
+          "right_piece": 3
+        },
+        {
+          "deck_label": [
+            1,
+            1,
+            1,
+            1,
+            0,
+            0
+          ],
+          "degree_over_base_curve": 1,
+          "edge": 60,
+          "left_piece": 12,
+          "right_piece": 3
+        },
+        {
+          "deck_label": [
+            1,
+            1,
+            1,
+            1,
+            0,
+            1
+          ],
+          "degree_over_base_curve": 1,
+          "edge": 61,
+          "left_piece": 13,
+          "right_piece": 3
+        },
+        {
+          "deck_label": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            0
+          ],
+          "degree_over_base_curve": 1,
+          "edge": 62,
+          "left_piece": 14,
+          "right_piece": 3
+        },
+        {
+          "deck_label": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "degree_over_base_curve": 1,
+          "edge": 63,
+          "left_piece": 15,
+          "right_piece": 3
+        }
+      ],
+      "id": "full_g3_h1_q2",
+      "initial_components": [
+        [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19
+        ]
+      ],
+      "left_boundary_trace": [
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          1,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "left_boundary_word": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          -1
+        ],
+        [
+          1,
+          -1
+        ]
+      ],
+      "left_genus": 1,
+      "left_piece_cosets": [
+        [
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            1,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            1,
+            1,
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        [
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            1
+          ],
+          [
+            0,
+            1,
+            0,
+            0,
+            0,
+            1
+          ],
+          [
+            1,
+            0,
+            0,
+            0,
+            0,
+            1
+          ],
+          [
+            1,
+            1,
+            0,
+            0,
+            0,
+            1
+          ]
+        ],
+        [
+          [
+            0,
+            0,
+            0,
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            1,
+            0,
+            0,
+            1,
+            0
+          ],
+          [
+            1,
+            0,
+            0,
+            0,
+            1,
+            0
+          ],
+          [
+            1,
+            1,
+            0,
+            0,
+            1,
+            0
+          ]
+        ],
+        [
+          [
+            0,
+            0,
+            0,
+            0,
+            1,
+            1
+          ],
+          [
+            0,
+            1,
+            0,
+            0,
+            1,
+            1
+          ],
+          [
+            1,
+            0,
+            0,
+            0,
+            1,
+            1
+          ],
+          [
+            1,
+            1,
+            0,
+            0,
+            1,
+            1
+          ]
+        ],
+        [
+          [
+            0,
+            0,
+            0,
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0,
+            1,
+            0,
+            0
+          ],
+          [
+            1,
+            0,
+            0,
+            1,
+            0,
+            0
+          ],
+          [
+            1,
+            1,
+            0,
+            1,
+            0,
+            0
+          ]
+        ],
+        [
+          [
+            0,
+            0,
+            0,
+            1,
+            0,
+            1
+          ],
+          [
+            0,
+            1,
+            0,
+            1,
+            0,
+            1
+          ],
+          [
+            1,
+            0,
+            0,
+            1,
+            0,
+            1
+          ],
+          [
+            1,
+            1,
+            0,
+            1,
+            0,
+            1
+          ]
+        ],
+        [
+          [
+            0,
+            0,
+            0,
+            1,
+            1,
+            0
+          ],
+          [
+            0,
+            1,
+            0,
+            1,
+            1,
+            0
+          ],
+          [
+            1,
+            0,
+            0,
+            1,
+            1,
+            0
+          ],
+          [
+            1,
+            1,
+            0,
+            1,
+            1,
+            0
+          ]
+        ],
+        [
+          [
+            0,
+            0,
+            0,
+            1,
+            1,
+            1
+          ],
+          [
+            0,
+            1,
+            0,
+            1,
+            1,
+            1
+          ],
+          [
+            1,
+            0,
+            0,
+            1,
+            1,
+            1
+          ],
+          [
+            1,
+            1,
+            0,
+            1,
+            1,
+            1
+          ]
+        ],
+        [
+          [
+            0,
+            0,
+            1,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            1,
+            0,
+            0,
+            0
+          ],
+          [
+            1,
+            0,
+            1,
+            0,
+            0,
+            0
+          ],
+          [
+            1,
+            1,
+            1,
+            0,
+            0,
+            0
+          ]
+        ],
+        [
+          [
+            0,
+            0,
+            1,
+            0,
+            0,
+            1
+          ],
+          [
+            0,
+            1,
+            1,
+            0,
+            0,
+            1
+          ],
+          [
+            1,
+            0,
+            1,
+            0,
+            0,
+            1
+          ],
+          [
+            1,
+            1,
+            1,
+            0,
+            0,
+            1
+          ]
+        ],
+        [
+          [
+            0,
+            0,
+            1,
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            1,
+            1,
+            0,
+            1,
+            0
+          ],
+          [
+            1,
+            0,
+            1,
+            0,
+            1,
+            0
+          ],
+          [
+            1,
+            1,
+            1,
+            0,
+            1,
+            0
+          ]
+        ],
+        [
+          [
+            0,
+            0,
+            1,
+            0,
+            1,
+            1
+          ],
+          [
+            0,
+            1,
+            1,
+            0,
+            1,
+            1
+          ],
+          [
+            1,
+            0,
+            1,
+            0,
+            1,
+            1
+          ],
+          [
+            1,
+            1,
+            1,
+            0,
+            1,
+            1
+          ]
+        ],
+        [
+          [
+            0,
+            0,
+            1,
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            1,
+            1,
+            0,
+            0
+          ],
+          [
+            1,
+            0,
+            1,
+            1,
+            0,
+            0
+          ],
+          [
+            1,
+            1,
+            1,
+            1,
+            0,
+            0
+          ]
+        ],
+        [
+          [
+            0,
+            0,
+            1,
+            1,
+            0,
+            1
+          ],
+          [
+            0,
+            1,
+            1,
+            1,
+            0,
+            1
+          ],
+          [
+            1,
+            0,
+            1,
+            1,
+            0,
+            1
+          ],
+          [
+            1,
+            1,
+            1,
+            1,
+            0,
+            1
+          ]
+        ],
+        [
+          [
+            0,
+            0,
+            1,
+            1,
+            1,
+            0
+          ],
+          [
+            0,
+            1,
+            1,
+            1,
+            1,
+            0
+          ],
+          [
+            1,
+            0,
+            1,
+            1,
+            1,
+            0
+          ],
+          [
+            1,
+            1,
+            1,
+            1,
+            1,
+            0
+          ]
+        ],
+        [
+          [
+            0,
+            0,
+            1,
+            1,
+            1,
+            1
+          ],
+          [
+            0,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          [
+            1,
+            0,
+            1,
+            1,
+            1,
+            1
+          ],
+          [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ]
+        ]
+      ],
+      "left_piece_image": [
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          1,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "modulus": 2,
+      "multiplicity_claim_test_scope": "Literal finite incidence count; failure of this claim does not imply a bridge.",
+      "right_boundary_trace": [
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          1,
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          1,
+          1
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "right_boundary_word": [
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          2,
+          -1
+        ],
+        [
+          3,
+          -1
+        ],
+        [
+          4,
+          1
+        ],
+        [
+          5,
+          1
+        ],
+        [
+          4,
+          -1
+        ],
+        [
+          5,
+          -1
+        ]
+      ],
+      "right_piece_cosets": [
+        [
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            1
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            1,
+            1
+          ],
+          [
+            0,
+            0,
+            0,
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            1,
+            0,
+            1
+          ],
+          [
+            0,
+            0,
+            0,
+            1,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            1,
+            1,
+            1
+          ],
+          [
+            0,
+            0,
+            1,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            1,
+            0,
+            0,
+            1
+          ],
+          [
+            0,
+            0,
+            1,
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            1,
+            0,
+            1,
+            1
+          ],
+          [
+            0,
+            0,
+            1,
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            1,
+            1,
+            0,
+            1
+          ],
+          [
+            0,
+            0,
+            1,
+            1,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            1,
+            1,
+            1,
+            1
+          ]
+        ],
+        [
+          [
+            0,
+            1,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0,
+            0,
+            0,
+            1
+          ],
+          [
+            0,
+            1,
+            0,
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            1,
+            0,
+            0,
+            1,
+            1
+          ],
+          [
+            0,
+            1,
+            0,
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0,
+            1,
+            0,
+            1
+          ],
+          [
+            0,
+            1,
+            0,
+            1,
+            1,
+            0
+          ],
+          [
+            0,
+            1,
+            0,
+            1,
+            1,
+            1
+          ],
+          [
+            0,
+            1,
+            1,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            1,
+            0,
+            0,
+            1
+          ],
+          [
+            0,
+            1,
+            1,
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            1,
+            1,
+            0,
+            1,
+            1
+          ],
+          [
+            0,
+            1,
+            1,
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            1,
+            1,
+            0,
+            1
+          ],
+          [
+            0,
+            1,
+            1,
+            1,
+            1,
+            0
+          ],
+          [
+            0,
+            1,
+            1,
+            1,
+            1,
+            1
+          ]
+        ],
+        [
+          [
+            1,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            1,
+            0,
+            0,
+            0,
+            0,
+            1
+          ],
+          [
+            1,
+            0,
+            0,
+            0,
+            1,
+            0
+          ],
+          [
+            1,
+            0,
+            0,
+            0,
+            1,
+            1
+          ],
+          [
+            1,
+            0,
+            0,
+            1,
+            0,
+            0
+          ],
+          [
+            1,
+            0,
+            0,
+            1,
+            0,
+            1
+          ],
+          [
+            1,
+            0,
+            0,
+            1,
+            1,
+            0
+          ],
+          [
+            1,
+            0,
+            0,
+            1,
+            1,
+            1
+          ],
+          [
+            1,
+            0,
+            1,
+            0,
+            0,
+            0
+          ],
+          [
+            1,
+            0,
+            1,
+            0,
+            0,
+            1
+          ],
+          [
+            1,
+            0,
+            1,
+            0,
+            1,
+            0
+          ],
+          [
+            1,
+            0,
+            1,
+            0,
+            1,
+            1
+          ],
+          [
+            1,
+            0,
+            1,
+            1,
+            0,
+            0
+          ],
+          [
+            1,
+            0,
+            1,
+            1,
+            0,
+            1
+          ],
+          [
+            1,
+            0,
+            1,
+            1,
+            1,
+            0
+          ],
+          [
+            1,
+            0,
+            1,
+            1,
+            1,
+            1
+          ]
+        ],
+        [
+          [
+            1,
+            1,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            1,
+            1,
+            0,
+            0,
+            0,
+            1
+          ],
+          [
+            1,
+            1,
+            0,
+            0,
+            1,
+            0
+          ],
+          [
+            1,
+            1,
+            0,
+            0,
+            1,
+            1
+          ],
+          [
+            1,
+            1,
+            0,
+            1,
+            0,
+            0
+          ],
+          [
+            1,
+            1,
+            0,
+            1,
+            0,
+            1
+          ],
+          [
+            1,
+            1,
+            0,
+            1,
+            1,
+            0
+          ],
+          [
+            1,
+            1,
+            0,
+            1,
+            1,
+            1
+          ],
+          [
+            1,
+            1,
+            1,
+            0,
+            0,
+            0
+          ],
+          [
+            1,
+            1,
+            1,
+            0,
+            0,
+            1
+          ],
+          [
+            1,
+            1,
+            1,
+            0,
+            1,
+            0
+          ],
+          [
+            1,
+            1,
+            1,
+            0,
+            1,
+            1
+          ],
+          [
+            1,
+            1,
+            1,
+            1,
+            0,
+            0
+          ],
+          [
+            1,
+            1,
+            1,
+            1,
+            0,
+            1
+          ],
+          [
+            1,
+            1,
+            1,
+            1,
+            1,
+            0
+          ],
+          [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ]
+        ]
+      ],
+      "right_piece_image": [
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          1,
+          1
+        ],
+        [
+          0,
+          0,
+          0,
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          1,
+          0,
+          1
+        ],
+        [
+          0,
+          0,
+          0,
+          1,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          1,
+          1,
+          1
+        ],
+        [
+          0,
+          0,
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          1,
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          0,
+          1,
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          1,
+          0,
+          1,
+          1
+        ],
+        [
+          0,
+          0,
+          1,
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          1,
+          1,
+          0,
+          1
+        ],
+        [
+          0,
+          0,
+          1,
+          1,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          1,
+          1,
+          1,
+          1
+        ]
+      ],
+      "role": "full_abelian_cover",
+      "surface_relator_trace": [
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          1,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          1,
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          1,
+          1
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "universal_claim_every_abelian_cover_has_only_nonbridge_lifts": true
+    },
+    {
+      "actual": {
+        "bridges": 4,
+        "edges": 4,
+        "every_edge_nonbridge": false,
+        "left_pieces": 1,
+        "right_pieces": 4
+      },
+      "adjacent_vertex_pair_multiplicities": [
+        {
+          "edge_count": 1,
+          "left_piece": 0,
+          "right_piece": 0
+        },
+        {
+          "edge_count": 1,
+          "left_piece": 0,
+          "right_piece": 1
+        },
+        {
+          "edge_count": 1,
+          "left_piece": 0,
+          "right_piece": 2
+        },
+        {
+          "edge_count": 1,
+          "left_piece": 0,
+          "right_piece": 3
+        }
+      ],
+      "adverse_control_outcome_retained": true,
+      "boundary_image": [
+        [
+          0,
+          0
+        ]
+      ],
+      "boundary_lift_cosets": [
+        [
+          [
+            0,
+            0
+          ]
+        ],
+        [
+          [
+            0,
+            1
+          ]
+        ],
+        [
+          [
+            1,
+            0
+          ]
+        ],
+        [
+          [
+            1,
+            1
+          ]
+        ]
+      ],
+      "bridge_edges": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "checks_passed": true,
+      "complete_bipartite_computed_from_incidence": true,
+      "deck_group_order": 4,
+      "declared_expected": {
+        "bridges": 4,
+        "edges": 4,
+        "every_edge_nonbridge": false,
+        "left_pieces": 1,
+        "right_pieces": 4
+      },
+      "edge_deletions": [
+        {
+          "components_after_deletion": [
+            [
+              0,
+              2,
+              3,
+              4
+            ],
+            [
+              1
+            ]
+          ],
+          "edge": 0,
+          "integral_cycle": null,
+          "is_bridge": true
+        },
+        {
+          "components_after_deletion": [
+            [
+              0,
+              1,
+              3,
+              4
+            ],
+            [
+              2
+            ]
+          ],
+          "edge": 1,
+          "integral_cycle": null,
+          "is_bridge": true
+        },
+        {
+          "components_after_deletion": [
+            [
+              0,
+              1,
+              2,
+              4
+            ],
+            [
+              3
+            ]
+          ],
+          "edge": 2,
+          "integral_cycle": null,
+          "is_bridge": true
+        },
+        {
+          "components_after_deletion": [
+            [
+              0,
+              1,
+              2,
+              3
+            ],
+            [
+              4
+            ]
+          ],
+          "edge": 3,
+          "integral_cycle": null,
+          "is_bridge": true
+        }
+      ],
+      "every_adjacent_vertex_pair_has_at_least_two_edges": false,
+      "generator_images": [
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "genus": 2,
+      "gluing_incidence": [
+        {
+          "deck_label": [
+            0,
+            0
+          ],
+          "degree_over_base_curve": 1,
+          "edge": 0,
+          "left_piece": 0,
+          "right_piece": 0
+        },
+        {
+          "deck_label": [
+            0,
+            1
+          ],
+          "degree_over_base_curve": 1,
+          "edge": 1,
+          "left_piece": 0,
+          "right_piece": 1
+        },
+        {
+          "deck_label": [
+            1,
+            0
+          ],
+          "degree_over_base_curve": 1,
+          "edge": 2,
+          "left_piece": 0,
+          "right_piece": 2
+        },
+        {
+          "deck_label": [
+            1,
+            1
+          ],
+          "degree_over_base_curve": 1,
+          "edge": 3,
+          "left_piece": 0,
+          "right_piece": 3
+        }
+      ],
+      "id": "kill_right_g2_h1_q2",
+      "initial_components": [
+        [
+          0,
+          1,
+          2,
+          3,
+          4
+        ]
+      ],
+      "left_boundary_trace": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "left_boundary_word": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          -1
+        ],
+        [
+          1,
+          -1
+        ]
+      ],
+      "left_genus": 1,
+      "left_piece_cosets": [
+        [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            1,
+            1
+          ]
+        ]
+      ],
+      "left_piece_image": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "modulus": 2,
+      "multiplicity_claim_test_scope": "Literal finite incidence count; failure of this claim does not imply a bridge.",
+      "right_boundary_trace": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "right_boundary_word": [
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          2,
+          -1
+        ],
+        [
+          3,
+          -1
+        ]
+      ],
+      "right_piece_cosets": [
+        [
+          [
+            0,
+            0
+          ]
+        ],
+        [
+          [
+            0,
+            1
+          ]
+        ],
+        [
+          [
+            1,
+            0
+          ]
+        ],
+        [
+          [
+            1,
+            1
+          ]
+        ]
+      ],
+      "right_piece_image": [
+        [
+          0,
+          0
+        ]
+      ],
+      "role": "adverse_quotient_killing_right_piece",
+      "surface_relator_trace": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "universal_claim_every_abelian_cover_has_only_nonbridge_lifts": false
+    }
+  ],
+  "input_sha256": "a665fc0d974d8f4c2959d4051a82f92d7b7537b13cbbc7511fffad91b37a4e1e",
+  "method": "Finite subgroup cosets and actual boundary-lift gluing; exhaustive labeled-edge deletion; integral incidence-cycle certificates.",
+  "schema": "separating-cover-incidence-results-v1",
+  "scope_limit": "These explicit finite covers and the retained adverse quotient only; no universal or profinite theorem is inferred from the computation.",
+  "summary": {
+    "adverse_bridges_retained": 4,
+    "adverse_cover_cases": 1,
+    "all_declared_checks_passed": true,
+    "case_count": 3,
+    "full_cover_cases": 2,
+    "full_cover_edges_tested": 80,
+    "full_cover_nonbridge_certificates": 80
+  }
+}

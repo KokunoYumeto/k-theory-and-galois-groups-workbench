@@ -1,0 +1,227 @@
+{
+  "command_argv": [
+    "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3.12",
+    "-I",
+    "-B",
+    "replay.py"
+  ],
+  "cwd": "/tmp/solvable-surface-driver-vvwt71_u",
+  "deterministic_results_equal_original_baseline": true,
+  "directory_removed_after_capture": true,
+  "driver_stdout_variable_fields": [
+    "isolated_cwd",
+    "replay_sha256"
+  ],
+  "driver_stdout_verified_against_generated_record": true,
+  "ended_utc": "2026-12-07T00:17:28.542431+00:00",
+  "exit_status": 0,
+  "final_names": [
+    "REPLAY.json",
+    "baseline.stderr.txt",
+    "baseline.stdout.txt",
+    "input.json",
+    "isolated.stderr.txt",
+    "isolated.stdout.txt",
+    "isolated_results.json",
+    "replay.py",
+    "requirements.txt",
+    "results.json",
+    "surface_centralizer_checks_reconstructed.py"
+  ],
+  "generated_replay_record": {
+    "baseline": {
+      "command_argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3.12",
+        "-I",
+        "-B",
+        "surface_centralizer_checks_reconstructed.py",
+        "--input",
+        "input.json",
+        "--output",
+        "results.json"
+      ],
+      "cwd": "/tmp/solvable-surface-driver-vvwt71_u",
+      "ended_utc": "2026-12-07T00:17:27.706726+00:00",
+      "exit_status": 0,
+      "output": {
+        "bytes": 27412,
+        "sha256": "189f9c4606b35b8d6baa82a0bc19fc2889a6de2cf7ab600da673b83c38ebfb7b"
+      },
+      "started_utc": "2026-12-07T00:17:26.740389+00:00",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_utf8": "",
+      "stdout_sha256": "46cdf892183b75a7e1aded45da9074cedac63f16568a855f13365fb134b08344",
+      "stdout_utf8": "{\"counts\": {\"alternating_form\": 4, \"boundary\": 2, \"cellular\": 6, \"crossed_cocycle\": 2, \"norm_projection\": 16, \"orbit_growth_illustration\": 2, \"ut4\": 3}, \"output_sha256\": \"189f9c4606b35b8d6baa82a0bc19fc2889a6de2cf7ab600da673b83c38ebfb7b\", \"status\": \"PASS\"}\n"
+    },
+    "baseline_inputs": {
+      "input.json": {
+        "bytes": 3526,
+        "sha256": "5af9bfb1769378ac1b446cf051075ba8c4a7479cf4834b0b45de4d75cc126350"
+      },
+      "requirements.txt": {
+        "bytes": 113,
+        "sha256": "50d5fe791280432e652870747706392fe80afab46b5369ab1d964f03d0d69e47"
+      },
+      "surface_centralizer_checks_reconstructed.py": {
+        "bytes": 21870,
+        "sha256": "3f4bffcb0d07ab07f79de85c389c788302f2f976aba6cb49897dcef081354861"
+      }
+    },
+    "baseline_inputs_after": {
+      "input.json": {
+        "bytes": 3526,
+        "sha256": "5af9bfb1769378ac1b446cf051075ba8c4a7479cf4834b0b45de4d75cc126350"
+      },
+      "requirements.txt": {
+        "bytes": 113,
+        "sha256": "50d5fe791280432e652870747706392fe80afab46b5369ab1d964f03d0d69e47"
+      },
+      "surface_centralizer_checks_reconstructed.py": {
+        "bytes": 21870,
+        "sha256": "3f4bffcb0d07ab07f79de85c389c788302f2f976aba6cb49897dcef081354861"
+      }
+    },
+    "byte_identical_generated_results": true,
+    "byte_identical_process_stdout": true,
+    "finished_utc": "2026-12-07T00:17:28.536444+00:00",
+    "isolated": {
+      "command_argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3.12",
+        "-I",
+        "-B",
+        "surface_centralizer_checks_reconstructed.py",
+        "--input",
+        "input.json",
+        "--output",
+        "results.json"
+      ],
+      "cwd": "/tmp/solvable-surface-replay-f95uvaqu",
+      "ended_utc": "2026-12-07T00:17:28.535937+00:00",
+      "exit_status": 0,
+      "output": {
+        "bytes": 27412,
+        "sha256": "189f9c4606b35b8d6baa82a0bc19fc2889a6de2cf7ab600da673b83c38ebfb7b"
+      },
+      "started_utc": "2026-12-07T00:17:27.707476+00:00",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_utf8": "",
+      "stdout_sha256": "46cdf892183b75a7e1aded45da9074cedac63f16568a855f13365fb134b08344",
+      "stdout_utf8": "{\"counts\": {\"alternating_form\": 4, \"boundary\": 2, \"cellular\": 6, \"crossed_cocycle\": 2, \"norm_projection\": 16, \"orbit_growth_illustration\": 2, \"ut4\": 3}, \"output_sha256\": \"189f9c4606b35b8d6baa82a0bc19fc2889a6de2cf7ab600da673b83c38ebfb7b\", \"status\": \"PASS\"}\n"
+    },
+    "isolated_directory_removed_after_capture": true,
+    "isolated_final_names": [
+      "input.json",
+      "requirements.txt",
+      "results.json",
+      "surface_centralizer_checks_reconstructed.py"
+    ],
+    "isolated_initial_names": [
+      "input.json",
+      "requirements.txt",
+      "surface_centralizer_checks_reconstructed.py"
+    ],
+    "isolated_inputs_after": {
+      "input.json": {
+        "bytes": 3526,
+        "sha256": "5af9bfb1769378ac1b446cf051075ba8c4a7479cf4834b0b45de4d75cc126350"
+      },
+      "requirements.txt": {
+        "bytes": 113,
+        "sha256": "50d5fe791280432e652870747706392fe80afab46b5369ab1d964f03d0d69e47"
+      },
+      "surface_centralizer_checks_reconstructed.py": {
+        "bytes": 21870,
+        "sha256": "3f4bffcb0d07ab07f79de85c389c788302f2f976aba6cb49897dcef081354861"
+      }
+    },
+    "isolated_inputs_before": {
+      "input.json": {
+        "bytes": 3526,
+        "sha256": "5af9bfb1769378ac1b446cf051075ba8c4a7479cf4834b0b45de4d75cc126350"
+      },
+      "requirements.txt": {
+        "bytes": 113,
+        "sha256": "50d5fe791280432e652870747706392fe80afab46b5369ab1d964f03d0d69e47"
+      },
+      "surface_centralizer_checks_reconstructed.py": {
+        "bytes": 21870,
+        "sha256": "3f4bffcb0d07ab07f79de85c389c788302f2f976aba6cb49897dcef081354861"
+      }
+    },
+    "provenance": "Fresh definition-based program; no historical supplied-program replay.",
+    "python_full_version": "3.12.16 (main, Oct 26 2026, 14:08:45) [Clang 23.1.3 ]",
+    "python_implementation": "CPython",
+    "python_version": "3.12.16",
+    "runner_sha256": "b4e255e68b48c1f1b1e10d51bfeeaaa182503a5ba371c17a6e33c059df3bf813",
+    "schema": "solvable-surface-replay-v1",
+    "status": "PASS"
+  },
+  "generated_replay_record_sha256": "e9f8da62676bd64cabde39b633504f3959bb0122f4adb961b15f7c4ed86b7061",
+  "initial_names": [
+    "input.json",
+    "replay.py",
+    "requirements.txt",
+    "surface_centralizer_checks_reconstructed.py"
+  ],
+  "inputs_after": {
+    "input.json": {
+      "bytes": 3526,
+      "sha256": "5af9bfb1769378ac1b446cf051075ba8c4a7479cf4834b0b45de4d75cc126350"
+    },
+    "replay.py": {
+      "bytes": 5706,
+      "sha256": "b4e255e68b48c1f1b1e10d51bfeeaaa182503a5ba371c17a6e33c059df3bf813"
+    },
+    "requirements.txt": {
+      "bytes": 113,
+      "sha256": "50d5fe791280432e652870747706392fe80afab46b5369ab1d964f03d0d69e47"
+    },
+    "surface_centralizer_checks_reconstructed.py": {
+      "bytes": 21870,
+      "sha256": "3f4bffcb0d07ab07f79de85c389c788302f2f976aba6cb49897dcef081354861"
+    }
+  },
+  "inputs_before": {
+    "input.json": {
+      "bytes": 3526,
+      "sha256": "5af9bfb1769378ac1b446cf051075ba8c4a7479cf4834b0b45de4d75cc126350"
+    },
+    "replay.py": {
+      "bytes": 5706,
+      "sha256": "b4e255e68b48c1f1b1e10d51bfeeaaa182503a5ba371c17a6e33c059df3bf813"
+    },
+    "requirements.txt": {
+      "bytes": 113,
+      "sha256": "50d5fe791280432e652870747706392fe80afab46b5369ab1d964f03d0d69e47"
+    },
+    "surface_centralizer_checks_reconstructed.py": {
+      "bytes": 21870,
+      "sha256": "3f4bffcb0d07ab07f79de85c389c788302f2f976aba6cb49897dcef081354861"
+    }
+  },
+  "output_sha256": "189f9c4606b35b8d6baa82a0bc19fc2889a6de2cf7ab600da673b83c38ebfb7b",
+  "purpose": "Required fresh-directory execution of delivered replay.py itself; no historical supplied-program replay.",
+  "schema": "solvable-surface-driver-replay-v1",
+  "source_inputs": {
+    "input.json": {
+      "bytes": 3526,
+      "sha256": "5af9bfb1769378ac1b446cf051075ba8c4a7479cf4834b0b45de4d75cc126350"
+    },
+    "replay.py": {
+      "bytes": 5706,
+      "sha256": "b4e255e68b48c1f1b1e10d51bfeeaaa182503a5ba371c17a6e33c059df3bf813"
+    },
+    "requirements.txt": {
+      "bytes": 113,
+      "sha256": "50d5fe791280432e652870747706392fe80afab46b5369ab1d964f03d0d69e47"
+    },
+    "surface_centralizer_checks_reconstructed.py": {
+      "bytes": 21870,
+      "sha256": "3f4bffcb0d07ab07f79de85c389c788302f2f976aba6cb49897dcef081354861"
+    }
+  },
+  "started_utc": "2026-12-07T00:17:26.709422+00:00",
+  "status": "PASS",
+  "stderr_utf8": "",
+  "stdout_utf8": "{\"additional_orbit_illustrations\": 2, \"core_cases\": 33, \"isolated_cwd\": \"/tmp/solvable-surface-replay-f95uvaqu\", \"replay_sha256\": \"e9f8da62676bd64cabde39b633504f3959bb0122f4adb961b15f7c4ed86b7061\", \"results_sha256\": \"189f9c4606b35b8d6baa82a0bc19fc2889a6de2cf7ab600da673b83c38ebfb7b\", \"status\": \"PASS\"}\n"
+}

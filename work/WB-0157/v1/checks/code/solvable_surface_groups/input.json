@@ -1,0 +1,212 @@
+{
+  "schema": "solvable-surface-fresh-cases-v1",
+  "provenance": "Explicit new cases selected from the supplied mathematical definitions; not the absent historical input.json.",
+  "cellular": [
+    {
+      "genus": 2,
+      "deck_modulus": 2,
+      "coefficient_prime": 2
+    },
+    {
+      "genus": 2,
+      "deck_modulus": 2,
+      "coefficient_prime": 3
+    },
+    {
+      "genus": 2,
+      "deck_modulus": 3,
+      "coefficient_prime": 2
+    },
+    {
+      "genus": 2,
+      "deck_modulus": 3,
+      "coefficient_prime": 3
+    },
+    {
+      "genus": 3,
+      "deck_modulus": 2,
+      "coefficient_prime": 2
+    },
+    {
+      "genus": 3,
+      "deck_modulus": 2,
+      "coefficient_prime": 3
+    }
+  ],
+  "norm_projection": [
+    {
+      "prime": 2,
+      "coefficient_power": 1,
+      "exponent": 1,
+      "finite_factor_order": 1
+    },
+    {
+      "prime": 2,
+      "coefficient_power": 1,
+      "exponent": 1,
+      "finite_factor_order": 6
+    },
+    {
+      "prime": 2,
+      "coefficient_power": 1,
+      "exponent": 2,
+      "finite_factor_order": 1
+    },
+    {
+      "prime": 2,
+      "coefficient_power": 1,
+      "exponent": 2,
+      "finite_factor_order": 6
+    },
+    {
+      "prime": 2,
+      "coefficient_power": 2,
+      "exponent": 1,
+      "finite_factor_order": 1
+    },
+    {
+      "prime": 2,
+      "coefficient_power": 2,
+      "exponent": 1,
+      "finite_factor_order": 6
+    },
+    {
+      "prime": 2,
+      "coefficient_power": 2,
+      "exponent": 2,
+      "finite_factor_order": 1
+    },
+    {
+      "prime": 2,
+      "coefficient_power": 2,
+      "exponent": 2,
+      "finite_factor_order": 6
+    },
+    {
+      "prime": 3,
+      "coefficient_power": 1,
+      "exponent": 1,
+      "finite_factor_order": 1
+    },
+    {
+      "prime": 3,
+      "coefficient_power": 1,
+      "exponent": 1,
+      "finite_factor_order": 6
+    },
+    {
+      "prime": 3,
+      "coefficient_power": 1,
+      "exponent": 3,
+      "finite_factor_order": 1
+    },
+    {
+      "prime": 3,
+      "coefficient_power": 1,
+      "exponent": 3,
+      "finite_factor_order": 6
+    },
+    {
+      "prime": 3,
+      "coefficient_power": 2,
+      "exponent": 1,
+      "finite_factor_order": 1
+    },
+    {
+      "prime": 3,
+      "coefficient_power": 2,
+      "exponent": 1,
+      "finite_factor_order": 6
+    },
+    {
+      "prime": 3,
+      "coefficient_power": 2,
+      "exponent": 3,
+      "finite_factor_order": 1
+    },
+    {
+      "prime": 3,
+      "coefficient_power": 2,
+      "exponent": 3,
+      "finite_factor_order": 6
+    }
+  ],
+  "boundary": [
+    {
+      "coefficient_prime": 2,
+      "deck_modulus": 2
+    },
+    {
+      "coefficient_prime": 3,
+      "deck_modulus": 3
+    }
+  ],
+  "crossed_cocycle": [
+    {
+      "prime": 2,
+      "valuation": 2,
+      "alpha": [
+        1,
+        0
+      ],
+      "beta": [
+        0,
+        1
+      ]
+    },
+    {
+      "prime": 3,
+      "valuation": 2,
+      "alpha": [
+        1,
+        0
+      ],
+      "beta": [
+        0,
+        1
+      ]
+    }
+  ],
+  "alternating_form": [
+    {
+      "prime": 2,
+      "genus": 1
+    },
+    {
+      "prime": 2,
+      "genus": 2
+    },
+    {
+      "prime": 3,
+      "genus": 1
+    },
+    {
+      "prime": 3,
+      "genus": 2
+    }
+  ],
+  "ut4": [
+    {
+      "prime": 2
+    },
+    {
+      "prime": 3
+    },
+    {
+      "prime": 5
+    }
+  ],
+  "orbit_growth_illustration": [
+    {
+      "prime": 2,
+      "valuation": 2,
+      "max_level": 6
+    },
+    {
+      "prime": 3,
+      "valuation": 1,
+      "max_level": 6
+    }
+  ]
+}
+

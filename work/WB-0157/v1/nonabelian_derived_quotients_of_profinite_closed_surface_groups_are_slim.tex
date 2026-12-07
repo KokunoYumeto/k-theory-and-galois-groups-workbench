@@ -1,0 +1,1095 @@
+% Audit revision, 7 December 2026. Scientific gates are recorded outside this source.
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=28mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{microtype,booktabs,array,enumitem}
+\usepackage[authoryear,round]{natbib}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\usepackage{xurl}
+\newcommand{\workbenchurl}{https://github.com/KokunoYumeto/k-theory-and-galois-groups-workbench}
+\newcommand{\recordurl}{https://github.com/KokunoYumeto/mathematics-workbenches}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Zs}{\mathbb Z_\Sigma}
+\newcommand{\Qs}{\mathcal Q_\Sigma}
+\newcommand{\Cen}{\operatorname{C}}
+\newcommand{\Nor}{\operatorname{N}}
+\newcommand{\Trans}{\operatorname{Trans}}
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\ab}{\mathrm{ab}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\cl}[1]{\overline{\langle #1\rangle}}
+\newcommand{\der}[2]{#1^{[#2]}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\setlength{\emergencystretch}{2em}
+\title{Nonabelian derived quotients of profinite closed surface groups are slim, after Yamaguchi, Boggi and Zalesskii\thanks{The original mathematics and text were produced by GPT-6 Astra (OpenAI), ChatGPT Pro mode. This revision was produced and checked by separate instances of GPT-6 Astra (OpenAI), ChatGPT Pro mode, 6--7 December 2026. No human has checked the mathematics. To the extent that rights exist, this text is dedicated to the public domain under CC0 1.0.}}
+\author{}
+\date{7 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Yamaguchi proved free-group integer-power centralizer theorems, and Boggi and Zalesskii proved cyclic simple-curve normalizers in full prosolvable completions. We prove that every nonabelian derived quotient of a profinite closed surface group is slim and compute its simple-curve centralizers and normalizers. For nonseparating curves the centralizer is procyclic from metabelian depth onward, provided the profinite exponent has no vanishing primary component; Yamaguchi's obstruction makes this exponent condition sharp at depth two. For separating curves, the metabelian centralizer is the entire derived subgroup for every nonzero profinite exponent, whereas the cyclic answer holds from depth three for exponents with no vanishing component. For once-punctured surfaces, we extend Yamaguchi's known integer threshold to these larger exponent ranges. We use Boggi's abelian-cover construction, also used by Boggi and Zalesskii, to treat separating curves. We also identify one-sided transporters and correct a residual-twist omission in Quadrelli and Weigel's general profinite orientation criterion. The proofs use integral covering homology and compact descent, and allow every nonempty set of primes. GPT-6 Astra (OpenAI), ChatGPT Pro mode, produced and separately checked this revision; no human has checked it.
+\end{abstract}
+\begingroup
+\small
+\tableofcontents
+\endgroup
+\clearpage
+\section{Geometric loops in finite derived quotients}
+
+The centralizers of geometric loops make it possible to recover peripheral
+subgroups and to normalize representatives of outer actions.
+A related rigidity property is that every open subgroup have trivial
+centralizer. In \emph{La Longue Marche}, Grothendieck asked for these
+properties for profinite surface groups and their prime-to-$p$ variants.
+His once-punctured normalizer question and his open-subgroup centralizer
+question occur in \S13~bis, and the power-centralizer assertion for a handle
+basis of a closed surface occurs in \S35
+\citep[cote~140-2, PDF scans~118 and~501]{Grothendieck}.
+The results below determine the corresponding finite derived quotients.
+In particular, the one-puncture answer depends on the derived depth.
+
+\subsection{Notation and main statements}
+
+Fix a nonempty set of primes $\Sigma$ and put
+$\Zs=\prod_{p\in\Sigma}\Z_p$.
+A pro-$\Sigma$ group is an inverse limit of finite groups whose orders
+have all prime factors in $\Sigma$.
+All homomorphisms are continuous and all generated subgroups are closed.
+For a profinite group $G$, write
+\[
+ \der G0=G,\qquad
+ \der G{j+1}=\overline{[\der Gj,\der Gj]},\qquad
+ G_m=G/\der Gm.
+\]
+Thus $G_1=G^{\ab}$, $G_2$ is the metabelian quotient, and $G_m$ is the
+maximal $m$-step solvable quotient. We also write $G'=\der G1$.
+For an element $u$, put $X_u=\cl u$, and interpret $u^\lambda$, for $\lambda\in\Zs$, through the continuous power map. We call $\lambda$ \emph{regular} if $\lambda_p\ne0$ for every $p\in\Sigma$; equivalently, multiplication by $\lambda$ on $\Zs$ is injective. Every nonzero integer is regular. If $\Sigma$ is infinite, the exponent with components $\lambda_p=p$ is regular but is not an integer times a unit.
+The notation $\Cen_G(H)$ and $\Nor_G(H)$ denotes centralizer and normalizer;
+$\Cen_G(u)$ means the centralizer of the element $u$.
+A profinite group is \emph{slim} if $\Cen_G(H)=1$ for every open subgroup $H$.
+
+Let $S_{g,r}$ be the surface obtained by removing $r$ points from an
+oriented closed surface of genus $g$,
+and write $\pi_{g,r}$ for its fundamental group. Replacing the punctures by
+boundary circles does not change this group or its peripheral conjugacy
+classes. We use the presentation
+\[
+ \pi_{g,r}=\left\langle a_1,b_1,\ldots,a_g,b_g,c_1,\ldots,c_r
+ \ \middle|\ \prod_{i=1}^{g}[a_i,b_i]\prod_{j=1}^{r}c_j=1\right\rangle,
+ \qquad [a,b]=aba^{-1}b^{-1}.
+\]
+For $r=0$ the product over the $c_j$ is empty.
+The groups considered below are the pro-$\Sigma$ completions of these
+presented discrete groups.
+
+\begin{theorem}[Closed surfaces]\label{thm-solvable-closed-centralizers}
+Let $P$ be the pro-$\Sigma$ completion of $\pi_{g,0}$, where $g\ge2$.
+Let $x\in P$ be represented by a simple nonseparating closed curve,
+with a choice of basepath and orientation. For every $m\ge2$ and every
+regular $\lambda\in\Zs$,
+\[
+ \Cen_{P_m}(x^\lambda)=\Nor_{P_m}(X_{x^\lambda})=X_x\cong\Zs.
+\]
+Moreover, $P_m$ is slim for every $m\ge2$.
+\end{theorem}
+
+In words, passing to a finite-step solvable quotient does not enlarge the
+centralizer of a regular profinite power of a nonseparating geometric loop.
+The assertion concerns every open subgroup of $P_m$, so it is stronger
+than triviality of the centre.
+
+\begin{theorem}[The one-puncture threshold]\label{thm-solvable-one-boundary}
+Let $F$ be the pro-$\Sigma$ completion of $\pi_{g,1}$, where $g\ge1$,
+and put $c=\prod_{i=1}^{g}[a_i,b_i]$, the inverse peripheral generator.
+For every regular $\lambda\in\Zs$,
+\[
+\begin{array}{ll}
+ m=2:&\Cen_{F_2}(c^\lambda)=\Nor_{F_2}(X_{c^\lambda})=\Nor_{F_2}(X_c)=F_2',\\[2pt]
+ m\ge3:&\Cen_{F_m}(c^\lambda)=\Nor_{F_m}(X_{c^\lambda})=\Nor_{F_m}(X_c)=X_c\cong\Zs.
+\end{array}
+\]
+The depth-two equalities hold more generally for every nonzero
+$\lambda\in\Zs$, even when some primary components vanish.
+The subgroup $X_c\cong\Zs$ is proper in $F_2'$.
+\end{theorem}
+
+For integer powers, both depth cases follow from \citet[Lemmas~1.10 and~1.11(2),(3)]{YamaguchiAffine}, as explained below. The all-nonzero-exponent metabelian formula and the regular-exponent extension at higher depth are the assertions supplied here. The exceptional first line is already present on a once-punctured torus
+at each individual prime. Section~\ref{sec-solvable-boundary} gives both
+a homological proof of strictness and a four-by-four matrix example.
+With at least two punctures, every peripheral generator belongs to a
+free basis, and the cyclic answer holds already at depth two
+(Proposition~\ref{prop-solvable-several-boundaries}).
+
+\begin{theorem}[Separating curves]\label{thm-solvable-separating}
+Let $P$ be the pro-$\Sigma$ completion of a closed oriented genus-$g$
+surface group, $g\ge2$, and let $c$ be an essential separating simple
+closed curve, with a choice of basepath and orientation.
+Then $X_c\cong\Zs$ in every $P_m$, $m\ge2$. For every nonzero
+$\lambda\in\Zs$,
+\[
+ \Cen_{P_2}(c^\lambda)=\Nor_{P_2}(X_{c^\lambda})
+ =\Nor_{P_2}(X_c)=P_2',\qquad X_c\subsetneqq P_2'.
+\]
+For every $m\ge3$ and every regular $\lambda\in\Zs$,
+\[
+ \Cen_{P_m}(c^\lambda)=\Nor_{P_m}(X_{c^\lambda})
+ =\Nor_{P_m}(X_c)=X_c.
+\]
+\end{theorem}
+
+Thus all essential simple closed curves have procyclic centralizers for
+regular powers from depth three onward. At depth two, separating and
+nonseparating curves have different answers. The proof uses the
+abelian-cover construction of \citet[Lemma~3.10]{BoggiCover}, also used by
+\citet[proof of Theorem~1.5]{BoggiZalesskii},
+with an explicit dual-graph calculation and descent to each fixed depth.
+
+All these formulas also hold for the images of the indicated loops under
+continuous automorphisms of the original pro-$\Sigma$ group: the closed
+derived series is characteristic, and automorphisms preserve continuous
+powers. This gives the corresponding algebraically simple loops in the
+terminology of Boggi and Zalesskii.
+
+\subsection{Known results and the present contribution}
+
+Yamaguchi's free-basis integer-power centralizer and slimness results appear in \citet[Proposition~1.1.6 and Corollary~1.1.7]{YamaguchiGenusZero} and in \citet[Theorem~1.5 and Corollary~1.6]{YamaguchiCenter}. We use the repaired finite-rank argument in the latter paper, which corrects a gap in the earlier free-centralizer proof, and state its conclusion as Theorem~\ref{thm-solvable-free-basis}. His completed-ring coefficient argument, in Lemma~1.1.3(1) of the former work and Lemma~1.4 of the latter, underlies Lemma~\ref{lem-solvable-translation}. We extend that argument to regular profinite exponents and an arbitrary profinite direct factor. For closed surfaces, \citet[Theorem~2.9 and Corollary~2.10]{YamaguchiCenter} proves torsion-freeness and centre-freeness. The paragraph preceding his Proposition~2.6 distinguishes the general slimness question from centre-freeness. Theorem~\ref{thm-solvable-closed-centralizers} supplies slimness here by calculating the geometric power centralizers.
+
+\citet[Proposition~3.6]{BoggiZalesskii} prove cyclic power normalizers for
+algebraically simple curves, including separating curves, in pro-$\mathcal S$
+surface groups for extension-closed classes $\mathcal S$ of finite groups.
+This includes full prosolvable completions and every nonzero profinite
+exponent. A class of groups of fixed bounded derived length is not
+extension-closed, so their theorem does not give the finite-depth formulas
+above. Their proof of Theorem~1.5 uses the earlier construction of
+\citet[Lemma~3.10]{BoggiCover} to make separating lifts nonseparating;
+that is the geometric idea used in
+Theorem~\ref{thm-solvable-separating}.
+\citet[Propositions~2.21 and~2.23]{CollasPhilipYamaguchi} prove full-group
+slimness and finite-derived centre-freeness for hyperbolic profinite
+$F$-groups. In the torsion-free closed-surface case, the latter applies
+for $m\ge2$. These results provide the neighboring full-group and
+centre-freeness statements; the formulas here determine curve centralizers
+inside each derived quotient.
+
+The peripheral cyclicity and normalizer statements for integer powers are also known. In characteristic zero, \citet[Lemma~1.11(3)]{YamaguchiAffine} identifies cusps through commensurability of inertia groups and identifies their normalizers with the corresponding decomposition groups, for $m\ge3$, or for $m\ge2$ with at least two punctures. Over an algebraically closed field the decomposition group is the peripheral group. A centralizer of $c^n$ makes $X_c$ and its conjugate commensurable, since their intersection contains the open subgroup $X_{c^n}$. This gives the integer-power cyclic conclusion in Theorem~\ref{thm-solvable-one-boundary}. At $m=2,r=1$, his Lemma~1.11(2)(c)$\Rightarrow$(d) forces a centralizer or normalizer to fix the cusp in the abelian covering. Its stabilizer there is trivial because the original boundary has zero abelianization; hence the element lies in $F_2'$, which conversely centralizes $c$. Thus the integer metabelian formula also follows from his work. Our contribution is the all-nonzero-exponent metabelian statement and the regular-exponent extension at higher depth; these cyclic subgroups need not be open when $\Sigma$ is infinite. The zero-component obstruction is already present for free metabelian groups in \citet[Lemma~1.1.5(2)]{YamaguchiGenusZero}; Proposition~\ref{prop-solvable-sharp-exponent} transfers it to closed surfaces.
+
+The later criteria of \citet[Proposition~5.2, Theorem~6.4 and
+Corollary~6.5]{YamaguchiFaithful} use either proper solutions of all finite
+split embedding problems with abelian kernel, or formal Hilbert~90
+orientations with infinite image.
+The first hypothesis fails for a finitely generated surface group by
+abelian generator rank. Proposition~\ref{prop-solvable-hilbert90-obstruction}
+proves directly that a closed oriented surface group has no
+infinite-image orientation satisfying the latter condition.
+The orientation obstruction is a surface form of the known uniqueness of the Kummerian orientation of a Demu\v skin group, due to Quadrelli and Weigel; the precise credit and a short pro-$\Sigma$ argument are given in Section~\ref{sec-solvable-comparison}. These comparisons concern the stated hypotheses and are not claimed as new criteria.
+
+Our earlier profinite Grothendieck--Teichm\"uller monoid paper proves a
+boundary criterion: for a surface with nonempty boundary, every
+endomorphism of its full profinite group that permutes peripheral
+subgroups and acts on their generators by unit powers is invertible
+\citep[Theorem~E(a)]{Monoid}.
+Here the same elementary boundary relation detects conjugation in finite
+derived quotients. The centralizers and the exceptional metabelian
+one-puncture case are additional statements; the endomorphism criterion
+is not an input to their proofs.
+
+\subsection{Proof overview}
+
+There are two distinct obstructions to a centralizer calculation.
+One must first constrain the abelianization of a centralizing element,
+and then rule out a remaining element in the derived subgroup.
+Finite class-two quotients handle the first problem. In the closed case
+the single alternating relation is the surface symplectic form; the
+second handle ensures that commuting with the first handle generator
+forces the other abelian coordinates to vanish.
+
+For the metabelian kernel, take the cellular complexes of all finite
+abelian covers. Compactness identifies their inverse-limit homology with
+the homology of the completed complex. The derived module of a closed
+surface is a subquotient of a finite free completed group-ring module by
+the single surface column. Translation by a regular profinite power of a
+coordinate has no fixed vectors in the completed ring. The coefficient argument is Yamaguchi's; separate orbit indices at each prime replace his single integer divisor. Applying the same
+fact after quotienting that coordinate removes the surface column as well.
+This proves the depth-two calculation integrally.
+
+Higher depth is recovered from finite covers. In the abelian cover of
+modulus $q$, a lift of the $q$th power of a nonseparating curve is again
+simple and nonseparating. The centralizer problem descends by one derived
+depth in the covering surface group. Directed intersections of closed
+derived subgroups, and compactness of the cyclic factorizations, return
+the result to the original group.
+
+For a separating curve, its surface column is supported on the handles
+on one side of the cut. A handle on the other side first forces any
+metabelian centralizer into the derived subgroup. The full abelian
+cover has a complete bipartite dual graph, so every lifted separating
+curve is nonseparating. This makes Boggi's covering construction
+effective at a fixed derived depth: the already established nonseparating
+theorem in the cover gives the answer one level above the metabelian
+exception.
+
+For one puncture, the original boundary is a commutator and vanishes in
+abelianization. An abelian cover separates its conjugates into distinct
+boundary components, whose homology classes have only their sum as a
+relation. This first places a centralizer or normalizer in the derived
+subgroup. At depth two that subgroup is abelian, giving the larger answer.
+At the next depth the boundary is a free-basis element of each cover,
+so the regular-power free-group consequence of the closed-surface theorem and compact descent finish the proof.
+
+\section{Compact descent and finite covers}\label{sec-solvable-compactness}
+
+We establish the inverse-limit facts used to pass from finite covers to
+closed derived subgroups.
+
+\begin{lemma}[Directed compact intersections]\label{lem-solvable-intersections}
+Let $(H_i)$ be a downward-directed family of closed subgroups of a profinite
+group $G$, and let $K=\bigcap_iH_i$. For every fixed $j\ge0$,
+\[
+ \bigcap_i\der{H_i}j=\der Kj,
+ \qquad
+ K/K'\ \cong\ \varprojlim_iH_i/H_i'.
+\]
+If $(A_i,B_i)$ is a downward-directed family of pairs of compact subgroups,
+then
+\[
+ \bigcap_i A_iB_i=(\bigcap_iA_i)(\bigcap_iB_i).
+\]
+\end{lemma}
+\begin{proof}
+Finite quotients turn a directed compact intersection into a stabilized finite subgroup. We then use compact fibres to recover compatible cosets and factorizations. 
+For a finite continuous quotient $q:G\to Q$, compactness of the directed
+fibres $H_i\cap q^{-1}(a)$ gives
+$q(K)=\bigcap_iq(H_i)$. A directed family of subgroups of a finite group
+stabilizes. Since surjections carry closed derived subgroups to the
+corresponding derived subgroups of their images, the images of
+$\der{H_i}j$ stabilize to $q(\der Kj)$. Finite quotients separate points
+from closed subgroups, proving the first equality.
+
+The natural map from $K/K'$ to the displayed inverse limit has kernel
+$\bigcap_iH_i'/K'=1$. A compatible family of cosets in $H_i/H_i'$ is a
+family of compact cosets in $G$. For finitely many of them choose an index
+below all their indices in the directed order; its coset is contained in
+each of the finitely many cosets. Their intersection is therefore nonempty.
+Compactness gives one element in all the cosets, and that element belongs
+to $K$. This proves surjectivity.
+
+For the last assertion and $z\in\bigcap_i A_iB_i$, the sets
+$\{(a,b)\in A_i\times B_i:ab=z\}$ are nonempty compact subsets of
+$G\times G$ with the finite-intersection property. A point in their
+intersection gives the asserted factorization. The reverse containment
+is immediate.
+\end{proof}
+
+\begin{lemma}[Homology of compact inverse systems]\label{lem-solvable-compact-homology}
+Let $(C_{\bullet,i})$ be an inverse system, indexed by a directed set, of
+chain complexes of compact Hausdorff abelian groups and continuous maps.
+Then for every degree $r$,
+\[
+ H_r(\varprojlim_i C_{\bullet,i})\ \cong\
+ \varprojlim_i H_r(C_{\bullet,i}),
+\]
+where boundaries are the images of the differentials. These images are
+closed. No surjectivity of the transition maps is required.
+\end{lemma}
+\begin{proof}
+The point is exactness in the compact category: common refinements solve finitely many compatibility equations, and compactness solves all of them. 
+The kernel of each differential is closed, and its image is compact,
+hence closed. Thus the cycles, boundaries and homology are compact groups.
+A compatible family of homology classes has a nonempty compact set of cycle
+representatives at each index. In the product of these sets impose the
+closed equations saying that representatives agree under each transition
+map. Every finite collection of these equations is solvable: choose a
+common upper index for all indices in that collection, represent its
+specified homology class by a cycle, and project that cycle to the finitely
+many indices. Compactness supplies representatives satisfying all the
+equations. This proves surjectivity of the displayed map.
+
+If a compatible cycle maps to zero at every homology group, its coordinate
+at each index is a boundary. Take the nonempty compact sets of chains
+mapping to these coordinates and impose the same transition equations.
+The common-refinement argument and compactness give a compatible chain
+whose boundary is the original cycle. This proves injectivity.
+\end{proof}
+
+\begin{lemma}[The topology of the finite covers]\label{lem-solvable-cover-topology}
+Let $\Gamma$ be any discrete group,
+and let $L\triangleleft\Gamma$ have finite $\Sigma$-group quotient.
+The topology induced on $L$ by pro-$\Sigma$ completion of $\Gamma$ is
+its full pro-$\Sigma$ topology. Consequently its completion is the kernel
+of the corresponding finite quotient of $\widehat\Gamma^{\Sigma}$.
+\end{lemma}
+\begin{proof}
+For $V\triangleleft L$ with $L/V$ a finite $\Sigma$-group, take the
+intersection $W$ of the finitely many $\Gamma$-conjugates of $V$.
+Then $W\triangleleft\Gamma$, $W\subseteq V$, and $L/W$ embeds into a
+finite product of conjugates of $L/V$. Both $L/W$ and $\Gamma/L$ are
+finite $\Sigma$-groups, so $\Gamma/W$ is one as well. These cores are
+cofinal among neighborhoods required for the completion of $L$.
+They prove injectivity of the completion map; density and compactness
+identify its image with the kernel in question.
+\end{proof}
+
+For the remainder of this section let $G$ be the pro-$\Sigma$ completion
+of a closed surface group or a finite-rank free group, with
+$G^{\ab}=A=\Zs^d$. Let $\Qs$ be the positive integers with prime factors
+in $\Sigma$, ordered by divisibility, and put
+\[
+ U_q=\ker(G\longrightarrow A/qA),\qquad q\in\Qs.
+\]
+The subfamily with $q\ge2$ is cofinal. Lemma~\ref{lem-solvable-intersections}
+gives
+\begin{equation}\label{eq-solvable-abelian-cover-limits}
+ \bigcap_qU_q=G',\qquad
+ \bigcap_q\der{U_q}j=\der G{j+1},\qquad
+ G'/G''\cong\varprojlim_qU_q^{\ab}.
+\end{equation}
+The last groups are the first homology of the corresponding finite
+surfaces or finite graphs, with coefficients in $\Zs$.
+Indeed, Lemma~\ref{lem-solvable-cover-topology} identifies the open group
+with the full completion of the covering group, and abelianization
+commutes with this completion. Their integral homology is finite free,
+so their homology over $\Zs$ has no torsion by a nonzero integer.
+
+\section{The completed surface module}\label{sec-solvable-modules}
+
+We compute the metabelian derived module by taking compact inverse limits
+of finite covering surfaces, and then determine its fixed vectors.
+
+\begin{lemma}[Translation by a regular exponent]\label{lem-solvable-translation}
+Let $B$ be any profinite group and let $t$ generate the last factor in
+$\mathcal R=\Zs[[B\times\Zs]]$.
+For every regular $\lambda\in\Zs$, multiplication by $t^\lambda-1$ on $\mathcal R$ is injective. If $R=\Zs[[\Zs^d]]$, with coordinate generators $t_1,\ldots,t_d$ and $d\ge2$, then
+\[
+ R/(t_1^\lambda-1)R\cong
+ \Zs[[(\Zs/\lambda\Zs)\times\Zs^{d-1}]],
+\]
+and multiplication by $t_2-1$ on this quotient is injective.
+\end{lemma}
+\begin{proof}
+We extend Yamaguchi's coefficient argument cited above: at each prime, the projection of an invariant orbit sum is divisible by arbitrarily large powers of that prime. This avoids assuming that $\lambda$ is an integer times a unit.
+Write $\mathcal R=\prod_{p\in\Sigma}\mathcal R_p$, where
+$\mathcal R_p=\Z_p[[B\times\Zs]]$, and suppose $(t^\lambda-1)f=0$.
+Fix $p$, a finite quotient $B_0$ of $B$, and a cyclic coordinate quotient $C_M$, with $M\in\Qs$.
+At a level $C_L$ with $M\mid L$, the coefficients of $f_p$ are constant on the cosets of
+$H_L=\langle\lambda\bmod L\rangle\subseteq C_L$.
+Projection sends the sum of an $H_L$-orbit to
+$|H_L|/|H_M|$ times the sum of its image orbit.
+For $L=Mp^k$, put $a=v_p(M)$ and $s=v_p(\lambda_p)<\infty$.
+The $p$-valuation of this ratio is
+\[
+ \max(a+k-s,0)-\max(a-s,0),
+\]
+which tends to infinity. Every coefficient of the image in
+$\Z_p[B_0\times C_M]$ is therefore divisible by every $p$-power, and is zero.
+Varying $B_0,M$ and $p$ proves $f=0$.
+Finite-level invariant vectors need not vanish; it is their projection through larger levels that gives this conclusion.
+
+The ideal $(t_1^\lambda-1)R$ is closed because it is a compact image.
+At each finite coordinate quotient, its quotient group ring replaces the first cyclic coordinate by its quotient by the image of $\lambda$.
+Compactness of compatible preimage fibres passes this assertion to the inverse limit and gives the displayed isomorphism: the closed subgroup generated by $\lambda$ is $\lambda\Zs$.
+The factor $\Zs/\lambda\Zs$ may be infinite, which is why $B$ was allowed to be arbitrary.
+Applying the first assertion to the second coordinate with exponent $1$ proves the final injectivity.
+\end{proof}
+
+\begin{proposition}[The metabelian surface module]\label{prop-solvable-surface-module}
+Let $P$ be the pro-$\Sigma$ completion of a closed oriented genus-$g$
+surface group, $g\ge1$. Write $A=P^{\ab}=\Zs^{2g}$, let $A_i,B_i$ be the
+images of $a_i,b_i$ in $A$, and put $R=\Zs[[A]]$.
+Define
+\[
+ d_1:R^{2g}\longrightarrow R,\qquad
+ d_1(v)=\sum_i\bigl((A_i-1)v_{a_i}+(B_i-1)v_{b_i}\bigr),
+\]
+and
+\[
+ D=(1-B_1,A_1-1,\ldots,1-B_g,A_g-1)^t.
+\]
+Conjugation makes $P'/P''$ an $R$-module, and there is a natural isomorphism
+\[
+ P'/P''\cong\ker(d_1)/RD.
+\]
+\end{proposition}
+\begin{proof}
+The cellular approach in the proof overview keeps the surface relation integral. We compute its column on finite covers and use compact homology to pass to the completed module. 
+Give the surface its usual cell structure: one vertex, the $2g$ oriented
+handle edges, and one two-cell attached along $\prod_i[a_i,b_i]$.
+In the finite abelian cover with deck group $A/qA$, the cellular complex
+with $\Zs$ coefficients is
+\[
+ R_q\xrightarrow{D_q}R_q^{2g}\xrightarrow{d_{1,q}}R_q,
+ \qquad R_q=\Zs[A/qA].
+\]
+An $a_i$-edge has boundary $A_i-1$.
+Following the four sides of $[a_i,b_i]$ contributes $1-B_i$ to its
+$a_i$ coordinate and $A_i-1$ to its $b_i$ coordinate.
+The preceding commutators have trivial abelian deck image, so their
+translations do not alter these entries. Thus the two-cell column is
+exactly the image of $D$, and $d_1D=0$.
+
+Cover projection sends each cell label to its quotient label, so the
+inverse-limit complex is
+$R\xrightarrow D R^{2g}\xrightarrow{d_1}R$.
+Lemma~\ref{lem-solvable-compact-homology} identifies its first homology
+with the inverse limit of the homology of the covers. Equation
+\eqref{eq-solvable-abelian-cover-limits} identifies that limit with
+$P'/P''$. In particular, the quotient is by $RD$ itself: this image is
+compact and already closed.
+Finally, conjugating a lifted loop by an element of $P$ translates its
+chain by that element's abelian deck image; the initial and final
+basepaths cancel. This identifies the conjugation and $R$-module actions.
+\end{proof}
+
+\begin{lemma}[Vanishing of the metabelian fixed module]\label{lem-solvable-surface-invariants}
+In the notation of Proposition~\ref{prop-solvable-surface-module}, the
+subgroup of $P'/P''$ fixed by $a_1^\lambda$ is zero for every regular $\lambda\in\Zs$.
+\end{lemma}
+\begin{proof}
+Represent a fixed class by $v\in\ker d_1$ and put $h=A_1^\lambda-1$.
+There is $f\in R$ with $hv=fD$.
+The $a_1$ coordinate gives $hv_{a_1}=(1-B_1)f$.
+Modulo $hR$, the factor $B_1-1$ is a nonzero divisor by
+Lemma~\ref{lem-solvable-translation}. Hence $f=hf_0$ for some $f_0\in R$.
+It follows that $h(v-f_0D)=0$.
+Multiplication by $h$ is injective on each coordinate of $R^{2g}$ by the
+same lemma, so $v=f_0D$ and the class is zero.
+\end{proof}
+
+\section{Nonseparating curves and slimness}\label{sec-solvable-closed-proof}
+
+We first detect the abelianization of a centralizing element by finite
+class-two groups, and then descend through finite abelian covers.
+
+\begin{lemma}[The abelian image of a centralizer]\label{lem-solvable-abelian-centralizer}
+Let $P$ be as in Theorem~\ref{thm-solvable-closed-centralizers}, with
+$a_1$ the first handle generator. If $z\in P_m$ centralizes $a_1^\lambda$,
+where $m\ge2$ and $\lambda\in\Zs$ is regular, then
+\[
+ z^{\ab}\in\Zs[a_1]\subseteq P_m^{\ab}=\Zs^{2g}.
+\]
+\end{lemma}
+\begin{proof}
+The class-two test from the proof overview records commutators as wedges without dividing by two. The second handle then prevents the surface relation from hiding another abelian coordinate. 
+Put $V=\Zs^{2g}$ with ordered basis
+$e_1=a_1,e_2=b_1,\ldots,e_{2g-1}=a_g,e_{2g}=b_g$, and let
+\[
+ \omega=\sum_{i=1}^{g}a_i\wedge b_i,
+ \qquad W=\bigwedge^2V/\Zs\omega.
+\]
+The coefficient of $a_1\wedge b_1$ in $\omega$ is one, so $W$ is a finite
+free $\Zs$-module. Define the bilinear map
+\[
+ \beta(v,w)=\sum_{i<j}v_iw_j(e_i\wedge e_j)\pmod{\Zs\omega}.
+\]
+For each $k\in\Qs$, the set $(V/kV)\times(W/kW)$ is a finite
+$\Sigma$-group with multiplication
+\[
+ (v,s)(w,t)=(v+w,s+t+\beta(v,w)).
+\]
+Bilinearity proves associativity. The identity is $(0,0)$ and the inverse
+of $(v,s)$ is $(-v,-s+\beta(v,v))$.
+Its commutator is $(0,v\wedge w)$, so it is metabelian.
+Sending each handle generator to $(e_i,0)$ respects the surface relator,
+whose image is $(0,\omega)=(0,0)$. Thus this homomorphism factors through
+$P_m$ for every $m\ge2$.
+
+If $v=z^{\ab}$, commutation with $a_1^\lambda$ gives
+$\lambda(v\wedge a_1)=0$ in every $W/kW$, hence in $W$.
+Multiplication by the regular element $\lambda$ is injective on $W$.
+Therefore $v\wedge a_1=t\omega$ in $\bigwedge^2V$ for some $t\in\Zs$.
+The $a_2\wedge b_2$ coefficient is zero on the left and $t$ on the right;
+this is where $g\ge2$ is used. Hence $t=0$.
+The other wedge coordinates give $v\in\Zs a_1$, as required.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm-solvable-closed-centralizers}]
+The metabelian argument combines the two preceding restrictions. For higher depth we adapt Yamaguchi's finite-cover induction from his free-basis theorem; the new geometric point is that the lifted handle curve remains nonseparating, so the induction stays within closed surfaces.
+
+Choose a geometric handle basis with $x=a_1$.
+Its procyclic subgroup maps injectively to the first coordinate of
+$P^{\ab}$ and of $P_m^{\ab}$, and is therefore isomorphic to $\Zs$.
+For $m=2$, Lemma~\ref{lem-solvable-abelian-centralizer} permits us to remove
+from a centralizing element its unique power of $x$ with the same
+abelianization. The remainder is in $P_2'$ and still centralizes $x^\lambda$.
+Lemma~\ref{lem-solvable-surface-invariants} makes that remainder trivial.
+Thus $\Cen_{P_2}(x^\lambda)=X_x$.
+
+Proceed by induction on $m$, simultaneously for all genera at least two,
+all nonempty $\Sigma$, and all regular $\lambda\in\Zs$. Suppose $m\ge3$ and lift a
+centralizing element to $u\in P$.
+Remove its $x$-power using Lemma~\ref{lem-solvable-abelian-centralizer},
+so that the resulting lift $u_0$ belongs to $P'$.
+For every $q\in\Qs$, $q\ge2$, take the finite abelian cover $U_q$ of
+Section~\ref{sec-solvable-compactness}.
+Both $u_0$ and $x^q$ lie in $U_q$.
+
+The order of $x$ in the deck group $(\Z/q)^{2g}$ is exactly $q$.
+Consequently the based lift of $x^q$ traverses a single embedded component
+of the inverse image of the curve $x$ once.
+Its integral homology class pushes forward to $q[x]\ne0$ in the base.
+A separating curve has zero homology, so this lift is nonseparating.
+The covering surface has genus $1+q^{2g}(g-1)\ge2$, and
+Lemma~\ref{lem-solvable-cover-topology} identifies $U_q$ with its full
+pro-$\Sigma$ surface group.
+
+Since $P'\subseteq U_q$, we have
+\[
+ \der Pm=\der{(P')}{m-1}\subseteq\der{U_q}{m-1}.
+\]
+The image of $u_0$ in $(U_q)_{m-1}$ centralizes $(x^q)^\lambda$.
+The induction hypothesis applies to the geometric nonseparating
+curve $x^q$ in that covering surface, giving
+\[
+ u_0\in X_{x^q}\der{U_q}{m-1}.
+\]
+As $q$ increases by divisibility, both factors form decreasing directed
+families. Lemma~\ref{lem-solvable-intersections} and
+\eqref{eq-solvable-abelian-cover-limits} therefore give
+\[
+ \bigcap_{q\ge2}X_{x^q}\der{U_q}{m-1}
+ =\left(\bigcap_{q\ge2}X_{x^q}\right)\der Pm
+ =\der Pm.
+\]
+Indeed $X_x\cong\Zs$ and $\bigcap_q q\Zs=0$.
+Thus the image of $u_0$ is trivial in $P_m$, proving the centralizer formula
+at every depth.
+
+If $z$ normalizes $X_{x^\lambda}$, conjugation on this copy of $\Zs$ sends
+$x^\lambda$ to $x^{\lambda\alpha}$ for a unit $\alpha\in\Zs^\times$.
+Abelianization gives $\lambda[x]=\lambda\alpha[x]$.
+Multiplication by $\lambda$ is injective on $\Zs$, so $\alpha=1$.
+The normalizer is consequently the computed centralizer.
+
+Finally an arbitrary open subgroup of $P_m$ contains positive integer
+powers of both $a_1$ and $a_2$.
+Their centralizers are $X_{a_1}$ and $X_{a_2}$.
+The intersection is trivial because these cyclic subgroups inject into
+different coordinate lines of $P_m^{\ab}$.
+The centralizer of the open subgroup is therefore trivial, proving slimness.
+\end{proof}
+
+\begin{example}[The closed genus hypothesis]\label{ex-solvable-closed-torus}
+For a closed torus, $P=\Zs^2$ and $P_m=P$ for every $m\ge1$.
+Every power centralizer is the whole group. Thus the genus hypothesis in
+Theorem~\ref{thm-solvable-closed-centralizers} is essential.
+Its depth hypothesis is also essential: for a closed surface of genus
+at least two, $P_1=\Zs^{2g}$ is abelian.
+\end{example}
+
+\begin{proposition}[Sharpness, after Yamaguchi]\label{prop-solvable-sharp-exponent}
+In the closed-surface setting, if $\lambda_p=0$ for some $p\in\Sigma$, then
+$\Cen_{P_2}(x^\lambda)\supsetneqq X_x$.
+Thus regularity is the exact exponent condition for the metabelian formula.
+\end{proposition}
+\begin{proof}
+The case $\lambda=0$ is immediate. Otherwise let $S$ be its nonempty set of zero components and put $\gamma_p=0$ on $S$, $\gamma_p=1$ elsewhere.
+For a finite-rank free pro-$\Sigma$ group $L$ with basis $y_1,\ldots,y_g$, \citet[Lemma~1.1.5(2), with Lemma~1.1.3(2)]{YamaguchiGenusZero} gives an element of
+$\Cen_{L_2}(y_1^\gamma)$ outside $X_{y_1}$.
+Since $\gamma\lambda=\lambda$, that element centralizes $y_1^\lambda$.
+Choose a handle basis with $x=a_1$. The maps $L\to P$, $y_i\mapsto a_i$, and $P\to L$, $a_i\mapsto y_i$, $b_i\mapsto1$, are a section and retraction.
+They descend to every derived quotient, so $L_2$ embeds in $P_2$ and its intersection with $X_x$ is $X_{y_1}$.
+The cited element therefore gives the asserted strict inclusion.
+\end{proof}
+
+\subsection{Separating curves}
+
+The covering construction in \citet[Lemma~3.10, PDF p.~14]{BoggiCover},
+used in \citet[proof of Theorem~1.5, PDF p.~10]{BoggiZalesskii}, makes a
+separating lift nonseparating. The following explicit form records
+the incidence graph needed for the fixed-depth descent.
+
+\begin{lemma}[The dual graph of the abelian cover]\label{lem-solvable-separating-cover}
+Let an essential separating simple curve $c$ cut a closed genus-$g$
+surface into genera $h$ and $g-h$, where $1\le h<g$.
+For every $q\in\Qs$ with $q\ge2$, the cover associated to
+$U_q=\ker(P\to P^{\ab}/qP^{\ab})$ has dual graph
+\[
+ K_{q^{2h},q^{2(g-h)}}
+\]
+relative to the full inverse image of $c$.
+Every lift of $c$ has degree one and is nonseparating.
+\end{lemma}
+\begin{proof}
+Cutting the base along $c$ gives two connected surfaces with one boundary.
+Their fundamental groups map onto the two complementary factors
+$A_h=(\Z/q)^{2h}$ and $A_{g-h}=(\Z/q)^{2(g-h)}$ of the abelian deck group.
+The components above the first side are indexed by $A_{g-h}$, and those
+above the second by $A_h$. The boundary monodromy is trivial because
+$c$ has zero abelianization. Thus the boundary lifts have degree one and
+are indexed by pairs $(s,t)\in A_h\times A_{g-h}$; the pair joins the
+first-side component $t$ to the second-side component $s$.
+This is the asserted complete bipartite graph.
+
+Both vertex parts have at least two elements, so each edge lies on a
+four-cycle and is not a bridge. Cutting the covering surface along one
+chosen lift removes precisely that edge gluing. The other gluings still
+connect all the connected pieces, so the cut surface remains connected.
+That lift is therefore nonseparating.
+\end{proof}
+
+The metabelian calculation below uses the complementary side to remove
+the surface relation from the module equation. At greater depth,
+Lemma~\ref{lem-solvable-separating-cover} permits the nonseparating theorem
+to be applied in each of these abelian covers, and compact descent recovers the
+original quotient.
+
+\begin{proof}[Proof of Theorem~\ref{thm-solvable-separating}]
+Choose a geometric basis adapted to the cut, so that, up to orientation,
+$c=\prod_{i=1}^{h}[a_i,b_i]$ with $1\le h<g$.
+In the inverse limit of the class-two targets of
+Lemma~\ref{lem-solvable-abelian-centralizer},
+its image is the central vector
+$\Omega_h=\sum_{i\le h}a_i\wedge b_i$ in
+$W=\bigwedge^2V/\Zs\omega$.
+The difference between one inside-handle coefficient and one
+outside-handle coefficient annihilates $\omega$ and takes $\Omega_h$ to
+one. Thus $\Omega_h$ is primitive. It follows that $X_c\cong\Zs$ already
+in $P_2$ and hence in every $P_m$, $m\ge2$.
+Moreover, if $uc^\lambda u^{-1}=c^a$, this central target gives
+$\lambda\Omega_h=a\Omega_h$, hence $a=\lambda$.
+Consequently normalizers of $X_{c^\lambda}$ are centralizers for every
+exponent, and the same holds for one-sided transporters into $X_c$.
+
+For the metabelian calculation, use $R,D$ from
+Proposition~\ref{prop-solvable-surface-module} and let $D_h$ be $D$ on
+the first $h$ handle pairs and zero elsewhere. Following the subrelator
+$c$ gives its module class $[D_h]$ in $P_2'$.
+If $u$ centralizes $c^\lambda$ and has abelian image $a\in A$, then
+\[
+ (a-1)\lambda D_h=fD
+\]
+for some $f\in R$.
+An outside-handle coordinate gives $f(1-B_j)=0$, so $f=0$ by
+Lemma~\ref{lem-solvable-translation}. Choose $p$ with $\lambda_p\ne0$.
+In $R_p=\Z_p[[A]]$ an inside coordinate now gives
+$(a-1)\lambda_p(1-B_1)=0$.
+The scalar $\lambda_p$ is injective on the inverse limit of finite free
+$\Z_p$-modules, and $B_1-1$ is injective by the same translation argument.
+Thus $a-1=0$ in $R_p$. The full mixed-prime group $A$ embeds faithfully
+in $R_p^\times$: distinct elements remain distinct basis elements in
+some finite quotient group ring. Hence $a=1$, and $u\in P_2'$.
+The reverse inclusion holds because $P_2'$ is abelian and contains $c$.
+
+This subgroup is strictly larger than $X_c$. Otherwise the conjugate
+$a_1ca_1^{-1}$ would equal $c^\beta$ for some $\beta\in\Zs$.
+The same module coordinates give $(A_1-\beta)D_h=fD$.
+An outside coordinate forces $f=0$, and an inside coordinate forces
+$A_1=\beta$ in $R$. Augmentation gives $\beta=1$, contradicting the
+nontriviality of the group element $A_1$.
+
+Now suppose $m\ge3$ and $\lambda$ is regular.
+The metabelian calculation places any centralizing element's lift $u$
+in $P'$, and therefore in every $U_q$.
+Since $\der Pm\subseteq\der{U_q}{m-1}$, the image of $u$ centralizes
+$c^\lambda$ in $(U_q)_{m-1}$.
+The lifted $c$ is nonseparating by
+Lemma~\ref{lem-solvable-separating-cover}; the closed covering surface
+has genus $1+q^{2g}(g-1)\ge2$.
+Theorem~\ref{thm-solvable-closed-centralizers} at depth $m-1\ge2$ gives
+$u\in X_c\der{U_q}{m-1}$ for every $q\ge2$ in $\Qs$.
+Compact intersection and \eqref{eq-solvable-abelian-cover-limits} give
+\[
+ u\in\bigcap_q X_c\der{U_q}{m-1}=X_c\der Pm.
+\]
+This proves the cyclic centralizer formula. The exponent rigidity above
+gives its normalizer, and the case $\lambda=1$ gives $\Nor(X_c)$.
+\end{proof}
+
+\section{Peripheral centralizers and the sharp threshold}\label{sec-solvable-boundary}
+
+We separate the free-basis case, already known, from the boundary of a
+once-punctured surface, whose homology class is zero.
+
+\begin{theorem}[Yamaguchi]\label{thm-solvable-free-basis}
+Let $L$ be a free pro-$\Sigma$ group of finite rank at least two, and let
+$y$ belong to a free basis. For every $m\ge2$ and every nonzero integer $n$,
+\[
+ \Cen_{L_m}(y^n)=X_y.
+\]
+Moreover, $L_m$ is slim.
+\end{theorem}
+These are exactly the finite-rank cases of
+\citet[Theorem~1.5 and Corollary~1.6]{YamaguchiCenter}.
+
+\begin{corollary}[Regular powers of a free-basis element]\label{cor-solvable-free-regular}
+Under the hypotheses of Theorem~\ref{thm-solvable-free-basis}, for every regular $\lambda\in\Zs$ and $m\ge2$,
+$\Cen_{L_m}(y^\lambda)=X_y$.
+\end{corollary}
+\begin{proof}
+If $L$ has rank $d\ge2$, embed it as the retract generated by $a_1,\ldots,a_d$ in the closed genus-$d$ group, as in Proposition~\ref{prop-solvable-sharp-exponent}, choosing $y=a_1$.
+The section and retraction descend to the $m$th derived quotients.
+Theorem~\ref{thm-solvable-closed-centralizers} in that surface group therefore restricts to the asserted equality in $L_m$.
+\end{proof}
+
+
+\begin{proposition}[At least two punctures]\label{prop-solvable-several-boundaries}
+Let $F$ be the pro-$\Sigma$ completion of $\pi_{g,r}$, where $r\ge2$ and
+$2g-2+r>0$. For every peripheral generator $c_i$, $m\ge2$ and regular $\lambda\in\Zs$,
+\[
+ \Cen_{F_m}(c_i^\lambda)=\Nor_{F_m}(X_{c_i^\lambda})=X_{c_i}\cong\Zs.
+\]
+Distinct punctures give nonconjugate peripheral subgroups in $F_m$.
+\end{proposition}
+\begin{proof}
+Eliminating a boundary generator other than $c_i$ from the surface
+presentation gives a free basis containing $c_i$.
+Corollary~\ref{cor-solvable-free-regular} gives the centralizer formula.
+The primitive abelianization coordinate shows $X_{c_i}\cong\Zs$.
+A normalizer sends $c_i^\lambda$ to $c_i^{\lambda\alpha}$ for a unit $\alpha$;
+abelianization and regularity of $\lambda$ give $\alpha=1$.
+
+For $r\ge3$, the peripheral abelianization classes have only their sum as
+a relation. Comparing a third coordinate shows that their cyclic lines
+are distinct, so the subgroups cannot be conjugate.
+For $r=2$, hyperbolicity gives $g\ge1$.
+Kill $c_1$ and all but one handle pair. Send that pair to
+$1+E_{12}$ and $1+E_{23}$ in the upper unitriangular group
+$\operatorname{UT}_3(\Zs)$.
+Then $c_1$ maps to $1$, while $c_2$ maps to $1-E_{13}$,
+which generates a copy of $\Zs$.
+This metabelian homomorphism factors through every $F_m$, $m\ge2$,
+and separates the two peripheral subgroups even up to conjugacy.
+\end{proof}
+
+\begin{lemma}[Boundary classes in abelian covers]\label{lem-solvable-boundary-covers}
+Let $F$ and $c$ be as in Theorem~\ref{thm-solvable-one-boundary}.
+For $q\in\Qs$, $q\ge2$, put
+$U_q=\ker(F\to(\Z/q)^{2g})$ and $D=q^{2g}$.
+The covering surface has $D$ boundary components, each of degree one
+over the original boundary. Write $e_a$ for their consistently oriented
+inverse-boundary classes, indexed by $a\in F/U_q$.
+The kernel of the map
+\[
+ \Zs^{F/U_q}\longrightarrow U_q^{\ab},\qquad
+ (v_a)\longmapsto\sum_av_ae_a
+\]
+is the diagonal submodule $\Zs(1,\ldots,1)$.
+Each $e_a$ is primitive, and $e_a\ne\alpha e_b$ if $a\ne b$ and
+$\alpha\in\Zs$. A free pro-$\Sigma$ basis of $U_q$ can be chosen to
+contain $c$. Finally, $X_c\cong\Zs$ in every $F_m$ with $m\ge2$.
+\end{lemma}
+\begin{proof}
+The deck group separates boundary lifts. Their sole homology relation distinguishes the lifts and supplies a primitive class that survives every derived quotient. 
+The element $c$ lies in $F'$, so its image in the abelian deck group is
+trivial. Thus every boundary component has degree one and there are $D$
+of them. The usual surface presentation says that the sum of the boundary
+classes is their sole relation in homology. These classes generate a
+direct summand of $U_q^{\ab}$, in addition to the handle classes.
+This proves the kernel formula and primitivity.
+
+Here $D=q^{2g}\ge4$. If $e_a=\alpha e_b$ with $a\ne b$, a vector supported
+on these two positions would be diagonal. Its coefficient at a third
+position is zero, forcing every diagonal coefficient to be zero, whereas
+its coefficient at $a$ is one. This is impossible.
+Omit from the boundary generators one other than the chosen lift $c$;
+the remaining boundary generators and handle generators are a free basis
+of the discrete covering group. Lemma~\ref{lem-solvable-cover-topology}
+identifies this with a free pro-$\Sigma$ basis.
+
+For $m\ge2$ we have $\der Fm\subseteq U_q'$, since $F'\subseteq U_q$.
+Thus the subgroup $U_q/\der Fm$ of $F_m$ maps to $U_q^{\ab}$.
+The image of $c$ is primitive, so the continuous power map from $\Zs$
+into $F_m$ generated by $c$ is injective.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm-solvable-one-boundary}]
+The boundary-cover argument in the proof overview separates the exceptional metabelian case from the known cyclic threshold. We retain that method for the larger exponent range: a sparse boundary relation needs only a nonzero exponent at depth two, while the higher-depth free-basis argument uses regularity.
+
+Let $0\ne\lambda\in\Zs$ and let $z\in F_2$ centralize $c^\lambda$, with lift $u\in F$.
+For every cover in Lemma~\ref{lem-solvable-boundary-covers}, the commutator belongs to $F''\subseteq U_q'$, so
+\[
+ \lambda e_{uU_q}-\lambda e_1=0\quad\hbox{in }U_q^{\ab}.
+\]
+If $uU_q\ne1$, the coefficient vector has entries $\lambda,-\lambda$ at two positions and zero at a third.
+It can be diagonal only if $\lambda=0$, a contradiction.
+Thus $u\in U_q$ for every $q$, and hence $u\in F'$.
+Conversely $F_2'$ is abelian and contains $c$, proving the centralizer formula without cancelling a possibly nonregular scalar.
+
+The procyclic group $X_{c^\lambda}$ is the product of the $p$-primary factors on which $\lambda_p\ne0$, each isomorphic to $\Z_p$.
+A normalizer sends $c^\lambda$ to $c^{\lambda\alpha}$ for a unit on those factors; extend $\alpha$ by $1$ on the other factors to a unit of $\Zs$.
+The same homology calculation gives
+$\lambda e_{uU_q}=\lambda\alpha e_1$.
+Comparison at a third position again forces $u\in U_q$ for every $q$.
+Thus the normalizer lies in $F_2'$, which conversely centralizes $c$.
+Taking $\lambda=1$ also gives $\Nor_{F_2}(X_c)=F_2'$.
+For strictness choose $u$ with $uU_q\ne1$ in one cover.
+Then $ucu^{-1}\in F_2'$ cannot belong to $X_c$, since $e_{uU_q}$ is not a scalar multiple of $e_1$.
+
+Now suppose $m\ge3$ and $\lambda$ is regular.
+A centralizer of $c^\lambda$ maps into $F_2'$, so its lift $u$ lies in $F'$ and in every $U_q$.
+The containment
+\[
+ \der Fm=\der{(F')}{m-1}\subseteq\der{U_q}{m-1}
+\]
+allows us to take its image in $(U_q)_{m-1}$, where $c$ is a free-basis element.
+Corollary~\ref{cor-solvable-free-regular} gives
+$u\in X_c\der{U_q}{m-1}$.
+Compact descent gives
+\[
+ u\in\bigcap_qX_c\der{U_q}{m-1}=X_c\der Fm,
+\]
+proving the higher-depth centralizer formula.
+
+Finally a normalizer of $X_{c^\lambda}$ maps into its metabelian normalizer, so its lift $u$ belongs to $F'$ and every $U_q$.
+Conjugation by $u$ is trivial on $U_q^{\ab}$, and its exponent therefore satisfies
+$\lambda e_1=\lambda\alpha e_1$.
+Regularity and primitivity give $\alpha=1$.
+The computed centralizer puts the normalizer in $X_c$; conversely $X_c$ normalizes both cyclic subgroups.
+The case $\lambda=1$ proves the assertion for $\Nor_{F_m}(X_c)$.
+\end{proof}
+
+\begin{example}[A finite witness at every prime]\label{ex-solvable-metabelian-boundary}
+For any $p\in\Sigma$, take in $\operatorname{UT}_4(\F_p)$
+\[
+ x=1+E_{12}+E_{23},\qquad y=1+E_{34}.
+\]
+Direct matrix multiplication gives
+\[
+ [x,y]=1+E_{24},\qquad
+ x[x,y]x^{-1}=1+E_{24}+E_{14}.
+\]
+The derived subgroup of $\operatorname{UT}_4(\F_p)$ is contained in the
+abelian subgroup with possible nonzero off-diagonal entries only at
+$(1,3),(1,4),(2,4)$; the quotient by that subgroup is abelian.
+Thus this is a metabelian target. Send $a_1,b_1$ to $x,y$ and kill the
+remaining handle generators. The resulting homomorphism factors through
+$F_2$. The conjugate $a_1ca_1^{-1}$ centralizes $c$ in $F_2'$, but its
+image has a nonzero $(1,4)$ entry and is not a power of the image of $c$.
+This displays the strict inclusion in
+Theorem~\ref{thm-solvable-one-boundary}, also for $p=2$ and $p=3$.
+\end{example}
+
+\begin{corollary}[One-sided curve transporters]\label{cor-solvable-transporters}
+For a loop $x$ in Theorem~\ref{thm-solvable-closed-centralizers},
+Theorem~\ref{thm-solvable-one-boundary},
+Theorem~\ref{thm-solvable-separating}, or
+Proposition~\ref{prop-solvable-several-boundaries}, let $G_m$ be its ambient
+group and define
+\[
+ \Trans_{G_m}(X_{x^\lambda},X_x)
+ =\{u\in G_m:uX_{x^\lambda}u^{-1}\subseteq X_x\}.
+\]
+For every $\lambda\in\Zs$, including zero,
+\[
+ \Trans_{G_m}(X_{x^\lambda},X_x)
+ =\Nor_{G_m}(X_{x^\lambda})=\Cen_{G_m}(x^\lambda).
+\]
+The values of the centralizer in the exponent ranges above are given
+by those statements. At $\lambda=0$ all three groups are $G_m$.
+\end{corollary}
+\begin{proof}
+The case $\lambda=0$ is immediate; suppose $\lambda\ne0$.
+Containment gives $ux^\lambda u^{-1}=x^a$ for some $a\in\Zs$.
+For a nonseparating handle loop or a boundary that belongs to a free basis,
+its primitive abelianization coordinate forces $a=\lambda$.
+For a separating curve, the primitive central vector $\Omega_h$ in the
+proof of Theorem~\ref{thm-solvable-separating} gives the same conclusion.
+In the once-punctured case use a finite abelian cover as above.
+The homology relation is $\lambda e_{uU_q}=ae_1$.
+If $uU_q\ne1$, comparison at a third boundary coordinate forces the
+possible diagonal vector to vanish, contradicting the nonzero coefficient
+$\lambda$. Thus $u\in U_q$ and primitivity gives $a=\lambda$.
+In every case $u$ centralizes $x^\lambda$. The inclusions
+$\Cen(x^\lambda)\subseteq\Nor(X_{x^\lambda})\subseteq
+\Trans(X_{x^\lambda},X_x)$ prove all the equalities.
+\end{proof}
+
+\section{The formal Hilbert 90 criterion and further questions}
+\label{sec-solvable-comparison}
+
+We compare the closed-surface result with the precise hypotheses of the
+later general criteria of \citet{YamaguchiFaithful}.
+
+\begin{proposition}[The split embedding hypothesis]\label{prop-solvable-embedding-obstruction}
+Let $G$ be a profinite group and let $\ell$ be a prime such that
+$d=\dim_{\F_\ell}H^1(G,\F_\ell)$ is finite, with trivial coefficient action.
+Then there exists a finite split embedding problem for $G$ with abelian kernel that has no
+proper solution. In particular this holds for every finitely generated
+profinite group and every closed pro-$\Sigma$ surface group.
+\end{proposition}
+\begin{proof}
+Take the trivial quotient of $G$, with kernel $\F_\ell^{d+1}$ in the
+split problem. A proper solution would be a surjection onto this kernel.
+Pulling back its $d+1$ coordinate functionals would give $d+1$ independent
+elements of $H^1(G,\F_\ell)=\Hom(G,\F_\ell)$, a contradiction.
+For a genus-$g$ pro-$\Sigma$ surface group and $\ell\in\Sigma$, this
+dimension is $2g$. Thus \citet[Proposition~5.2]{YamaguchiFaithful} cannot
+be applied with that surface group as its input.
+\end{proof}
+
+For clarity, we recall the other criterion's cohomological condition.
+An $\ell$-orientation of a profinite group $G$ is a continuous homomorphism
+$\theta:G\to\Z_\ell^\times$.
+Let $T=\Z_\ell$ with this action.
+The pair satisfies \emph{formal Hilbert~90} if the reduction map
+\[
+ H^1(H,T/\ell^rT)\longrightarrow H^1(H,T/\ell T)
+\]
+is surjective for every open subgroup $H$ and every $r\ge1$
+\citep[Definition~6.1]{YamaguchiFaithful}.
+The slimness parts of that paper's Theorem~6.4 and Corollary~6.5 require
+appropriate orientations with infinite image.
+
+For pro-$\ell$ surface groups the following obstruction is the familiar uniqueness of the Kummerian orientation of a Demu\v skin group. The lifting condition is related to torsion-free second cohomology in \citet[Proposition~2.1]{QuadrelliWeigel}; the duality-orientation uniqueness is Proposition~5.2 there, and is stated explicitly in \citet[\S5.1, before Theorem~5.1]{QuadrelliWeigelBP}. We give a short surface-relation proof of the pro-$\Sigma$ formulation used here, rather than claim this obstruction as new.
+
+\begin{proposition}[Closed-surface orientations]\label{prop-solvable-hilbert90-obstruction}
+Let $P$ be the pro-$\Sigma$ completion of a closed oriented genus-$g$
+surface group, $g\ge1$, and let $\ell\in\Sigma$.
+An $\ell$-orientation of $P$ with infinite image does not satisfy
+formal Hilbert~90.
+\end{proposition}
+\begin{proof}
+Pass to the open normal subgroup $H$ cut out by $\theta$ modulo $\ell^2$.
+It is the pro-$\Sigma$ group of a closed covering surface by Lemma~\ref{lem-solvable-cover-topology}, and $\theta(H)$ remains infinite in $1+\ell^2\Z_\ell$.
+Let $s\ge2$ be the least valuation of a nonzero $\theta(h)-1$.
+For a handle basis set
+$\alpha_i=(\theta(a_i)-1)/\ell^s\bmod\ell$ and
+$\beta_i=(\theta(b_i)-1)/\ell^s\bmod\ell$.
+Some coefficient is nonzero; otherwise the generators, and hence $H$, would map into $1+\ell^{s+1}\Z_\ell$.
+
+A crossed homomorphism to $T/\ell^{s+1}T$, with generator values $u_i,v_i$, satisfies
+$f([a_i,b_i])=(1-\theta(b_i))u_i+(\theta(a_i)-1)v_i$.
+Every commutator has character one, so the surface relation imposes
+\begin{equation}\label{eq-solvable-orientation-obstruction}
+ \sum_i(-\beta_i\overline u_i+\alpha_i\overline v_i)=0
+ \quad\hbox{in }\F_\ell.
+\end{equation}
+This is a nonzero linear condition. In contrast, every mod-$\ell$ assignment defines a continuous homomorphism because $H^{\ab}$ is free over $\Zs$ and the mod-$\ell$ action is trivial.
+Choose an assignment violating the condition. It cannot lift, and coboundaries reduce to zero modulo $\ell$, so changing its representative cannot help.
+Thus formal Hilbert~90 fails.
+\end{proof}
+
+This explains why the infinite-orientation route does not directly give
+Theorem~\ref{thm-solvable-closed-centralizers}.
+The obstruction concerns the input closed surface group itself.
+The geometric centralizer proof uses the surface relation and its
+finite covers to reach slimness.
+
+\subsection{The residual twist in the general profinite statement}
+
+The pro-$p$ uniqueness just cited is valid. For a general profinite $p$-Poincar\'e-duality group, however, \citet[Proposition~5.2]{QuadrelliWeigel} requires a residual qualification: a torsion-free top cohomology group can be zero. We state the corrected form and give an explicit counterexample to the unqualified equality. The definition of profinite $p$-Poincar\'e duality and the top-degree identification are those of their \S5.1. Write $\Z_p(\psi)$ for the rank-one module on which $G$ acts by a character $\psi$.
+
+\begin{proposition}[The residual orientation character]\label{prop-solvable-residual-orientation}
+Let $G$ be a profinite $p$-Poincar\'e-duality group of dimension $d\ge1$, with dualizing orientation $\delta:G\to\Z_p^\times$.
+Let $\theta:G\to\Z_p^\times$ be an orientation for which, for every open $U\subseteq G$ and every $r\ge1$, the map
+\[
+ H^{d-1}(U,\Z_p(\theta^{d-1})/p^r)
+ \longrightarrow H^{d-1}(U,\Z_p(\theta^{d-1})/p)
+\]
+is surjective. For $d=1$ this hypothesis is automatic. In particular it holds for a cyclotomic orientation in the sense of Quadrelli and Weigel.
+Then $\chi=\theta^{d-1}\delta^{-1}$ has finite image of order dividing $p-1$.
+If $\chi$ is trivial modulo $p$, then $\theta^{d-1}=\delta$.
+This equality therefore holds if $G$ is pro-$p$, and also if $p=2$.
+\end{proposition}
+\begin{proof}
+The correction is to restrict to the residual kernel before using torsion-freeness. Put $H=\ker(\chi\bmod p)$.
+An open subgroup has the same duality dimension and the restricted dualizing orientation. The top-degree identification in the cited proof gives
+\[
+ H^d_{\mathrm{cts}}(H,\Z_p(\theta^{d-1}))\cong\Z_p/I_H,
+\]
+where $I_H$ is the closed ideal generated by $\chi(h)-1$ for $h\in H$.
+Here $I_H\subseteq p\Z_p$, so this quotient is nonzero.
+For $d\ge2$, the stated lifting hypothesis and
+\citet[Proposition~2.1]{QuadrelliWeigel} make it torsion-free.
+For $d=1$, the coefficient action is trivial and
+$H^1_{\mathrm{cts}}(H,\Z_p)=\Hom(H,\Z_p)$ is torsion-free directly.
+A nonzero torsion-free quotient of $\Z_p$ is $\Z_p$, so $I_H=0$.
+Thus $\chi$ is trivial on $H$ and its image embeds in $\F_p^\times$.
+This proves every assertion, since a pro-$p$ group has no nontrivial image of order dividing $p-1$.
+\end{proof}
+
+To see why the qualification is necessary, take $p=3$, $G=\Z_3^2\times C_2$, and let $\theta$ be the sign character of $C_2$.
+This is a profinite $3$-Poincar\'e-duality group of dimension two with trivial dualizing orientation: the Koszul resolution for $\Z_3^2$ and exact averaging over $C_2$ give the duality conditions, and the top regular-coefficient module is the invariant line in $\Z_3[C_2]$.
+Every open subgroup has the form $K\times J$, where $K$ is open in $\Z_3^2$ and $J$ is trivial or $C_2$; primary decomposition gives this assertion.
+For coefficients $\Z/3^r$ twisted by $\theta^k$, its degree-$k$ cohomology is zero if $J=C_2$ and $k$ is odd, and otherwise is the usual exterior power over $\Z/3^r$. Degrees above two vanish.
+Consequently all the required reduction maps are surjective: $\theta$ is cyclotomic. Nevertheless $\theta\ne\delta=1$.
+Explicitly $H^2_{\mathrm{cts}}(G,\Z_3(\theta))=\Z_3/(2)=0$, which is torsion-free but is not $\Z_3$.
+The pro-$p$ specialization used for the surface-orientation comparison is unaffected.
+
+\subsection{Questions beyond the computed exponent ranges}
+
+Theorems~\ref{thm-solvable-closed-centralizers} and
+\ref{thm-solvable-separating} determine the regular-power centralizers
+of every essential simple closed curve. The separating metabelian
+formula also holds for every nonzero exponent.
+
+The nonseparating metabelian theorem has an exact exponent condition: regularity is sufficient and a vanishing primary component gives a larger centralizer by Proposition~\ref{prop-solvable-sharp-exponent}. This does not classify the larger centralizer or settle every nonregular exponent at higher depth. For separating curves and for one puncture the metabelian answer holds for every nonzero exponent; the higher-depth theorems are stated for regular exponents. These remaining nonregular higher-depth questions are distinct from the proved formulas.
+The results also leave the general slimness problem for ab-faithful,
+ab-torsion-free profinite groups outside the surface class unchanged.
+
+\section{Provenance and checks}\label{sec-solvable-provenance}
+The free-basis integer-power theorem, its coefficient method, the known cyclic peripheral assertions and the zero-component obstruction are due to Yamaguchi at the locators above. The separating-cover construction appears in Boggi's Lemma~3.10 and in Boggi and Zalesskii's proof of Theorem~1.5; its use here gives the finite-depth separating threshold. The pro-prime orientation comparison is credited to Quadrelli and Weigel; Proposition~\ref{prop-solvable-residual-orientation} corrects the residual twist in their general profinite statement. The closed-surface computations, the regular-exponent extension and the all-nonzero-exponent exceptional metabelian centralizers are proved in this article. Alternative integer translation, orientation and coefficient arguments are available in the mathematical records.
+
+The mathematics and original text were produced by GPT-6 Astra (OpenAI), ChatGPT Pro mode. This revision was produced and audited on 6--7 December 2026 by GPT-6 Astra (OpenAI), ChatGPT Pro mode. A separate instance independently re-proved all three main theorems from their statements before reading their proofs. Other same-model instances checked the strengthened arguments, sources and computations, and a manuscript-nonauthor instance refereed the whole article. The audit corrected the peripheral and orientation attributions, established the separating threshold, enlarged the exponent ranges, and found the residual-orientation counterexample. The exact scopes and artifact hashes are recorded at \url{\recordurl}. No different-model, human or formal verification is asserted. No human has checked the mathematics.
+
+The program \emph{Surface centralizer checks}, available through the \href{\workbenchurl}{workbench}, follows the surface relator to compute cellular differentials and homology ranks, and tests coefficient projection, boundary-class separation, crossed homomorphisms, the alternating-form coordinate restriction and the displayed matrix example. A finite coset-incidence calculation also tests the separating-cover graph. The programs were rerun in isolated directories from their stated inputs; the exact cases and outputs are in the records.
+
+The adverse controls omit a relator edge, reverse a sign, attempt cancellation modulo a prime dividing the exponent, use only two boundary components, and apply the closed claim in genus one. A quotient supported on only one side of a separating curve gives a star graph, whose edges remain separating, so arbitrary abelian covers cannot replace the full covers in the proof. Sign reversal is invisible in characteristic two and is recorded as such. Finite invariant vectors are nonzero; their disappearance in the inverse limit is proved by the orbit argument, not inferred from finite experiments. The computation does not certify compact exactness, an unbounded derived-depth assertion or a novelty claim. The text is dedicated to the public domain under CC0~1.0.
+
+\begin{thebibliography}{99}
+
+\bibitem[Grothendieck(n.d.)]{Grothendieck}
+A.~Grothendieck,
+\emph{La Longue Marche \`a travers la th\'eorie de Galois},
+manuscript, Montpellier archive, cote~140-2,
+\S13~bis, PDF scan~118 (archive page~117), and
+\S35, manuscript folio~254, PDF scan~501 (archive page~500).
+\url{https://grothendieck.umontpellier.fr/140-2.pdf}.
+
+\bibitem[Yamaguchi(2026a)]{YamaguchiCenter}
+N.~Yamaguchi,
+\emph{Center-freeness of finite-step solvable groups arising from
+anabelian geometry}, arXiv:2601.07112v4 (2026).
+\url{https://arxiv.org/abs/2601.07112v4}.
+
+\bibitem[Yamaguchi(2026b)]{YamaguchiFaithful}
+N.~Yamaguchi,
+\emph{Ab-faithfulness of absolute Galois groups in number theory},
+arXiv:2610.05634v1 (2026).
+\url{https://arxiv.org/abs/2610.05634v1}.
+
+\bibitem[The profinite GT monoid(2026)]{Monoid}
+\emph{The profinite Grothendieck--Teichm\"uller monoid is a group,
+on a question of Lochak and Schneps},
+hexagon:2611.01024v2 (2026), Theorem~E(a).
+\url{https://hexagonmath.org/2611.01024v2}.
+
+
+\bibitem[Yamaguchi(2023)]{YamaguchiGenusZero}
+N.~Yamaguchi, \emph{The geometrically $m$-step solvable Grothendieck conjecture for genus $0$ curves over finitely generated fields}, J.~Algebra \textbf{629} (2023), 191--226. Lemmas~1.1.3--1.1.5, Proposition~1.1.6 and Corollaries~1.1.7--1.1.8 in \url{https://arxiv.org/abs/2010.00290v3}.
+\url{https://doi.org/10.1016/j.jalgebra.2023.01.028}.
+\bibitem[Yamaguchi(2024)]{YamaguchiAffine}
+N.~Yamaguchi, \emph{The geometrically $m$-step solvable Grothendieck conjecture for affine hyperbolic curves over finitely generated fields}, J.~Lond.~Math.~Soc. (2) \textbf{109}(5) (2024), e12912. Lemmas~1.10 and~1.11(2),(3) in \url{https://arxiv.org/abs/2302.09253v1}.
+\url{https://doi.org/10.1112/jlms.12912}.
+\bibitem[Quadrelli and Weigel(2020)]{QuadrelliWeigel}
+C.~Quadrelli and T.~S.~Weigel, \emph{Profinite groups with a cyclotomic $p$-orientation}, Doc.~Math. \textbf{25} (2020), 1881--1916, Propositions~2.1 and~5.2.
+\url{https://doi.org/10.4171/DM/788}.
+\bibitem[Quadrelli and Weigel(2022)]{QuadrelliWeigelBP}
+C.~Quadrelli and T.~S.~Weigel, \emph{Oriented pro-$\ell$ groups with the Bogomolov--Positselski property}, Res.~Number Theory \textbf{8} (2022), Article~21, \S5.1 before Theorem~5.1.
+\url{https://doi.org/10.1007/s40993-022-00318-9}.
+
+\bibitem[Boggi(2014)]{BoggiCover}
+M.~Boggi, \emph{Galois coverings of moduli spaces of curves and loci of curves with symmetry}, Geom.~Dedicata \textbf{168} (2014), 113--142. Lemma~3.10 in \url{https://arxiv.org/abs/1111.2372v4}.
+\url{https://doi.org/10.1007/s10711-012-9821-2}.
+\bibitem[Boggi and Zalesskii(2019)]{BoggiZalesskii}
+M.~Boggi and P.~Zalesskii, \emph{A restricted Magnus property for profinite surface groups}, Trans.~Amer.~Math.~Soc. \textbf{371}(1) (2019), 729--753. Proposition~3.6 and the proof of Theorem~1.5 in \url{https://arxiv.org/abs/1408.5419v2}.
+\url{https://doi.org/10.1090/tran/7311}.
+\bibitem[Collas et~al.(2026)]{CollasPhilipYamaguchi}
+B.~Collas, S.~Philip and N.~Yamaguchi, \emph{Anabelian geometry for Deligne--Mumford curves}, arXiv:2605.02577v1 (2026), Propositions~2.21 and~2.23.
+\url{https://arxiv.org/abs/2605.02577v1}.
+
+\end{thebibliography}
+
+\end{document}

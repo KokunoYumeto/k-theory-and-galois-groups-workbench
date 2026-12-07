@@ -1,0 +1,264 @@
+{
+  "paper": "07_solvable_surface_groups",
+  "state": "posting-ready",
+  "completed_utc": "2026-12-07T00:51:13.940343+00:00",
+  "model": "GPT-6 Astra Pro",
+  "effort": "Inherited setting; exact value not exposed by runtime",
+  "source_sha256": "f1083df83c4a6e06eb85324444483bad0dd1390efd5dc72e7de727a46ac807ff",
+  "pdf_sha256": "3baa439cff62d7efb3cfd104b3c4374666f856682f94785bd9e824a6ee63c2ce",
+  "pages": 17,
+  "formal_statements": 22,
+  "original_statements_checked": 17,
+  "abstract_words": 185,
+  "check_events": 81,
+  "findings": {
+    "mathematics": 3,
+    "credit and citation": 2,
+    "presentation": 6
+  },
+  "gates": {
+    "original_and_added_proofs": "PASS",
+    "three_main_statement_only_reproofs": "PASS; protected original and separating freezes preserved",
+    "new_proofs_checked_before_integration": "PASS",
+    "primary_citations_and_bounded_literature_search": "PASS; exact limits in source records",
+    "scientific_programs_and_replay_drivers_fresh_input_only_runs": "PASS; missing historical program explicitly reconstructed, not claimed as rerun",
+    "fresh_manuscript_nonauthor_referee": "PASS; original report plus final hash-specific integration",
+    "expert_and_newcomer_readings": "PASS",
+    "editorial_and_deposit": "PASS",
+    "three_pass_build": "PASS; zero final undefined/rerun warnings and zero overfull boxes",
+    "every_final_pdf_page_viewed": "PASS; actual direct views of all17 pages"
+  },
+  "artifacts": {
+    "WAITING/papers/07_solvable_surface_groups/posting_ready/AUDIT_GEOMETRY_PAPERS_20261206_07.tex": {
+      "bytes": 64196,
+      "sha256": "f1083df83c4a6e06eb85324444483bad0dd1390efd5dc72e7de727a46ac807ff"
+    },
+    "WAITING/papers/07_solvable_surface_groups/posting_ready/AUDIT_GEOMETRY_PAPERS_20261206_07.pdf": {
+      "bytes": 430454,
+      "sha256": "3baa439cff62d7efb3cfd104b3c4374666f856682f94785bd9e824a6ee63c2ce"
+    },
+    "WAITING/papers/07_solvable_surface_groups/REVIEW.md": {
+      "bytes": 17715,
+      "sha256": "8c6a5b0d16da6e57a9e1cc957f31491a7a730c87f0d526e5dd921fbe6f6186ff"
+    },
+    "WAITING/papers/07_solvable_surface_groups/CHANGES.md": {
+      "bytes": 9183,
+      "sha256": "6798d8ea8b68f3d3af60307b5674cee33b4971c090e6effb7458c9a937150141"
+    },
+    "WAITING/papers/07_solvable_surface_groups/DEPOSIT.md": {
+      "bytes": 4957,
+      "sha256": "492d8f948f2c7960b0f7d46ed518c705e7c7f8d3f23344faa96fd02ece7030f3"
+    },
+    "WAITING/papers/07_solvable_surface_groups/CHECK_EVENTS.tsv": {
+      "bytes": 36031,
+      "sha256": "8f6fa4ed1ef248fb12e47fa1950c939768153dda1d6bc0b2be62c0960c2eea79"
+    },
+    "WAITING/papers/07_solvable_surface_groups/INDEPENDENT_REPROOF.md": {
+      "bytes": 34814,
+      "sha256": "6173a1b3740523d2792461dc3a5518e70966c5d910e11864f57d554f05818b89"
+    },
+    "WAITING/papers/07_solvable_surface_groups/INDEPENDENT_FREEZE.json": {
+      "bytes": 1414,
+      "sha256": "c2b7670bdf1b6260e5a7f311eefa92e4daa851ccc0be721e45111f8fe509ab1d"
+    },
+    "WAITING/papers/07_solvable_surface_groups/record/SEPARATING_INDEPENDENT_REPROOF.md": {
+      "bytes": 24969,
+      "sha256": "6da379a6f81e412b6d246af6bd7e335670130041374022fd0a202a3f2921351b"
+    },
+    "WAITING/papers/07_solvable_surface_groups/record/SEPARATING_INDEPENDENT_FREEZE.json": {
+      "bytes": 1966,
+      "sha256": "ff66889ae516c0ac59b436cd78a62f3dcaeefa1bcb0c41cdcf15efbcea8ef0ac"
+    },
+    "WAITING/papers/07_solvable_surface_groups/record/SEPARATING_POST_FREEZE_ATTRIBUTION.md": {
+      "bytes": 4548,
+      "sha256": "e130a5b366c2292ffe021ac281a931c1376c75904e45a2d8bdef682f46cae5a2"
+    },
+    "WAITING/papers/07_solvable_surface_groups/REFEREE_solvable_surface.md": {
+      "bytes": 40909,
+      "sha256": "82a4cac0837a55ccf3dfea96a52f3e6b310925df48915f4a5ebf0ddd1436cc18"
+    },
+    "WAITING/papers/07_solvable_surface_groups/REFEREE_solvable_surface_INTEGRATION.md": {
+      "bytes": 22051,
+      "sha256": "642174960b1c51160f0097deecd3686f3277513e3e2f316486451f928db85ec1"
+    },
+    "WAITING/papers/07_solvable_surface_groups/CITATION_AUDIT.md": {
+      "bytes": 25353,
+      "sha256": "4ab70957dffd9692ca6630d9e5b1b72a59ecefa7934eec40b0ec3877fd94fca3"
+    },
+    "WAITING/papers/07_solvable_surface_groups/SOURCE_PROVENANCE.json": {
+      "bytes": 12795,
+      "sha256": "70a4f2c0aaeeaef8753571b5df75d15c5f10e9cf4e734ef8cfc24836d12a41c5"
+    },
+    "WAITING/papers/07_solvable_surface_groups/record/REGULAR_EXPONENT_CITATION_CHECK.md": {
+      "bytes": 9592,
+      "sha256": "e3de1376e31fe1adedcb082d02bf5e842f752bb4977a6f17ffac39c9c80245af"
+    },
+    "WAITING/papers/07_solvable_surface_groups/record/QW_ORIENTATION_SCOPE_CORRECTION.md": {
+      "bytes": 5874,
+      "sha256": "0dbea6c8b2c5f36f4776da43e1a26d9610e7f11d028fbe9f6e256a81bfb44970"
+    },
+    "WAITING/papers/07_solvable_surface_groups/record/SEPARATING_CURVE_LITERATURE_CHECK.md": {
+      "bytes": 19645,
+      "sha256": "110249b2e868266fcb8d91f868f9a51ea4ea53e4c125ee05667dffd3e2911edc"
+    },
+    "WAITING/papers/07_solvable_surface_groups/record/SEPARATING_CURVE_SOURCE_PROVENANCE.json": {
+      "bytes": 8888,
+      "sha256": "5bfc13a9d6ff873d8454d2f8b756339b7441c1c609fed05029a4484fde765f05"
+    },
+    "WAITING/papers/07_solvable_surface_groups/record/FINAL_PRODUCTION_CITATION_CHECK.md": {
+      "bytes": 5577,
+      "sha256": "04d8b91eb26b835558a8e95bd65a56b778f43a3800443b10c1585960e33524ca"
+    },
+    "WAITING/papers/07_solvable_surface_groups/record/FINAL_PRODUCTION_SOURCE_PROVENANCE.json": {
+      "bytes": 4132,
+      "sha256": "db534f6acf4b7bc413a9b4ebf54c0c1c74908e6464ad6481d35fc3b55adadc7f"
+    },
+    "WAITING/papers/07_solvable_surface_groups/COMPUTATION_REVIEW.md": {
+      "bytes": 14282,
+      "sha256": "2e57540bd69fdd04dc3bc81cf8b685113a512a30e6842dde26c054a44abda583"
+    },
+    "WAITING/papers/07_solvable_surface_groups/COMPUTATION_REVIEW_SEPARATING.md": {
+      "bytes": 9824,
+      "sha256": "284a55956b537899b2f914aee8fe8c3eb24b2fd01c734330454f7c60460da914"
+    },
+    "WAITING/papers/07_solvable_surface_groups/READABILITY_REVIEW.md": {
+      "bytes": 12665,
+      "sha256": "d8b730318af498f4d7ad1eb3fab37585c1bf195b42573d2b636f168d9a60b140"
+    },
+    "WAITING/papers/07_solvable_surface_groups/VISUAL_CHECK.md": {
+      "bytes": 11195,
+      "sha256": "6a7d8fb4baabd8801dbd50d88377137be9786820230444db9ca801a52731ae3f"
+    },
+    "WAITING/papers/07_solvable_surface_groups/posting_ready/BUILD.md": {
+      "bytes": 2035,
+      "sha256": "871ac9ec3145674c1a8c7c37b00cbf1d81ca55985a2e5e25e2370db7bc27f5fb"
+    },
+    "WAITING/papers/07_solvable_surface_groups/posting_ready/BUILD_CHECK.json": {
+      "bytes": 842,
+      "sha256": "b99abd63919397a46e5c6245bd7e31b0355541264b14f8e9ec294d07e565e718"
+    },
+    "code/solvable_surface_groups/DRIVER_GENERATED_REPLAY.json": {
+      "bytes": 4917,
+      "sha256": "e9f8da62676bd64cabde39b633504f3959bb0122f4adb961b15f7c4ed86b7061"
+    },
+    "code/solvable_surface_groups/DRIVER_REPLAY.json": {
+      "bytes": 8714,
+      "sha256": "ba0a53722201ac43abbbcc9312bd210a87dbc004d49daef25930259defa529a7"
+    },
+    "code/solvable_surface_groups/MISSING_SUPPLIED_PROGRAM.md": {
+      "bytes": 3100,
+      "sha256": "f6fd15e4634e7cae1983203b319105e340f5e9353ce86e2280b0770e11d6d10c"
+    },
+    "code/solvable_surface_groups/README.md": {
+      "bytes": 11876,
+      "sha256": "8ff99166a729058d93a5cd6f34de413bc848b67d073e17754aad5dd189749161"
+    },
+    "code/solvable_surface_groups/REPLAY.json": {
+      "bytes": 4967,
+      "sha256": "ccb394d5d4c87fa6bac58869679f05c3a24ad99d316880377429dad0aacfb011"
+    },
+    "code/solvable_surface_groups/baseline.stderr.txt": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "code/solvable_surface_groups/baseline.stdout.txt": {
+      "bytes": 256,
+      "sha256": "46cdf892183b75a7e1aded45da9074cedac63f16568a855f13365fb134b08344"
+    },
+    "code/solvable_surface_groups/input.json": {
+      "bytes": 3526,
+      "sha256": "5af9bfb1769378ac1b446cf051075ba8c4a7479cf4834b0b45de4d75cc126350"
+    },
+    "code/solvable_surface_groups/isolated.stderr.txt": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "code/solvable_surface_groups/isolated.stdout.txt": {
+      "bytes": 256,
+      "sha256": "46cdf892183b75a7e1aded45da9074cedac63f16568a855f13365fb134b08344"
+    },
+    "code/solvable_surface_groups/isolated_results.json": {
+      "bytes": 27412,
+      "sha256": "189f9c4606b35b8d6baa82a0bc19fc2889a6de2cf7ab600da673b83c38ebfb7b"
+    },
+    "code/solvable_surface_groups/replay.py": {
+      "bytes": 5706,
+      "sha256": "b4e255e68b48c1f1b1e10d51bfeeaaa182503a5ba371c17a6e33c059df3bf813"
+    },
+    "code/solvable_surface_groups/requirements.txt": {
+      "bytes": 113,
+      "sha256": "50d5fe791280432e652870747706392fe80afab46b5369ab1d964f03d0d69e47"
+    },
+    "code/solvable_surface_groups/results.json": {
+      "bytes": 27412,
+      "sha256": "189f9c4606b35b8d6baa82a0bc19fc2889a6de2cf7ab600da673b83c38ebfb7b"
+    },
+    "code/solvable_surface_groups/surface_centralizer_checks_reconstructed.py": {
+      "bytes": 21870,
+      "sha256": "3f4bffcb0d07ab07f79de85c389c788302f2f976aba6cb49897dcef081354861"
+    },
+    "code/solvable_surface_separating_covers/DRIVER_GENERATED_REPLAY.json": {
+      "bytes": 5161,
+      "sha256": "163c1ebe2327404ce46ff30da687f6f63beda4d3d510c0b4292b2d2933924744"
+    },
+    "code/solvable_surface_separating_covers/DRIVER_REPLAY.json": {
+      "bytes": 3973,
+      "sha256": "bcb2b8401805bc9060e438506e88ceb606179718986e885274a93c48df161841"
+    },
+    "code/solvable_surface_separating_covers/README.md": {
+      "bytes": 5304,
+      "sha256": "70b560248928c0f9bbc20adc7eee2e3220f8c10e3d5b9a634756e3b26277a2d9"
+    },
+    "code/solvable_surface_separating_covers/REPLAY.json": {
+      "bytes": 5220,
+      "sha256": "3edc3ff83f5647d0cd9feb02aef874f2cfb569734f103d5b4bb518e101ae4041"
+    },
+    "code/solvable_surface_separating_covers/baseline.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "code/solvable_surface_separating_covers/baseline.stdout": {
+      "bytes": 304,
+      "sha256": "3d75f80741e81211b5eb45efd70ae378ee1d847dda607b4a1821e0a4a5a76845"
+    },
+    "code/solvable_surface_separating_covers/input.json": {
+      "bytes": 1315,
+      "sha256": "a665fc0d974d8f4c2959d4051a82f92d7b7537b13cbbc7511fffad91b37a4e1e"
+    },
+    "code/solvable_surface_separating_covers/isolated.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "code/solvable_surface_separating_covers/isolated.stdout": {
+      "bytes": 304,
+      "sha256": "3d75f80741e81211b5eb45efd70ae378ee1d847dda607b4a1821e0a4a5a76845"
+    },
+    "code/solvable_surface_separating_covers/isolated_results.json": {
+      "bytes": 177186,
+      "sha256": "ead7e635e39207e572b607a19a9e18c7270673728b5b23b51adbeb0275620aea"
+    },
+    "code/solvable_surface_separating_covers/replay.py": {
+      "bytes": 4824,
+      "sha256": "b478bb01f82be7180f0a0e87f28e3a3c2623008441b33807d37df308b0d9ca96"
+    },
+    "code/solvable_surface_separating_covers/requirements.txt": {
+      "bytes": 110,
+      "sha256": "ac0346b3fc04128d21dd8bc50a95adca3ad2e715944047e668695979e9105864"
+    },
+    "code/solvable_surface_separating_covers/results.json": {
+      "bytes": 177186,
+      "sha256": "ead7e635e39207e572b607a19a9e18c7270673728b5b23b51adbeb0275620aea"
+    },
+    "code/solvable_surface_separating_covers/separating_cover_incidence.py": {
+      "bytes": 13096,
+      "sha256": "8b5d88951b68a1d40d4aec5e60864bab482524a65f2a15cc6d13afe90e4edd55"
+    }
+  },
+  "limits": [
+    "Same-model checks; no human or different-model verification.",
+    "No external formal kernel or NYLL compilation replay claimed.",
+    "Literature absence claims are bounded by the documented opened sources/searches.",
+    "Nonregular nonzero higher-depth centralizer values are outside the proved classification.",
+    "The missing historical surface-checker bytes were never available; fresh declared computations are delivered."
+  ]
+}

@@ -21,6 +21,7 @@ Grothendieck-Teichmüller group, much of it in answer to questions of Grothendie
 | [WB-0125](https://github.com/KokunoYumeto/mathematics-workbenches/blob/main/works/WB-0125.md) | [Fake and arithmetical GT-shadows](https://hexagonmath.org/2612.00262) | deposited, version 1 | [`work/WB-0125/v1`](work/WB-0125/v1/README.md) |
 | [WB-0140](https://github.com/KokunoYumeto/mathematics-workbenches/blob/main/works/WB-0140.md) | [Odd torsion on Raynaud's theta divisor of a genus-two curve, after Ozman and Pries](https://hexagonmath.org/2612.00380) | deposited, version 2 | [`work/WB-0140/v2`](work/WB-0140/v2/README.md) |
 | [WB-0141](https://github.com/KokunoYumeto/mathematics-workbenches/blob/main/works/WB-0141.md) | [Étale reconstruction over Galois fixed fields, after Carlson, Haine, Wolf and Stix](https://hexagonmath.org/2612.00381) | deposited, version 1 | [`work/WB-0141/v1`](work/WB-0141/v1/README.md) |
+| [WB-0157](https://github.com/KokunoYumeto/mathematics-workbenches/blob/main/works/WB-0157.md) | [Nonabelian derived quotients of profinite closed surface groups are slim, after Yamaguchi, Boggi and Zalesskii](https://hexagonmath.org/2612.00629) | deposited, version 1 | [`work/WB-0157/v1`](work/WB-0157/v1/README.md) |
 
 ## How this repository works
 

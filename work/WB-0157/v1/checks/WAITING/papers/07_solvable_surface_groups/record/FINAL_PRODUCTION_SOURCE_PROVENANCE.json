@@ -1,0 +1,66 @@
+{
+  "created_utc": "2026-12-07T00:47:00.572941+00:00",
+  "reviewer": "/root/cyclotomic_citations; GPT-6 Astra Pro; inherited effort not exposed",
+  "status": "TARGETED_FINAL_PRODUCTION_CITATION_SCOPE_PASS",
+  "manuscript": {
+    "path": "/workspace/scratch/8c71f5d0f6c2/audit_rebuilt/deliverables/WAITING/papers/07_solvable_surface_groups/posting_ready/AUDIT_GEOMETRY_PAPERS_20261206_07.tex",
+    "bytes": 64196,
+    "sha256": "f1083df83c4a6e06eb85324444483bad0dd1390efd5dc72e7de727a46ac807ff"
+  },
+  "prior_accepted_manuscript_sha256": "3fdd1590612048deeca94de70bcf38746ffa4551ab9ae454faf7b5c38b534150",
+  "actual_checks": [
+    "BZ Definition1.3(iii), physical PDF p.3, personally reread in the previously hashed1408.5419v2 PDF. Algebraically simple sets are original pro-S group automorphism orbits of discrete simple sets.",
+    "The new sentence expressly uses continuous automorphisms of the original pro-Sigma group. Derived characteristic subgroups and continuous powers are preserved; the induced quotient automorphism transports the equalities. No assertion that arbitrary quotient automorphisms lift.",
+    "The cellular d1 sum now explicitly groups both handle-coordinate terms. This fixes notation without changing the intended differential. TOC compaction has no source or mathematical scope effect.",
+    "Three referee scope-only sources directly reopened by compiler; no wider search. Actual NYLL displayed theorem contexts were read, not compiled or kernel-replayed."
+  ],
+  "reused_primary": {
+    "path": "/tmp/audit_geometry_inputs/sources/Boggi_Zalesskii_Magnus_1408_5419_v2.pdf",
+    "sha256": "bf233af7d4396cca46fe7a3c2667b905e81c6a073c3291ed56ac61896a190b8a",
+    "locators": "Definition1.3(i)-(iii), physicalPDFp3"
+  },
+  "opened_comparison_artifacts": [
+    {
+      "filename": "Boggi_Zalesskii_curves_1111_2373_v5.pdf",
+      "path": "/tmp/audit_geometry_inputs/sources/Boggi_Zalesskii_curves_1111_2373_v5.pdf",
+      "url": "https://arxiv.org/pdf/1111.2373",
+      "bytes": 247786,
+      "sha256": "578428abc622928b2c9bf50a994e4898b722789fb0d07d236b6ceeaa18cb8d54",
+      "downloaded_utc": "2026-12-07T00:45:26.433499+00:00",
+      "status": "SUCCESS"
+    },
+    {
+      "filename": "NYLL_ProPGeneratorCentralizer.html",
+      "path": "/tmp/audit_geometry_inputs/sources/NYLL_ProPGeneratorCentralizer.html",
+      "url": "https://n-yamaguchi-0729.github.io/NYLL/modules/Nyll.ProCGroups.CrowellExactSequence.Applications.ProPGeneratorCentralizer/",
+      "bytes": 20552,
+      "sha256": "cd0dfd47127d0ea8a75480bb63131898671fb1d11f73a3ea4f380f7efa503b31",
+      "downloaded_utc": "2026-12-07T00:45:28.178193+00:00",
+      "status": "SUCCESS"
+    },
+    {
+      "filename": "NYLL_BoundaryInertiaCentralizer.html",
+      "path": "/tmp/audit_geometry_inputs/sources/NYLL_BoundaryInertiaCentralizer.html",
+      "url": "https://n-yamaguchi-0729.github.io/NYLL/modules/Nyll.AnabelianGeometry.CuspidalInertia.BoundaryInertiaCentralizer/",
+      "bytes": 12300,
+      "sha256": "a78c5dcf911a6809114388d090db76e2d8fb08d92dfec4e233c8eb32151ad4ff",
+      "downloaded_utc": "2026-12-07T00:45:28.106620+00:00",
+      "status": "SUCCESS"
+    }
+  ],
+  "NYLL_source_revision": "8c4c1d95c2e528e8d8e68f3a40494a3bfff21d01",
+  "referee_search_record": {
+    "path": "/workspace/scratch/8c71f5d0f6c2/audit_rebuilt/deliverables/WAITING/papers/07_solvable_surface_groups/record/REFEREE_LITERATURE_SEARCH.json",
+    "bytes": 12481,
+    "sha256": "6fce07102b27d2fb480c64c7d4e18fd0095c68f99f1ec4fc343c813614d9e194",
+    "role": "Prior discovery and independent source-scope inspection; compiler fresh opens are distinguished."
+  },
+  "limits": [
+    "No independent statement-only theorem reproof in this check.",
+    "No new broader literature search.",
+    "No Lean compilation, dependency/axiom audit or kernel verification.",
+    "Boggi-Zalesskii1111.2373 full proofs not audited; only selected statement scope and immediately visible earlier cover citation inspected.",
+    "NYLL publication/commit date and exhaustive current revision history unverified.",
+    "No manuscript edits; earlier frozen reports preserved."
+  ]
+}

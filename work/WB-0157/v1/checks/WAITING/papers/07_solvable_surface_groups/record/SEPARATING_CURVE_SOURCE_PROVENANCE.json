@@ -1,0 +1,146 @@
+{
+  "status": "SCOPED_EXTENSION_SOURCE_AUDIT_AND_TARGETED_FINAL_CITATION_ACCEPTANCE_PASS; EXTERNAL_BOGGI_COUNT_DEFECT_RECORDED",
+  "created_utc": "2026-12-07T00:33:17.929595+00:00",
+  "reviewer": "/root/cyclotomic_citations; GPT-6 Astra Pro; inherited effort not exposed",
+  "preserved_baseline_source_sha256": "c54a3c0dc00ebefaebe95f1ff1780b567a7645fbd8c90a1605f350afe6681199",
+  "evidence_record": "SEPARATING_CURVE_LITERATURE_CHECK.md",
+  "new_primary_artifacts": [
+    {
+      "filename": "Boggi_Zalesskii_Magnus_1408_5419_v2.pdf",
+      "path": "/tmp/audit_geometry_inputs/sources/Boggi_Zalesskii_Magnus_1408_5419_v2.pdf",
+      "url": "https://arxiv.org/pdf/1408.5419v2",
+      "bytes": 336991,
+      "sha256": "bf233af7d4396cca46fe7a3c2667b905e81c6a073c3291ed56ac61896a190b8a",
+      "pdf_pages": 27,
+      "inspected_locators": "Definition1.1 PDF1; examplesPDF2; Definition1.3 PDF3; Lemmas3.1,3.5 and nearest proofs PDF7-10; proofTheorem1.5 PDF10-11; Proposition3.6/proof PDF11",
+      "inspection_status": "VERIFIED_DIRECT_STATEMENT_AND_NEAREST_PROOF",
+      "limits": "Header arXivv2/28June2017; internal date27March2021. Journal2019 metadata corroborated through primary AMS reference entry; target landing/PDF unavailable. The cited earlier Boggi Lemma 3.10 has a false intermediate multiplicity count; the closed one-curve input used here has a direct corrected proof. BZ Proposition 3.6 normalizer proof was read separately.",
+      "checker": "/root/cyclotomic_citations",
+      "checked_at_utc": "2026-12-07T00:33:17.929595+00:00"
+    },
+    {
+      "filename": "Collas_Philip_Yamaguchi_2605_02577_v1.pdf",
+      "path": "/tmp/audit_geometry_inputs/sources/Collas_Philip_Yamaguchi_2605_02577_v1.pdf",
+      "url": "https://arxiv.org/pdf/2605.02577v1",
+      "bytes": 949326,
+      "sha256": "a6f392379f1b5cab945ac785ec4dbd2377a729c60dcadd0c947fe0e8cfce087a",
+      "pdf_pages": 36,
+      "inspected_locators": "Introduction PDF1,3; §2.3.4 Proposition2.21,Lemma2.22,Proposition2.23/proof PDF15-16",
+      "inspection_status": "VERIFIED_DIRECT_STATEMENT_AND_NEAREST_PROOF",
+      "limits": "Primary landing and PDF v1/4May2026. Separate referee inspected primaryHTML; this worker read PDF directly.",
+      "checker": "/root/cyclotomic_citations",
+      "checked_at_utc": "2026-12-07T00:33:17.929595+00:00"
+    },
+    {
+      "filename": "Jaikin_Zapirain_Morales_2025.pdf",
+      "path": "/tmp/audit_geometry_inputs/sources/Jaikin_Zapirain_Morales_2025.pdf",
+      "url": "https://link.springer.com/content/pdf/10.1007/s00029-025-01082-1.pdf",
+      "bytes": 692508,
+      "sha256": "504079bac6b2cda5df53baffe2c278ecfb17efb2d7aab6eb105f42af726daf00",
+      "pdf_pages": 29,
+      "inspected_locators": "JournalPDF1-5,TheoremsA-D and introductory method discussion",
+      "inspection_status": "VERIFIED_DIRECT_STATEMENT_SCOPE_ONLY",
+      "limits": "Journal18September2025,31:86. arXivlandinglatestv2/1March2024 separately verified; no copyidentity assumed; full proofs not audited.",
+      "checker": "/root/cyclotomic_citations",
+      "checked_at_utc": "2026-12-07T00:33:17.929595+00:00"
+    },
+    {
+      "filename": "Wang_Xu_2607_16147.pdf",
+      "path": "/tmp/audit_geometry_inputs/sources/Wang_Xu_2607_16147.pdf",
+      "url": "https://arxiv.org/pdf/2607.16147",
+      "bytes": 480487,
+      "sha256": "056d8207604cc9835207eee20f1323439fba5a2fb49f8b69fd546e8fe84f0d02",
+      "pdf_pages": 24,
+      "inspected_locators": "PDF1; §4.1-4.3 PDF7-9 (Proposition4.2,Lemma4.4,Corollary4.5,Lemma4.6); §8 PDF21-23",
+      "inspection_status": "VERIFIED_DIRECT_SELECTED_STATEMENTS_AND_CENTRALIZER_DEDUCTION",
+      "limits": "ServedPDFheader v1/17July2026; internal20July2026. Landing/HTML accessfailed, fullcurrentversionhistory unverified; no fullpaperproofaudit.",
+      "checker": "/root/cyclotomic_citations",
+      "checked_at_utc": "2026-12-07T00:33:17.929595+00:00"
+    },
+    {
+      "filename": "Boggi_coverings_1111_2372_v4.pdf",
+      "path": "/tmp/audit_geometry_inputs/sources/Boggi_coverings_1111_2372_v4.pdf",
+      "url": "https://arxiv.org/pdf/1111.2372v4",
+      "bytes": 418695,
+      "sha256": "3d14b219861dc2b985bab1854468832d1790b36365081b997d2f431f8c6defc6",
+      "pdf_pages": 36,
+      "inspected_locators": "Lemma 3.10 statement and proof, physical PDF p.14; preceding reduction pp.13-14; publisher metadata and arXiv submission history",
+      "inspection_status": "VERIFIED_DIRECT_STATEMENT_WITH_RECORDED_PROOF_DEFECT_AND_USED_CASE_REPAIR",
+      "limits": "The printed claim of at least two edges per adjacent vertex pair is false for a separating curve. The required closed one-curve conclusion is independently proved by the complete bipartite graph. No general punctured-case certification. Current arXiv v4 dated 18 January 2013, internal PDF date 23 October 2018; journal online 12 January 2013 and issue February 2014. Journal PDF not inspected.",
+      "checker": "/root/cyclotomic_citations",
+      "checked_at_utc": "2026-12-07T00:41:44.144931+00:00"
+    }
+  ],
+  "reused_primary_artifacts": [
+    {
+      "filename": "Quadrelli_Weigel_cyclotomic_2020.pdf",
+      "path": "/tmp/audit_geometry_inputs/sources/Quadrelli_Weigel_cyclotomic_2020.pdf",
+      "url": "https://ems.press/content/serial-article-files/26568?nt=1",
+      "bytes": 424419,
+      "sha256": "1cba362995c37ab442913b4fe7d639827298f588eac8b43f2f59e9563bf1c9bc",
+      "fresh_locators": "equation(2.3),printed1886/PDF6; §5.1,printed1899-1900/PDF19-20; dimensionone Hom proof independently checked"
+    }
+  ],
+  "metadata_urls": [
+    "https://arxiv.org/abs/2605.02577",
+    "https://arxiv.org/abs/2312.12293",
+    "https://link.springer.com/article/10.1007/s00029-025-01082-1",
+    "https://doi.org/10.1090/spmj/1815",
+    "https://link.springer.com/article/10.1007/s10711-012-9821-2",
+    "https://arxiv.org/abs/1111.2372"
+  ],
+  "failed_accesses": [
+    "https://arxiv.org/abs/1408.5419",
+    "https://arxiv.org/abs/1408.5419v2",
+    "https://doi.org/10.1090/tran/7311",
+    "https://arxiv.org/abs/2607.16147",
+    "https://arxiv.org/abs/2607.16147v1",
+    "https://arxiv.org/html/2607.16147v1"
+  ],
+  "bibliography_keys_to_add": [
+    "BoggiCover",
+    "BoggiZalesskii",
+    "CollasPhilipYamaguchi"
+  ],
+  "comparison_only_keys": [
+    "JaikinZapirainMorales",
+    "WangXu"
+  ],
+  "endpoint_results": {
+    "QW_dimension_one": "PASS; no cyclotomicity needed; directHom torsionfree argument, not Prop2.1 degreezero",
+    "surface_orientation_genus_one": "PASS; single commutator gives nonzero linear lifting constraint"
+  },
+  "limits": [
+    "No formal kernel replay or computational verification by this worker.",
+    "No statement-only reproof of proposed separating theorem in this literature task.",
+    "No absolute novelty assertion; nativeHexagonsearch remains unavailable.",
+    "External work checks limited to named locators and scope; journalpage mapping for BZ not claimed."
+  ],
+  "updated_utc": "2026-12-07T00:41:44.144931+00:00",
+  "targeted_integrated_source_checks": [
+    {
+      "sha256": "d6c41adfe410a2f06af21053eeb2f9847ea81ef5639b75ee4bc6c0d33098423a",
+      "result": "PASS_WITH_EARLIER_BOGGI_METHOD_CREDIT_REFINEMENT_SENT",
+      "scope": "Targeted BZ/CPY scope and new d=1/genus=1 endpoints; later superseded by exact earlier-method attribution."
+    },
+    {
+      "path": "/workspace/scratch/8c71f5d0f6c2/audit_rebuilt/deliverables/WAITING/papers/07_solvable_surface_groups/posting_ready/AUDIT_GEOMETRY_PAPERS_20261206_07.tex",
+      "bytes": 63819,
+      "sha256": "3fdd1590612048deeca94de70bcf38746ffa4551ab9ae454faf7b5c38b534150",
+      "result": "PASS",
+      "checked_at_utc": "2026-12-07T00:41:44.144931+00:00",
+      "checker": "/root/cyclotomic_citations",
+      "scope": "Targeted final title, abstract, main theorem lead-ins, BZ extension-closed/full-completion and exponent scope, CPY centre-freeness distinction, Boggi earlier method and explicit one-curve graph repair, d=1 residual-character and genus=1 orientation endpoints, revised scope questions and new bibliography. No statement-only theorem reproof or computation replay by this checker."
+    }
+  ],
+  "external_source_findings": [
+    {
+      "work": "BoggiCover",
+      "locator": "Lemma 3.10 proof, arXiv PDF p.14",
+      "false_intermediate_claim": "Any adjacent pair of vertices in the lifted dual graph has at least two edges.",
+      "counterexample": "Closed genus 2, one genus 1 / genus 1 separating curve, full mod-2 cover: K_{4,4}, exactly one edge per adjacent pair.",
+      "used_case_repair": "The exact graph is K_{q^(2h),q^(2(g-h))}; each part has at least four vertices, so it remains connected after removal of any two edges. In particular every single lift is nonseparating.",
+      "scope": "Printed counting proof needs correction. This does not refute its conclusion or the manuscript. General punctured reduction not certified."
+    }
+  ]
+}

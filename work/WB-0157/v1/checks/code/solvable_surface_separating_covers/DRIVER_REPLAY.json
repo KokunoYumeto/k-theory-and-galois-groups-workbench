@@ -1,0 +1,97 @@
+{
+  "checks": {
+    "exit_zero": true,
+    "fresh_baseline_matches_original": true,
+    "fresh_isolated_matches_original": true,
+    "initial_inventory_exactly_delivered_inputs": true,
+    "inner_checks_all_pass": true,
+    "input_hashes_unchanged": true,
+    "outer_directory_removed_after_capture": true,
+    "printed_inner_path_matches": true,
+    "printed_output_hash_matches": true,
+    "printed_record_hash_matches": true,
+    "stderr_empty": true
+  },
+  "command_argv": [
+    "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+    "-I",
+    "-B",
+    "replay.py"
+  ],
+  "cwd": "/tmp/surface-separating-driver-2000r8cc",
+  "exit_status": 0,
+  "final_inventory": {
+    "REPLAY.json": {
+      "bytes": 5161,
+      "sha256": "163c1ebe2327404ce46ff30da687f6f63beda4d3d510c0b4292b2d2933924744"
+    },
+    "baseline.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "baseline.stdout": {
+      "bytes": 304,
+      "sha256": "3d75f80741e81211b5eb45efd70ae378ee1d847dda607b4a1821e0a4a5a76845"
+    },
+    "input.json": {
+      "bytes": 1315,
+      "sha256": "a665fc0d974d8f4c2959d4051a82f92d7b7537b13cbbc7511fffad91b37a4e1e"
+    },
+    "isolated.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "isolated.stdout": {
+      "bytes": 304,
+      "sha256": "3d75f80741e81211b5eb45efd70ae378ee1d847dda607b4a1821e0a4a5a76845"
+    },
+    "isolated_results.json": {
+      "bytes": 177186,
+      "sha256": "ead7e635e39207e572b607a19a9e18c7270673728b5b23b51adbeb0275620aea"
+    },
+    "replay.py": {
+      "bytes": 4824,
+      "sha256": "b478bb01f82be7180f0a0e87f28e3a3c2623008441b33807d37df308b0d9ca96"
+    },
+    "requirements.txt": {
+      "bytes": 110,
+      "sha256": "ac0346b3fc04128d21dd8bc50a95adca3ad2e715944047e668695979e9105864"
+    },
+    "results.json": {
+      "bytes": 177186,
+      "sha256": "ead7e635e39207e572b607a19a9e18c7270673728b5b23b51adbeb0275620aea"
+    },
+    "separating_cover_incidence.py": {
+      "bytes": 13096,
+      "sha256": "8b5d88951b68a1d40d4aec5e60864bab482524a65f2a15cc6d13afe90e4edd55"
+    }
+  },
+  "finished_utc": "2026-12-07T00:38:36.584127+00:00",
+  "initial_inventory": {
+    "input.json": {
+      "bytes": 1315,
+      "sha256": "a665fc0d974d8f4c2959d4051a82f92d7b7537b13cbbc7511fffad91b37a4e1e"
+    },
+    "replay.py": {
+      "bytes": 4824,
+      "sha256": "b478bb01f82be7180f0a0e87f28e3a3c2623008441b33807d37df308b0d9ca96"
+    },
+    "requirements.txt": {
+      "bytes": 110,
+      "sha256": "ac0346b3fc04128d21dd8bc50a95adca3ad2e715944047e668695979e9105864"
+    },
+    "separating_cover_incidence.py": {
+      "bytes": 13096,
+      "sha256": "8b5d88951b68a1d40d4aec5e60864bab482524a65f2a15cc6d13afe90e4edd55"
+    }
+  },
+  "inner_record_sha256": "163c1ebe2327404ce46ff30da687f6f63beda4d3d510c0b4292b2d2933924744",
+  "mathematical_output_sha256": "ead7e635e39207e572b607a19a9e18c7270673728b5b23b51adbeb0275620aea",
+  "schema": "separating-cover-driver-replay-v1",
+  "scope": "Fresh driver execution with only four delivered input files; temporary paths are preserved literally and deleted only after capture.",
+  "started_utc": "2026-12-07T00:38:36.446254+00:00",
+  "stderr": "",
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stdout": "{\"isolated_cwd\": \"/tmp/surface-separating-checker-iny06egk\", \"mathematical_output_sha256\": \"ead7e635e39207e572b607a19a9e18c7270673728b5b23b51adbeb0275620aea\", \"replay_record_sha256\": \"163c1ebe2327404ce46ff30da687f6f63beda4d3d510c0b4292b2d2933924744\", \"summary\": {\"adverse_bridges_retained\": 4, \"adverse_cover_cases\": 1, \"all_declared_checks_passed\": true, \"case_count\": 3, \"full_cover_cases\": 2, \"full_cover_edges_tested\": 80, \"full_cover_nonbridge_certificates\": 80}}\n",
+  "stdout_sha256": "cbe6da9d5c2bfe2ddce143c924719088622f822033df3440e71014f730d63ad8"
+}

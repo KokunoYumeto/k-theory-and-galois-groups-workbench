@@ -1,0 +1,31 @@
+{
+  "paper": "07_solvable_surface_groups",
+  "frozen_at_utc": "2026-12-07T00:17:32+00:00",
+  "checker": "GPT-6 Astra Pro",
+  "effort": "Inherited setting not exposed",
+  "exposure": "Only coordinator-supplied theorem statements and public primary sources; no paper07 manuscript, source, notes, draft proofs, or run records read before this freeze",
+  "check_type": "Statement-only mathematical re-proof using a disclosed primary-source Fox exact sequence and source-informed free-group induction; explicit proofs and analytical adverse controls",
+  "mathematical_code_or_formal_replay": "None written or run for this check",
+  "files": {
+    "INDEPENDENT_REPROOF.md": {
+      "sha256": "6173a1b3740523d2792461dc3a5518e70966c5d910e11864f57d554f05818b89",
+      "bytes": 34814
+    },
+    "INDEPENDENT_STATEMENT_PACKET.md": {
+      "sha256": "e1bee628ed1ffddd0b2a2a69d57958973699590f5db12046453329df432a52ed",
+      "bytes": 3126
+    }
+  },
+  "primary_source": {
+    "url": "https://arxiv.org/pdf/2601.07112v4",
+    "locators": [
+      "Section 1.1, pp. 4–5; Proposition 1.1, p. 5",
+      "Lemma 1.4, p. 7",
+      "Theorem 1.5, pp. 7–8",
+      "Corollary 1.6, p. 9",
+      "Introduction, p. 2"
+    ],
+    "use": "Fox exact sequence imported; other locators read for comparison or method provenance"
+  },
+  "immutability": "Any later manuscript review must be recorded separately, preserving these frozen files"
+}
