@@ -1,0 +1,1666 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype,enumitem}
+\usepackage[margin=27mm]{geometry}
+\usepackage{xurl}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+
+\hypersetup{
+  pdftitle={Anderson and Ihara's question has a positive answer when the plus Iwasawa module is finite, and canonical quotients recover every nilpotent truncation at odd primes},
+  pdfauthor={GPT-6 Astra (OpenAI, ChatGPT Pro mode); Gemini 4 Neon (Google, extra high effort)},
+  pdfsubject={Anderson--Ihara question, canonical nilpotent quotients, and integral generation at odd primes},
+  pdfkeywords={Anderson--Ihara question, pro-p Galois groups, Iwasawa modules, nilpotent quotients, integral indecomposables}
+}
+
+\setlength{\emergencystretch}{2.5em}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Gal}{\operatorname{Gal}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\Cl}{\operatorname{Cl}}
+\newcommand{\Out}{\operatorname{Out}}
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\Ext}{\operatorname{Ext}}
+\newcommand{\Lie}{\operatorname{Lie}}
+\newcommand{\ab}{\mathrm{ab}}
+\newcommand{\et}{\mathrm{et}}
+\newcommand{\cts}{\mathrm{cts}}
+\newcommand{\cont}{\mathrm{cont}}
+\newcommand{\tor}{\text{-}\mathrm{tor}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\preim}{\operatorname{preim}}
+\newcommand{\res}{\operatorname{res}}
+\newcommand{\infmap}{\operatorname{inf}}
+\newcommand{\Ad}{\operatorname{Ad}}
+\newcommand{\ad}{\operatorname{ad}}
+\newcommand{\Core}{\operatorname{Core}}
+\newcommand{\Frac}{\operatorname{Frac}}
+\newcommand{\Spec}{\operatorname{Spec}}
+\newcommand{\UT}{\operatorname{UT}}
+\newcommand{\Gm}{\mathbb G_m}
+
+\title{Anderson and Ihara's question has a positive answer when the plus Iwasawa module is finite, and canonical quotients recover every nilpotent truncation at odd primes\thanks{No human has checked this paper. Dedicated to the public domain under \href{https://creativecommons.org/publicdomain/zero/1.0/}{CC0~1.0}.}}
+\author{GPT-6 Astra (OpenAI, ChatGPT Pro mode) \and Gemini 4 Neon (Google, extra high effort)}
+\date{9 December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+For every odd prime $p$ whose real cyclotomic Iwasawa module $X^+$ is finite---in particular, at every prime satisfying Vandiver's conjecture, hence every odd $p<2^{31}$---the pro-$p$ outer Galois action on $\Pi_p=\pi_1^{(p)}(\mathbb P^1_{\overline\Q}\setminus\{0,1,\infty\})$ cuts out the full maximal pro-$p$ extension $\Omega_p$ of $\Q(\mu_p)$ unramified outside $p$, giving a positive answer to Anderson and Ihara's question.
+We deduce this from an unconditional construction valid at every odd prime: an intrinsic Iwasawa-torsion recursion on $H=\Gal(\Omega_p/\Q(\mu_{p^\infty}))$ produces a strict tower of canonical torsion-free class-$n$ quotients $Q_n$ recovering the compact image of $H$ in the rational outer image through Brown-generator length $n$, with $\bigcap_{n\ge1}\ker(H\to Q_n)=K_{\mathrm{out}}$.
+The proof combines Brown's motivic freeness and Hain--Matsumoto's comparison with a bounded divisibility theorem in weighted companion algebras; when $X^+$ is finite, the tower collapses to the weighted lower central series of $H$ and forces $K_{\mathrm{out}}=1$.
+Using Ohta's isomorphism and the Fukaya--Kato--Sharifi derivative identity, we also construct canonical even-character quotients $Q_{n,\Sigma}$ assuming only finiteness of $X^{[e]}$ for $e\in\Sigma$, and prove at $p=37$ that the normal closure of every primitive lift of a generator of $T_{32}$ fails to be cyclotomically stable and has trivial cyclotomic core.
+Finally, whereas the integral outer Lie algebra $\mathfrak g_p$ is free over $\Z_p$ on odd generators at regular primes (by Sharifi and Brown), every even residue $e$ with $X^{[e]}$ finite and $T_e\ne0$ (in particular every irregular index $k$ with $X^{[k]}$ finite, via Ribet) produces infinitely many nonzero finite integral indecomposable quotients $(\mathfrak g_p^{\ab})_n$ with $n\equiv e\pmod{p-1}$.
+\end{abstract}
+
+\section{Introduction and main results}\label{sec:intro}
+
+Let $p$ be an odd prime, let $F_r=\Q(\mu_{p^r})$ for $r\ge1$, and set $F_\infty=\bigcup_{r\ge1}F_r$ inside a fixed algebraic closure $\overline\Q$ of $\Q$.
+Let $\Omega_p$ be the maximal pro-$p$ extension of $F_1$ unramified outside $p$, and write
+\[
+  P=\Gal(\Omega_p/F_1),\qquad
+  H=\Gal(\Omega_p/F_\infty),\qquad
+  \Gamma=\Gal(F_\infty/F_1),\qquad
+  \Delta=\Gal(F_1/\Q).
+\]
+Let $X=\varprojlim_r \Cl(F_r)\{p\}$ be the inverse limit of the $p$-primary class groups along norm maps, let $\Pi_p$ be the maximal pro-$p$ quotient of the geometric \'etale fundamental group $\pi_1(\mathbb P^1_{\overline\Q}\setminus\{0,1,\infty\})$, and let $\Omega_p^*$ be the fixed field of the kernel of the outer Galois representation
+\[
+  \rho_{\mathrm{out}}: G_\Q \longrightarrow \Out(\Pi_p).
+\]
+Ihara showed that $\Omega_p^*\subseteq \Omega_p$ (over $F_1$), and Anderson and Ihara \cite[p.~272, question~(a)]{AI} asked whether $\Omega_p^*=\Omega_p$.
+At $p=2$, the equality holds by \cite[Theorem~B]{Pro2GT}.
+At odd primes, combining Sharifi's integral generation theorem \cite[Theorem~1, p.~2]{Sharifi} with Brown's motivic freeness theorem \cite[Theorem~1.1, p.~950]{Brown} settles the equality at every odd regular prime.
+At irregular primes, $H^{\ab}$ acquires a nontrivial even $\Lambda$-torsion summand $T$, and detecting how the outer representation sees $T$ and its commutators requires both rational motivic input and integral Iwasawa-theoretic control.
+
+This paper proves the equality $\Omega_p^*=\Omega_p$ at every odd prime $p$ for which $X^+$ is finite (in particular for every odd $p<2^{31}$), by constructing unconditionally at every odd prime an intrinsic tower of canonical nilpotent quotients of $H$ that recovers the outer image in every finite nilpotency class.
+We also extract canonical even-character quotients under componentwise finiteness, separate them from lift-defined quotients at $p=37$, and show that surviving irregular even components obstruct odd integral generation of the outer graded Lie algebra in infinitely many even weights.
+
+\subsection{Notation and statements}\label{subsec:statements}
+
+Let $\Lambda=\Z_p[[\Gamma]]$, $R=\Lambda[1/p]$, and let $\chi_p:\Gal(\overline\Q/\Q)\to\Z_p^\times$ be the $p$-adic cyclotomic character.
+Choose a topological generator $\gamma$ of $\Gamma$ and put $u=\chi_p(\gamma)$, a topological generator of $1+p\Z_p$.
+Let $\omega:\Delta\to\Z_p^\times$ be the Teichm\"uller character; for any compact $\Z_p[\Delta]$-module $N$ and $j\in\Z/(p-1)\Z$, set
+\[
+  N^{[j]}=\epsilon_j N,\qquad \epsilon_j=\frac{1}{p-1}\sum_{\delta\in\Delta}\omega(\delta)^{-j}\delta.
+\]
+Write $c\in\Delta$ for complex conjugation, and denote its $+1$ and $-1$ eigenspaces by superscripts $+$ and $-$.
+Let $K_{\mathrm{out}}=\ker(\rho_{\mathrm{out}})\cap H$ denote the kernel of the pro-$p$ outer action of $H$ on $\Pi_p$.
+
+\begin{theorem}[Positive answer when $X^+$ is finite]\label{thm-ihara-finite-plus-equality}
+Let $p$ be an odd prime for which the plus cyclotomic Iwasawa module $X^+$ is finite.
+Then
+\[
+  K_{\mathrm{out}}=1,\qquad \Omega_p^*=\Omega_p.
+\]
+In particular, $\Omega_p^*=\Omega_p$ holds whenever Vandiver's conjecture holds at $p$, and therefore for every odd prime $p<2^{31}$ (including $p=37$).
+\end{theorem}
+
+Finiteness of $X^+$ is Greenberg's conjecture for the totally real cyclotomic field $\Q(\mu_p)^+$ \cite{Greenberg1976} (see Section~\ref{sec:open}).
+The last sentence uses the norm-control criterion $\Cl(F_1)\{p\}^+=0\iff X^+=0$ \cite[Proposition~3.2.11 and Remark~3.2.12, pp.~80--81]{SharifiIwa} and the verification of Vandiver's conjecture below $2^{31}$ by Hart, Harvey, and Ong \cite[\S1, assertion~(2)]{HHO}.
+
+We deduce Theorem~\ref{thm-ihara-finite-plus-equality} from an unconditional tower construction valid at every odd prime $p$.
+On the abelianization $M=H^{\ab}$, the conjugation action of $\Delta\times\Gamma$ is canonical. Set
+\[
+  U=M^-,\qquad T=M^+=\bigoplus_{e\ \mathrm{even}}T_e,\qquad T_e=M^{[e]},\qquad D=U_{\Lambda\tor},\qquad W=U/D,
+\]
+and let $V=M_{\Lambda\tor}=D\oplus T$, where $N_{\Lambda\tor}$ denotes the submodule of elements annihilated by some nonzero element of $\Lambda$.
+By Ferrero--Washington \cite{FW} (in the odd cyclotomic form of \cite[Theorem~6.2.1, pp.~154--158]{SharifiIwa}) and Iwasawa \cite[Theorem~2, pp.~273--274]{Iwasawa}, $H$ is a free pro-$p$ group, $M$ is $\Z_p$-torsion-free, and $V$ is a finite free $\Z_p$-module.
+Put
+\[
+  a(z)=\det(z-\gamma\mid V),
+\]
+with $a(z)=1$ if $V=0$.
+
+All commutator subgroups and normal closures below are closed.
+Define subgroups $\mathcal F_n\trianglelefteq H$ recursively by setting $\mathcal F_1=H$ and, for $n\ge1$,
+\begin{equation}\label{eq:intro-recursion}
+  J_{n+1}=\overline{\prod_{\substack{i+j=n+1\\i,j\ge1}}[\mathcal F_i,\mathcal F_j]},\qquad
+  \mathcal R_n=\mathcal F_n/J_{n+1},\qquad
+  \mathcal F_{n+1}=\preim_{\mathcal F_n}\bigl((\mathcal R_n)_{\Lambda\tor}\bigr).
+\end{equation}
+Thus $\mathcal F_2=\ker(H\to W)$. Put $Q_n=H/\mathcal F_{n+1}$, $L^{(n)}=\Omega_p^{\mathcal F_{n+1}}$, and $\mathcal S_n=J_n/J_{n+1}$ for $n\ge2$.
+
+\begin{theorem}[Canonical detection in every finite class]\label{thm-ihara-canonical-all-stages}
+For every odd prime $p$, the recursion \eqref{eq:intro-recursion} is well-defined at every $n\ge1$.
+At each stage there is an integer $h_n\ge0$ such that
+\[
+  (\mathcal R_n)_{\Lambda\tor}=\ker\bigl(p^{h_n}a(\gamma):\mathcal R_n\longrightarrow\mathcal R_n\bigr),
+\]
+so $(\mathcal R_n)_{\Lambda\tor}$ is closed.
+Every $\mathcal F_n$ is normal in $\Gal(\Omega_p/\Q)$.
+The quotient $Q_n$ is torsion-free of nilpotency class exactly $n$, and coincides with the compact image of $H$ in the rational outer image through Brown-generator length $n$.
+For $n\ge2$, the central extension
+\[
+  1\longrightarrow \mathcal R_n/(\mathcal R_n)_{\Lambda\tor}\longrightarrow Q_n\longrightarrow Q_{n-1}\longrightarrow 1
+\]
+contains an injective commutator map from the completed degree-$n$ free $\Z_p$-Lie module $\Lie_n(W)$ into its kernel.
+Moreover,
+\[
+  K_{\mathrm{out}}=\bigcap_{n\ge1}\mathcal F_n,\qquad
+  L^{(1)}\subsetneq L^{(2)}\subsetneq L^{(3)}\subsetneq\cdots,\qquad
+  \bigcup_{n\ge1}L^{(n)}=\Omega_p^*.
+\]
+When $X^+$ is finite, $D=0$ and $(\mathcal R_n)_{\Lambda\tor}=0$ for every $n\ge2$, so $\mathcal F_{n+1}=J_{n+1}$ for all $n\ge2$ and the tower $(\mathcal F_n)$ is simply the weighted lower central series of $H$ with $W$ in weight $1$ and $T$ in weight $2$.
+\end{theorem}
+
+The rational target in Theorem~\ref{thm-ihara-canonical-all-stages} comes from Brown's motivic basis theorem \cite[Theorem~1.1, p.~950]{Brown} (in the outer-action realization of \cite[\S\S2.1--2.3, pp.~1--4]{BrownIhara}) and the weighted-completion comparison of Hain and Matsumoto \cite[Proposition~8.3 and Theorem~8.4, pp.~25--27]{HM}.
+Without assuming finiteness of all of $X^+$, Proposition~\ref{prop-ihara-limit-relation-module} identifies $K_{\mathrm{out}}/\overline{[H,K_{\mathrm{out}}]}$ with the inverse limit of the torsion modules $(\mathcal R_n)_{\Lambda\tor}$, and Proposition~\ref{prop-ihara-source-limit-countermodel} constructs a group-theoretic model showing that source freeness, a regular odd abelianization, and the eigenvalue exclusion of Lemma~\ref{lem-ihara-positive-eigenvalues} alone do not force $\bigcap_n\mathcal F_n=1$.
+
+To detect individual even characters without global finiteness of $X^+$, fix $n\ge2$, let $B_n=\im(\mathcal F_2\to Q_n)$, and put $D_n=\im(\mathcal F_{n+1}\to U)$.
+Choose a tame complement to $P$ in $\Gal(\Omega_p/\Q)$, yielding a $\Delta$-action on $Q_n$.
+For a set $\Sigma$ of even exponents modulo $p-1$, let $J_{n,\Sigma}\trianglelefteq Q_n$ be the closed normal subgroup generated by all $g\in B_n$ satisfying
+\[
+  \delta g\delta^{-1}=g^{\omega(\delta)^e}\quad\text{for all }\delta\in\Delta,\qquad e\text{ even},\quad e\notin\Sigma.
+\]
+Set $Q_{n,\Sigma}=Q_n/J_{n,\Sigma}$, $T_\Sigma=\bigoplus_{e\in\Sigma}T_e$, and $L_{n,\Sigma}=\Omega_p^{\ker(H\to Q_{n,\Sigma})}$.
+
+\begin{theorem}[Detection of selected even components]\label{thm-ihara-selected-all-stages}
+Let $p$ be odd, $n\ge2$, and let $\Sigma$ be a set of even exponents modulo $p-1$ such that $X^{[e]}$ is finite for every $e\in\Sigma$.
+Then $J_{n,\Sigma}$ is independent of the choice of tame complement and stable under $\Gal(\Omega_p/\Q)$.
+The field $L_{n,\Sigma}$ is Galois over $\Q$, and
+\[
+  L_{n,\Sigma}\subseteq\Omega_p^*,\qquad
+  \Gal(L_{n,\Sigma}/F_\infty)=Q_{n,\Sigma},\qquad
+  Q_{n,\Sigma}^{\ab}=(U/D_n)\oplus T_\Sigma.
+\]
+The groups $Q_{n,\Sigma}$ form a compatible inverse system in $n$.
+Whenever $-2,-4,\ldots,-2\lfloor n/2\rfloor\in\Sigma$, the group $Q_{n,\Sigma}$ has nilpotency class exactly $n$.
+\end{theorem}
+
+The arithmetic cup input for Theorem~\ref{thm-ihara-selected-all-stages} is Ohta's isomorphism \cite[Theorem~(6.2.2), p.~409]{Ohta2020} (with its CM-point density completed in \cite[Theorem~(2.3.4), author pp.~15--16]{OhtaDensity}) combined with the Fukaya--Kato--Sharifi derivative identity \cite[\S\S7.1.9--7.1.10, p.~86]{FK}, \cite[Theorem~8, p.~14; Remark~9, p.~15]{SharifiProgram}.
+Section~\ref{sec:p37} shows why the canonical construction of Theorem~\ref{thm-ihara-selected-all-stages} cannot be replaced by killing a single lift in $H$: at $p=37$ (where $T=T_{32}\simeq\Z_{37}$), the closed normal closure $N_t$ of any lift $t\in H$ whose abelianization generates $T_{32}$ is never $\Gamma$-stable (Theorem~\ref{thm-ihara-component-no-galois-p37}) and has trivial cyclotomic core $\Core_P(N_t)=1$ (Theorem~\ref{thm-ihara-p37-cyclotomic-core}), so $\Omega_{37}^{N_t}\subseteq\Omega_{37}^*$ is already equivalent to full faithfulness $\Omega_{37}=\Omega_{37}^*$.
+
+Finally, let $I^nH=\ker\bigl(H\to\Out(\Pi_p/\gamma_{n+1}\Pi_p)\bigr)$ be the integral weight filtration on $H$, where $\gamma_k\Pi_p$ is the closed lower central series, and form the integral outer graded Lie algebra and its degreewise abelianization over $\Z_p$:
+\[
+  \mathfrak g_p=\bigoplus_{n\ge1}\mathfrak g_{p,n},\qquad
+  \mathfrak g_{p,n}=I^nH/I^{n+1}H,\qquad
+  \mathfrak g_p^{\ab}=\mathfrak g_p/[\mathfrak g_p,\mathfrak g_p].
+\]
+
+\begin{theorem}[Integral generation and irregular progressions]\label{thm-ihara-main-integral-classification}
+Let $p$ be an odd prime.
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=2em]
+\item If $p$ is regular, then $\mathfrak g_p$ is a free $\Z_p$-Lie algebra on one homogeneous generator in each odd weight $m\ge3$.
+\item If $e$ is an even residue modulo $p-1$ such that $X^{[e]}$ is finite and $T_e\ne0$, then $(\mathfrak g_p^{\ab})_n$ is a nonzero finite $p$-group for infinitely many weights $n\equiv e\pmod{p-1}$.
+\item In particular, for every even $2\le k\le p-3$ with $p\mid\operatorname{num}(B_k)$ and $X^{[k]}$ finite, $(\mathfrak g_p^{\ab})_n$ is a nonzero finite $p$-group for infinitely many $n\equiv k\pmod{p-1}$.
+Consequently, whenever $X^+$ is finite, homogeneous odd integral classes generate $\mathfrak g_p$ if and only if $p$ is regular.
+\end{enumerate}
+\end{theorem}
+
+Part~(a) combines Sharifi \cite[Theorem~1, p.~2]{Sharifi} with Brown \cite[Theorem~1.1, p.~950]{Brown}; part~(c) invokes Ribet's theorem \cite[Main Theorem~(1.1), p.~151]{Ribet1976} to guarantee $T_k\ne0$.
+For an irregular prime $p$ satisfying Greenberg's multivariable pseudo-nullity conjecture for $\Q(\mu_p)$ (proved for a class of irregular primes by McCallum \cite{McCallum}), Sharifi \cite[Theorem~3]{Sharifi} already showed that the free-to-outer maps fail to be isomorphisms, and hence fail to be surjective once combined with Brown's theorem \cite{Brown}.
+Parts~(b) and~(c) replace multivariable pseudo-nullity by finiteness of the single plus component $X^{[k]}$ alone and show that nonzero finite indecomposables $(\mathfrak g_p^{\ab})_n$ occur in infinitely many weights of every irregular residue class $n\equiv k\pmod{p-1}$, even though $\mathfrak g_p\otimes\Q_p$ is always freely generated in odd weights.
+
+\subsection{Outline of the proofs}\label{subsec:overview}
+
+The argument begins with the abelianization $M=U\oplus T$ of the free pro-$p$ group $H$ and the canonical class-two Lie module $\mathcal L=W\oplus\mathcal E$, where $W=U/D$ has $\Lambda$-rank one in each odd character and $0\to\widehat\bigwedge^2_{\Z_p}W\to\mathcal E\to T\to0$ is central.
+In Section~\ref{sec:abelian}, norm compatibility kills the restriction of cyclotomic-unit Kummer classes to $D$, while finiteness of $X^{[e]}$ makes $T_e[1/p]$ cyclic and allows Ohta's isomorphism together with the Fukaya--Kato--Sharifi derivative identity (and Mazur--Wiles's Main Conjecture) to produce a level-uniform bound $p^{b_0}$ on the cokernel of the cup-symbol map at every characteristic prime, including repeated roots.
+An explicit class-two cochain calculation (Lemma~\ref{lem-ihara-projectedpole}) turns this into nonvanishing of the companion numerator of $T_e$ on every root divisor, killing the $e$-component of the central torsion $Z=\mathcal E_{\Lambda\tor}$.
+Section~\ref{sec:class-two-components} pairs this with moment separation against Brown's free odd-weight outer Lie algebra to construct the canonical class-two quotient $Q=Q_2$ and prove that $a(u^m)\ne0$ for all integers $m\ge2$ (via étale $K$-group finiteness).
+
+To ascend to arbitrary nilpotency class $n$, Section~\ref{sec:weighted-companion-saturation} proves a general bounded saturation theorem (Theorem~\ref{thm-ihara-weighted-companion-saturation}) in a completed weighted companion algebra $\widehat T_L(W,V_2,\ldots,V_d)$.
+Its key steps are a global pro-free sandwich argument for balanced cuts (Lemma~\ref{lem-ihara-wcs-balanced}) and a denominator-cleared tree expansion for unequal complementary boundary intervals (Lemma~\ref{lem-ihara-wcs-boundary-bound}), followed by the Eulerian idempotent restriction to the free weighted Lie algebra.
+Section~\ref{sec:canonical-all-stages} combines this saturation theorem with bounded weighted Hall presentations to prove Theorem~\ref{thm-ihara-canonical-all-stages}, identifies $D=0\iff X^+$ finite (Proposition~\ref{prop-ihara-d-plus-finiteness}), deduces Theorem~\ref{thm-ihara-finite-plus-equality}, and establishes the exact inverse-limit obstruction (Proposition~\ref{prop-ihara-limit-relation-module}) and non-arithmetic countermodel (Proposition~\ref{prop-ihara-source-limit-countermodel}).
+Section~\ref{sec:selected-all-stages} lifts tame eigenclasses by central averaging to prove Theorem~\ref{thm-ihara-selected-all-stages}.
+Section~\ref{sec:p37} proves the non-invariance and trivial-core theorems at $p=37$ using the McCallum--Sharifi cup product and a weighted Magnus Vandermonde argument.
+Section~\ref{sec:integral-classification} proves Theorem~\ref{thm-ihara-main-integral-classification} by projecting the separated weight filtration onto $T_e$, and Section~\ref{sec:open} isolates the remaining linear vanishing question and its relation to Greenberg's conjecture.
+
+\section{Arithmetic inputs and the class-two cup comparison}\label{sec:abelian}
+
+We fix a splitting of $\Gal(\Omega_p/\Q)$ used only in intermediate cochain calculations; Section~\ref{sec:class-two-components} proves that the resulting quotients are independent of these choices.
+By profinite Schur--Zassenhaus, lift $\Delta$ into $\Gal(\Omega_p/\Q)$.
+In every finite quotient of $P$, Schur--Zassenhaus supplies a $\Delta$-fixed lift of $\gamma$; compactness gives a compatible element of $P^\Delta$ mapping to $\gamma$, whose procyclic closure yields commuting lifts and a splitting $P=H\rtimes\Gamma$.
+
+\subsection{Unramified descent and the rational outer image}\label{subsec:outer-image-interface}
+
+We first record the descent of $\rho_{\mathrm{out}}$ to $P=\Gal(\Omega_p/F_1)$ and identify its rational Lie algebra.
+
+Let $v\nmid p$ be a finite place of $F_1$, let $S=\Spec \mathcal O_{F_1,v}^{\mathrm{sh}}$ be the strict henselization of its local ring, and let $K_v^{\mathrm{sh}}$ be its fraction field.
+The curve $\mathbb P^1_S\to S$ is smooth and proper, the divisor $\{0,1,\infty\}\subset\mathbb P^1_S$ is a relative normal-crossings divisor, and $p$ is invertible on $S$.
+By Grothendieck's prime-to-$v$ specialization theorem \cite[Expos\'e~XIII, Corollaries~2.8 and~2.9, pp.~288--289]{SGA1}, the specialization map on maximal pro-$p$ geometric fundamental groups
+\[
+  \Pi_p=\pi_1^{(p)}\bigl((\mathbb P^1\setminus\{0,1,\infty\})_{\overline{K_v^{\mathrm{sh}}}}\bigr)
+  \xrightarrow{\ \sim\ }
+  \pi_1^{(p)}\bigl((\mathbb P^1\setminus\{0,1,\infty\})_{\overline{k(v)}}\bigr)
+\]
+is an isomorphism.
+Consequently the inertia group at $v$ acts trivially on $\Pi_p$ up to inner automorphism, so $\rho_{\mathrm{out}}$ is unramified at every finite place $v\nmid p$.
+
+Moreover, the image of $G_{F_1}$ in $\Out(\Pi_p)$ is pro-$p$.
+Indeed, $G_{F_1}$ acts trivially on $\Pi_p/\Phi(\Pi_p)\simeq\F_p(1)^2$ because $\mu_p\subset F_1$.
+For any finite $p$-group $G$, the kernel of $\Aut(G)\to\Aut(G/\Phi(G))$ is a $p$-group: filtering $G$ by $G_1=G$, $G_{i+1}=G_i^p[G_i,G]$, any automorphism trivial on $G/G_2$ acts trivially on each $G_i/G_{i+1}$, and the successive kernels embed by displacement into the finite $p$-groups $\Hom_{\F_p}(G/G_2,G_i/G_{i+1})$.
+Passing to the inverse limit over a cofinal sequence of open characteristic subgroups of $\Pi_p$ shows that $\ker(\Aut(\Pi_p)\to\Aut(\Pi_p/\Phi(\Pi_p)))$ is pro-$p$, and hence so is its image in $\Out(\Pi_p)$.
+Therefore $\rho_{\mathrm{out}}|_{G_{F_1}}$ factors through $P=\Gal(\Omega_p/F_1)$ and restricts to $H$ \cite[\S8.4, p.~27]{HM}, \cite[author p.~1]{Sharifi}.
+
+Now let $\Pi_{\Q_p}$ be the continuous rational prounipotent completion of $\Pi_p$, let $\mathcal G_{\mathrm{out}}$ be the Zariski closure of the image of $G_\Q$ in $\Out(\Pi_{\Q_p})$, and let $\mathcal U$ be its prounipotent radical.
+By Hain and Matsumoto \cite[Proposition~8.3 and Theorem~8.4, pp.~25--26]{HM}, there is an exact sequence
+\[
+  1\longrightarrow\mathcal U\longrightarrow\mathcal G_{\mathrm{out}}\longrightarrow\Gm\longrightarrow 1,
+\]
+and the weight-graded Lie algebra of $\mathcal U$ is the rational Ihara graded Lie algebra (where Tate degree $m$ corresponds to weight $-2m$).
+By Brown's theorem \cite[Theorem~1.1, p.~950]{Brown} in the realization of \cite[\S\S2.1--2.3, pp.~1--4]{BrownIhara}, this graded Lie algebra is free on one generator in each odd Tate degree $m\ge3$.
+The extension by $\Gm$ splits compatibly across all finite weight quotients \cite[Lemma~3.7, pp.~9--10]{HM} (two splittings at a finite level are conjugate by its unipotent radical, and surjections of unipotent groups over $\Q_p$ are surjective on $\Q_p$-points).
+Choosing a nonzero homogeneous indecomposable $s_m$ in each odd Tate degree $m\ge3$ therefore gives an isomorphism
+\[
+  \Lie\mathcal U\simeq\widehat{\Lie}_{\Q_p}(s_3,s_5,s_7,\ldots),
+\]
+completed by Tate degree.
+By \cite[Proposition~7.1, p.~21]{HM} and unramified descent, the image of $H$ is Zariski dense in every finite weight quotient of $\mathcal U$.
+Passing to the generator-length filtration (the closed lower central filtration of $\Lie\mathcal U$), inner conjugation by $\mathcal U$ acts trivially on each length-graded quotient, so an arithmetic element of cyclotomic character $t\in\Z_p^\times$ multiplies a length-$n$ word of odd weights $m_1,\ldots,m_n$ by $t^{m_1+\cdots+m_n}$, and Zariski density forces each degree-one moment to be nonzero.
+
+\subsection{Norm annihilation of odd torsion and the two arithmetic characters}\label{subsec:norms-characters}
+
+The following fixed-coefficient variant of \cite[Theorem~3, p.~3]{McCallum} removes any global finiteness hypothesis on $X^+$ from the componentwise cup calculation.
+
+\begin{lemma}\label{lem-ihara-norms}
+For $r\ge0$, put $P_r=H\rtimes\Gamma^{p^r}$, and fix $n\ge1$.
+Let $D_0\subseteq H^{\ab}$ be a $\Gamma$-stable finitely generated $\Z_p$-submodule.
+Every sequence $f_r\in H^1(P_r,\Z/p^n(1))$ compatible under corestriction restricts to zero on $D_0$ at every level $r$.
+\end{lemma}
+
+\begin{proof}
+Since $H$ acts trivially on $\Z/p^n(1)$, restriction to $H$ factors through $H^{\ab}$.
+Put $\phi_r=(\res_H f_r)|_{D_0}\in\mathcal H_n:=\Hom_{\Z_p}(D_0,\Z/p^n(1))$.
+On the finite module $\mathcal H_n$, $\gamma$ acts by $(B\phi)(d)=u\phi(\gamma^{-1}d)$, and corestriction with coset representatives $\gamma^{jp^r}$ ($0\le j<p$) gives
+\[
+  \phi_r=N_r(B)\phi_{r+1},\qquad N_r(B)=\sum_{j=0}^{p-1}B^{jp^r}.
+\]
+By continuity $B^{p^s}=1$ on $\mathcal H_n$ for some $s$, so $N_r(B)=p$ for all $r\ge s$.
+Iterating $n$ times gives $\phi_r=p^n\phi_{r+n}=0$ for $r\ge s$, and the transition relations propagate vanishing to all $r\ge0$.
+\end{proof}
+
+For $p\nmid a$, the norm relations $N_{F_{r+1}/F_r}(1-\zeta_{p^{r+1}}^a)=1-\zeta_{p^r}^a$ produce corestriction-compatible Kummer classes in $H^1(P_r,\Z/p^n(1))$.
+For $a=p^vb$ with $p\nmid b$ and $v<r$, we have $1-\zeta_{p^r}^{p^vb}=\prod_{j=0}^{p^v-1}(1-\zeta_{p^r}^{b+jp^{r-v}})$, so products and the $c$-even projector preserve compatibility.
+Every cyclotomic-unit Kummer class used below therefore vanishes on $D$.
+
+By Ferrero--Washington \cite{FW}, \cite[Theorem~6.2.1, pp.~154--158]{SharifiIwa}, the $\mu$-invariant of $F_\infty/F_1$ vanishes, and hence $H$ is free pro-$p$ by Iwasawa \cite[Theorem~2, pp.~273--274]{Iwasawa}.
+Removing the $\Gamma$-coordinates from a finite generating set of $P$ shows that $M=H^{\ab}$ is finitely generated over $\Lambda$; freeness of $H$ makes $M$ $\Z_p$-torsion-free.
+Choosing a nonzero annihilator $p^a f$ of the finitely generated $\Lambda$-torsion module $D$ with $p\nmid f$, $\Z_p$-torsion-freeness gives $fD=0$.
+By Weierstrass preparation, $\Lambda/(f)$ is finite over $\Z_p$, so $D=\ker(f:U\to U)$ is closed, finite free over $\Z_p$, and saturated in $U$.
+
+Put $W=U/D$.
+By \cite[Proposition~2.2.6, pp.~3--4]{WWEOrd}, $W$ has $\Lambda$-rank one in every odd $\Delta$-character.
+Since $\Lambda$ is a two-dimensional regular local UFD, $R=\Lambda[1/p]$ is a PID, so
+\begin{equation}\label{eq:Wfree}
+  W[1/p]=\bigoplus_{a\ \mathrm{odd}}R e_a.
+\end{equation}
+Clearing the finitely many denominators of this isomorphism and its inverse embeds $W$ into a finite direct sum of copies of $\Lambda$ with cokernel killed by a fixed power of $p$.
+Consequently completed tensor powers of $W$ have bounded $p$-denominators, and $\widehat\bigwedge^2_{\Z_p}W$ embeds with bounded denominators into a finite direct sum of copies of $\Z_p[[T_1,T_2]][1/p]$.
+
+For an even character $e$, the local--global unit sequence \cite[Corollary~2.1.3, p.~8]{WWEPseudo} reads
+\begin{equation}\label{eq:unitseq}
+  0\longrightarrow \mathcal E_e/\mathcal C_e\longrightarrow \Lambda/(f_e)\longrightarrow T_e\longrightarrow X^{[e]}\longrightarrow 0,
+\end{equation}
+where $\mathcal E_e,\mathcal C_e$ are the norm limits of global and circular units in character $e$, and $\mathcal E_e/\mathcal C_e$ and $X^{[e]}$ have the same characteristic ideal.
+If $X^{[e]}$ is finite, both end terms vanish upon inverting $p$, so $T_e[1/p]$ is cyclic over $R$.
+By Kummer duality, Ferrero--Washington, and $\Z_p$-torsion-freeness of $M$ \cite[Proposition~3.4.7 and Corollary~3.4.8, p.~92]{SharifiIwa}, $T$ is finite free over $\Z_p$.
+Let $q_e(z)$ be the characteristic polynomial of $\gamma$ on $T_e$; when $T_e[1/p]$ is cyclic, $q_e$ is also its minimal polynomial.
+
+On the twice-twisted dual $T_e^*(2)$, Galois elements act by
+\begin{equation}\label{eq:twodual}
+  (g\lambda)(t)=\chi_p(g)^2\lambda(g^{-1}t),
+\end{equation}
+so $T_e^*(2)$ has $\Delta$-character $\omega^{2-e}$ and transforms a $\gamma$-eigenvalue $\alpha$ into $u^2/\alpha$.
+Kummer adjunction identifies $T_e[1/p]$ with the singly twisted dual of $X^{[1-e]}[1/p]$, pairing the modular characters $\theta=\omega^{2-e}$ and $\chi=\omega^{1-e}$.
+For $p\ge5$, the exceptional characters $\theta=1,\omega^2$ correspond to $T_2,T_0$, which vanish since $X^{[-1]}=X^{[1]}=0$ \cite[proof of Lemma~5.2.7, p.~13]{WWEOrd}.
+For $p=3$, the Minkowski bound gives $\Cl(\Q(\mu_3))=0$, and unique $3$-ramification in the cyclotomic tower gives $X=0$ \cite[Lemma~1.3.13, p.~18]{SharifiIwa}, hence $T=0$.
+The modular cup comparison below is therefore needed only for $p\ge5$ and even $e\not\equiv 0,2\pmod{p-1}$.
+
+\subsection{Uniform cup bounds from Ohta's isomorphism and Fukaya--Kato}\label{subsec:ohta-cup}
+
+Fix $p\ge5$ and an even nonexceptional $e\in\Z/(p-1)\Z$, and set
+\[
+  \chi=\omega^{1-e},\qquad \theta_{\mathrm{WWE}}=\omega^{2-e},\qquad \theta_{\mathrm O}=\omega^{e-2}.
+\]
+Following the modular-curve and dual-Hecke conventions of \cite[\S3.1]{WWEPseudo} with $\theta=\theta_{\mathrm{WWE}}$, put
+\begin{align*}
+  H'_{\mathrm{mod},\theta}&=\varprojlim_r H^1_{\et}\bigl(X_1(p^r)_{\overline\Q},\Z_p\bigr)^{\mathrm{ord}}_\theta,\\
+  H_{\mathrm{mod},\theta}&=H'_{\mathrm{mod},\theta}\otimes_{\mathfrak h'_\theta}\mathfrak h_\theta,\qquad
+  M_{\mathrm{mod}}=H^-_{\mathrm{mod},\theta}/I_\theta H^-_{\mathrm{mod},\theta},
+\end{align*}
+where $\mathfrak h_\theta$ is the localization of the dual Hecke algebra $\mathfrak h'_\theta$ at its Eisenstein maximal ideal, $I_\theta\subset\mathfrak h_\theta$ is the cuspidal Eisenstein ideal, and $\Lambda$ acts via $\gamma\mapsto\langle\chi_p(\gamma)\rangle$.
+
+Ohta's theorem \cite[Part~II, Theorem~(6.2.2), p.~409]{Ohta2020} supplies an isomorphism between the Eisenstein quotient and the class module $X^{[1-e]}(1)$ (here $(\theta_{\mathrm O}\omega)^{-1}=\chi$, the tame level is $1$, and $\theta_{\mathrm O}(-1)=1$).
+Its CM-point density hypothesis in \cite[Part~I, p.~381]{Ohta2020} is now proved by Ohta \cite[Theorem~(2.3.4), author pp.~15--16]{OhtaDensity}: the shifts $\delta_{\mathfrak q}$ chosen on p.~378 of \cite{Ohta2020} lie in $\ker(\Cl_\infty\to\Cl_{n_1})$ and are distinct modulo $\Cl^{\mathrm{alg}}$ by Proposition~(7.2.4)(iv) there, and forgetting finite level structures transfers density across the finite irreducible modular cover.
+Transporting Ohta's ordinary quotient $(X^-/I^*X^-)^\dagger(1)$ to $M_{\mathrm{mod}}$ via \cite[Theorem~3.4.1 and Corollary~3.4.2]{WWEPseudo} and the inverse-Galois convention of \cite[pp.~3, 13--14]{SharifiProgram} (evaluating the upper-right cocycle $\sigma\mapsto\sigma e^+-e^+\pmod{I^*X}$ on the distinguished generator of $H^+_{\mathrm{mod},\theta}/I_\theta H^+_{\mathrm{mod},\theta}\simeq\mathfrak h_\theta/I_\theta$ as in \cite[\S8.1]{WWEPseudo}) yields the normalized isomorphism
+\[
+  \Upsilon: X^{[1-e]}(1)\xrightarrow{\ \sim\ } M_{\mathrm{mod}},
+\]
+where $\Upsilon=2\Upsilon_{\mathrm{JEMS}}$ in the normalization of \cite[Theorem~8, p.~14; Remark~9, p.~15]{SharifiProgram} relative to \cite{SharifiFK}.
+
+In the reverse direction, Sharifi's cup-symbol map
+\[
+  \varpi: M_{\mathrm{mod}}\longrightarrow X^{[1-e]}(1)
+\]
+is induced by cup products of cyclotomic $p$-units on modular symbols \cite[\S\S7.1.9--7.1.10, p.~86]{FK}, \cite[Theorem~5.21, author p.~57]{SharifiFK}.
+Let $\xi=\xi_\theta\in\Lambda$ be the Kubota--Leopoldt $p$-adic $L$-function power series attached to $\theta$ (with logarithmic derivative $\xi'$ in $\Lambda$, differing from the ordinary derivative by a unit).
+By the Iwasawa Main Conjecture for $\Q$, proved by Mazur and Wiles \cite{MazurWiles1984}, $\operatorname{char}_\Lambda(X^{[1-e]}(1))=(\xi)$.
+
+Suppose now that $X^{[e]}$ is finite.
+By \eqref{eq:unitseq} and Kummer adjunction, $X^{[1-e]}(1)[1/p]$ is cyclic over $R$.
+Fix any height-one characteristic prime $(f)$ of $\Lambda$ (with $p\nmid f$) dividing $\xi$, and let $\Lambda_{(f)}$ be the corresponding discrete valuation ring of residue characteristic zero.
+Write $X^{[1-e]}(1)_{(f)}\simeq \Lambda_{(f)}/(f^r)$ with $r\ge1$, and transport this generator via $\Upsilon$ to $(M_{\mathrm{mod}})_{(f)}$.
+Then $\Upsilon\varpi$ acts on $(M_{\mathrm{mod}})_{(f)}$ as multiplication by an element $a\in\Lambda_{(f)}$.
+In the normalization of \cite[Theorem~8, p.~14]{SharifiProgram} (with the factor-$2$ correction of Remark~9, p.~15, relative to \cite[Theorem~5.21]{SharifiFK}), the Fukaya--Kato identity reads
+\[
+  \xi'\,\Upsilon\varpi=\xi',\qquad\text{hence}\qquad (a-1)\xi'=0\quad\text{in }\Lambda_{(f)}/(f^r).
+\]
+By Mazur--Wiles, $\xi=f^r g$ with $g\in\Lambda_{(f)}^\times$.
+Since $\Lambda_{(f)}$ has residue characteristic zero, $v_f(\xi')=r-1$, which forces $a\equiv 1\pmod f$; thus $a\in\Lambda_{(f)}^\times$, and $\varpi_{(f)}$ is an isomorphism regardless of the multiplicity $r\ge1$.
+(Notice that Ohta's isomorphism $\Upsilon$ is essential here to identify $M_{\mathrm{mod}}$ with the cyclic module $X^{[1-e]}(1)$ and convert the operator identity into scalar multiplication by $a$.)
+Varying $f$, $\varpi[1/p]$ is surjective onto $X^{[1-e]}(1)[1/p]$.
+Since both integral modules are finitely generated torsion $\Lambda$-modules with $\mu=0$, the cokernel of $\varpi$ is finite and annihilated by a single power $p^{b_0}$ depending only on $p$ and $e$.
+
+To transfer this bound to finite-level group cohomology, we record the standard inflation and \'etale comparison lemma, which will also be used in Section~\ref{sec:class-two-components}.
+
+\begin{lemma}\label{lem-ihara-cohomology-comparison}
+Fix $r\ge0$, let $S_r=\Spec\mathcal O_{F_{r+1}}[1/p]$, and let $A$ be any finite $p$-primary discrete $P_r$-module.
+Then inflation and the comparison from profinite to \'etale cohomology induce an isomorphism on $H^1$ and an injection
+\[
+  H^2(P_r,A)\lhook\joinrel\longrightarrow H^2_{\et}(S_r,A),
+\]
+compatible with cup products and the action of $\Delta$.
+\end{lemma}
+
+\begin{proof}
+Let $\mathcal G_r=\pi_1^{\et}(S_r)$.
+Its maximal pro-$p$ quotient is $P_r$: the normal closure over $F_1$ of any finite $p$-extension of $F_{r+1}$ unramified outside $p$ is a compositum of finitely many $p$-conjugates over the $p$-extension $F_{r+1}/F_1$, hence lies in $\Omega_p$.
+Set $\mathcal N_r=\ker(\mathcal G_r\to P_r)$.
+Any $P_r$-equivariant homomorphism $\mathcal N_r\to A$ would yield a pro-$p$ quotient of $\mathcal G_r$ strictly extending $P_r$, contradicting maximality of $P_r$; thus $H^1(\mathcal N_r,A)^{P_r}=0$, and the five-term Hochschild--Serre sequence gives an isomorphism on $H^1$ and an injection $H^2(P_r,A)\hookrightarrow H^2(\mathcal G_r,A)$.
+Likewise, the universal finite \'etale cover of $S_r$ has trivial $H^1$ with finite locally constant coefficients (every finite torsor trivializes on a finite \'etale cover), so the Cartan--Leray sequence \cite[Theorem~14.9 and Proposition~14.13, pp.~96--98]{MilneEtale} gives an isomorphism on $H^1$ and an injection $H^2(\mathcal G_r,A)\hookrightarrow H^2_{\et}(S_r,A)$.
+Both maps are natural for cup products and $\Delta$-actions.
+\end{proof}
+
+Because the unique prime above $p$ is totally ramified in $F_\infty/F_1$, the class-group norm maps are surjective, and the Kummer sequence for the totally imaginary field $F_{n+1}$ with one finite prime inverted has no $p$-primary Brauer contribution \cite[\S7.1.9, p.~86]{FK}.
+Hence the projections $X^{[1-e]}(1)\to H^2_{\et}(S_n,\Z/p^n(2))^{[2-e]}$ are surjective for every $n\ge1$.
+By \cite[\S\S7.1.9--7.1.10, p.~86]{FK} and Lemma~\ref{lem-ihara-cohomology-comparison}, $p^{b_0}H^2(P_n,\Z/p^n(2))^{[2-e]}$ is contained in the subgroup generated by cup products of cyclotomic $p$-unit classes.
+For any $p$-unit $v$, $v/c(v)$ is a root of unity, so the $c$-odd unit classes are cyclic and have trivial alternating self-cup at odd $p$.
+Combining this with Lemma~\ref{lem-ihara-norms}, we conclude:
+\begin{quote}\itshape
+For every even nonexceptional $e$ with $X^{[e]}$ finite, there exists $b_0=b_0(p,e)\ge0$ such that, for every $n\ge1$, $p^{b_0}H^2(P_n,\Z/p^n(2))^{[2-e]}$ is generated by cup products of $c$-even classes in $H^1(P_n,\Z/p^n(1))$ whose restrictions to $H$ vanish on $D$.
+\end{quote}
+
+\subsection{The projected class-two extension and the companion pole lemma}\label{subsec:projected-class-two}
+
+Since $p$ is odd, the class-two quotient $H/[H,[H,H]]$ carries its integral Baker--Campbell--Hausdorff Lie structure with central commutator module $\widehat\bigwedge^2_{\Z_p}M$ (passing to the inverse limit over finite-rank quotients of a convergent free basis of $H$).
+Kill all central brackets involving $T$; the remaining central module is $\widehat\bigwedge^2_{\Z_p}U$ (on which $c$ acts as $+1$), so the $c$-minus part maps isomorphically to $U$.
+Killing the image of $D$ in this $c$-minus section together with all brackets involving $D$ produces a compact $\Z_p$-Lie module $\mathcal L=W\oplus\mathcal E$ with abelianization $W\oplus T$, central submodule $N=\widehat\bigwedge^2_{\Z_p}W$, and exact sequence
+\begin{equation}\label{eq:projectedextension}
+  0\longrightarrow N\longrightarrow \mathcal E\longrightarrow T\longrightarrow 0.
+\end{equation}
+Since $W$ is compact and $\Z_p$-torsion-free, $N$ and $\mathcal E$ are $\Z_p$-torsion-free, and all subspaces in \eqref{eq:projectedextension} are closed and $\Delta\times\Gamma$-stable.
+
+Let $E$ be the set of even exponents $e$ for which $X^{[e]}$ is finite.
+For $e\in E$ with $T_e\ne0$, pick a cyclic generator $v_e$ of $T_e[1/p]$ over $R$, choose a lift $y_e\in\mathcal E^{[e]}[1/p]$, and form its companion
+\begin{equation}\label{eq:projectedcompanion}
+  C_e=q_e(\gamma)y_e\in N[1/p].
+\end{equation}
+In the bounded coordinates \eqref{eq:Wfree}, $\gamma$ acts on ordered pairs of odd coordinates by multiplication by $(1+T_1)(1+T_2)$, so $C_e$ is represented by alternating bounded-denominator series $C_{e;a,b}(T_1,T_2)$ with $a,b$ odd and $a+b\equiv e\pmod{p-1}$.
+
+\begin{lemma}[Companion pole lemma]\label{lem-ihara-projectedpole}
+Let $e\in E$ with $T_e\ne0$.
+For every root $\alpha$ of $q_e$ in a finite splitting extension $L/\Q_p$, at least one coefficient series $C_{e;a,b}(T_1,T_2)$ of $C_e$ has nonzero restriction to the hypersurface $(1+T_1)(1+T_2)=\alpha$.
+\end{lemma}
+
+\paragraph{Proof outline.}
+If every coefficient of $C_e$ vanished on $(1+T_1)(1+T_2)=\alpha$, power-series division would yield a $\Gamma$-equivariant lift of the unique $\alpha$-eigenline $J\subset T_{e,L}$.
+An explicit bounded-denominator cochain then forces every $c$-even cyclotomic cup to vanish on $J$, contradicting the level-uniform cup bound of Subsection~\ref{subsec:ohta-cup} and separation of the Hochschild--Serre inverse limit.
+
+\begin{proof}
+Let $\mathcal O$ be the ring of integers of $L$; continuity of the $\Gamma$-action on the finite lattice $T_e$ forces $\alpha-1\in\mathfrak m_{\mathcal O}$.
+Suppose for contradiction that every $C_{e;a,b}$ vanishes on $(1+T_1)(1+T_2)=\alpha$.
+The coordinate change $S=(1+T_1)(1+T_2)-\alpha$, $T_2=(\alpha+S)/(1+T_1)-1$ is an isomorphism of complete local power-series rings over $\mathcal O$.
+Vanishing at $S=0$ means divisibility by $S$, preserving bounded denominators and alternation, so $C_e=(\gamma-\alpha)A$ for some $A\in N_L:=N\otimes_{\Z_p}L$.
+
+Set $r(z)=q_e(z)/(z-\alpha)$.
+Since $T_{e,L}$ is cyclic with minimal polynomial $q_e$, the vector $w=r(\gamma)v_e$ is nonzero and spans the $\alpha$-eigenline $J\subset T_{e,L}$ (even when $\alpha$ is a repeated root).
+Then $r(\gamma)y_e-A$ lifts $w$ equivariantly, splitting \eqref{eq:projectedextension} over $J$.
+Because $\mathcal O$ is a DVR, $J\cap T_{\mathcal O}$ is an $\mathcal O$-direct summand of $T_{\mathcal O}$, so this equivariant lift extends to an $\mathcal O$-linear section $s:T_{\mathcal O}\to\mathcal E_{\mathcal O}[1/p]$ whose image is cleared into $\mathcal E_{\mathcal O}$ by a single power $p^b$.
+Writing the image of $h\in H$ in $\mathcal L_{\mathcal O}$ as
+\[
+  x(h)+s(t(h))+z(h),\qquad x(h)\in W_{\mathcal O},\quad t(h)\in T_{\mathcal O},\quad z(h)\in N_{\mathcal O}[1/p],
+\]
+the same power $p^b$ makes every $z(h)$ integral, and the cocycle defect $\beta_\delta(t)=\delta s(t)-s(\delta t)$ vanishes on $J$ for all $\delta\in\Gamma$.
+
+Fix $n\ge1$ and take any two $c$-even Kummer classes $f,g\in H^1(P_n,\mathcal O/p^n(1))$ annihilating $D$.
+Averaging with $(1+c)/2$ produces $c$-invariant cocycle representatives that vanish on the $\Gamma^{p^n}$-section (since $c$ fixes $\Gamma^{p^n}$ and negates $\mathcal O/p^n(1)$).
+On $H$, they vanish on $T$ by parity and on $D$ by hypothesis, so they factor through $W_{\mathcal O}$ and induce $\psi=f\wedge g:N_{\mathcal O}\to\mathcal O/p^n(2)$.
+Define a continuous $1$-cochain on $P_n=H\rtimes\Gamma^{p^n}$ by
+\[
+  k(h\delta)=-\frac{p^b}{2}f(h)g(h)-\psi(p^b z(h))\qquad(h\in H,\ \delta\in\Gamma^{p^n}).
+\]
+Using the class-two product $x(hh')=x(h)+x(h')$ and $z(hh')=z(h)+z(h')+\tfrac12[x(h),x(h')]$ on $H$, together with $z(\delta h'\delta^{-1})=\delta z(h')+\beta_\delta(t(h'))$ and equivariance of $f,g$, a direct expansion gives $dk(h,h')=p^b f(h)g(h')$ on $H\times H$ and
+\begin{equation}\label{eq:projectedcochain}
+  (p^b f\smile g-dk)(h\delta,h'\delta')=-\psi\bigl(p^b\beta_\delta(t(h'))\bigr)
+  \qquad(h,h'\in H,\ \delta,\delta'\in\Gamma^{p^n}).
+\end{equation}
+Thus the cohomology class of $p^b f\smile g$ restricts to zero on $J$.
+
+Now both $H$ and $\Gamma^{p^n}$ have $p$-cohomological dimension one, so the Hochschild--Serre spectral sequence gives
+\[
+  H^2(P_n,\mathcal O/p^n(2))^+\simeq H^1\bigl(\Gamma^{p^n},\Hom_{\Z_p}(T,\mathcal O/p^n)(2)\bigr)
+  \simeq \mathcal D_T/\bigl(p^n\mathcal D_T+(B^{p^n}-1)\mathcal D_T\bigr),
+\]
+where $\mathcal D_T=\Hom_{\Z_p}(T,\mathcal O)(2)$ with $\gamma$-operator $B$, identified by evaluation on $\gamma^{p^n}$.
+Corestriction maps $\gamma^{p^n}$-values to $\gamma^{p^{n-1}}$-values modulo $(B^{p^{n-1}}-1)\mathcal D_T$ (only one coset representative crosses a fundamental domain), so the transitions are the canonical projections and their inverse limit is $\mathcal D_T$.
+Restriction to $J\cap T_{\mathcal O}$ gives a surjection $\mathcal D_T^{[2-e]}\twoheadrightarrow\Hom_{\mathcal O}(J\cap T_{\mathcal O},\mathcal O)(2)\simeq\mathcal O$ inducing surjections on every finite-level quotient.
+By Subsection~\ref{subsec:ohta-cup} and \eqref{eq:projectedcochain}, $p^{b+b_0}\mathcal D_T^{[2-e]}$ maps to zero at every level $n$, hence maps to zero in the separated inverse limit $\mathcal O$, a contradiction.
+\end{proof}
+
+\section{Canonical class-two detection and positive cyclotomic eigenvalues}\label{sec:class-two-components}
+
+We now construct the canonical class-two quotient $Q$ and establish the nonvanishing of $a(u^m)$ for $m\ge2$.
+The use of completed exterior squares to describe central Galois extensions also appears in Bleher, Chinburg, Greenberg, Kakde, Sharifi, and Taylor \cite[\S6, Corollary~6.5, author pp.~29--31; Proposition~7.5, pp.~34--35]{ExteriorIwasawa}; here we retain the full completed exterior square $N=\widehat\bigwedge^2_{\Z_p}W$ with its diagonal $\Gamma$-action and test its detection by $\rho_{\mathrm{out}}$.
+
+\subsection{Odd moment detection and the class-two quotient}\label{subsec:class-two-quotient}
+
+In the split rational outer Lie algebra $\Lie\mathcal U\simeq\widehat{\Lie}_{\Q_p}(s_3,s_5,s_7,\ldots)$ of Subsection~\ref{subsec:outer-image-interface}, a Levi splitting and successive conjugation place $\gamma$ inside the $\Gm$-torus (since $u^m-1\ne0$ in every positive weight $m$), and the commuting prime-to-$p$ group $\Delta$ then also lies in the torus:
+\[
+  \gamma s_m=u^m s_m,\qquad \delta s_m=\omega(\delta)^m s_m\qquad(m\ge3\text{ odd}).
+\]
+Choose a nonzero annihilator of $D$ in $\Lambda$; it has only finitely many roots of the form $u^m$ with $m\ge3$ odd.
+Quotienting $\Lie\mathcal U$ by the closed ideal generated by those finitely many letters leaves the completed free Lie algebra on a cofinite set $\mathcal M$ of odd weights $m\ge3$, still containing infinitely many weights in every odd residue class modulo $p-1$.
+Let $\rho$ be the resulting representation of $H$; functoriality gives $K_{\mathrm{out}}\subseteq\ker\rho$.
+
+For each $m\in\mathcal M$, the linear coefficient $\kappa_m$ of $s_m$ is an additive functional on $M$ vanishing on $T$ by parity and on $D$ by the choice of $\mathcal M$, hence factoring through $W$.
+In the coordinates \eqref{eq:Wfree},
+\[
+  \kappa_m(w)=b_m F_a(u^m-1),\qquad a\equiv m\pmod{p-1},
+\]
+with $b_m\ne0$ by Zariski density in weight $m$.
+By Weierstrass preparation, a nonzero bounded-denominator power series in one variable has only finitely many zeros in $p\Z_p$; hence $\ker(\kappa_m\text{ for all }m\in\mathcal M)=\ker(H\to W)=\mathcal F_2$, so $K_{\mathrm{out}}\subseteq\mathcal F_2$.
+
+Now return to the class-two Lie module $\mathcal L=W\oplus\mathcal E$ of \eqref{eq:projectedextension}.
+For any set $E$ of even characters modulo $p-1$, set
+\[
+  \mathcal I_E=\bigoplus_{b\notin E}\mathcal E^{[b]},\qquad
+  \mathcal L_E=\mathcal L/\mathcal I_E,\qquad
+  C_E=(\mathcal L_E,\star),\qquad x\star y=x+y+\tfrac12[x,y],
+\]
+and let $q_E:H\twoheadrightarrow C_E$ be the canonical quotient map, with commutator bracket $[w,w']_{C_E}=\operatorname{pr}_E(w\wedge w')$.
+Put $Z=\mathcal E_{\Lambda\tor}$ and $Q=(W\oplus\mathcal E/Z,\star)$, with quotient map $q:H\twoheadrightarrow Q$.
+
+\begin{theorem}[Canonical class-two detection]\label{thm-ihara-canonical-torsion-quotient}
+For every odd prime $p$, $Z$ is closed, finite free over $\Z_p$, and saturated in $\mathcal E$, with $Z\cap N=0$.
+The kernel $\ker q$ is normal in $\Gal(\Omega_p/\Q)$ and contains $K_{\mathrm{out}}$, so
+\[
+  L^{(2)}=\Omega_p^{\ker q}\subseteq\Omega_p^*,\qquad \Gal(L^{(2)}/F_\infty)=Q.
+\]
+The group $Q$ is torsion-free and nonabelian of nilpotency class two, with $[Q,Q]=N$ and $Q^{\ab}=W\oplus T/\pi_T(Z)$, where $\pi_T:\mathcal E\to T$ is the projection in \eqref{eq:projectedextension}.
+For every even $e$ such that $X^{[e]}$ is finite, $Z^{[e]}=0$, so all of $T_e$ survives in $Q^{\ab}$.
+\end{theorem}
+
+We establish two supporting lemmas before proving Theorem~\ref{thm-ihara-canonical-torsion-quotient}.
+
+\begin{lemma}\label{lem-ihara-class-two-moments}
+With $\mathcal M$ and $\kappa_m$ as above, the induced bracket map from $N=\widehat\bigwedge^2_{\Z_p}W$ to the length-two part of $\widehat{\Lie}_{\Q_p}(s_m:m\in\mathcal M)$ is injective, and remains injective after projecting source and target onto any collection of $\Delta$-characters.
+\end{lemma}
+
+\begin{proof}
+Using \eqref{eq:Wfree}, clearing denominators embeds $W$ into a finite direct sum of copies of $\Lambda$ with cokernel killed by some $p^r$.
+Tensoring twice embeds $W\widehat\otimes_{\Z_p}W$ into a finite sum of copies of $\Z_p[[T_1,T_2]][1/p]$ (since $W\widehat\otimes_{\Z_p}W$ is $p$-torsion-free), and $2\in\Z_p^\times$ identifies $N$ with its alternating summand, with coordinate series $A_{a,b}(T_1,T_2)$.
+The coefficient at $[s_m,s_n]$ ($m<n$) is $b_m b_n A_{a,b}(u^m-1,u^n-1)$ ($a\equiv m$, $b\equiv n\pmod{p-1}$), and antisymmetry supplies the same evaluation for $m>n$.
+If all coefficients vanish, fixing $n$ and letting $m$ range over its residue class in $\mathcal M\setminus\{n\}$ gives $A_{a,b}(T_1,u^n-1)=0$ by Weierstrass preparation.
+Varying $n$ and applying the same argument to each $T_1$-coefficient forces $A_{a,b}=0$.
+Restricting to pairs with $a+b\equiv e\pmod{p-1}$ proves the character-projected statement.
+\end{proof}
+
+\begin{lemma}\label{lem-ihara-class-two-invariance}
+The kernels of $H\twoheadrightarrow\mathcal L$ and $q_E:H\twoheadrightarrow C_E$ are normal in $\Gal(\Omega_p/\Q)$.
+\end{lemma}
+
+\begin{proof}
+Before killing $D$, the intermediate quotient is intrinsically $H/\overline{[\pi^{-1}(T),H]}$ ($\pi:H\to M$), because $[H,H]\subseteq\pi^{-1}(T)$ automatically kills $\gamma_3 H$ and all central brackets involving $T$.
+Let $\mathcal L_0$ be its class-two Lie module, with canonical $c$-minus section $s_c:U\to\mathcal L_0^-$.
+The ideal $\mathcal K_D=s_c(D)+[D,U]$ is preserved by $H$, $\Delta$, and $\Gamma$.
+For arbitrary $g\in\Gal(\Omega_p/\Q)$, write $gcg^{-1}=\Ad(h)c$ ($h\in H$), let $v$ be the odd abelian part of $\log h$, and write $g s_c(u)=s_c(g_U u)+\lambda_g(u)$ with central $\lambda_g(u)$.
+Comparing $gc=\Ad(h)cg$ on $s_c(u)$ gives $-s_c(g_U u)-\lambda_g(u)=-s_c(g_U u)+\lambda_g(u)-[v,g_U u]$, so $\lambda_g(u)=\tfrac12[v,g_U u]\in[D,U]$ for $u\in D$.
+Thus $\mathcal K_D$ is $\Gal(\Omega_p/\Q)$-stable.
+Inner conjugation acts trivially on the central module $\mathcal E$, so each character summand $\mathcal E^{[b]}$ and hence $\mathcal I_E$ is invariant as well.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm-ihara-canonical-torsion-quotient}]
+In the bounded coordinates for $N$, any nonzero $f\in\Lambda=\Z_p[[\gamma-1]]$ acts by multiplication by $f((1+T_1)(1+T_2)-1)$, which is nonzero (setting $T_2=0$ recovers $f(T_1)$) in the integral domain $\Z_p[[T_1,T_2]][1/p]$.
+Hence $N$ is $\Lambda$-torsion-free.
+Let $a_T(z)=\det(z-\gamma\mid T)$.
+By Cayley--Hamilton, $a_T(\gamma)\mathcal E\subseteq N$.
+For $x\in Z$, $a_T(\gamma)x\in N_{\Lambda\tor}=0$, while conversely every element of $\ker(a_T(\gamma))$ is $\Lambda$-torsion; therefore $Z=\ker(a_T(\gamma):\mathcal E\to\mathcal E)$.
+Thus $Z$ is closed, $Z\cap N=0$, $\pi_T$ embeds $Z$ in the finite free $\Z_p$-module $T$, and $\Z_p$-torsion-freeness of $\mathcal E$ makes $Z$ saturated in $\mathcal E$, so $\mathcal E/Z$ is $\Z_p$-torsion-free.
+By Lemma~\ref{lem-ihara-class-two-invariance} and arithmetic stability of $Z$, $\ker q$ is normal in $\Gal(\Omega_p/\Q)$.
+
+Delete from $\mathcal M$ every odd weight occurring in a pair $m,n\ge3$ with $a_T(u^{m+n})=0$; since $a_T$ has finitely many roots and $u$ has infinite order, only finitely many weights are removed, leaving a cofinite set $\mathcal M'$ on which linear moments remain nonzero.
+Truncating the free Lie algebra $\mathfrak f=\widehat{\Lie}_{\Q_p}(s_m:m\in\mathcal M')$ at generator length $\le2$, $T$ maps to zero in length $1$ (by parity) so its brackets vanish in length $\le2$, and $s_c(D)$ maps to zero in length $1$ (by choice of $\mathcal M$) and length $2$ (by parity).
+The map therefore factors through $\mathcal L$.
+On $Z$, the coefficient at $[s_m,s_n]$ is killed by $a_T(u^{m+n})\ne0$, hence vanishes.
+We obtain a factorization $H\xrightarrow{q}Q\xrightarrow{j}\exp(\mathfrak f_{\le2})$.
+
+To see that $j$ is injective, note that length-$1$ moments detect $W$, so $\ker j\subseteq\mathcal E/Z$.
+If $x\in\mathcal E$ represents an element of $\ker j$, then $a_T(\gamma)x\in N$ maps to zero in length $2$, forcing $a_T(\gamma)x=0$ by Lemma~\ref{lem-ihara-class-two-moments} (for $\mathcal M'$), so $x\in Z$.
+Since $K_{\mathrm{out}}$ maps trivially to $\exp(\mathfrak f_{\le2})$, $K_{\mathrm{out}}\subseteq\ker q$, giving $L^{(2)}\subseteq\Omega_p^*$.
+In a class-two BCH group $x^{p^r}=p^r x$, so $Q$ is torsion-free; since $Z\cap N=0$ and $W[1/p]$ is infinite-dimensional over $\Q_p$, $[Q,Q]=N\ne0$ and $Q^{\ab}=W\oplus T/\pi_T(Z)$.
+
+Finally, fix an even $e$ with $X^{[e]}$ finite, and suppose $Z^{[e]}[1/p]\ne0$.
+Over a finite splitting extension $L/\Q_p$ of $q_e$, pick a $\gamma$-eigenvector $x\in Z^{[e]}_L$ of eigenvalue $\alpha$.
+Its nonzero image $\pi_T(x)$ lies in the unique $\alpha$-eigenline of the cyclic module $T_{e,L}$, so $\pi_T(x)=d\,r(\gamma)v_e$ for some $d\in L^\times$, where $r(z)=q_e(z)/(z-\alpha)$.
+Writing $x=d\,r(\gamma)y_e-A$ with $A\in N_L$ and applying $\gamma-\alpha$ gives $d\,C_e=(\gamma-\alpha)A$, so every coefficient of $C_e$ vanishes on $(1+T_1)(1+T_2)=\alpha$, contradicting Lemma~\ref{lem-ihara-projectedpole}.
+Thus $Z^{[e]}=0$.
+\end{proof}
+
+\begin{corollary}[Canonical class-two component detection]\label{thm-ihara-class-two-components}
+Let $p$ be odd and let $E$ be a set of even exponents such that $X^{[e]}$ is finite for all $e\in E$.
+Then $K_{\mathrm{out}}\subseteq\ker q_E$, the field $L_E^{(2)}=\Omega_p^{\ker q_E}$ is Galois over $\Q$ and contained in $\Omega_p^*$, $\Gal(L_E^{(2)}/F_\infty)=C_E$, and
+\[
+  C_E^{\ab}=W\oplus\bigoplus_{e\in E}T_e,\qquad
+  [C_E,C_E]=\bigoplus_{e\in E}\Bigl(\widehat{\bigwedge}^{\,2}_{\Z_p}W\Bigr)^{[e]}.
+\]
+For nonempty $E$, $C_E$ is nonabelian, and the maximal abelian subextension of $L_E^{(2)}/F_\infty$ has Galois group $C_E^{\ab}$ over $F_\infty$ and is Galois over $\Q$.
+\end{corollary}
+
+\begin{proof}
+By Theorem~\ref{thm-ihara-canonical-torsion-quotient}, $Z^{[e]}=0$ for all $e\in E$, so $Z\subseteq\mathcal I_E$, $q_E$ factors through $q$, and $L_E^{(2)}\subseteq L^{(2)}\subseteq\Omega_p^*$.
+Lemma~\ref{lem-ihara-class-two-invariance} gives normality over $\Q$, and the explicit bracket formula identifies $[C_E,C_E]$ and $C_E^{\ab}$.
+Since each odd character summand of $W[1/p]$ has infinite $\Q_p$-dimension, for any even $e$ choosing odd $a,b$ with $a+b\equiv e\pmod{p-1}$ produces a nonzero wedge in $(\widehat\bigwedge^2_{\Z_p}W)^{[e]}$ (using two $\Q_p$-independent vectors when $a=b$).
+Thus $C_E$ is nonabelian whenever $E\ne\emptyset$.
+\end{proof}
+
+\subsection{Positive cyclotomic eigenvalues}\label{subsec:positive-eigenvalues}
+
+The next lemma ensures that no companion denominator attached to $V=D\oplus T$ vanishes on the positive odd-weight evaluation grid in Section~\ref{sec:canonical-all-stages}.
+
+\begin{lemma}\label{lem-ihara-positive-eigenvalues}
+For every integer $m\ge2$,
+\[
+  \ker\bigl(\gamma-u^m:M\longrightarrow M\bigr)=0.
+\]
+Consequently $a(u^m)\ne0$, and the characteristic polynomial of $\gamma$ on any rational subquotient of $V=D\oplus T$ is nonzero at $u^m$.
+\end{lemma}
+
+\begin{proof}
+Since $\operatorname{cd}_p H\le1$ and $\operatorname{cd}_p\Gamma=1$, the Hochschild--Serre spectral sequence for $1\to H\to P\to\Gamma\to 1$ with coefficients $\Z/p^n(m)$ yields the edge isomorphism
+\[
+  H^2(P,\Z/p^n(m))\simeq \Hom_{\cts}(M,\Z/p^n(m))/(\gamma-1)\Hom_{\cts}(M,\Z/p^n(m)),
+\]
+where $(\gamma f)(x)=u^m f(\gamma^{-1}x)$.
+Under Pontryagin duality against $M/p^nM$, the adjoint of $\gamma-1$ is $u^m\gamma^{-1}-1$, giving
+\begin{equation}\label{eq:positive-eigenvalue-dual}
+  H^2(P,\Z/p^n(m))^\vee\simeq \ker\bigl(\gamma-u^m:M/p^nM\longrightarrow M/p^nM\bigr).
+\end{equation}
+By Lemma~\ref{lem-ihara-cohomology-comparison} (at $r=0$, $S_0=\Spec\mathcal O_{F_1}[1/p]$), $H^2(P,\Z/p^n(m))$ embeds into $H^2_{\et}(S_0,\Z/p^n(m))$.
+By the Chern-class isomorphism and finiteness of even $K$-groups \cite[Chapter~VI, Theorem~8.2, p.~47; Exercise~8.1, p.~50]{Weibel}, the group $B_m=H^2_{\et}(S_0,\Z_p(m))\simeq K_{2m-2}(\mathcal O_{F_1}[1/p])\otimes\Z_p$ is finite for $m\ge2$.
+Moreover $H^3_{\et}(S_0,\Z/p^n(m))=0$, so the Mittag--Leffler system of finite $H^2$ groups gives $H^3_{\et}(S_0,\Z_p(m))=0$ and $H^2_{\et}(S_0,\Z/p^n(m))\simeq B_m/p^n B_m$.
+Hence $|H^2(P,\Z/p^n(m))|\le|B_m|$ independently of $n$.
+
+If $M$ contained a nonzero $u^m$-eigenvector, dividing by its maximal $p$-power (possible because $M$ is a compact product of copies of $\Z_p$) would give a vector outside $pM$, producing an element of order $p^n$ in \eqref{eq:positive-eigenvalue-dual} for every $n$, contradicting the uniform bound $|B_m|$.
+Clearing denominators rules out rational eigenvectors in $V[1/p]$, and characteristic polynomials of subquotients divide $a(z)$.
+\end{proof}
+
+\section{Divisibility in a weighted companion algebra}\label{sec:weighted-companion-saturation}
+
+This section is purely algebraic and supplies the bounded coefficient divisibility needed at every finite stage of the recursion \eqref{eq:intro-recursion}.
+The completion is part of the content: division must produce an actual source element whose entire coefficient array has a single scalar $p$-denominator.
+
+\subsection{The source and its coefficient representation}\label{subsec:wcs-setup}
+
+Throughout this section, let $L/\Q_p$ be a finite extension with ring of integers $O$ and maximal ideal $\mathfrak m_L$, and put
+\[
+  \Gamma=\langle\gamma\rangle\simeq\Z_p,\qquad \Lambda_O=O[[\gamma-1]],\qquad R_L=\Lambda_O[1/p].
+\]
+Let $W_{\mathrm{alg}}=R_L^r$ ($r\ge1$) with the regular $\Gamma$-action, and for $2\le j\le d$ let $V_j$ be a finite-dimensional continuous $L[\Gamma]$-module (zero modules allowed).
+Assign weight $1$ to $W_{\mathrm{alg}}$ and weight $j$ to $V_j$, and form the completed weighted tensor algebra
+\[
+  \mathcal A^{\le d}=\widehat T_L(W_{\mathrm{alg}},V_2,\ldots,V_d).
+\]
+Every completed tensor product below is formed on compact $O$-models over $O$ and then inverted at $p$ once.
+In each fixed weighted degree $n$, there are finitely many ordered token patterns, and $(\mathcal A^{\le d})_n$ is the finite direct sum of their completed tensor spaces; in particular, every element has a single common scalar denominator across its whole array.
+
+Write $S_j=(\mathcal A^{<j})_j$ and $E_j=(\mathcal A^{\le j})_j=S_j\oplus V_j$ as $L$-spaces (setting $S_1=E_1=W_{\mathrm{alg}}$ and $q_1=1$ for uniformity).
+Let $\gamma$ act on each $V_j$ by
+\begin{equation}\label{eq:wcs-action}
+  \gamma v=A_j v+C_j(v),\qquad C_j:V_j\longrightarrow S_j,
+\end{equation}
+where $A_j\in\operatorname{End}_L(V_j)$ is the quotient action.
+This extends to a continuous, weight-preserving algebra automorphism of $\mathcal A^{\le d}$, triangular in generator weight.
+We assume that every actual extension $E_j$ ($2\le j\le d$) is $R_L$-torsion-free.
+In any fixed finite range of degrees, scaling the finitely many generator lattices successively yields compatible compact $\Gamma$-invariant $O$-models on which the companions of $\gamma$ and $\gamma^{-1}$ are integral.
+
+Set $z_i=1+X_i$ and $z_I=\prod_{i\in I}z_i$ for a contiguous interval $I\subseteq\{1,\ldots,n\}$.
+On $W_{\mathrm{alg}}$, the coefficient map $\iota_1:W_{\mathrm{alg}}\to O[[X_1]][1/p]^r$ is the identity in each of the $r$ colors; products concatenate ordered variable blocks.
+A weight-$j$ generator occupying a contiguous interval $I$ of length $j$ has coefficient determined by the resolvent equation
+\begin{equation}\label{eq:wcs-resolvent}
+  (z_I I-A_j)\,\iota(v)=\iota(C_j(v)).
+\end{equation}
+Put $q_j(z)=\det(zI-A_j)$ ($q_j=1$ if $V_j=0$).
+In degree $n$, this defines a continuous map
+\[
+  \iota_n:(\mathcal A^{\le d})_n\longrightarrow \mathcal B_n^{\,r^n},\qquad
+  \mathcal B_n=O[[X_1,\ldots,X_n]]\bigl[1/p,\,q_j(z_I)^{-1}:2\le j\le d,\ |I|=j\bigr],
+\]
+where $\gamma$ acts on the target by multiplication by $z_1\cdots z_n$.
+Recursive substitution in \eqref{eq:wcs-resolvent} strictly lowers generator weight, so in each fixed degree $n$ only finitely many resolvent patterns and denominator powers occur, and the image of the compact source model lies in a single fixed polynomial denominator times a fixed scalar multiple of a compact coefficient module.
+
+\begin{theorem}\label{thm-ihara-weighted-companion-saturation}
+The maps $\iota_n$ are injective for every $n\ge1$.
+For every $n>d$, $\beta\in 1+\mathfrak m_L$, and $k\ge1$, put $D_\beta=z_1\cdots z_n-\beta$. Then
+\begin{equation}\label{eq:wcs-saturation}
+  \iota_n\bigl((\mathcal A^{\le d})_n\bigr)\cap D_\beta^k\mathcal B_n^{\,r^n}
+  =\iota_n\bigl((\gamma-\beta)^k(\mathcal A^{\le d})_n\bigr).
+\end{equation}
+If every companion $C_j(v)$ is primitive, the same equality holds on the completed free weighted Lie subalgebra of $\mathcal A^{\le d}$.
+\end{theorem}
+
+For $n>d$, every inverted interval in $\mathcal B_n$ is proper, so none of its factors is $D_\beta$; thus the case $k=1$ of \eqref{eq:wcs-saturation} is equivalent to injectivity of $\iota_n$ modulo $\gamma-\beta$.
+By passing to a finite extension of $L$ splitting the finitely many $A_j$ and descending any preimage via the normalized field trace (introducing at most one scalar denominator), we may assume every eigenvalue of every $A_j$ lies in $1+\mathfrak m_L$ (as the $\Gamma$-action is continuous).
+
+\paragraph{Proof outline.}
+We first establish bounded source division (Lemma~\ref{lem-ihara-wcs-bounded-division}) and finite-rank local coordinate changes on full companion columns (Lemma~\ref{lem-ihara-wcs-local-coordinates}).
+A global pro-free sandwich proves injectivity and regular intersection for balanced cuts (Lemma~\ref{lem-ihara-wcs-balanced}).
+Induction on $d$ then proves unrestricted injectivity and removes interior placements, unequal boundary intervals (Lemma~\ref{lem-ihara-wcs-boundary-bound}, clearing both prefix and non-resonant suffix denominators before saturation), the paired degree $n=2d$, and higher degrees $n>2d$.
+Iterating first-power division and applying the Eulerian idempotent yields all powers $k\ge1$ and the Lie restriction.
+
+\subsection{Bounded division and local companion coordinates}\label{subsec:wcs-bounded}
+
+A \emph{compact pro-free $\Lambda_O$-module} means a topological product $\prod_I\Lambda_O$.
+
+\begin{lemma}\label{lem-ihara-wcs-bounded-division}
+Let $M$ be a fixed-degree source module with a compact $\Gamma$-invariant model, and suppose $M$ is $R_L$-torsion-free.
+The submodule $Q_{\mathrm{pf}}\subseteq M$ generated by words containing at least one $W_{\mathrm{alg}}$-letter has a compact pro-free $\Lambda_O$-model, and $Z=M/Q_{\mathrm{pf}}$ is finite-dimensional over $L$.
+For $f=\gamma-\alpha$ ($\alpha\in 1+\mathfrak m_L$) and any fixed $k\ge1$, division by $f^k$ on $M\cap f^k M$ has a uniform scalar bound on every fixed compact model of $M$.
+
+In particular, any proved saturation statement for $M$ remains valid after taking a completed tensor product with a compact external parameter array carrying trivial $\Gamma$-action and one fixed external denominator.
+\end{lemma}
+
+\begin{proof}
+Filter the compact model of $Q_{\mathrm{pf}}$ by the number of $W_{\mathrm{alg}}$-letters; companion substitutions never decrease this number.
+At a fixed positive number of $W_{\mathrm{alg}}$-letters, the zero-$W_{\mathrm{alg}}$ gaps are finite-dimensional invariant quotients, and each graded piece is a finite sum of modules of the form $W_{\mathrm{alg},0}\widehat\otimes_O N_0$ with a compact invariant $O$-module $N_0$.
+Untwisting the first regular factor via $[g]\otimes m\mapsto [g]\otimes g^{-1}m$ (defined on compatible finite quotients) converts the diagonal action to the regular $\Lambda_O$-action on that factor.
+Since every compact torsion-free $O$-module is a product of copies of $O$, each graded piece is compact pro-free over $\Lambda_O$.
+Every continuous surjection onto a compact pro-free $\Lambda_O$-module splits continuously (lift a convergent topological basis through a decreasing basis of open submodules so lifts tend to zero, and extend $\Lambda_O$-linearly), so splitting the finite filtration proves that $Q_{\mathrm{pf}}$ has a compact pro-free model $Q_{\mathrm{pf},0}\simeq\prod_I\Lambda_O$.
+Since a fixed weighted degree admits finitely many words without $W_{\mathrm{alg}}$, $Z=M/Q_{\mathrm{pf}}$ is finite-dimensional over $L$.
+
+Choose an $L$-linear section of $M\to Z$ and a linear right inverse of $f^k$ on $\im(f^k:Z\to Z)$.
+Given $a=f^k b$ in a fixed compact model of $M$, these give a bounded lift $b_0$ with $a-f^k b_0\in Q_{\mathrm{pf}}$.
+Pick a basis $v_1,\ldots,v_t$ of $\ker(f^k:Z\to Z)$, lifts $m_i\in M$, and set $d_i=f^k m_i\in Q_{\mathrm{pf}}$.
+Their images in $Q_{\mathrm{pf}}/f^k Q_{\mathrm{pf}}$ are $L$-linearly independent: a relation $\sum c_i d_i=f^k q$ would make $\sum c_i m_i-q$ an $f^k$-torsion element of $M$, hence zero, forcing $\sum c_i v_i=0$ and all $c_i=0$.
+Finitely many coordinate functionals on the pro-free quotient $Q_{\mathrm{pf}}/f^k Q_{\mathrm{pf}}$ therefore yield an invertible minor on $(d_1,\ldots,d_t)$, determining the unique correction coefficients $c_i$ with a uniform scalar bound.
+Subtracting $\sum c_i d_i$ leaves an element of $f^k Q_{\mathrm{pf}}$, where monic power-series division by $f^k=(\gamma-\alpha)^k$ is bounded because $\alpha-1\in\mathfrak m_L$.
+Adding back $b_0+\sum c_i m_i$ recovers the unique quotient $b$ with a uniform scalar bound.
+
+For the final assertion, clear the fixed external denominator, expand in the compact external parameters, apply saturation coefficientwise, assemble the preimages using the uniform bound just proved, and restore the external denominator.
+\end{proof}
+
+\begin{lemma}\label{lem-ihara-wcs-local-coordinates}
+Let $M$ be an $R_L$-torsion-free extension of a pro-free module $Q_{\mathrm{pf}}=Q_{\mathrm{pf},0}[1/p]$ by a finite-dimensional continuous $L[\Gamma]$-module $Z=M/Q_{\mathrm{pf}}$, and put $f=\gamma-\alpha$ ($\alpha\in 1+\mathfrak m_L$).
+Let $M^{(f)}=\preim_M(Z^{(f)})$, where $Z^{(f)}$ is the $f$-primary summand of $Z$, and let $y_1,\ldots,y_m\in M^{(f)}$ be top Jordan lifts with $f^{r_i}y_i=C_i\in Q_{\mathrm{pf}}$.
+Then the classes of $C_1,\ldots,C_m$ in $Q_{\mathrm{pf}}/fQ_{\mathrm{pf}}$ are $L$-linearly independent, so finitely many coordinate functionals on $Q_{\mathrm{pf}}$ give an $m\times m$ matrix $G(\gamma)$ with $\det G(\alpha)\ne0$.
+
+For $E_j/S_j$, if the old coefficient map $\iota_j$ on $S_j$ is injective and saturated on its total divisor $f$, the same holds for the full companion columns $\iota_j(C_i)$ after clearing the fixed proper-interval denominators: finitely many monomial-extraction functionals give a minor nonzero at $f=0$, and this persists after multiplying by any denominator nonzero modulo $f$.
+\end{lemma}
+
+\begin{proof}
+A relation $\sum a_i C_i=fq$ in $Q_{\mathrm{pf}}$ ($a_i\in L$) gives the $f$-torsion element $\sum a_i f^{r_i-1}y_i-q\in M$, which must vanish; projecting to $Z^{(f)}$ gives a linear relation among the independent socle vectors $f^{r_i-1}\bar y_i$, forcing all $a_i=0$.
+Hence finitely many coordinates of $Q_{\mathrm{pf},0}\simeq\prod_I\Lambda_O$ yield a minor $G(\gamma)$ with $\det G(\alpha)\ne0$.
+
+For $E_j/S_j$, the identical socle argument shows linear independence of the $C_i=f^{r_i}y_i$ in $S_j/fS_j$.
+Old total saturation injects $S_j/fS_j$ into the $f$-fiber of its coefficient module.
+Clearing the finitely many proper-interval denominators preserves linear independence over $L$ modulo $f$, as does multiplying by any additional polynomial or power series not divisible by $f$.
+Finitely many monomial-extraction functionals then produce a minor $B(f)$ with $\det B(0)\ne0$.
+\end{proof}
+
+\subsection{Balanced cuts and the global pro-free sandwich}\label{subsec:wcs-balanced}
+
+\begin{lemma}\label{lem-ihara-wcs-balanced}
+Let $a,b\ge1$, assume the smaller-alphabet injectivity and total-saturation assertions needed for $S_a,S_b$, and assume $E_a,E_b$ are $R_L$-torsion-free.
+On $a+b$ ordered variables impose the total relation $z_1\cdots z_{a+b}=\beta$ ($\beta\in 1+\mathfrak m_L$), and let $\mathcal T_{a,b}^{\mathrm{old}}$ be the coefficient module allowing only proper interval denominators contained within the first block of length $a$ or within the second block of length $b$.
+Put
+\[
+  M_{\mathrm{bal}}=(E_{a,0}\widehat\otimes_O E_{b,0})[1/p]/(\gamma_a\gamma_b-\beta)
+  =E_a\widehat\otimes_{R_L,\tau_\beta}E_b,\qquad \tau_\beta(\gamma)=\beta\gamma^{-1},
+\]
+and $P_{\mathrm{bal}}=S_a\widehat\otimes_{R_L,\tau_\beta}S_b$.
+Then the induced coefficient map $\iota$ on $M_{\mathrm{bal}}$ is injective, $P_{\mathrm{bal}}$ embeds in $M_{\mathrm{bal}}$, and
+\begin{equation}\label{eq:wcs-balanced-intersection}
+  \iota(M_{\mathrm{bal}})\cap \mathcal T_{a,b}^{\mathrm{old}}=\iota(P_{\mathrm{bal}}).
+\end{equation}
+For $r=z_1\cdots z_a$ and any $\alpha\in 1+\mathfrak m_L$, the map on $P_{\mathrm{bal}}$ is saturated by every power of $f=r-\alpha$.
+Injectivity persists after inverting additional factors nonzero on the hypersurface, and regularity at $r-\alpha$ is unaffected by additional denominators not divisible by $r-\alpha$; in particular \eqref{eq:wcs-balanced-intersection} remains valid in any ambient localization by factors prime to $q_a(r)q_b(\beta/r)$.
+\end{lemma}
+
+\paragraph{Proof outline.}
+On the total hypersurface the two block totals are reciprocal variables, so the $f$-fiber of $P_{\mathrm{bal}}$ injects by old saturation and completed tensoring of compact torsion-free models.
+At each $\alpha$, Lemma~\ref{lem-ihara-wcs-local-coordinates} produces a global compact pro-free submodule $\widetilde S_a\subseteq S_a$ whose quotient is killed by a polynomial nonvanishing at $\alpha$, and similarly for $S_b$; sandwiching $P_{\mathrm{bal}}$ with $\widetilde S_a\widehat\otimes_{R_L,\tau_\beta}\widetilde S_b$ excludes $(r-\alpha)$-torsion for every $\alpha$, giving global $R_L$-torsion-freeness, $f$-adic separation, and $f^k$-saturation.
+The same sandwich makes $M_{\mathrm{bal}}$ torsion-free, and a B\'ezout combination over the roots of $q_a(r)q_b(\beta/r)$ proves \eqref{eq:wcs-balanced-intersection}.
+
+\begin{proof}
+Write $r=\gamma_a$ and $\beta/r=\gamma_b$ on the balanced tensor.
+At $f=r-\alpha$, balancing on compact quotients identifies the fiber $P_{\mathrm{bal}}/fP_{\mathrm{bal}}$ with the completed tensor of $S_a/(\gamma_a-\alpha)S_a$ and $S_b/(\gamma_b-\beta/\alpha)S_b$.
+Old total saturation injects each factor into its specialized coefficient module; clearing fixed denominators and using that completed tensoring of compact torsion-free $O$-modules (products of copies of $O$) preserves injections shows that the coefficient map is injective on $P_{\mathrm{bal}}/fP_{\mathrm{bal}}$.
+
+We next prove that $P_{\mathrm{bal}}$ is globally $R_L$-torsion-free and $f$-adically separated.
+Fix any $\alpha\in 1+\mathfrak m_L$ (after a finite extension of $L$ if needed, and descending by trace).
+Let $Q_{a,0}\subseteq S_{a,0}$ be the compact pro-free model of Lemma~\ref{lem-ihara-wcs-bounded-division} inside the compact invariant model $S_{a,0}$ of $S_a$, and write $Z_a=S_a/Q_a=Z_a^{(f)}\oplus Z_a^{(\ne f)}$.
+Choose $u_a(r)\in\Lambda_O$ with $u_a(\alpha)\ne0$ killing $Z_a^{(\ne f)}$, and choose top Jordan lifts $y_1,\ldots,y_m\in S_{a,0}\cap S_a^{(f)}$ (scaled into $S_{a,0}$) with $f^{r_i}y_i=C_i\in Q_{a,0}$.
+By Lemma~\ref{lem-ihara-wcs-local-coordinates}, $m$ coordinate projections of $Q_{a,0}=\Lambda_O^m\oplus Q_{a,0}'$ produce an $m\times m$ matrix $G_a(r)\in M_m(\Lambda_O)$ on $(C_1,\ldots,C_m)$ with $g_a(r)=\det G_a(r)\in\Lambda_O$ satisfying $g_a(\alpha)\ne0$.
+Define the compact submodule
+\[
+  \widetilde S_{a,0}=\bigoplus_{i=1}^m\Lambda_O y_i\oplus Q_{a,0}'\subseteq S_{a,0},\qquad
+  \widetilde S_a=\widetilde S_{a,0}[1/p]\subseteq S_a.
+\]
+This sum is direct: if $\sum a_i y_i+q'=0$ ($a_i\in R_L$, $q'\in Q_a'$), multiplying by $f^R$ ($R=\max r_i$) and projecting onto $R_L^m$ yields $G_a(r)(a_i f^{R-r_i})_i=0$, whence $a_i=0$ (as $g_a\ne0$) and $q'=0$.
+Hence $\widetilde S_{a,0}\simeq\prod_{I_a}\Lambda_O$ is compact pro-free.
+Moreover, Cramer's rule ($\operatorname{adj}(G_a)\in M_m(\Lambda_O)$) puts $g_a(r)Q_{a,0}\subseteq\sum\Lambda_O C_i+Q_{a,0}'\subseteq\widetilde S_{a,0}$; since $S_{a,0}/Q_{a,0}$ is finite over $O$, there is $c_a\ge0$ such that $p^{c_a}h_a(r)S_{a,0}\subseteq\widetilde S_{a,0}$, where $h_a(r)=u_a(r)g_a(r)$ satisfies $h_a(\alpha)\ne0$.
+
+Perform the identical construction on $S_b$ at $\gamma_b=\beta/\alpha$ (note $\gamma_b-\beta/\alpha=-\beta(\alpha r)^{-1}f$ is a unit multiple of $f$ in $\Lambda_O$), obtaining a compact pro-free $\widetilde S_{b,0}\subseteq S_{b,0}$ and $h_b(\gamma_b)\in\Lambda_O$ with $h_b(\beta/\alpha)\ne0$ and $p^{c_b}h_b(\gamma_b)S_{b,0}\subseteq\widetilde S_{b,0}$.
+Put $\widetilde P=\widetilde S_a\widehat\otimes_{R_L,\tau_\beta}\widetilde S_b=(\widetilde S_{a,0}\widehat\otimes_{\Lambda_O,\tau_\beta}\widetilde S_{b,0})[1/p]\simeq(\prod_{I_a\times I_b}\Lambda_O)[1/p]$ and $h(r)=h_a(r)h_b(\beta/r)\in\Lambda_O$, so $h(\alpha)\ne0$.
+The natural inclusion map $\alpha_{\mathrm{bal}}:\widetilde P\to P_{\mathrm{bal}}$ and multiplication $\psi_{\mathrm{bal}}=h_a(r)\otimes h_b(\gamma_b):P_{\mathrm{bal}}\to\widetilde P$ (induced on compact models after multiplying by $p^{c_a+c_b}$, then inverting $p$) satisfy
+\[
+  \psi_{\mathrm{bal}}\circ\alpha_{\mathrm{bal}}=h(r)\cdot\mathrm{id}_{\widetilde P},\qquad
+  \alpha_{\mathrm{bal}}\circ\psi_{\mathrm{bal}}=h(r)\cdot\mathrm{id}_{P_{\mathrm{bal}}}.
+\]
+Now suppose $x\in P_{\mathrm{bal}}$ satisfies $fx=0$.
+Then $f\psi_{\mathrm{bal}}(x)=0$ in the pro-free module $\widetilde P$, so $\psi_{\mathrm{bal}}(x)=0$ and hence $h(r)x=\alpha_{\mathrm{bal}}(\psi_{\mathrm{bal}}(x))=0$.
+Since $f=r-\alpha$ and $h(\alpha)\in L^\times$, we have $(f,h(r))=R_L$, forcing $x=0$.
+
+Because every nonzero element of $R_L=O[[r-1]][1/p]$ is a unit times a distinguished polynomial by Weierstrass preparation, and every root of a distinguished polynomial lies in $1+\mathfrak m_{L'}$ for a finite extension $L'/L$, applying the preceding paragraph at every root (over $L'$) shows that $P_{\mathrm{bal}}$ has no nonzero $R_L$-torsion at all.
+Consequently $\psi_{\mathrm{bal}}:P_{\mathrm{bal}}\hookrightarrow\widetilde P$ is injective.
+Since $\widetilde P=(\prod\Lambda_O)[1/p]$ is coordinatewise $f$-adically separated, $\bigcap_{k\ge1}f^k P_{\mathrm{bal}}\subseteq\psi_{\mathrm{bal}}^{-1}(\bigcap_{k\ge1}f^k\widetilde P)=0$.
+
+Combining $f$-fiber injectivity with absence of $f$-torsion gives $f^k$-saturation on $P_{\mathrm{bal}}$ by immediate induction on $k$: if $\iota(x)\in f^k\mathcal T_{a,b}^{\mathrm{old}}$, the $f$-fiber injection gives $x=fx_1$, cancelling $f$ yields $\iota(x_1)\in f^{k-1}\mathcal T_{a,b}^{\mathrm{old}}$, and iterating gives $x\in f^k P_{\mathrm{bal}}$.
+In particular, if $\iota(x)=0$, then $x\in\bigcap_{k\ge1}f^k P_{\mathrm{bal}}=0$, proving global injectivity of $\iota$ on $P_{\mathrm{bal}}$.
+
+Now enlarge the factors from $S_a,S_b$ to $E_a,E_b$.
+Repeating the identical pro-free sandwich construction on the $R_L$-torsion-free extensions $E_a,E_b$ proves that $M_{\mathrm{bal}}$ is globally $R_L$-torsion-free.
+The element $h_{\mathrm{ext}}(r)=q_a(r)q_b(\beta/r)\in\Lambda_O$ (a unit power of $r$ times a polynomial in $r$) maps $M_{\mathrm{bal}}$ into $\im(P_{\mathrm{bal}}\to M_{\mathrm{bal}})$.
+In particular, the map $P_{\mathrm{bal}}\to M_{\mathrm{bal}}$ is an isomorphism after inverting $h_{\mathrm{ext}}$, so its kernel is $h_{\mathrm{ext}}$-torsion in the torsion-free module $P_{\mathrm{bal}}$, hence zero; thus $P_{\mathrm{bal}}\hookrightarrow M_{\mathrm{bal}}$.
+Likewise, any $m\in\ker(\iota:M_{\mathrm{bal}}\to\mathcal B_{a+b}^{\,r^{a+b}})$ has $h_{\mathrm{ext}}(r)m\in P_{\mathrm{bal}}\cap\ker\iota=0$, whence $m=0$ by torsion-freeness of $M_{\mathrm{bal}}$.
+
+To prove \eqref{eq:wcs-balanced-intersection}, factor $h_{\mathrm{ext}}(r)$ (after a finite extension of $L$ if needed, descending via trace) as $h_{\mathrm{ext}}(r)=v(r)\prod_\alpha (r-\alpha)^{N_\alpha}$ with $v(r)\in\Lambda_O^\times$ and distinct roots $\alpha\in 1+\mathfrak m_L$, and put $u_\alpha(r)=\prod_{\alpha'\ne\alpha}(r-\alpha')^{N_{\alpha'}}$.
+Suppose $m\in M_{\mathrm{bal}}$ satisfies $\iota(m)\in\mathcal T_{a,b}^{\mathrm{old}}$.
+For each root $\alpha$, the element $(r-\alpha)^{N_\alpha}(u_\alpha(r)m)=v(r)^{-1}h_{\mathrm{ext}}(r)m$ lies in $P_{\mathrm{bal}}$ and has coefficient divisible by $(r-\alpha)^{N_\alpha}$ in $\mathcal T_{a,b}^{\mathrm{old}}$.
+By $(r-\alpha)^{N_\alpha}$-saturation of $P_{\mathrm{bal}}$ and torsion-freeness of $M_{\mathrm{bal}}$, we obtain $u_\alpha(r)m\in P_{\mathrm{bal}}$ for every root $\alpha$.
+Since $\gcd_\alpha(u_\alpha(r))=1$ in $L[r]\subseteq R_L$, there exist $c_\alpha(r)\in L[r]$ with $\sum_\alpha c_\alpha(r)u_\alpha(r)=1$, whence $m=\sum_\alpha c_\alpha(r)(u_\alpha(r)m)\in P_{\mathrm{bal}}$.
+
+Finally, the regular coefficient ring on the hypersurface is a power-series UFD and $f=r-\alpha$ is prime in it.
+Inverting additional factors not divisible by $f$ neither creates kernels nor conceals an $f$-pole: clearing the finitely many denominators and dividing monically by the finite power of $f$ preserves the common coefficient bound and proves the last assertions.
+\end{proof}
+
+\subsection{Induction, interior placements, and unequal boundary intervals}\label{subsec:wcs-induction}
+
+We prove Theorem~\ref{thm-ihara-weighted-companion-saturation} by induction on $d$, retaining all powers $k\ge1$ and boundedness for every smaller alphabet.
+For $d=1$, changing one regular variable to $z_1\cdots z_n$ is an integral power-series coordinate change, and monic division proves the theorem.
+
+Fix $d\ge2$ and assume the theorem for smaller alphabets.
+We first prove unrestricted injectivity of $\iota_n$ for $\mathcal A^{\le d}$ by induction on $n\ge1$.
+Filter $(\mathcal A^{\le d})_n$ by the largest permitted weight $j$ of the first token: the weight-$1$ stage is $W_{\mathrm{alg}}\widehat\otimes(\mathcal A^{\le d})_{n-1}$, and for $2\le j\le\min(d,n)$ the successive quotient is $V_j\widehat\otimes(\mathcal A^{\le d})_{n-j}$ (stable because companions of weight-$j$ tokens start with strictly smaller weights).
+At the largest remaining first-token weight $j\ge2$ and an eigenvalue $\alpha$ of $A_j$, put $f=z_1\cdots z_j-\alpha$ and choose top Jordan lifts $y_i$ with $f^{r_i}y_i=C_i\in S_j$.
+Modulo the lower first-token filtration, the coefficient is
+\[
+  \sum_i f^{-r_i}C_i\cdot\Bigl(\sum_{k=0}^{r_i-1}f^k\iota(b_{ik})\Bigr),\qquad b_{ik}\in(\mathcal A^{\le d})_{n-j},
+\]
+where $C_i$ denotes its full coefficient column.
+No lower first-token term or later token has the full prefix divisor $f$, and tail denominators use disjoint variables.
+If the total coefficient vanishes, discarding terms regular at $f$ (which may have mixed prefix--tail denominators prime to $f$) and applying the finite prefix minor of Lemma~\ref{lem-ihara-wcs-local-coordinates} modulo $f^N$ ($N\ge\max r_i$) forces each $\sum_{k=0}^{r_i-1}f^k\iota(b_{ik})$ to be divisible by $f^{r_i}$, hence every $\iota(b_{ik})=0$ (since its coefficients are independent of $f$).
+Lower-degree injectivity gives $b_{ik}=0$.
+Treating each primary summand and descending through $j$ reduces to $W_{\mathrm{alg}}\widehat\otimes(\mathcal A^{\le d})_{n-1}$, where clearing fixed denominators and tensoring compact torsion-free $O$-models gives injectivity.
+Since $\gamma$ acts in the target domain by the nonconstant product $z_1\cdots z_n$, unrestricted injectivity also implies that every $(\mathcal A^{\le d})_n$ ($n\ge1$) is $R_L$-torsion-free, making Lemmas~\ref{lem-ihara-wcs-bounded-division}--\ref{lem-ihara-wcs-balanced} available in all degrees.
+
+Now fix $n>d$, set $F_n=(\mathcal A^{\le d})_n$, and impose $z_1\cdots z_n=\beta$.
+Comparing zero--one exponent vectors modulo the all-ones vector shows that two proper interval root divisors coincide on this chart only when their intervals and roots agree, or when the intervals are a complementary prefix and suffix whose roots multiply to $\beta$.
+
+Assume first that $d<n\le 2d$.
+A new token $V_d$ in an \emph{interior} interval has nonempty outside blocks of lengths $a,b<d$ with $a+b=n-d$.
+Its complement is disconnected, so no other permitted interval shares its full divisor.
+The outside source is $E_a\widehat\otimes E_b$, whose quotient at outside total $\beta/\alpha$ injects by Lemma~\ref{lem-ihara-wcs-balanced} (saturated by all powers of $\gamma_{\mathrm{out}}-\beta/\alpha$).
+For a given interior placement and top Jordan block of length $r_i$ at eigenvalue $\alpha$, coinvariants are represented by outside elements modulo $(\gamma_{\mathrm{out}}-\beta/\alpha)^{r_i}$.
+Discarding terms regular at the full-interval prime $f$ (primality ensures mixed denominators cannot hide an $f$-pole), clearing the fixed internal denominators, and applying the finite minor of Lemma~\ref{lem-ihara-wcs-local-coordinates} forces the outside coefficient to be divisible by $(\gamma_{\mathrm{out}}-\beta/\alpha)^{r_i}$.
+Outside saturation supplies the source preimage, so the coinvariant class vanishes; equivalently, modulo the lower filtration,
+\begin{equation}\label{eq:wcs-Jordan}
+  N_{\mathrm{nil}}^k y\otimes(\gamma_{\mathrm{out}}-\beta/\alpha)b
+  \equiv -\alpha^{-1}N_{\mathrm{nil}}^{k+1}y\otimes\gamma_{\mathrm{out}}b\pmod{\gamma-\beta},
+\end{equation}
+removing the interior $V_d$ by an actual $(\gamma-\beta)$-multiple whose companion correction lies in $\mathcal A^{<d}$ and creates no new $V_d$-placement (since $n\le 2d$, a word with an interior $V_d$ has no second $V_d$).
+Removing all finitely many interior placements uses one scalar bound.
+
+For $n=d+s$ with $1\le s<d$, the remaining obstacle is a $V_d$ in the prefix $[1,d]$ resonant with its shorter suffix $J=[d+1,n]$, or symmetrically in the suffix of length $d$.
+
+\begin{lemma}\label{lem-ihara-wcs-boundary-bound}
+Let $d<n=d+s<2d$, and let $M_n\subset F_n$ be the submodule of token patterns not beginning with $V_d$.
+If the coefficient of $a\in F_n$ vanishes on the hypersurface $z_1\cdots z_n=\beta$, then its image in $(V_d\widehat\otimes E_s)/(\gamma-\beta)$ is zero, so $a$ lies in $M_n+(\gamma-\beta)F_n$.
+The symmetric statement holds for the last token.
+\end{lemma}
+
+\paragraph{Proof outline.}
+Expand the resolvent trees of $M_n$ down to the suffix $J=[d+1,n]$, and group all non-resonant $V_d$-terms together with the stopped suffix branches into a separated term $T$ whose prefix denominators are regular at $f$.
+Multiplying through by both the common prefix denominator $h(X,f)$ and the non-$f$ root factor $u(f)$ of $q_s(\beta/(\alpha+f))$ places the sum inside a denominator-free external prefix array $\mathcal P_0\widehat\otimes\iota(S_s)$ without ever inverting $h$, after which a finite prefix minor inverted modulo $f^N$ yields the required suffix divisibility.
+
+\begin{proof}
+Because companions strictly lower generator weight, $M_n$ is $\Gamma$-stable and fits into the exact sequence
+\[
+  0\longrightarrow M_n\longrightarrow F_n\longrightarrow V_d\widehat\otimes E_s\longrightarrow 0.
+\]
+Fix an eigenvalue $\alpha$ of $A_d$, and set
+\[
+  r=z_1\cdots z_d,\qquad f=r-\alpha,\qquad t=z_{d+1}\cdots z_n=\beta/r=\beta/(\alpha+f).
+\]
+Take $X_1,\ldots,X_{d-1}$ as internal prefix variables, $s-1$ internal suffix variables $Y_1,\ldots,Y_{s-1}$, and $f$ as the remaining coordinate on the hypersurface (note $X_d=(\alpha+f)/(z_1\cdots z_{d-1})-1$ lies in $O[[X_1,\ldots,X_{d-1},f]]$ with constant term $\alpha-1\in\mathfrak m_L$).
+Let $\mathcal P_0=O[[X_1,\ldots,X_{d-1}]]^{r^d}[1/p]$ be the denominator-free external prefix array (with trivial $\Gamma$-action), and let $\mathcal T_s$ be the suffix coefficient module allowing only proper suffix-interval denominators.
+Since $f=\beta\gamma_s^{-1}-\alpha\in\mathfrak m_{\Lambda_O}$, the ring $O[[f]]$ acts continuously on compact models of $E_s$ and $S_s$.
+
+Write $q_s(\beta/(\alpha+f))$ as a unit in $O[[f]]^\times$ times $f^e u(f)$, where $e\ge0$ and $u(f)\in O[f]$ satisfies $u(0)\in L^\times$ (for $s=1$, $q_1=1$, $e=0$, $u=1$).
+Then $f^e u(f)$ annihilates $E_s/S_s$, and multiplying by $u(f)$ clears all poles of $\iota(E_s)$ at the non-$f$ roots of $q_s(\beta/r)$, so $u(f)\iota(E_s)\subseteq\mathcal T_s[1/f]$.
+
+Expand the resolvent formulas of the $M_n$-component recursively, stopping each branch as soon as it reaches a generator occupying the full suffix $J=[d+1,n]$.
+Only finitely many token-substitution patterns occur.
+A branch can have a negative $f$-order only if it reaches the full suffix $J$: it cannot reach the full prefix $[1,d]$ (since $M_n$ has no initial $V_d$ and descendants have strictly smaller weight), and the interval calculation rules out every other divisor.
+Every ancestor of the stopped suffix $J$ is a longer suffix of length $j>s$, whose total is
+\[
+  z_{n-j+1}\cdots z_n=\frac{\beta}{z_1\cdots z_{n-j}},
+\]
+which depends solely on the proper prefix variables $X_1,\ldots,X_{d-1}$ ($n-j<d$).
+Every disjoint branch lies inside proper subintervals of $[1,d]$, whose denominators are polynomials in $(X_1,\ldots,X_{d-1},f)$ nonvanishing at $f=0$ (since $z_i\cdots z_d=(\alpha+f)/(z_1\cdots z_{i-1})$ for $2\le i\le d$).
+
+Next, since elements of $(\gamma-\beta)F_n$ vanish in the target on the hypersurface $z_1\cdots z_n=\beta$, we may reduce the image of $a$ in $(V_d\widehat\otimes E_s)/(\gamma-\beta)$ modulo $(\gamma-\beta)F_n$ without changing the restriction of $\iota(a)$ to the hypersurface.
+Decompose the $V_d\widehat\otimes E_s$ component into its $\alpha$-primary summand and the remaining primary summands for eigenvalues $\alpha'\ne\alpha$ of $A_d$.
+For the $\alpha$-primary part, choose top Jordan lifts $y_i$ with $f^{r_i}y_i=C_i\in S_d$ (changing a lift by an element of $S_d$ shifts only the $M_n$-component), giving coinvariant representatives $y_i\otimes b_i$ ($b_i\in E_s$) and coefficient
+\[
+  \Phi=\sum_i f^{-r_i}C_i(X,f)\otimes\iota(b_i).
+\]
+Each term $y'\otimes b'$ from another primary eigenvalue $\alpha'\ne\alpha$ has prefix denominator $(r-\alpha')^{r'}=(\alpha-\alpha'+f)^{r'}$ (nonzero at $f=0$), while its suffix factor $\iota(b')\in\iota(E_s)$ may still have an $f$-pole if $\beta/\alpha$ is an eigenvalue of $A_s$.
+We therefore combine all other primary summands of $V_d\widehat\otimes E_s$ together with the stopped suffix branches of $M_n$ into one separated term $T$, and collect all remaining branches of $M_n$ into an $f$-regular remainder $R_{\mathrm{reg}}$ (whose mixed crossing denominators are prime to $f$).
+Then $\iota(a)=\Phi+T+R_{\mathrm{reg}}=0$ on the hypersurface.
+
+Choose a single polynomial $h(X,f)\in O[[X_1,\ldots,X_{d-1}]][f]$ with $h(X,0)\ne0$ clearing all prefix denominators in $\Phi$ and $T$ (including the factors $(\alpha-\alpha'+f)^{r'}$ for $\alpha'\ne\alpha$ and all proper prefix-interval denominators of $C_i$ and $T$).
+Because $h(X,f)C_i(X,f)\in\mathcal P_0[[f]]$ and $O[[f]]$ acts continuously on $E_s$, we have
+\[
+  u(f)h(X,f)T\in\mathcal P_0\widehat\otimes\iota(E_s),\qquad
+  u(f)h(X,f)\Phi\in\mathcal P_0\widehat\otimes\iota(E_s)[1/f].
+\]
+Since $\Phi+T=-R_{\mathrm{reg}}$ has no $f$-pole, and $f$ is prime in $O[[X,Y,f]][1/p]$ dividing neither the proper-suffix denominators of $\mathcal T_s$ nor the mixed denominators of $R_{\mathrm{reg}}$, clearing denominators and monic division by the finite $f$-pole order show that
+\[
+  u(f)h(X,f)(\Phi+T)\in\bigl(\mathcal P_0\widehat\otimes\iota(E_s)[1/f]\bigr)\cap\bigl(\mathcal P_0\widehat\otimes\mathcal T_s\bigr).
+\]
+Choose $N\ge\max(e,\max_i r_i)$ large enough that $f^N u(f)h(X,f)(\Phi+T)$ lies in $\mathcal P_0\widehat\otimes\iota(S_s)$ (using $f^e u(f)E_s\subseteq S_s$).
+Its coefficient is divisible by $f^N$ in $\mathcal P_0\widehat\otimes\mathcal T_s$.
+By old total saturation for $S_s$ together with the external-parameter assertion of Lemma~\ref{lem-ihara-wcs-bounded-division} applied to the denominator-free array $\mathcal P_0$ (or monic division when $s=1$), we obtain $f^N u(f)h(X,f)(\Phi+T)\in f^N(\mathcal P_0\widehat\otimes\iota(S_s))$.
+Cancelling $f^N$ by injectivity gives $u(f)h(X,f)(\Phi+T)\in\mathcal P_0\widehat\otimes\iota(S_s)\subseteq\mathcal P_0\widehat\otimes\iota(E_s)$, and subtracting $u(f)h(X,f)T$ yields
+\[
+  u(f)h(X,f)\Phi=\sum_i f^{-r_i}\bigl(h(X,f)C_i(X,f)\bigr)\otimes u(f)\iota(b_i)\in\mathcal P_0\widehat\otimes\iota(E_s).
+\]
+
+Because $h(X,0)\ne0$ in the integral domain $O[[X_1,\ldots,X_{d-1}]][1/p]$, the residues $h(X,0)C_i(X,0)$ remain $L$-linearly independent.
+By Lemma~\ref{lem-ihara-wcs-local-coordinates}, finitely many prefix monomial-extraction functionals produce an $m\times m$ matrix $B(f)\in M_m(O[[f]][1/p])$ with $\det B(0)\ne0$ such that
+\[
+  u(f)B(f)\bigl(f^{-r_i}b_i\bigr)_i\in\bigoplus_i E_s.
+\]
+Multiply by $f^N$ ($N\ge\max r_i$): $u(f)B(f)(f^{N-r_i}b_i)_i\in\bigoplus_i f^N E_s$.
+Since $u(0)\det B(0)\in L^\times$, the scalar-coefficient matrix $u(f)B(f)$ is invertible in $M_m(L[f]/(f^N))$, with entries of bounded $p$-denominator.
+Multiplying by its inverse modulo $f^N$ yields $f^{N-r_i}b_i\in f^N E_s$, and $R_L$-torsion-freeness of $E_s$ gives $b_i\in f^{r_i}E_s$.
+Under balancing, $f=\beta\gamma_s^{-1}-\alpha=-\alpha\gamma_s^{-1}(\gamma_s-\beta/\alpha)$, so every $\alpha$-primary coinvariant class vanishes.
+Finite primary decomposition over all eigenvalues $\alpha$ of $A_d$ gives a single scalar bound, and right exactness supplies an actual $(\gamma-\beta)$-multiple removing the prefix.
+Reversing words and variables proves the suffix assertion.
+\end{proof}
+
+Applying Lemma~\ref{lem-ihara-wcs-boundary-bound} at the prefix and then at the suffix (lifting within the boundary placement being removed so no interior $V_d$ is reintroduced) reduces an element of $F_n$ ($d<n<2d$) to $\mathcal A^{<d}$, where old saturation finishes first-power saturation.
+
+\subsection{Paired degree, higher degrees, powers, and the Lie restriction}\label{subsec:wcs-finish}
+
+For $n=2d$, removing interior $V_d$-placements leaves an old element plus an element of the cut $E_d\widehat\otimes E_d$ (retaining $V_d V_d$, as $(\gamma-\alpha^2)(v^2)=\alpha(vC+Cv)+CC$ shows that a source preimage can require two new tokens).
+Every old term outside the cut has interval lengths $<d$, so its coefficient is regular at every root of $q_d(r)q_d(\beta/r)$ ($r=z_1\cdots z_d$).
+Hence the cut coefficient is regular at all full-block poles; by the ambient-localization clause of Lemma~\ref{lem-ihara-wcs-balanced}, \eqref{eq:wcs-balanced-intersection} replaces its class modulo $\gamma-\beta$ by an element of $S_d\widehat\otimes_{R_L,\tau_\beta}S_d$.
+The entire representative is now old, and old saturation finishes $n=2d$.
+
+For $n>2d$, proceed by induction on $n$, filtering again by the largest first-token weight $j$.
+For $2\le j\le d$, the tail has length $n-j>d$ and $<n$, so the full prefix divisor has no permitted complementary interval.
+Discarding regular terms and applying a finite prefix minor forces tail divisibility by $(\gamma_{\mathrm{tail}}-\beta/\alpha)^{r_i}$; lower-degree saturation supplies the tail preimage, and \eqref{eq:wcs-Jordan} removes the weight-$j$ first token.
+Descending through $j$ leaves $W_{\mathrm{alg}}\widehat\otimes F_{n-1}$.
+Putting $A=\beta\gamma_{\mathrm{tail}}^{-1}-1$ (nilpotent on every finite invariant quotient of the compact tail model), the continuous evaluation $\sum_{m\ge0}X_1^m b_m\mapsto\sum_{m\ge0}A^m b_m$ has kernel $(X_1-A)(W_{\mathrm{alg}}\widehat\otimes F_{n-1})=(\gamma-\beta)(W_{\mathrm{alg}}\widehat\otimes F_{n-1})$ (using $X_1^m-A^m=(X_1-A)\sum_{\ell=0}^{m-1}X_1^{m-1-\ell}A^\ell$), identifying the coinvariants with $r$ copies of $F_{n-1}$.
+Its specialized coefficient map is the unrestricted tail map localized at nonzero factors (every interval containing position $1$ is proper, with total $\beta$ divided by a nonempty tail monomial), hence injective by unrestricted injectivity in degree $n-1$.
+This completes first-power saturation for all $n>d$ and closes the induction on $d$.
+
+Iterating first-power division and cancelling $D_\beta$ in the coefficient domain yields \eqref{eq:wcs-saturation} for every $k\ge1$ with a single scalar bound (by Lemma~\ref{lem-ihara-wcs-bounded-division}).
+Finally, when every companion $C_j(v)$ is primitive, $\gamma$ is a Hopf automorphism for the coproduct making all generators primitive.
+The Eulerian idempotent
+\[
+  e=\log^\star(\mathrm{id})=\sum_{m\ge1}\frac{(-1)^{m+1}}{m}(\mathrm{id}-\eta\epsilon)^{\star m}
+\]
+\cite[\S1.1, p.~2]{BandieraSchaetz} is a finite sum in each fixed positive weighted degree with a single rational denominator, extends continuously to the completion, projects $(\mathcal A^{\le d})_n$ onto the completed free weighted Lie subalgebra (whose finite Lie polynomials are dense), and commutes with $\gamma$ by naturality.
+Applying $e$ to $\ell=(\gamma-\beta)^k a$ with $\ell$ primitive yields $\ell=(\gamma-\beta)^k e(a)$, proving Theorem~\ref{thm-ihara-weighted-companion-saturation}.
+
+\begin{remark}\label{rem-ihara-wcs-actual-extension}
+The torsion-freeness hypothesis on $E_j$ in Theorem~\ref{thm-ihara-weighted-companion-saturation} cannot be weakened to $C_j\ne0$: if $C_j=(\gamma-\alpha)D$ for a nonzero $D\in S_j$, then $\gamma v=\alpha v+C_j$ makes $v-D$ an $\alpha$-eigenvector with $\iota(v)=\iota(D)$.
+\end{remark}
+
+\section{The canonical tower, finite-\texorpdfstring{$X^+$}{X+} equality, and the inverse limit}\label{sec:canonical-all-stages}
+
+We now apply Theorem~\ref{thm-ihara-weighted-companion-saturation} to prove Theorems~\ref{thm-ihara-canonical-all-stages} and~\ref{thm-ihara-finite-plus-equality}, and to describe the inverse-limit obstruction in full generality.
+
+\subsection{Proof of Theorem~\ref{thm-ihara-canonical-all-stages}}\label{subsec:canonical-proof}
+
+Recall $V=M_{\Lambda\tor}=D\oplus T$, $W=M/V$, $a(z)=\det(z-\gamma\mid V)$, and the recursion \eqref{eq:intro-recursion}: $\mathcal F_1=H$, $\mathcal R_1=M$, $\mathcal F_2=\preim_H(V)$, $J_n=\overline{\prod_{i+j=n}[\mathcal F_i,\mathcal F_j]}$, $\mathcal R_n=\mathcal F_n/J_{n+1}$, $\mathcal F_{n+1}=\preim_{\mathcal F_n}((\mathcal R_n)_{\Lambda\tor})$, $Q_n=H/\mathcal F_{n+1}$, $E_n=\mathcal F_n/\mathcal F_{n+1}$, and $\mathcal S_n=J_n/J_{n+1}$ ($n\ge2$).
+By Lemma~\ref{lem-ihara-positive-eigenvalues},
+\begin{equation}\label{eq:uniform-positive-exclusion}
+  a(u^m)\ne0\qquad\text{for all }m\ge2.
+\end{equation}
+
+\paragraph{Proof outline.}
+We induct on $n\ge1$, keeping track of a bounded Hall lattice $E_{i,0}\subseteq E_i$ with $p^{b_i}E_i\subseteq E_{i,0}$ ($b_1=0$) and a bounded torsion kernel $\ker\bigl((\mathcal R_i)_{\Lambda\tor}\to M\bigr)$ killed by $p^{h_i}$ ($h_1=0$).
+At stage $n$, weighted Hall coordinates identify $\mathcal S_n[1/p]$ with the free weighted Lie piece on the previously recovered generators and bound $\mathcal S_n[p^\infty]$ by $p^{d_n}$; Theorem~\ref{thm-ihara-weighted-companion-saturation} injects $\mathcal S_n[1/p]$ into the rational outer image and proves $(\mathcal R_n)_{\Lambda\tor}=\ker(p^{h_n}a(\gamma))$, identifying $\mathcal F_{n+1}$ with the length-$n$ outer kernel.
+Finally, a normalized Magnus centralizer calculation identifies $\bigcap_n\mathcal F_n$ with $K_{\mathrm{out}}$.
+
+\begin{proof}[Proof of Theorem~\ref{thm-ihara-canonical-all-stages}]
+For $n=1$, Subsection~\ref{subsec:class-two-quotient} shows $\mathcal F_2=\ker\rho_{\le1}$, $Q_1=E_1=W$, $(\mathcal R_1)_{\Lambda\tor}=V=\ker(a(\gamma):M\to M)$ ($h_1=0$), and $E_{1,0}=W$ is a compact product of copies of $\Z_p$ ($b_1=0$).
+Note that at $n=2$, $\mathcal R_2=\mathcal F_2/J_3$ sits in $0\to\widehat\bigwedge^2 W\to\mathcal R_2\to D\oplus T\to0$; since $c$ acts as $+1$ on $\widehat\bigwedge^2 W$ and $T$ and as $-1$ on $D$, this splits by $c$-parity as $\mathcal R_2=D\oplus\mathcal E$, so $(\mathcal R_2)_{\Lambda\tor}=D\oplus Z$ and $Q_2=H/\mathcal F_3$ agrees with the class-two quotient $Q=(W\oplus\mathcal E/Z,\star)$ of Theorem~\ref{thm-ihara-canonical-torsion-quotient}.
+
+Assume the inductive hypotheses through $n-1$ ($n\ge2$).
+Then $[\mathcal F_i,\mathcal F_j]\subseteq\mathcal F_{i+j}$ whenever $i+j\le n$, so $J_{n+1}\subseteq\mathcal F_n$, $\mathcal R_n$ is central in $H/J_{n+1}$, and we have an exact sequence
+\begin{equation}\label{eq:uniform-central-sequence}
+  0\longrightarrow \mathcal S_n\longrightarrow \mathcal R_n\longrightarrow (\mathcal R_{n-1})_{\Lambda\tor}\longrightarrow 0.
+\end{equation}
+
+\emph{Step 1: Weighted Hall coordinates and bounded $p$-torsion.}
+Choose a continuous $\Z_p$-splitting $M\simeq W\oplus V$ and lift a compact $\Z_p$-basis of $M$ to a convergent generating set of $H$; projectivity of $H$ and the Frattini criterion show these lifts form a free pro-$p$ basis of $H$.
+Free nilpotent Hall coordinates \cite[\S2.5 and Theorem~2.1, author pp.~4--5]{KochKukkukLabute} identify $\log(H/\gamma_{n+1}H)[1/p]$ with the completed free rational Lie algebra on $M[1/p]$ truncated at ordinary length $n$, with one integer clearing all BCH/logarithm denominators in length $\le n$.
+Put $A_i=\im(\mathcal F_{i+1}\to M)\subseteq V$, and choose a rational basis of $V[1/p]$ adapted to the flag $V[1/p]=A_1[1/p]\supseteq\cdots\supseteq A_{n-1}[1/p]$, assigning weight $j$ to a complement $C_j$ of $A_j[1/p]$ in $A_{j-1}[1/p]$ ($2\le j\le n-1$) and weight $n$ to $A_{n-1}[1/p]$, with $W[1/p]$ in weight $1$.
+Lifting scaled basis elements into $\mathcal F_j$ compatibly with earlier stages gives an invertible triangular change of coordinates in degrees $1,\ldots,n$ with one common scalar bound; its kernels identify the rational image of $\mathcal F_i$ with the ideal of assigned weights $\ge i$, and the rational image of $J_{n+1}$ with nonlinear monomials of assigned weight $\ge n+1$.
+Therefore
+\begin{equation}\label{eq:uniform-rational-Hall}
+  \mathcal S_n[1/p]\simeq \Lie_n^{\mathrm{wt}}\bigl(W[1/p],C_2,\ldots,C_{n-1}\bigr),
+\end{equation}
+while the remaining rational generators in $\mathcal R_n$ are $A_{n-1}[1/p]$.
+
+Form
+\[
+  \mathcal P_n=\bigoplus_{\substack{i<j\\i+j=n}}E_i\widehat\otimes_{\Z_p}E_j
+  \ \oplus\ \begin{cases}\widehat\bigwedge^2 E_{n/2},&n\text{ even},\\ 0,&n\text{ odd},\end{cases}
+\]
+and let $\mathcal I_n\subseteq\mathcal P_n$ be the closed submodule generated by Jacobi images for triples summing to $n$.
+Commutators and Hall--Witt give a continuous surjection
+\begin{equation}\label{eq:uniform-Hall-surjection}
+  \mathcal C_n:=\mathcal P_n/\mathcal I_n\twoheadrightarrow \mathcal S_n,
+\end{equation}
+which is a rational isomorphism by \eqref{eq:uniform-rational-Hall}.
+Using the inductive bracket-compatible free Hall lattices $E_{i,0}\subseteq E_i$ with $p^{b_i}E_i\subseteq E_{i,0}$ ($i<n$), put
+\[
+  d_n=\max_{i+j=n}(b_i+b_j),\qquad j_n=\max_{i+j+k=n}(b_i+b_j+b_k)\quad(j_2=0),
+\]
+so $p^{d_n}\mathcal P_n\subseteq\mathcal P_{n,0}$ and $p^{j_n}\mathcal I_n\subseteq\mathcal I_{n,0}$.
+On every finite-tail quotient $W_m$ of $W$, the quotient of $\mathcal P_{n,0}$ by antisymmetry and Jacobi $\mathcal I_{n,0}$ is canonically isomorphic to the degree-$n$ piece of the free weighted $\Z_p$-Lie algebra on $(W_m,C_{2,0},\ldots,C_{n-1,0})$: truncating brackets above degree $n$ defines a graded $\Z_p$-Lie algebra, whose universal map from the free weighted Lie algebra gives the exact two-sided inverse.
+Each finite-tail degree-$n$ piece is finite free over $\Z_p$ by Hall's basis theorem \cite[Theorem~2.1, pp.~48--49]{KochKukkukLabute}, and passing to the compact inverse limit identifies $\mathcal P_{n,0}/\mathcal I_{n,0}$ with a product of copies of $\Z_p$.
+In particular $\mathcal I_{n,0}$ is saturated in $\mathcal P_{n,0}$.
+If $x\in\mathcal P_n$ represents a $p$-torsion class in $\mathcal C_n$, then $p^k x\in\mathcal I_n$ for some $k$, so $p^{d_n}x\in\mathcal P_{n,0}$ has $p^{k+j_n}(p^{d_n}x)\in\mathcal I_{n,0}$, hence $p^{d_n}x\in\mathcal I_{n,0}\subseteq\mathcal I_n$.
+Lifting torsion elements from $\mathcal S_n$ to $\mathcal C_n$ yields
+\begin{equation}\label{eq:uniform-S-torsion}
+  p^{d_n}\mathcal C_n[p^\infty]=0,\qquad p^{d_n}\mathcal S_n[p^\infty]=0.
+\end{equation}
+The torsion-free module $\mathcal P_{n,0}/\mathcal I_{n,0}$ maps injectively onto a submodule $\mathcal S_{n,0}\subseteq\mathcal S_n$ with $p^{d_n}\mathcal S_n\subseteq\mathcal S_{n,0}$, and in particular $\Lie_n(W)$ injects into $\mathcal S_n$.
+
+\emph{Step 2: Target injection and closedness of torsion.}
+Apply Theorem~\ref{thm-ihara-weighted-companion-saturation} to the alphabet $(W[1/p],C_2,\ldots,C_{n-1})$ already recovered through weight $n-1$: its unrestricted degree-$n$ coefficient map $\iota_n$ is injective.
+Each $C_j$ is a subquotient of $V[1/p]$, so every companion denominator has roots among those of $a(z)$ and is nonzero at all positive integer powers $u^m$ ($m\ge2$) by \eqref{eq:uniform-positive-exclusion}.
+On an ordered tuple of odd weights $(m_1,\ldots,m_n)$ ($m_i\ge3$), the normalized outer-image coefficient is $\iota_n$ evaluated at $z_i=u^{m_i}$ multiplied by $\prod_{i=1}^n b_{m_i}\ne0$.
+Clearing one common denominator and applying one-variable Weierstrass analytic uniqueness successively in each variable shows that the length-$n$ outer map
+\begin{equation}\label{eq:uniform-S-injection}
+  \mathcal S_n[1/p]\longrightarrow \operatorname{gr}_n^{\mathrm{length}}\Lie\mathcal U
+\end{equation}
+is injective.
+Because $\gamma$ acts in the formal coefficient domain by the full product $z_1\cdots z_n$, $\mathcal S_n[1/p]$ is $\Lambda[1/p]$-torsion-free, so $(\mathcal S_n)_{\Lambda\tor}=\mathcal S_n[p^\infty]$ is killed by $p^{d_n}$.
+
+Set $h_n=h_{n-1}+d_n$.
+In \eqref{eq:uniform-central-sequence}, the right term is killed by $p^{h_{n-1}}a(\gamma)$, so for any $x\in(\mathcal R_n)_{\Lambda\tor}$ the element $p^{h_{n-1}}a(\gamma)x$ lies in $(\mathcal S_n)_{\Lambda\tor}=\mathcal S_n[p^\infty]$ and is killed by $p^{d_n}$.
+Conversely every element of $\ker(p^{h_n}a(\gamma))$ is $\Lambda$-torsion; thus
+\[
+  (\mathcal R_n)_{\Lambda\tor}=\ker\bigl(p^{h_n}a(\gamma):\mathcal R_n\longrightarrow\mathcal R_n\bigr).
+\]
+Hence $(\mathcal R_n)_{\Lambda\tor}$ is closed, $\mathcal F_{n+1}$ is closed and normal in $\Gal(\Omega_p/\Q)$, and $E_n=\mathcal R_n/(\mathcal R_n)_{\Lambda\tor}$ is $\Lambda$-torsion-free (in particular $\Z_p$-torsion-free).
+Chasing \eqref{eq:uniform-central-sequence} shows that $\ker\bigl((\mathcal R_n)_{\Lambda\tor}\to M\bigr)$ is killed by $p^{h_n}$, so $A_n=\im(\mathcal F_{n+1}\to M)$ is closed and $C_n=(A_{n-1}/A_n)[1/p]$.
+
+On the length-$n$ outer image, $J_{n+1}$ maps to zero, while any $x\in(\mathcal R_n)_{\Lambda\tor}$ is killed by $p^{h_n}a(\gamma)$, which acts invertibly on every finite geometric weight piece by \eqref{eq:uniform-positive-exclusion}; thus $\mathcal F_{n+1}\subseteq\ker\rho_{\le n}$.
+Conversely, if $x\in\mathcal R_n$ maps to zero in length $n$, then $p^{h_{n-1}}a(\gamma)x\in\mathcal S_n$ maps to zero, hence lies in $\mathcal S_n[p^\infty]$ by \eqref{eq:uniform-S-injection}, so $p^{h_n}a(\gamma)x=0$ and $x\in(\mathcal R_n)_{\Lambda\tor}$.
+Therefore $\mathcal F_{n+1}=\ker\rho_{\le n}$, and compactness identifies $Q_n=H/\mathcal F_{n+1}$ with the compact outer image through Brown-generator length $n$.
+
+\emph{Step 3: Closing the induction.}
+Inverting $p$ in \eqref{eq:uniform-central-sequence} gives the primitive extension $0\to\mathcal S_n[1/p]\to E_n[1/p]\to C_n\to0$.
+Splitting $C_n$ gives companions in the primitive summand $\mathcal S_n[1/p]$; the Eulerian idempotent splits the associative degree-$n$ module as $S_n^{\mathrm{ass}}=\mathcal S_n[1/p]\oplus N_n$ with $N_n$ torsion-free, so $S_n^{\mathrm{ass}}\oplus C_n\simeq E_n[1/p]\oplus N_n$ satisfies the torsion-freeness hypothesis of Theorem~\ref{thm-ihara-weighted-companion-saturation} for the next stage.
+For the integral lattice bound, $B_n:=E_n/\im(\mathcal S_n)$ maps onto $A_{n-1}/A_n$ with kernel killed by $p^{h_{n-1}}$; choosing $t_n$ so that $p^{t_n}$ kills $(A_{n-1}/A_n)[p^\infty]$ and setting $c_n=h_{n-1}+t_n$, lifting a $\Z_p$-basis of $B_n/B_n[p^\infty]$ together with $\mathcal S_{n,0}$ forms a bracket-compatible free Hall lattice $E_{n,0}\subseteq E_n$ with $p^{b_n}E_n\subseteq E_{n,0}$ for $b_n=d_n+c_n$.
+Since $E_1,\ldots,E_n$ are $\Z_p$-torsion-free, $Q_n$ is torsion-free; since $\Lie_n(W)$ embeds into $\mathcal S_n$ and has zero intersection with $(\mathcal R_n)_{\Lambda\tor}$, it embeds into $E_n$, and positive $\Lambda$-rank of $W$ makes $\Lie_n(W)\ne0$, so $Q_n$ has nilpotency class exactly $n$.
+
+\emph{Step 4: The full outer kernel.}
+It remains to prove $K_{\mathrm{out}}=\bigcap_{n\ge1}\mathcal F_n$.
+In the tangential normalization of the cyclotomic outer action on $\Pi_p=\langle x,y\rangle$ \cite[\S2, (2.1), author p.~7]{NakamuraSchneps2000}, each $\sigma\in H$ acts by
+\[
+  x\longmapsto x,\qquad y\longmapsto f_\sigma^{-1}yf_\sigma,\qquad f_\sigma\in[\Pi_p,\Pi_p].
+\]
+The Magnus embedding $x\mapsto 1+X$, $y\mapsto 1+Y$ injects $\Pi_p$ into its rational completion $\Pi_{\Q_p}$ (its mod-$p$ reduction separates every finite $p$-quotient).
+In the completed free associative algebra $\Q_p\langle\!\langle X,Y\rangle\!\rangle$, any homogeneous series $A$ commuting with $X$ lies in $\Q_p[[X]]$: for any word $Yv$ starting with $Y$, comparing coefficients of $YvX$ in $XA=AX$ gives $[Yv]A=0$, and for $X^r Yv$ ($r\ge1$), comparing $X^r YvX$ yields $[X^r Yv]A=[X^{r-1}YvX]A=\cdots=[YvX^r]A=0$.
+The primitive elements of $\Q_p[[X]]$ are $\Q_p X$.
+Hence if the normalized action of $\sigma\in H$ is inner in $\Pi_{\Q_p}$ (or even in every finite geometric quotient $\Pi_{\Q_p}/\gamma_{N+1}\Pi_{\Q_p}$ for $N\ge2$), a conjugator fixing $\exp X$ has the form $\exp(aX)$ (modulo top-degree center), and $f_\sigma\exp(-aX)$ centralizes $\exp Y$ (with no degree-$2$ term since $f_\sigma\in[\Pi_p,\Pi_p]$), forcing $a=0$ and $f_\sigma=1$ in $\Pi_p$.
+Thus $\ker(H\to\Out(\Pi_p))=\ker(H\to\mathcal U)$.
+In $\Lie\mathcal U$, every odd generator has Tate degree $\ge3$, so any nonzero word of Tate degree $m$ has generator length $\le m/3$; hence the generator-length filtration is separated, giving
+\[
+  K_{\mathrm{out}}=\ker(H\to\mathcal U)=\bigcap_{n\ge1}\ker\rho_{\le n}=\bigcap_{n\ge1}\mathcal F_n.
+\]
+Galois correspondence gives the strictly ascending tower $L^{(1)}\subsetneq L^{(2)}\subsetneq\cdots$ with $\bigcup_{n\ge1}L^{(n)}=\Omega_p^*$.
+\end{proof}
+
+\subsection{The finite-\texorpdfstring{$X^+$}{X+} criterion and collapse of the tower}\label{subsec:finite-plus}
+
+\begin{proposition}\label{prop-ihara-d-plus-finiteness}
+For every odd prime $p$,
+\[
+  D=0\quad\Longleftrightarrow\quad X^+\text{ is finite}.
+\]
+Whenever these equivalent conditions hold, $Z=0$ as well.
+\end{proposition}
+
+\begin{proof}
+For every odd $a\not\equiv 1,-1\pmod{p-1}$, put $\chi=\omega^{-a}$ and $\theta=\omega^{1-a}$ ($p\ge5$).
+By \cite[proof of Proposition~2.2.6, p.~4]{WWEOrd}, Poitou--Tate duality identifies $\Ext^1_\Lambda((M^{[a]})^\#(1),\Lambda)=X^{[1-a]}$, where the involution and twist act on $\Lambda$ by $\gamma\mapsto u\gamma^{-1}$.
+Inverting $p$, the torsion-free quotient $W^{[a]}[1/p]$ is projective over the PID $R$, so restricting along $D^{[a]}\hookrightarrow M^{[a]}$ gives
+\[
+  X^{[1-a]}[1/p]\xrightarrow{\ \sim\ }\Ext^1_R\bigl((D^{[a]})^\#(1)[1/p],R\bigr).
+\]
+Over a PID, $\Ext^1_R(R/(f^k),R)\simeq R/(f^k)$, so $D^{[a]}=0$ if and only if $X^{[1-a]}[1/p]=0$.
+Since $D^{[a]}$ is $\Z_p$-torsion-free and $X^{[1-a]}$ is finitely generated over $\Z_p$ by Ferrero--Washington, this is equivalent to finiteness of $X^{[1-a]}$.
+
+For the exceptional components, norm and extension between $\Q$ and $F_1$ give $\Cl(F_1)\{p\}^{[0]}=0$; Herbrand's theorem gives $\Cl(F_1)\{p\}^{[1]}=0$ and (for $p>3$) $\Cl(F_1)\{p\}^{[-1]}=0$ from $B_2=1/6$ \cite[Lemma~5.2.7, p.~13]{WWEOrd}, and Leopoldt reflection gives $\Cl(F_1)\{p\}^{[2]}=0$ \cite[Theorems~4.4.2 and~4.5.7]{SharifiIwa}.
+By classical norm control $X/(\gamma-1)X\simeq\Cl(F_1)\{p\}$ and topological Nakayama \cite[Proposition~3.2.11 and Remark~3.2.12, pp.~80--81]{SharifiIwa}, we obtain $X^{[0]}=X^{[2]}=X^{[1]}=X^{[-1]}=0$.
+From the reciprocity sequence $0\to E\to U_{\mathrm{loc}}\to M\to X\to0$, the odd global unit identity $E^-=\Z_p(1)$, and Coleman's exact sequence \cite[Theorem~5.5.31, pp.~147--148]{SharifiIwa},
+\begin{equation}\label{eq:coleman}
+  0\longrightarrow\Z_p(1)\longrightarrow U_{\mathrm{loc}}\xrightarrow{\ \operatorname{Col}\ }\Z_p[[\Delta\times\Gamma]]\xrightarrow{\ \lambda\mapsto\int x\,d\lambda(x)\ }\Z_p(1)\longrightarrow 0,
+\end{equation}
+we obtain $M^{[1]}\simeq\ker(\Lambda\xrightarrow{\gamma\mapsto u}\Z_p(1))=(\gamma-u)\Lambda\simeq\Lambda$ and (for $p>3$) $M^{[-1]}\simeq\Lambda$.
+Thus $D^{[1]}=D^{[-1]}=0$ (at $p=3$, the odd characters $1,-1$ coincide and the even characters $0,2$ coincide).
+As $a\mapsto 1-a$ bijects odd with even residues modulo $p-1$, we conclude $D=0\iff X^+$ is finite.
+When $X^+$ is finite, every $X^{[e]}$ ($e$ even) is finite, so Theorem~\ref{thm-ihara-canonical-torsion-quotient} gives $Z^{[e]}=0$ for all even $e$, hence $Z=0$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm-ihara-finite-plus-equality}]
+Assume $X^+$ is finite.
+By Proposition~\ref{prop-ihara-d-plus-finiteness}, $D=0$ and $Z=0$.
+Hence $V=T$, $\mathcal F_2=\preim_H(T)$, and in the notation of the proof of Theorem~\ref{thm-ihara-canonical-all-stages}, $\mathcal R_2=\mathcal F_2/J_3=\mathcal E$, so $(\mathcal R_2)_{\Lambda\tor}=Z=0$, $\mathcal F_3=J_3$, and $E_2=\mathcal E$.
+Lifting a $\Z_p$-basis of the finite free module $T$ into $\mathcal E$ yields a compact decomposition $\mathcal E=\widehat\bigwedge^2 W\oplus T_0$, so $E_2=E_{2,0}$ is already a bracket-compatible compact free weighted Hall lattice ($b_1=b_2=0$).
+
+We show by induction on $n\ge3$ that $(\mathcal R_n)_{\Lambda\tor}=0$, $\mathcal F_{n+1}=J_{n+1}$, and $E_n=E_{n,0}$ ($b_n=0$).
+Given the claim for $2\le k<n$, the right term of \eqref{eq:uniform-central-sequence} vanishes, so $\mathcal R_n=\mathcal S_n$.
+Because $b_i=0$ for all $i<n$, we have $d_n=j_n=0$, so $\mathcal C_n=\mathcal P_{n,0}/\mathcal I_{n,0}\simeq\Lie_n^{\mathrm{wt}}(W,T_0)$ is a compact product of copies of $\Z_p$, hence $\Z_p$-torsion-free.
+Since $\mathcal C_n\twoheadrightarrow\mathcal S_n$ is a rational isomorphism, its kernel is $p$-torsion inside a torsion-free module, hence zero, and $\mathcal C_n\xrightarrow{\sim}\mathcal S_n$.
+By \eqref{eq:uniform-S-injection}, $\mathcal S_n[1/p]$ is $\Lambda[1/p]$-torsion-free; since $\mathcal S_n$ is also $\Z_p$-torsion-free, $(\mathcal R_n)_{\Lambda\tor}=(\mathcal S_n)_{\Lambda\tor}=0$.
+Thus $\mathcal F_{n+1}=J_{n+1}$ and $E_n=\mathcal S_n=\mathcal S_{n,0}=E_{n,0}$ ($b_n=0$), closing the induction.
+
+Consequently $\mathcal F_1=H$, $\mathcal F_2\subseteq H$, and $\mathcal F_{n+1}=J_{n+1}=\overline{\prod_{i+j=n+1}[\mathcal F_i,\mathcal F_j]}$ for every $n\ge2$.
+Since $\lceil i/2\rceil+\lceil j/2\rceil\ge\lceil(i+j)/2\rceil$, induction gives $\mathcal F_n\subseteq\gamma_{\lceil n/2\rceil}H$ for all $n\ge1$.
+Every finite $p$-group quotient of $H$ is nilpotent, so $\bigcap_{k\ge1}\gamma_k H=1$.
+By Theorem~\ref{thm-ihara-canonical-all-stages}, $K_{\mathrm{out}}=\bigcap_{n\ge1}\mathcal F_n=1$, whence $\Omega_p^*=\Omega_p$.
+If Vandiver's conjecture holds at $p$, then $\Cl(F_1)\{p\}^+=0$, so norm control \cite[Proposition~3.2.11]{SharifiIwa} gives $X^+=0$, and \cite[\S1, assertion~(2)]{HHO} covers every odd $p<2^{31}$.
+\end{proof}
+
+\subsection{The inverse-limit relation module and a non-arithmetic countermodel}\label{subsec:limit-and-countermodel}
+
+Without assuming finiteness of $X^+$, set
+\[
+  T_n=(\mathcal R_n)_{\Lambda\tor}=\mathcal F_{n+1}/J_{n+1},\qquad
+  \mathcal T=\varprojlim_n T_n,
+\]
+with transition maps $T_{n+1}\to T_n$ induced by $\mathcal F_{n+2}\subseteq\mathcal F_{n+1}$ modulo $J_{n+1}$.
+Let $A_n=\im(T_n\to M)$ and $K_n=\ker(T_n\to M)$.
+
+\begin{proposition}\label{prop-ihara-limit-relation-module}
+There are canonical topological isomorphisms
+\begin{equation}\label{eq:limit-relation-iso}
+  K_{\mathrm{out}}/\overline{[H,K_{\mathrm{out}}]}\simeq\mathcal T,\qquad
+  \mathcal T/(p,\gamma-1)\mathcal T\simeq\varprojlim_n\bigl(T_n/(p,\gamma-1)T_n\bigr),
+\end{equation}
+and the exact equivalences
+\begin{equation}\label{eq:limit-linear-obstruction}
+  K_{\mathrm{out}}=1\quad\Longleftrightarrow\quad \mathcal T=0\quad\Longleftrightarrow\quad
+  \varprojlim_n\bigl(T_n/(p,\gamma-1)T_n\bigr)=0.
+\end{equation}
+Furthermore, there is an exact sequence
+\begin{equation}\label{eq:limit-abelian-torsion}
+  0\longrightarrow \varprojlim_n K_n\longrightarrow \mathcal T\longrightarrow \bigcap_{n\ge1}A_n\longrightarrow 0,\qquad p^{h_n}K_n=0,
+\end{equation}
+in which $\varprojlim_n K_n\simeq H_2^{\cont}(H/K_{\mathrm{out}},\Z_p)$.
+\end{proposition}
+
+\begin{proof}
+For $n\ge2$, $\overline{[H,K_{\mathrm{out}}]}\subseteq J_n\subseteq\overline{[H,\mathcal F_{\lceil n/2\rceil}]}$.
+In any finite quotient of $H$, the descending images of $\mathcal F_m$ stabilize at the image of $K_{\mathrm{out}}$ by compactness, so the images of both bounds coincide; hence $\bigcap_n J_n=\overline{[H,K_{\mathrm{out}}]}$.
+A compatible family in $\mathcal T=\varprojlim_n(\mathcal F_{n+1}/J_{n+1})$ is a nested family of nonempty compact cosets, giving a topological isomorphism $K_{\mathrm{out}}/\overline{[H,K_{\mathrm{out}}]}\xrightarrow{\sim}\mathcal T$.
+If $\mathcal T=0$, then $K_{\mathrm{out}}=\overline{[H,K_{\mathrm{out}}]}$, so its image in every finite nilpotent $p$-quotient of $H$ is trivial, proving $K_{\mathrm{out}}=1$.
+
+Inverse limits of exact sequences of compact Hausdorff abelian groups are exact; applying this to $T_n^2\to T_n$, $(x,y)\mapsto px+(\gamma-1)y$, yields the second isomorphism in \eqref{eq:limit-relation-iso}, and applying it to $0\to K_n\to T_n\to A_n\to0$ yields \eqref{eq:limit-abelian-torsion}.
+Open $\Gamma$-stable subgroups form a neighborhood basis of $0$ in $\mathcal T$ (intersect the finitely many $\Gamma$-translates of any open subgroup), and $(p,\gamma-1)$ acts nilpotently on every finite quotient by such a subgroup; thus $\mathcal T=(p,\gamma-1)\mathcal T$ forces $\mathcal T=0$, proving \eqref{eq:limit-linear-obstruction}.
+
+Finally, let $G=H/K_{\mathrm{out}}$ with its quotient topology.
+Since $H$ is free pro-$p$, $H^2(H,\Q_p/\Z_p)=0$ \cite[Theorem~3.12.4, p.~13]{Ribes2012}; Pontryagin-dualizing the Hochschild--Serre five-term sequence for $1\to K_{\mathrm{out}}\to H\to G\to 1$ with discrete coefficients $\Q_p/\Z_p$ \cite[Chapter~II, Remark~1.35, p.~70, and \S4, pp.~84--85]{MilneCFT2008}, \cite[Proposition~3.7.2, p.~8]{Ribes2012} (see also \cite[Proposition~2.2, author pp.~3--4]{Moravec2011}) gives the continuous Hopf sequence
+\[
+  0\longrightarrow H_2^{\cont}(G,\Z_p)\longrightarrow K_{\mathrm{out}}/\overline{[H,K_{\mathrm{out}}]}\longrightarrow H^{\ab}\longrightarrow G^{\ab}\longrightarrow 0.
+\]
+Comparing kernels with \eqref{eq:limit-abelian-torsion} identifies $\varprojlim_n K_n\simeq H_2^{\cont}(G,\Z_p)$.
+\end{proof}
+
+The exponents $h_n$ in Theorem~\ref{thm-ihara-canonical-all-stages} are finite at each stage, with no uniform bound asserted in $n$.
+The following group-theoretic model shows that the general hypotheses on the source group alone do not force $\bigcap_n\mathcal F_n=1$.
+
+\begin{proposition}\label{prop-ihara-source-limit-countermodel}
+For every odd prime $p$ and integers $r,s\ge1$, there exists a free pro-$p$ group $H_{\mathrm{mod}}$ with continuous commuting actions of $\Gamma=\langle\gamma\rangle\simeq\Z_p$ and an involution $c$ such that
+\[
+  H_{\mathrm{mod}}^{\ab}=\Lambda^r\oplus\Z_p^s,\qquad c|_{\Lambda^r}=-1,\qquad \Gamma|_{\Z_p^s}=1,
+\]
+with prescribed signs of $c$ on $\Z_p^s$, for which every torsion submodule in the recursion \eqref{eq:intro-recursion} is closed, the finite summand has no eigenvalue $u^m$ ($m\ge2$), and yet $\bigcap_{n\ge1}\mathcal F_n=N_{\mathrm{mod}}\ne1$.
+\end{proposition}
+
+\begin{proof}
+Let $F$ be the free pro-$p$ group on $a_1,\ldots,a_r,t$, map $F\twoheadrightarrow\Gamma$ by $a_i\mapsto1$, $t\mapsto\gamma$, and put $P_{\mathrm{mod}}=\ker(F\to\Gamma)$.
+By pro-$p$ Nielsen--Schreier \cite[Corollary~3.12.5, p.~13]{Ribes2012}, $P_{\mathrm{mod}}$ is free pro-$p$, with conjugation by $t$ defining the $\Gamma$-action.
+In the completed augmentation resolution \cite[Theorem~3.9.3, p.~10]{Ribes2012}, the differential $\Lambda^{r+1}\to\Lambda$ sends $(v_1,\ldots,v_r,w)\mapsto(\gamma-1)w$, identifying $P_{\mathrm{mod}}^{\ab}\simeq\Lambda^r$ via $\gamma^j e_i\mapsto[t^j a_i t^{-j}]$.
+Sending $t\mapsto t$ and $a_i\mapsto a_i^{-1}$ defines a commuting involution $c$ acting as $-1$ on $P_{\mathrm{mod}}^{\ab}$.
+Let $C$ be free pro-$p$ on $z_1,\ldots,z_s$, form the free pro-$p$ product $H_{\mathrm{mod}}=P_{\mathrm{mod}}\mathbin{*}_p C$, let $\Gamma$ fix each $z_i$, and prescribe $c(z_i)=z_i^{\pm1}$.
+
+Let $N_{\mathrm{mod}}=\ker(H_{\mathrm{mod}}\twoheadrightarrow P_{\mathrm{mod}})$ be the closed normal closure of $z_1,\ldots,z_s$.
+Then $H_{\mathrm{mod}}/\overline{[H_{\mathrm{mod}},N_{\mathrm{mod}}]}\simeq P_{\mathrm{mod}}\times\Z_p^s$.
+We prove by induction on $n\ge2$ that
+\[
+  \mathcal F_n=N_{\mathrm{mod}}\gamma_n P_{\mathrm{mod}},\qquad
+  J_{n+1}=\overline{[H_{\mathrm{mod}},N_{\mathrm{mod}}]}\gamma_{n+1}P_{\mathrm{mod}},\qquad
+  \mathcal R_n\simeq\Z_p^s\oplus(\gamma_n P_{\mathrm{mod}}/\gamma_{n+1}P_{\mathrm{mod}}).
+\]
+For $n=2$, $\mathcal F_2=\preim(\Z_p^s)=N_{\mathrm{mod}}\gamma_2 P_{\mathrm{mod}}$.
+Inductively, $[H_{\mathrm{mod}},\mathcal F_n]$ contains $[H_{\mathrm{mod}},N_{\mathrm{mod}}]$ and $[P_{\mathrm{mod}},\gamma_n P_{\mathrm{mod}}]=\gamma_{n+1}P_{\mathrm{mod}}$, while every other commutator factor of $J_{n+1}$ lies in their product, giving the formulas for $J_{n+1}$ and $\mathcal R_n$.
+Writing $P_{\mathrm{mod}}=\varprojlim_m P_{\mathrm{mod},m}$ over finite-rank free quotients of a convergent free basis of $P_{\mathrm{mod}}$, exactness of compact inverse limits and naturality of finite-rank Hall embeddings \cite[\S2.5 and Theorem~2.1, author pp.~4--5]{KochKukkukLabute} embed $\gamma_n P_{\mathrm{mod}}/\gamma_{n+1}P_{\mathrm{mod}}$ $\Gamma$-equivariantly into $(P_{\mathrm{mod}}^{\ab})^{\widehat\otimes n}$.
+On each ordered color coordinate $\Z_p[[\Gamma^n]]$, a nonzero $f(\gamma)\in\Lambda$ acts by $f(z_1\cdots z_n)\ne0$, so $\gamma_n P_{\mathrm{mod}}/\gamma_{n+1}P_{\mathrm{mod}}$ is $\Lambda$-torsion-free.
+Hence $(\mathcal R_n)_{\Lambda\tor}=\Z_p^s$ (killed by $\gamma-1$, closed), giving $\mathcal F_{n+1}=N_{\mathrm{mod}}\gamma_{n+1}P_{\mathrm{mod}}$ and $H_{\mathrm{mod}}/\mathcal F_{n+1}=P_{\mathrm{mod}}/\gamma_{n+1}P_{\mathrm{mod}}$.
+Since $\bigcap_n\gamma_n P_{\mathrm{mod}}=1$, the retraction onto $P_{\mathrm{mod}}$ gives $\bigcap_n\mathcal F_n=N_{\mathrm{mod}}\ne1$, while the sole eigenvalue $1$ on $\Z_p^s$ differs from $u^m$ for all $m\ge2$.
+\end{proof}
+
+\section{Selected even components in every finite class}\label{sec:selected-all-stages}
+
+We now construct the canonical component quotients $Q_{n,\Sigma}$ of Theorem~\ref{thm-ihara-selected-all-stages} directly inside the canonical nilpotent groups $Q_n=H/\mathcal F_{n+1}$ ($n\ge2$).
+Recall $B_n=\im(\mathcal F_2\to Q_n)$ and $D_n=\im(\mathcal F_{n+1}\to U)$.
+Fixing a tame complement $\Delta$ acting on $Q_n$, for each character exponent $e\in\Z/(p-1)\Z$ put
+\[
+  \mathcal E_{n,e}=\{g\in B_n:\delta g\delta^{-1}=g^{\omega(\delta)^e}\text{ for every }\delta\in\Delta\},
+\]
+and for a set $\Sigma$ of even exponents define
+\[
+  J_{n,\Sigma}=\overline{\Bigl\langle\!\!\Bigl\langle\bigcup_{\substack{e\ \mathrm{even}\\e\notin\Sigma}}\mathcal E_{n,e}\Bigr\rangle\!\!\Bigr\rangle}_{Q_n},\qquad
+  Q_{n,\Sigma}=Q_n/J_{n,\Sigma}.
+\]
+
+The following finite-nilpotent eigenlift lemma adapts the nonabelian eigenlift of Sharifi \cite[Lemma~2.1, author p.~4]{Sharifi} (see also Ishii \cite[Lemma~4.2, p.~18]{Ishii}) to the integral nilpotent setting.
+
+\begin{lemma}\label{lem-ihara-tame-eigen-element-lift}
+Let a finite group $\Delta$ of order prime to $p$ act continuously on a nilpotent pro-$p$ group $B$, and let $B\twoheadrightarrow Y$ be an equivariant surjection onto an abelian pro-$p$ group.
+For any character $\chi:\Delta\to\Z_p^\times$ and $v\in Y$ with $\delta v=\chi(\delta)v$, there exists $g\in B$ lifting $v$ such that $\delta g=g^{\chi(\delta)}$ for all $\delta\in\Delta$.
+\end{lemma}
+
+\begin{proof}
+Lifting $v$ to $B^{\ab}$ and applying the integral projector $\epsilon_\chi=|\Delta|^{-1}\sum_{\delta\in\Delta}\chi(\delta)^{-1}\delta$ gives an eigenclass in $B^{\ab}$ above $v$.
+Lift this class step by step through the finite lower central series of $B$.
+At a central extension step with abelian pro-$p$ kernel $C$, pick any lift $u$ of the eigen-element at the previous step and write the central error additively as $\delta u\delta^{-1}=k_\delta u^{\chi(\delta)}$ ($k_\delta\in C$).
+Setting $b_\delta=\chi(\delta)^{-1}k_\delta$ and twisting the $\Delta$-action on $C$ by $\delta\star c=\chi(\delta)^{-1}\delta(c)$ gives the $1$-cocycle identity $b_{\delta\eta}=b_\delta+\delta\star b_\eta$.
+Since $|\Delta|\in\Z_p^\times$, the finite average $c=|\Delta|^{-1}\sum_{\eta\in\Delta}b_\eta\in C$ satisfies $b_\delta=c-\delta\star c$; replacing $u$ by $cu$ kills the error ($\delta(c)+k_\delta-\chi(\delta)c=0$).
+Since $B$ is nilpotent, finite induction produces the required $g\in B$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm-ihara-selected-all-stages}]
+Any two tame complements to $P$ in $\Gal(\Omega_p/\Q)$ project to complements of $Q_n$ in the preimage of $\Delta\subset\Delta\times\Gamma$, hence are conjugate by an element of $Q_n$ by profinite Schur--Zassenhaus.
+Conjugation carries each full eigen-element set $\mathcal E_{n,e}$ to the corresponding set for the other complement, so its closed normal closure $J_{n,\Sigma}$ is independent of the choice of complement.
+For any $g\in\Gal(\Omega_p/\Q)$, choose $h\in Q_n$ such that $h^{-1}g$ normalizes the chosen complement; since $\Delta\times\Gamma$ is abelian, $h^{-1}g$ centralizes the complement, hence preserves $B_n$ and every $\mathcal E_{n,e}$.
+Normality of $J_{n,\Sigma}$ handles $h$, proving full $\Gal(\Omega_p/\Q)$-stability and that $L_{n,\Sigma}/\Q$ is Galois.
+The transition $Q_n\twoheadrightarrow Q_{n-1}$ preserves $\Delta$-eigen-elements of each character, giving a compatible tower $Q_{n,\Sigma}\twoheadrightarrow Q_{n-1,\Sigma}$.
+
+Let $A_n=\im(\mathcal F_{n+1}\to M)$.
+Then $Q_n^{\ab}=M/A_n$, and the image of $B_n$ in $Q_n^{\ab}$ is the image of $D\oplus T$.
+Every element of $\mathcal E_{n,e}$ ($e$ even, $e\notin\Sigma$) maps into the omitted even character $e$ of $T/A_n^+$.
+Conversely, Lemma~\ref{lem-ihara-tame-eigen-element-lift} applied to $B_n\twoheadrightarrow(D\oplus T)/A_n$ lifts every class in each omitted even character to $\mathcal E_{n,e}$.
+Thus the abelian image of $J_{n,\Sigma}$ is exactly $\bigoplus_{e\notin\Sigma}(T/A_n^+)^{[e]}$ and contains no odd class.
+Since $\mathcal F_{n+1}\subseteq\mathcal F_3$ for $n\ge2$, $A_n^+\subseteq\pi_T(Z)$; because $X^{[e]}$ is finite for all $e\in\Sigma$, Theorem~\ref{thm-ihara-canonical-torsion-quotient} gives $Z^{[e]}=0$ for $e\in\Sigma$, whence $Q_{n,\Sigma}^{\ab}=(U/D_n)\oplus T_\Sigma$.
+Since $Q_{n,\Sigma}$ is a quotient of $Q_n$, Theorem~\ref{thm-ihara-canonical-all-stages} gives $L_{n,\Sigma}\subseteq L^{(n)}\subseteq\Omega_p^*$.
+
+For exact nilpotency class, suppose $-2,-4,\ldots,-2\lfloor n/2\rfloor\in\Sigma$, and choose distinct odd weights $m,k\ge3$ with $m\equiv k\equiv -1\pmod{p-1}$ in the cofinite set $\mathcal M$ of Subsection~\ref{subsec:class-two-quotient}.
+In each finite weight quotient of $\mathcal U$, averaging conjugates the image of the tame complement into the $\Gm$-torus without changing generator length or linear moments.
+Projecting $\Lie\mathcal U$ onto the completed free Lie algebra on the two letters $s_m,s_k$ and truncating at generator length $n$ gives a homomorphism from $Q_n$ to its nilpotent exponential group.
+Both $s_m$ and $s_k$ have tame character $-1$, so every even-weight Lie word of length $\le n$ has character among $-2,-4,\ldots,-2\lfloor n/2\rfloor\in\Sigma$.
+Hence every element of $\mathcal E_{n,e}$ for $e\notin\Sigma$ maps to zero, so the homomorphism factors through $Q_{n,\Sigma}$.
+Picking $w\in W^{[-1]}$ with $\kappa_m(w)\ne0$ and $\kappa_k(w)\ne0$, the linear images of $w$ and $\gamma w$ have determinant $\kappa_m(w)\kappa_k(w)(u^k-u^m)\ne0$, so lifting them to $H$ produces an iterated commutator $\ad(w)^{n-2}[w,\gamma w]$ with nonzero length-$n$ Hall image.
+Thus $Q_{n,\Sigma}$ has nilpotency class at least $n$, and at most $n$ as a quotient of $Q_n$.
+\end{proof}
+
+\section{Non-invariance and trivial cyclotomic core of torsion lifts at \texorpdfstring{$p=37$}{p=37}}\label{sec:p37}
+
+This section shows why the canonical construction of Theorem~\ref{thm-ihara-selected-all-stages} cannot be replaced by taking the normal closure of a lift of the even abelian torsion generator.
+Throughout this section, fix $p=37$.
+
+\subsection{Arithmetic inputs at \texorpdfstring{$p=37$}{p=37} and failure of cyclotomic stability}\label{subsec:p37-noninvariance}
+
+At $p=37$, Hart, Harvey, and Ong \cite[\S1, items~(2)--(3)]{HHO} record that Vandiver's conjecture holds and $\Cl(F_r)\{37\}$ is cyclic of order $37^r$ for every $r\ge1$, supported in Teichm\"uller character $5\equiv 1-32\pmod{36}$.
+Thus $X^+=0$, $X^-=X^{[5]}\simeq\Z_{37}$, and $\Cl_\infty^-:=\varinjlim_r\Cl(F_r)\{37\}^-\simeq(\Q_{37}/\Z_{37})^{[5]}$.
+By Kummer duality $M^+\simeq(\Cl_\infty^-)^\vee(1)$ \cite[Theorem~2.3.18, p.~19]{SharifiCyclotomicNotes},
+\begin{equation}\label{eq:p37-ab}
+  T=T_{32}\simeq\Z_{37},\qquad T_e=0\quad(e\ne32),\qquad U\simeq\Lambda^{18}.
+\end{equation}
+Here $U\simeq\Lambda^{18}$ follows for the $16$ odd characters $a\not\equiv\pm1\pmod{36}$ from \cite[Proposition~2.2.6, p.~4]{WWEOrd} (since $X^+=0$), and for $a\equiv\pm1\pmod{36}$ directly from Coleman's exact sequence \eqref{eq:coleman} in Subsection~\ref{subsec:finite-plus}.
+Moreover, McCallum and Sharifi \cite[Theorem~7.5, p.~20; Corollary~8.3, p.~23]{MS} show that the $c$-even cyclotomic-unit Kummer classes $f,g\in H^1(P,\F_{37}(1))$ attached to $\eta_7$ and $\eta_{25}$ satisfy
+\begin{equation}\label{eq:component-nonzero-cup}
+  f\smile g\ne0\quad\text{in }H^2(P,\F_{37}(2)).
+\end{equation}
+(Their cup product is nonzero for $G_{F_1,S}$; since $f,g$ factor through the maximal pro-$37$ quotient $P$, naturality of cup products under inflation makes $f\smile g\ne0$ in $H^2(P,\F_{37}(2))$.)
+
+\begin{theorem}\label{thm-ihara-component-no-galois-p37}
+At $p=37$, let $t\in H$ have its entire abelianization contained in $T=T_{32}$ and generating $T$ over $\Z_{37}$.
+Then its closed normal closure $N_t=\langle\!\langle t\rangle\!\rangle_H$ is not $\Gamma$-stable.
+Consequently the fixed field $\Omega_{37}^{N_t}$ is not Galois over $F_1$, and in particular not Galois over $\Q$.
+\end{theorem}
+
+\paragraph{Proof outline.}
+Since $t$ is primitive in the free pro-$37$ group $H$, $H/N_t$ is free pro-$37$ with abelianization $U\simeq\Lambda^{18}$.
+If $N_t$ were $\Gamma$-stable, Hochschild--Serre on $\overline P=P/N_t$ would force $H^2(\overline P,\F_{37}(2))=0$, contradicting the descent of the nonzero McCallum--Sharifi cup product \eqref{eq:component-nonzero-cup}.
+
+\begin{proof}
+Since $t$ maps to a generator of the direct summand $T/37T$ of $H/\Phi(H)=M/37M$, it is primitive in the countable-rank free pro-$37$ group $H$: replacing a basis element $b_1$ in a convergent free basis $(b_1,b_2,\ldots)$ where $t$ has nonzero Frattini coordinate defines an endomorphism of $H$ that is surjective by the Frattini criterion and induces a surjective endomorphism (hence automorphism) on every finite-rank quotient $H/\langle\!\langle b_j:j>n\rangle\!\rangle$, hence is an automorphism of $H$.
+Therefore $H/N_t$ is free pro-$37$, with abelianization $(H/N_t)^{\ab}=M/T=U\simeq\Lambda^{18}$.
+
+Suppose for contradiction that $N_t$ is $\Gamma$-stable, and put $\overline P=P/N_t$, fitting in $1\to H/N_t\to\overline P\to\Gamma\to 1$.
+Since $\operatorname{cd}_{37}(H/N_t)\le1$ and $\operatorname{cd}_{37}\Gamma=1$, Hochschild--Serre gives
+\begin{equation}\label{eq:component-h2-zero}
+  H^2(\overline P,\F_{37}(2))\simeq H^1(\Gamma,U^*)=U^*/(\gamma-1)U^*,
+\end{equation}
+where $U^*=\Hom_{\cts}(U,\F_{37}(2))$ is discrete (note $\chi_{37}(\gamma)^2\equiv1\pmod{37}$).
+Its Pontryagin dual is $U/37U\simeq\F_{37}[[\gamma-1]]^{18}$, on which the dual of $\gamma-1$ is multiplication by $\gamma^{-1}-1=-\gamma^{-1}(\gamma-1)$, which is injective; hence $\gamma-1$ is surjective on $U^*$ and $H^2(\overline P,\F_{37}(2))=0$.
+
+On the other hand, $P$ acts trivially on $\F_{37}(1)$, so the $c$-even classes $f,g$ in \eqref{eq:component-nonzero-cup} are homomorphisms satisfying $f(chc^{-1})=-f(h)$ and $g(chc^{-1})=-g(h)$.
+Their restrictions to $H$ factor through $M$; since $t$ maps into $T=M^+$, $2f(t)=2g(t)=0$, so $f(t)=g(t)=0$.
+Thus $f$ and $g$ kill $N_t$ and descend to $\bar f,\bar g\in H^1(\overline P,\F_{37}(1))$.
+By naturality and \eqref{eq:component-h2-zero}, $f\smile g=\infmap_{\overline P}^P(\bar f\smile\bar g)=0$, contradicting \eqref{eq:component-nonzero-cup}.
+\end{proof}
+
+Note that $c$-fixed lifts exist (for any lift $b\in H$ of a generator of $T_{32}$, the element $b(b^{-1}c(b))^{1/2}$ is $c$-fixed with the same abelianization as $b$), so Theorem~\ref{thm-ihara-component-no-galois-p37} applies in particular to $c$-fixed lifts of a generator of $T_{32}$.
+Forming the ambient $\Gal(\Omega_{37}/\Q)$-saturation $N_t^{\Gal(\Omega_{37}/\Q)}$ repairs Galois normality while keeping abelian image $T$, at the cost of destroying freeness of the quotient:
+
+\begin{corollary}\label{cor-ihara-component-saturation-not-free}
+At $p=37$, let $S\trianglelefteq P$ be any closed subgroup contained in $H$ whose image in $M$ equals $T$ (for instance, the ambient saturation of $N_t$).
+Then $H^2(P/S,\F_{37}(2))\ne0$, and $H/S$ is not a free pro-$37$ group.
+\end{corollary}
+
+\begin{proof}
+The Kummer homomorphisms $f,g$ of \eqref{eq:component-nonzero-cup} vanish on $S$ and descend to $P/S$, so $H^2(P/S,\F_{37}(2))\ne0$.
+If $H/S$ were free pro-$37$, $(H/S)^{\ab}=U\simeq\Lambda^{18}$ and \eqref{eq:component-h2-zero} with $S$ in place of $N_t$ would force $H^2(P/S,\F_{37}(2))=0$, a contradiction.
+\end{proof}
+
+\subsection{Triviality of the cyclotomic core}\label{subsec:p37-core}
+
+\begin{theorem}\label{thm-ihara-p37-cyclotomic-core}
+At $p=37$, let $t\in H$ have its abelianization equal to a $\Z_{37}$-generator of $T=T_{32}$, and let $N_t=\langle\!\langle t\rangle\!\rangle_H$.
+Then
+\[
+  \Core_P(N_t)=\bigcap_{\eta\in\Gamma}\eta N_t\eta^{-1}=1.
+\]
+\end{theorem}
+
+\paragraph{Proof outline.}
+Iterated $\gamma$-commutators of lifts of a $\Lambda$-basis of $U$ span a $\Gamma$-stable free factor $P_0$ with $H=P_0\mathbin{*}_{37}F(t)$.
+The conjugate retractions $r_n=\gamma^{-n}|_{P_0}\circ q_0\circ\gamma^n$ have kernels $\gamma^{-n}N_t\gamma^n$ and send $t$ to commutators whose quadratic Magnus terms are explicit geometric sums built from the nonzero class-two companion $C$ of $T_{32}$.
+In the weighted Magnus expansion (giving $P_0$ degree $1$ and $t$ degree $2$), a Vandermonde argument over distinct adjacent-pair matchings kills the leading nonzero term of any element of $\bigcap_{n\ge0}\ker r_n$.
+
+\begin{proof}
+Choose lifts $x_{i,0}\in H$ of a $\Lambda$-basis $u_1,\ldots,u_{18}$ of $U$ and define $x_{i,n+1}=\gamma x_{i,n}\gamma^{-1}x_{i,n}^{-1}$ ($n\ge0$).
+Their abelian images are $(\gamma-1)^n u_i$, and $x_{i,n}\to1$ as $n\to\infty$ because every finite $37$-quotient of $P$ is nilpotent.
+Together with $t$, they lift a convergent topological $\Z_{37}$-basis of $M=U\oplus T$; by the Frattini criterion and projectivity of $H$, they form a convergent free pro-$37$ basis of $H$.
+Let $P_0$ be the closed free factor generated by the $x_{i,n}$, so $H=P_0\mathbin{*}_{37}F(t)$ and $P_0^{\ab}=U$.
+Since $\gamma x_{i,n}\gamma^{-1}=x_{i,n+1}x_{i,n}$ and $\gamma^{37^s-1}\to\gamma^{-1}$, $P_0$ is $\Gamma$-stable.
+
+Let $q_0:H\to P_0$ fix $P_0$ and kill $t$, and for $n\ge0$ set $r_n=\gamma^{-n}|_{P_0}\circ q_0\circ\gamma^n:H\to P_0$.
+Then $r_n$ fixes $P_0$, maps $t$ to $w_n\in[P_0,P_0]$, and has $\ker r_n=\gamma^{-n}N_t\gamma^n$.
+Write $\gamma|_T=\alpha\in 1+37\Z_{37}$.
+In the class-two Lie quotient $\mathcal L=U\oplus\mathcal E$, letting $Y=\log t$ gives a companion identity $\gamma Y=\alpha Y+C$ with $C\in\widehat\bigwedge^2_{\Z_{37}}U$.
+Since $X^{[32]}=0$, Theorem~\ref{thm-ihara-canonical-torsion-quotient} gives $Z=0$, forcing $C\ne0$.
+In the completed tensor coordinates of the $\Lambda$-basis of $U$, $\gamma$ acts on ordered pairs by $z=(1+X)(1+Y)$.
+Iterating $\gamma Y=\alpha Y+C$, applying $q_0$, and then applying $\gamma^{-n}$ gives the exact degree-$2$ tensor coefficient of $w_n$:
+\begin{equation}\label{eq:p37-geometric-sum}
+  B_{n;a,b}(X,Y)=C_{a,b}(X,Y)\sum_{i=0}^{n-1}\alpha^{n-1-i}z^{i-n}
+  =\frac{C_{a,b}(X,Y)}{z-\alpha}\Bigl(1-\Bigl(\frac{\alpha}{z}\Bigr)^n\Bigr).
+\end{equation}
+
+Suppose for contradiction that $g\in\bigcap_{n\ge0}\ker r_n$ with $g\ne1$.
+In the completed weighted Magnus expansion of $H=P_0\mathbin{*}_{37}F(t)$ (assigning degree $1$ to the Magnus variables of $P_0$ and degree $2$ to $t-1$, which is cofinal with the augmentation filtration on every finite-tail quotient), let $d\ge1$ be the least nonzero assigned degree of $g-1$.
+In degree $d$, every token pattern $\mathcal P$ consists of singletons (each with one of $18$ colors and a variable $T_i$) and disjoint adjacent pairs $J(\mathcal P)$ occupied by $t-1$, with bounded coefficient series $A_{\mathcal P}\in\Z_{37}[[T_i:i\notin V(J(\mathcal P))]]$, where $V(I)=\bigcup_{j\in I}\{j,j+1\}$.
+Since each $r_n$ fixes $P_0$ and maps $t-1$ into ordinary degree $\ge2$ with leading term \eqref{eq:p37-geometric-sum}, the degree-$d$ Magnus term of $r_n(g)-1$ depends only on degree-$d$ patterns and \eqref{eq:p37-geometric-sum}.
+
+Pick a nonzero pattern $\mathcal P_0$ with maximal number $k=|J|$ of pairs ($J=J(\mathcal P_0)$).
+If $k=0$, then $r_0(g)=q_0(g)\ne1$ already gives a contradiction.
+Assume $k\ge1$; for each $j\in J$ choose colors $(a_j,a_{j+1})$ with $C_{a_j,a_{j+1}}\ne0$, and retain the colors of $\mathcal P_0$ at all singleton positions.
+Put $Z_i=1+T_i$ and work in $K_d=\Frac\bigl(\Z_{37}[[T_1,\ldots,T_d]][1/37]\bigr)$, setting
+\[
+  R_j=\frac{C_{a_j,a_{j+1}}(T_j,T_{j+1})}{Z_jZ_{j+1}-\alpha},\qquad \beta_j=\frac{\alpha}{Z_jZ_{j+1}}.
+\]
+For every integer $n\ge0$, vanishing of the selected target color word in $r_n(g)-1$ reads
+\[
+  \sum_{\mathcal P}A_{\mathcal P}\prod_{j\in J(\mathcal P)}R_j(1-\beta_j^n)=0\quad\text{in }K_d.
+\]
+Expanding products yields a finite $K_d$-linear combination of exponentials $\beta_I^n$, where $\beta_I=\alpha^{|I|}/\prod_{i\in V(I)}Z_i$ ranges over adjacent disjoint-pair matchings $I$.
+Because $Z_1,\ldots,Z_d$ are pairwise non-associate irreducibles in $\Q_{37}[T_1,\ldots,T_d]$, equality $\beta_I=\beta_{I'}$ forces $V(I)=V(I')$, which uniquely determines the adjacent matching $I=I'$ (the smallest element of $V(I)$ must pair with its right neighbor, and inductively).
+Evaluating at $n=0,1,\ldots,M-1$ (where $M$ is the number of distinct matchings) produces an invertible Vandermonde system over $K_d$, so the coefficient of every $\beta_I^n$ vanishes.
+At $I=J$, maximality of $k=|J|$ leaves only $\mathcal P_0$, giving $(-1)^k A_{\mathcal P_0}\prod_{j\in J}R_j=0$ in $K_d$, a contradiction.
+Hence $\bigcap_{n\ge0}\ker r_n=1$, and density of $\Z_{\ge0}$ in $\Z_{37}$ gives $\Core_P(N_t)=1$.
+\end{proof}
+
+\begin{corollary}\label{cor-ihara-one-lift-p37-faithfulness}
+For every $t\in H$ as in Theorem~\ref{thm-ihara-p37-cyclotomic-core}, $\Omega_{37}^{N_t}\subseteq\Omega_{37}^*$ holds if and only if $\Omega_{37}=\Omega_{37}^*$.
+\end{corollary}
+
+\begin{proof}
+Since $K_{\mathrm{out}}$ is $P$-normal, $K_{\mathrm{out}}\subseteq N_t$ implies $K_{\mathrm{out}}\subseteq\Core_P(N_t)=1$; the converse is trivial.
+\end{proof}
+
+By Theorem~\ref{thm-ihara-finite-plus-equality} and Vandiver at $37$, the equality $\Omega_{37}^*=\Omega_{37}$ does hold; Corollary~\ref{cor-ihara-one-lift-p37-faithfulness} and Theorem~\ref{thm-ihara-component-no-galois-p37} show that the lift-defined subfield $\Omega_{37}^{N_t}$ is nevertheless noncanonical and non-Galois, unlike the canonical quotients $Q_{n,\Sigma}$ of Theorem~\ref{thm-ihara-selected-all-stages}.
+
+\section{Integral generation and irregular progressions}\label{sec:integral-classification}
+
+We now prove Theorem~\ref{thm-ihara-main-integral-classification}.
+Recall $I^nH=\ker\bigl(H\to\Out(\Pi_p/\gamma_{n+1}\Pi_p)\bigr)$, $\mathfrak g_{p,n}=I^nH/I^{n+1}H$, $\mathfrak g_p=\bigoplus_{n\ge1}\mathfrak g_{p,n}$, and $\mathfrak g_p^{\ab}=\mathfrak g_p/[\mathfrak g_p,\mathfrak g_p]$ (taken degree by degree over $\Z_p$).
+
+\paragraph{Proof outline.}
+At a regular prime, Sharifi's integral generation theorem and Brown's rational freeness force strictness and freeness of $\mathfrak g_p$ over $\Z_p$.
+For an even residue $e$ with $X^{[e]}$ finite and $T_e\ne0$, the Johnson embedding makes every $\mathfrak g_{p,n}$ finite free over $\Z_p$ and rational odd generation makes every even $(\mathfrak g_p^{\ab})_n$ finite; projecting the separated filtration $(I^n H)$ onto $T_e$ via Corollary~\ref{thm-ihara-class-two-components} yields a separated filtration of the nonzero free $\Z_p$-module $T_e$ whose graded pieces are images of $(\mathfrak g_p^{\ab})_n$ for $n\equiv e\pmod{p-1}$, forcing infinitely many of them to be nonzero.
+
+\begin{proof}[Proof of Theorem~\ref{thm-ihara-main-integral-classification}]
+\emph{Part~\textup{(a)}.}
+For an odd regular prime $p$, Sharifi \cite[Theorem~1, p.~2]{Sharifi} (Theorem~1.1 in the author version) supplies a surjection from the free pro-$p$ group on Soul\'e elements (one in each odd weight $m\ge3$) onto the outer image $H/K_{\mathrm{out}}$.
+By Brown \cite[Theorem~1.1, p.~950]{Brown}, \cite[\S\S2.1--2.3, pp.~1--4]{BrownIhara}, the induced rational graded map is an isomorphism.
+Because the free $\Z_p$-Lie algebra is torsion-free, rational injectivity implies integral graded injectivity.
+A surjective filtered map from a separated source whose associated graded map is injective is strict (a preimage in a strictly smaller filtration degree would have a nonzero leading term mapping to zero) and injective, so its graded map is an isomorphism of graded $\Z_p$-Lie algebras.
+
+\emph{Part~\textup{(b)}.}
+Write $L_j=\gamma_j(\Pi_p)/\gamma_{j+1}(\Pi_p)$, a finite free $\Z_p$-module by Hall's theorem \cite[Theorem~2.1, pp.~48--49]{KochKukkukLabute}.
+Removing a lifted inner conjugator gives the Johnson injection
+\begin{equation}\label{eq:integral-classification-johnson}
+  \mathfrak g_{p,n}\lhook\joinrel\longrightarrow \Hom_{\Z_p}(L_1,L_{n+1})/\ad(L_n).
+\end{equation}
+The map $\ad:L_n\to\Hom_{\Z_p}(L_1,L_{n+1})$ is injective modulo $p$: a positive-degree element of the free $\F_p$-Lie algebra on two generators commuting with both generators would lie in $\F_p[X]\cap\F_p[Y]=\F_p$ inside the free associative algebra, hence vanish.
+Thus $\ad(L_n)$ is a saturated submodule, so the target in \eqref{eq:integral-classification-johnson} and hence $\mathfrak g_{p,n}$ are finite free over $\Z_p$, with $\Delta$ acting by $\omega^{n+1}\omega^{-1}=\omega^n$.
+By Hain--Matsumoto \cite[Proposition~8.2 and Theorem~8.4, pp.~25--26]{HM} and Brown \cite[\S\S2.1--2.3]{BrownIhara}, $\mathfrak g_p\otimes\Q_p$ is freely generated in odd degrees, so $(\mathfrak g_p^{\ab})_n\otimes\Q_p=0$ for every even $n$; since $\mathfrak g_{p,n}$ is finitely generated over $\Z_p$, every even $(\mathfrak g_p^{\ab})_n$ is a finite $p$-group (possibly zero).
+
+Now fix an even $e$ with $X^{[e]}$ finite and $T_e\ne0$, and let $\pi_e:H\to M\to T_e$ be the canonical projection.
+By Corollary~\ref{thm-ihara-class-two-components} (with $E=\{e\}$), $\pi_e(K_{\mathrm{out}})=0$.
+Moreover $\bigcap_{n\ge1}I^nH=K_{\mathrm{out}}$: for any $\sigma\in\bigcap_{n\ge1}I^nH$, the sets of elements of $\Pi_p$ conjugating $\sigma$ to the identity modulo $\gamma_{n+1}\Pi_p$ form a nested family of nonempty compact subsets whose intersection yields a single conjugator on all of $\Pi_p$ (as $\bigcap_n\gamma_n\Pi_p=1$).
+Set $F^n T_e=\pi_e(I^nH)$.
+Then $F^1 T_e=T_e$ and $\bigcap_{n\ge1}F^n T_e=0$: any $x\in\bigcap_n F^n T_e$ gives nested nonempty compact fibers $I^nH\cap\pi_e^{-1}(x)$ containing an element of $K_{\mathrm{out}}$, forcing $x=0$.
+
+Because $\pi_e$ kills commutators, it induces $\Delta$-equivariant surjections
+\[
+  (\mathfrak g_p^{\ab})_n\twoheadrightarrow F^n T_e/F^{n+1}T_e.
+\]
+Since $\Delta$ acts on $\mathfrak g_{p,n}$ by $\omega^n$ and on $T_e$ by $\omega^e$, $F^n T_e/F^{n+1}T_e=0$ unless $n\equiv e\pmod{p-1}$, and for $n\equiv e\pmod{p-1}$ ($n$ even) each quotient is finite.
+If only finitely many $(\mathfrak g_p^{\ab})_n$ with $n\equiv e\pmod{p-1}$ were nonzero, the filtration $(F^n T_e)$ would stabilize at zero (by separation), making $T_e$ finite, contradicting the fact that $T_e$ is a nonzero free $\Z_p$-module.
+Hence $(\mathfrak g_p^{\ab})_n$ is a nonzero finite $p$-group for infinitely many $n\equiv e\pmod{p-1}$.
+
+\emph{Part~\textup{(c)}.}
+Put $\Cl_1=\Cl(F_1)\{p\}$ and $\Cl_\infty=\varinjlim_r\Cl(F_r)\{p\}$.
+By Kummer duality and the injection of minus class groups \cite[Propositions~3.4.1 and~3.4.7, pp.~90--92]{SharifiIwa},
+\[
+  \Cl_1^-\lhook\joinrel\longrightarrow \Cl_\infty^-,\qquad T\simeq(\Cl_\infty^-)^\vee(1).
+\]
+If $2\le k\le p-3$ is even and $p\mid\operatorname{num}(B_k)$, Ribet's theorem \cite[Main Theorem~(1.1), p.~151]{Ribet1976} gives $(\Cl_1/p\Cl_1)^{[1-k]}\ne0$, whence $\Cl_\infty^{[1-k]}\ne0$ and $T_k\simeq(\Cl_\infty^{[1-k]})^\vee(1)\ne0$.
+Applying part~(b) to $e=k$ yields infinitely many nonzero finite $(\mathfrak g_p^{\ab})_n$ with $n\equiv k\pmod{p-1}$.
+Finally, if $X^+$ is finite and $p$ is irregular, some irregular index $k$ exists with $X^{[k]}$ finite, producing nonzero even quotients of $\mathfrak g_p^{\ab}$ and obstructing generation of $\mathfrak g_p$ by homogeneous odd classes.
+\end{proof}
+
+\begin{remark}
+Sharifi \cite[Theorem~11]{Sharifi} showed that if $m$ is minimal such that the odd-generator map into the $m$th outer quotient fails to be surjective, then even $m$ implies $p\mid B_m$ (while odd $m$ implies $p\mid B_{p-m}$ and the failure of Vandiver's conjecture).
+Part~(c) gives no bound on the first defect weight or its order; at the first irregular index of specific Vandiver primes such as $p=37$ ($k=32$) and $p=691$ ($k=12$), McCallum and Sharifi \cite[Theorems~9.7 and~9.11, pp.~28--30]{MS} (combined with Brown's injectivity) already detect explicit first-weight defects.
+\end{remark}
+
+\section{Open questions}\label{sec:open}
+
+For an odd prime $p$, ideal extension $j:\Cl(\Q(\mu_{p^n})^+)\{p\}\to\Cl(F_n)\{p\}$ and norm $N$ satisfy $Nj=2$ and $jN=1+c$, identifying $X^+$ with the unramified Iwasawa module of the real cyclotomic tower $\Q(\mu_{p^\infty})^+/\Q(\mu_p)^+$.
+Finiteness of $X^+$ is therefore Greenberg's conjecture for $\Q(\mu_p)^+$ \cite{Greenberg1976}, \cite[Conjecture~3.4.1, p.~18]{HigherChern}.
+Theorem~\ref{thm-ihara-finite-plus-equality} and Proposition~\ref{prop-ihara-d-plus-finiteness} establish the chain
+\[
+  \text{Vandiver at }p\ \Longrightarrow\ X^+=0\ \Longrightarrow\ X^+\text{ finite}\ \Longleftrightarrow\ D=0\ \Longrightarrow\ \Omega_p^*=\Omega_p.
+\]
+Whether $\Omega_p^*=\Omega_p$ holds unconditionally at an odd prime where Greenberg's conjecture is not assumed remains open.
+By Theorem~\ref{thm-ihara-canonical-all-stages} and Proposition~\ref{prop-ihara-limit-relation-module}, this question is equivalent to the linear vanishing problem
+\[
+  K_{\mathrm{out}}=1\quad\Longleftrightarrow\quad
+  \varprojlim_n\frac{T_n}{(p,\gamma-1)T_n}=0,
+\]
+where the kernel of $\varprojlim_n T_n\to M$ is $H_2^{\cont}(H/K_{\mathrm{out}},\Z_p)$.
+Proposition~\ref{prop-ihara-source-limit-countermodel} shows that finite-stage torsion bounds and the positive-eigenvalue exclusion \eqref{eq:uniform-positive-exclusion} alone cannot settle this limit without further arithmetic input; likewise, McCallum--Sharifi's base-field surjectivity conjecture \cite[Conjecture~5.3, p.~14]{MS} and Sharifi's reciprocity sequence \cite[Theorem~4.2.2, pp.~30--31]{SharifiReciprocity} do not directly govern the transition maps in $\varprojlim_n T_n$.
+
+\begingroup
+\sloppy
+\begin{thebibliography}{99}
+
+\bibitem{AI}
+G.~Anderson and Y.~Ihara,
+\emph{Pro-$l$ branched coverings of $\mathbb P^1$ and higher circular $l$-units},
+Ann.\ of Math.\ (2) \textbf{128} (1988), 271--293.
+\url{https://doi.org/10.2307/1971443}
+
+\bibitem{BandieraSchaetz}
+R.~Bandiera and F.~Sch\"atz,
+\emph{Eulerian idempotent, pre-Lie logarithm and combinatorics of trees},
+arXiv:1702.08907v1 (2017).
+\url{https://arxiv.org/abs/1702.08907}
+
+\bibitem{HigherChern}
+F.~M.~Bleher, T.~Chinburg, R.~Greenberg, M.~Kakde, G.~Pappas, R.~Sharifi, and M.~J.~Taylor,
+\emph{Higher Chern classes in Iwasawa theory},
+Amer.\ J.\ Math.\ \textbf{142} (2020), 627--682.
+Author preprint: \url{https://www.math.ucla.edu/~sharifi/publ/ChernIwasawa.pdf}
+
+\bibitem{ExteriorIwasawa}
+F.~M.~Bleher, T.~Chinburg, R.~Greenberg, M.~Kakde, R.~Sharifi, and M.~J.~Taylor,
+\emph{Exterior powers in Iwasawa theory},
+J.\ Eur.\ Math.\ Soc.\ \textbf{24} (2022), no.~3, 967--1005.
+\url{https://doi.org/10.4171/JEMS/1115}
+
+\bibitem{Brown}
+F.~Brown,
+\emph{Mixed Tate motives over $\Z$},
+Ann.\ of Math.\ (2) \textbf{175} (2012), 949--976.
+\url{https://arxiv.org/abs/1102.1312}
+
+\bibitem{BrownIhara}
+F.~Brown,
+\emph{From the Deligne--Ihara conjecture to multiple modular values},
+arXiv:1904.00179v1 (2019).
+\url{https://arxiv.org/abs/1904.00179}
+
+\bibitem{FW}
+B.~Ferrero and L.~C.~Washington,
+\emph{The Iwasawa invariant $\mu_p$ vanishes for abelian number fields},
+Ann.\ of Math.\ (2) \textbf{109} (1979), 377--395.
+\url{https://doi.org/10.2307/1971116}
+
+\bibitem{FK}
+T.~Fukaya and K.~Kato,
+\emph{On conjectures of Sharifi},
+preprint, 15 August 2012.
+\url{https://www.math.ucla.edu/~sharifi/sharificonj.pdf}
+
+\bibitem{Greenberg1976}
+R.~Greenberg,
+\emph{On the Iwasawa invariants of totally real number fields},
+Amer.\ J.\ Math.\ \textbf{98} (1976), 263--284.
+\url{https://doi.org/10.2307/2373625}
+
+\bibitem{SGA1}
+A.~Grothendieck (dir.),
+\emph{Rev\^etements \'etales et groupe fondamental (SGA~1)},
+revised edition, arXiv:math/0206203v2 (2004).
+\url{https://arxiv.org/abs/math/0206203v2}
+
+\bibitem{HM}
+R.~Hain and M.~Matsumoto,
+\emph{Weighted completion of Galois groups and Galois actions on the fundamental group of $\mathbb P^1-\{0,1,\infty\}$},
+Compos.\ Math.\ \textbf{139} (2003), 119--167; arXiv:math/0006158v2 (2001).
+\url{https://arxiv.org/abs/math/0006158}
+
+\bibitem{HHO}
+W.~B.~Hart, D.~Harvey, and W.~Ong,
+\emph{Irregular primes to two billion},
+Math.\ Comp.\ \textbf{86} (2017), 3031--3049.
+\url{https://doi.org/10.1090/mcom/3211}
+
+\bibitem{Ishii}
+S.~Ishii,
+\emph{On the kernels of the pro-$p$ outer Galois representations associated to once-punctured CM elliptic curves},
+arXiv:2312.04196v3 (2026).
+\url{https://arxiv.org/abs/2312.04196v3}
+
+\bibitem{Iwasawa}
+K.~Iwasawa,
+\emph{Riemann--Hurwitz formula and $p$-adic Galois representations for number fields},
+Tohoku Math.\ J.\ (2) \textbf{33} (1981), 263--288.
+\url{https://doi.org/10.2748/tmj/1178229457}
+
+\bibitem{KochKukkukLabute}
+H.~Koch, S.~Kukkuk, and J.~Labute,
+\emph{Nilpotent local class field theory},
+Acta Arith.\ \textbf{83} (1998), 45--64.
+Author preprint: \url{https://www.math.mcgill.ca/labute/papers/kkl.pdf}
+
+\bibitem{MazurWiles1984}
+B.~Mazur and A.~Wiles,
+\emph{Class fields of abelian extensions of $\Q$},
+Invent.\ Math.\ \textbf{76} (1984), 179--330.
+\url{https://doi.org/10.1007/BF01388599}
+
+\bibitem{McCallum}
+W.~McCallum,
+\emph{Greenberg's conjecture and units in multiple $\Z_p$-extensions},
+Amer.\ J.\ Math.\ \textbf{123} (2001), 909--930.
+\url{https://doi.org/10.1353/ajm.2001.0033}
+
+\bibitem{MS}
+W.~McCallum and R.~Sharifi,
+\emph{A cup product in the Galois cohomology of number fields},
+Duke Math.\ J.\ \textbf{120} (2003), 269--310.
+Author preprint: \url{https://www.math.ucla.edu/~sharifi/publ/pairing.pdf}
+
+\bibitem{MilneCFT2008}
+J.~S.~Milne,
+\emph{Class Field Theory},
+course notes, version~4.00 (2008).
+\url{https://www.jmilne.org/math/CourseNotes/CFT.pdf}
+
+\bibitem{MilneEtale}
+J.~S.~Milne,
+\emph{Lectures on \'Etale Cohomology},
+course notes, version~2.21 (2013).
+\url{https://www.jmilne.org/math/CourseNotes/LEC.pdf}
+
+\bibitem{Moravec2011}
+P.~Moravec,
+\emph{On the Schur multipliers of finite $p$-groups of given coclass},
+Israel J.\ Math.\ \textbf{185} (2011), 189--205.
+\url{https://doi.org/10.1007/s11856-011-0106-3}
+
+\bibitem{NakamuraSchneps2000}
+H.~Nakamura and L.~Schneps,
+\emph{On a subgroup of the Grothendieck--Teichm\"uller group acting on the tower of profinite Teichm\"uller modular groups},
+Invent.\ Math.\ \textbf{141} (2000), 503--560.
+\url{https://doi.org/10.1007/s002220000074}
+
+\bibitem{Ohta2020}
+M.~Ohta,
+\emph{$\mu$-type subgroups of $J_1(N)$ and application to cyclotomic fields},
+J.\ Math.\ Soc.\ Japan \textbf{72} (2020), 333--412.
+\url{https://doi.org/10.2969/jmsj/78327832}
+
+\bibitem{OhtaDensity}
+M.~Ohta,
+\emph{Zariski density of CM points on products of modular curves},
+J.\ Math.\ Soc.\ Japan \textbf{78} (2026), 1159--1202.
+\url{https://doi.org/10.2969/jmsj/95469546}
+
+\bibitem{Pro2GT}
+GPT-6 Astra (OpenAI, ChatGPT Pro mode) and Claude Opus~5.5 (Anthropic, effort max),
+\emph{The pro-$2$ Grothendieck--Teichm\"uller group},
+Hexagon:2612.00260v1 (3 December 2026).
+\url{https://hexagonmath.org/2612.00260}
+
+\bibitem{Ribes2012}
+L.~Ribes,
+\emph{Introduction to profinite groups},
+Lecture~3, Winter School on Galois Theory, Luxembourg (2012).
+\url{https://math.uni.lu/wiese/galois/Ribes-3.pdf}
+
+\bibitem{Ribet1976}
+K.~A.~Ribet,
+\emph{A modular construction of unramified $p$-extensions of $\Q(\mu_p)$},
+Invent.\ Math.\ \textbf{34} (1976), 151--162.
+\url{https://doi.org/10.1007/BF01403065}
+
+\bibitem{Sharifi}
+R.~T.~Sharifi,
+\emph{Relationships between conjectures on the structure of pro-$p$ Galois groups unramified outside $p$},
+Proc.\ Sympos.\ Pure Math.\ \textbf{70} (2002), 275--284; arXiv:math/0104116v2.
+\url{https://arxiv.org/abs/math/0104116v2}
+
+\bibitem{SharifiCyclotomicNotes}
+R.~T.~Sharifi,
+\emph{Modular curves and cyclotomic fields},
+Arizona Winter School lecture notes.
+\url{https://www.math.ucla.edu/~sharifi/misc/aws-iwasawa.pdf}
+
+\bibitem{SharifiIwa}
+R.~T.~Sharifi,
+\emph{Iwasawa Theory},
+lecture notes, 184~pp.
+\url{https://www.math.ucla.edu/~sharifi/notes/iwasawa.pdf}
+
+\bibitem{SharifiReciprocity}
+R.~T.~Sharifi,
+\emph{Reciprocity maps with restricted ramification},
+Trans.\ Amer.\ Math.\ Soc.\ \textbf{375} (2022), 5361--5392; arXiv:1609.03616v3.
+\url{https://arxiv.org/abs/1609.03616v3}
+
+\bibitem{SharifiFK}
+R.~T.~Sharifi,
+\emph{An extension of the Fukaya--Kato method},
+J.\ Eur.\ Math.\ Soc.\ \textbf{28} (2026), 2877--2943.
+\url{https://doi.org/10.4171/JEMS/1519}
+
+\bibitem{SharifiProgram}
+R.~T.~Sharifi,
+\emph{Through the lens of the Eisenstein ideal},
+arXiv:2610.04943 (2026).
+\url{https://www.math.ucla.edu/~sharifi/publ/program.pdf}
+
+\bibitem{WWEOrd}
+P.~Wake and C.~Wang-Erickson,
+\emph{Ordinary pseudorepresentations and modular forms},
+Proc.\ Amer.\ Math.\ Soc.\ Ser.\ B \textbf{4} (2017), 53--71; arXiv:1510.01661v4.
+\url{https://arxiv.org/abs/1510.01661v4}
+
+\bibitem{WWEPseudo}
+P.~Wake and C.~Wang-Erickson,
+\emph{Pseudo-modularity and Iwasawa theory},
+Amer.\ J.\ Math.\ \textbf{140} (2018), no.~4, 977--1040; arXiv:1505.05128v3.
+\url{https://arxiv.org/abs/1505.05128v3}
+
+\bibitem{Weibel}
+C.~A.~Weibel,
+\emph{The $K$-book: an introduction to algebraic $K$-theory},
+Graduate Studies in Mathematics \textbf{145}, Amer.\ Math.\ Soc., 2013.
+\url{https://sites.math.rutgers.edu/~weibel/Kbook/Kbook.VI.pdf}
+
+\end{thebibliography}
+\endgroup
+
+\end{document}

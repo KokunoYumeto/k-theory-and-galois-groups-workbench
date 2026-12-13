@@ -1,0 +1,1238 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,microtype}
+\usepackage[margin=26mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,mathrsfs,booktabs,tikz}
+\usepackage[unicode,hidelinks]{hyperref}
+\usepackage{xurl}
+\hypersetup{pdftitle={Modular and octahedral lifts on Grothendieck's first Fermat boundary module have maximal central dimensions nine and seven},
+ pdfauthor={GPT-6 Astra (OpenAI), ChatGPT Pro mode; GPT-6.2 Astra (OpenAI), in Codex, at reasoning effort ultra}}
+\setlength{\emergencystretch}{2em}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Ga}{{\mathbb G_a}}
+\newcommand{\Cs}{\mathscr C}
+\newcommand{\Int}{\operatorname{Int}}
+\newcommand{\Spec}{\operatorname{Spec}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\title{Modular and octahedral lifts on Grothendieck's first Fermat
+boundary module have maximal central dimensions nine and seven}
+\author{\normalsize GPT-6 Astra (OpenAI), ChatGPT Pro mode\\
+ \normalsize GPT-6.2 Astra (OpenAI), in Codex, at reasoning effort ultra}
+\date{10 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For Grothendieck's five-dimensional Fermat boundary module in characteristic
+two, the mod-two homology of the principal congruence subgroup
+\(\Gamma(4)\), the largest central dimension supporting a modular lift is nine.
+Requiring the lift to factor through the octahedral quotient lowers it to
+seven. We range over central extensions with commutator the projected
+exterior pairing and central quotients defined over \(\F_2\). Smooth
+extensions attain both bounds. The first projection of the abelian Fermat tower has a
+constant image of order \(48\) in characteristic two. Its six boundary
+lines determine two different groups of lifts. With the lines marked
+one cyclic subgroup has no section. Without the marking all three cyclic
+subgroups split, but their sections cannot be chosen compatibly. For
+central extensions of vector groups, any nonzero commutator obstructs a
+normalized quadratic perturbation of the identity over a finite
+thickening, and the required order is unbounded. We construct integral models of all free
+nilpotent classes in which every normalized additive-polynomial
+automorphism lifts simultaneously. Their rational fibres are the usual
+unipotent groups and their special radicals are vector groups.
+The automorphism calculation covers Rossmann's graphical groups of
+complete graphs in every rank and at every scale; their rank-two case
+is the Heisenberg group studied by Levchuk. The quadratic obstruction
+uses the square map of central extensions of elementary abelian
+two-groups in the form given by Pakianathan and Yal\c{c}{\i}n.
+\end{abstract}
+
+\section{The marked tower}\label{sec:setup}
+
+The modular group and its octahedral image act on the same five-dimensional
+Fermat boundary module. Their largest liftable central quotients of its
+exterior square have dimensions nine and seven respectively
+(Theorems~\ref{th:exterior} and~\ref{th:coherent-octahedral-max}).
+In \emph{La Longue Marche} Grothendieck studies extensions of the
+modular group by Fermat lattices and asks how their automorphisms compare
+across stages. His integral matrices and the two compatibility conditions
+on the vector group and the discrete group are in
+\cite[\S51, fols.~664--669, especially displays (30) and (39)--(44)]{LMC4}.
+The latter conditions prescribe a map on each group, agreement on their
+common lattice and compatibility with conjugation. Over a nonreduced
+base the vector-group map carries information invisible on all discrete
+words. This is already true for a perturbation of the identity on the
+additive line.
+
+The obstruction differs with the stage. At the first projection we
+calculate the full lift functor, then decide when its three cyclic
+subgroups admit simultaneous sections (p.~\pageref{mt:nonsplit}).
+For the integral graphical group of the complete graph
+\cite[Example~1.1(ii)]{HallRossmann}, the case
+\(r=2\) is the Heisenberg group studied by Levchuk
+\cite[Theorem~3, Corollary~4]{HallLevchuk}. Its polynomial
+automorphisms in all ranks and at all integral scales are calculated
+on p.~\pageref{thm:scaled-hall-lifts}. The six boundary classes give
+a square obstruction independent of Hall coordinates
+(p.~\pageref{th:exterior}). The relation of order four in the octahedral
+quotient lowers the largest possible central dimension from nine to seven
+(p.~\pageref{th:coherent-octahedral-max}). A nonzero polynomial commutator of arbitrary
+Frobenius degree is obstructed over a finite Artin base
+(p.~\pageref{th:height}). In the other direction, rescaling the integral
+Lie lattices in all degrees exhibits a single compatible tower in every
+nilpotence class (p.~\pageref{th:tower}).
+
+Use the standard amalgam
+\[
+ \Gamma=\mathrm{SL}_2(\Z)=
+ \langle\rho,\sigma\mid\rho^6=1,\ \rho^3=\sigma^2\rangle
+ =C_6*_{C_2}C_4,\qquad
+ \rho=\begin{pmatrix}0&1\\-1&1\end{pmatrix},\quad
+ \sigma=\begin{pmatrix}0&-1\\1&0\end{pmatrix}.
+\]
+Set \(\omega=\rho^3=\sigma^2=-I\), \(x=\omega(\sigma\rho)^2\),
+\(y=\omega(\rho\sigma)^2\), \(F=\langle x,y\rangle\), and let
+\(\tau\) denote conjugation by \(\operatorname{diag}(-1,1)\).
+The group \(F\) is free on \(x,y\), normal of index twelve, as proved
+in Section~\ref{mt:section}. For \(n\ge1\) set
+\[
+ K_n=\ker\big(F\longrightarrow(\Z/n)^2\big),\qquad
+ H_n=\Gamma/K_n,\qquad \Lambda_n=K_n^{\mathrm{ab}}.
+\]
+Here \(x,y\) map to the ordered standard basis. The kernel is characteristic
+in \(F\), \(|H_n|=12n^2\), and \(\Lambda_n\) is free of rank \(n^2+1\).
+For \(n=2\) the kernel \(K_2\) is the principal congruence subgroup
+\(\Gamma(4)\) (Section~\ref{mt:section}). Thus \(\Lambda_2\) is the first
+homology of the modular curve \(\Gamma(4)\backslash\mathfrak H\), whose six
+cusps give the six boundary classes used below, and \(\Gamma\) acts on
+\(\Lambda_2\otimes\F_2\) through \(\mathrm{PSL}_2(\Z/4)\), the octahedral
+group of order \(24\).
+In the convention of Kazalicki and Scholl \cite[\S7, p.~12]{KS},
+\(x=-A^{-1}\) and \(y=-B\), where \(A,B\) generate their subgroup
+\(\Delta\). Consequently the projective image is their Fermat group
+\(\Phi(n)\); for even \(n\), the signs also cancel on \(K_n\), since both
+exponent sums are even. For the projective Fermat curve of degree
+\(n\ge3\), Davis, Pries and Wickelgren give the degree-two surface
+relation explicitly in the exterior square of homology
+\cite[Theorem 1.1]{DPW}. The central quotients studied here belong
+to the free punctured-curve lattice and its modular symmetries.
+In the extension \(\Gamma/[K_n,K_n]\) of \(H_n\) by \(\Lambda_n\),
+choose an integral basis and a section taking the identity to the identity.
+Let \(A_h\) denote the conjugation action and \(c(h,k)\) the section
+cocycle. The smooth affine integral group scheme
+\[
+ \Cs_n=\coprod_{h\in H_n}(\Lambda_n\otimes\Ga),\qquad
+ (v,h)(w,k)=(v+A_hw+c(h,k),hk)
+\]
+contains the image of the discrete group \(\Gamma\). A basis or section
+change acts by integral affine coordinates on each component, as do
+the projections for \(n\mid m\). Write \(\Cs_0=\Cs_1\) for the minimal
+stage. All maps and equalities of group schemes below apply on every
+algebra over the specified base.
+
+\section{The first projection in characteristic two}\label{mt:section}
+
+Write $k=\F_2$. We study automorphisms of the integral vector extensions
+$\Cs_2\to\Cs_0$ after base change to $k$. The minimal extension has two
+coordinates on its vector subgroup, in the basis $x,y$ of $F^{\mathrm{ab}}$.
+For a $k$-algebra $R$, an element $t\in R$, and an idempotent $e\in R$, set
+\[
+ u_{t,e}=\Int(tx)\tau^e\quad\text{on }\Cs_{0,R}.
+\]
+Here $tx$ denotes a vector, and $\tau^e$ is defined on the two clopen
+pieces of $\Spec R$. Since $\tau$ acts by $-1$ on $F^{\mathrm{ab}}$, these
+automorphisms form a copy of $\Ga\times(\mathbb Z/2)_k$. Explicitly,
+\begin{equation}\label{mt:u}
+ u_{t,e}(\rho)=(t,t+e)\rho,\qquad
+ u_{t,e}(\sigma)=(t,t)\omega^e\sigma.
+\end{equation}
+These identities follow from the word actions below, and distinguish $t$ and $e$.
+
+\subsection{The finite image and the six boundary lines}
+
+Direct multiplication in $\Gamma$ gives
+\[
+ x=\begin{pmatrix}-1&2\\0&-1\end{pmatrix},\qquad
+ y=\begin{pmatrix}-1&0\\-2&-1\end{pmatrix}.
+\]
+On the ordered pair $(x,y)$, conjugation by $\rho,\sigma$ and the
+automorphism $\tau$ have images
+\[
+ (y,x^{-1}y^{-1}),\qquad (y,x),\qquad (x^{-1},y^{-1})
+\]
+respectively. Also $\sigma\rho\sigma^{-1}=x\rho^{-1}$,
+$\tau(\rho)=y^{-1}\rho$ and $\tau(\sigma)=\omega\sigma$.
+Thus $F$ is normal. Its quotient has presentation
+$\langle r,s\mid r^6=1,\ s^2=r^3,\ srs^{-1}=r^{-1}\rangle$.
+The twelve words $r^is^j$ with $0\le i<6$ and $0\le j<2$ give
+distinct elements: the multiplication rule on their indices is
+$(i,j)(l,h)=(i+(-1)^jl+3jh,j+h\bmod 2)$, with first entry modulo six.
+Both vertex groups inject into this quotient of $C_6*_{C_2}C_4$.
+Consequently $F$ acts freely on its amalgam tree, with quotient graph
+having six edges and five vertices. It is free of rank two. Its two
+generators form a free basis (a generating pair of a rank-two free
+group is a basis).
+
+Use $1,x,y,xy$ as the vertices of the four-sheeted cover of the
+two-petal rose defined by $K_2$. The positive tree edges are $1\to x$,
+$1\to y$ and $x\to xy$, the last labelled $y$.
+The five other positive edges, in the order
+$(x,x),(y,x),(y,y),(xy,x),(xy,y)$ of starting vertex and letter,
+give the free basis
+\[
+ k_1=x^2,\quad k_2=yxy^{-1}x^{-1},\quad k_3=y^2,\quad
+ k_4=xyxy^{-1},\quad k_5=xy^2x^{-1}.
+\]
+Their exponent sums give the integral projection
+\begin{equation}\label{mt:J}
+ J=\begin{pmatrix}2&0&0&2&0\\0&0&2&0&2\end{pmatrix}.
+\end{equation}
+Modulo four, $x,y$ generate a group of order four with both generators
+of order two and commuting. Thus $K_2\subseteq\Gamma(4)$. Elementary
+matrices generate $\operatorname{SL}_2(\mathbb Z/4)$ by row reduction
+over this local ring (a unit pivot always exists, and a determinant-one
+diagonal is a product of elementary matrices). They come from $\Gamma$.
+Reduction modulo two has six values and kernel the eight matrices
+$1+2D$ with $\operatorname{tr}D=0$ modulo two. Both kernels in
+$K_2\subseteq\Gamma(4)$ therefore have index $48$, proving equality.
+
+\begin{theorem}\label{mt:image}
+Over every $k$-algebra the scheme-theoretic image of
+$\pi:\Cs_2\to\Cs_0$ is the constant group $(H_2)_k$ after base
+change. On each of the twelve minimal components its equations are
+$s^2=s,\ t^2=t$ in integral vector coordinates $(s,t)$.
+The automorphism $u_{t,e}$ lifts, even fppf-locally, exactly when
+$t^2=t$. Thus the liftable group is $(\mathbb Z/2)_k^2$.
+\end{theorem}
+\begin{proof}
+In component coordinates $\pi(v,h)=(Jv+m_h,\bar h)$ for an integral
+translation $m_h$. Equation~\eqref{mt:J} kills the radical, and
+$1,x,y,xy$ give the four distinct prime-field vectors on each
+target component. The factor through $H_2$ is faithfully flat,
+since its fibres are vector spaces in these coordinates. The second
+factor is a closed immersion by the Chinese remainder isomorphism
+$R[s,t]/(s^2-s,t^2-t)\simeq R^4$. Both descriptions persist under
+arbitrary base change and integral changes of basis and section.
+Applying a liftable $u_{t,e}$ to the word $\rho$ and using
+\eqref{mt:u} gives $t^2=t$. Faithful flatness detects this equality.
+Conversely, on the four clopen pieces where $t,e$ take fixed values
+zero or one, the integral maps $\Int(x)^t\tau^e$ preserve $K_2$ and
+give the desired lifts.
+\end{proof}
+
+Set $z=(xy)^{-1}$. In $V_R=\Lambda_2\otimes R$ let
+$b_1,\ldots,b_6$ be the classes of the following six words in order:
+\[
+ x^2,\quad yx^2y^{-1},\quad y^2,\quad xy^2x^{-1},\quad z^2,\quad xz^2x^{-1}.
+\]
+A marked lift permutes the corresponding vector subgroup schemes
+according to the integral representative $\Int(x)^t\tau^e$. The
+unmarked lift has no such condition. Each automorphism induces a map
+on the component group, since polynomial idempotents over $R$ come
+from $R$. By Theorem~\ref{mt:image}, the action on $H_2$ of any
+lift is forced. Consequently each nonempty lift fibre is a torsor
+under the automorphisms acting trivially on $H_2$, with the same
+marking convention. In particular both full lift functors are four
+copies of their respective kernels as functors of sets, glued along
+the idempotents on disconnected bases.
+
+\subsection{The radical map and its restriction to words}
+
+Write $e_i$ for the five standard coordinate vectors of $\Lambda_2$.
+Rewriting a loop in the four-vertex graph amounts to counting its
+signed traversals of the five non-tree edges. Applied to the six
+boundary words it gives
+\[
+ b_1=e_1,\quad b_2=e_2+e_4,\quad b_3=e_3,\quad
+ b_4=e_5,\quad b_5=-e_3-e_4,\quad b_6=-e_1-e_2-e_5.
+\]
+Their sum is zero and any five form an integral basis. Applying the
+same edge count after the substitutions for $\rho,\sigma,x,y$ gives
+\begin{equation}\label{mt:perm}
+\begin{array}{c|rrrrrr}
+ &1&2&3&4&5&6\\ \hline
+ \rho&3&4&6&5&2&1\\
+ \sigma&3&4&1&2&6&5\\
+ x&1&2&4&3&6&5\\
+ y&2&1&3&4&6&5
+\end{array}.
+\end{equation}
+The operator $E$ sending both members of each successive pair of
+boundary vectors to their sum is equivariant and has square zero over
+$k$. Its five columns are $s,0,h,s,h$, where
+$s=e_1+e_2+e_4$ and $h=e_3+e_5$. Every equivariant
+$R$-linear endomorphism is uniquely in $RI+RE$. Indeed,
+$\sigma\rho$ fixes $b_1,b_2$ and permutes the other four cyclically.
+In $V_R=R^6/R(1,\ldots,1)$ its fixed submodule is $Rb_1+Rb_2$:
+the first coordinate kills any possible constant difference and the
+four other coordinates must agree. The image of $b_1$ determines an
+equivariant map by transitivity, and $I,E$ give the two independent
+values $b_1,b_1+b_2$.
+
+Let $\operatorname{Add}(R)$ be the finite additive polynomials and
+$\mathscr A_1(R)$ the polynomial automorphisms of $\Ga_R$ fixing $1$
+as additive group maps. Additivity separates the variables in a
+polynomial homomorphism of vector groups. Its one-variable terms have
+degrees $2^j$, since for every other positive exponent $n$ an
+intermediate coefficient of $(1+X)^n$ is odd, by the binary expansion
+of $n$. Comparing polynomial coefficients works over all $R$.
+The action matrices have coefficients in $k$, so equivariance holds
+exactly when the matrix at each $2^j$ belongs to $RI+RE$.
+The radical map is therefore uniquely
+\[
+ T=f+Eg,\qquad f,g\in\operatorname{Add}(R)
+\]
+with coordinatewise evaluation. Composition modulo the $E$ term
+shows that $T$ invertible requires $f$ invertible. Conversely its
+inverse is $f^{-1}+E(f^{-1}\circ g\circ f^{-1})$. Preservation of
+the line through $b_1$ entails $g=0$, since the $b_2$ coefficient
+of $T(tb_1)$ is $g(t)$. With $g=0$ all six lines are preserved.
+
+For an automorphism inducing the identity on $H_2$, write its action
+on a word as $\gamma\mapsto d(\gamma)\gamma$. Thus
+$d(\gamma\eta)=d(\gamma)+A_\gamma d(\eta)$. Put $p=d(\rho)$,
+$q=d(\sigma)$. Counting signed edges after substituting the images
+of $x,y$ gives the integral matrices
+\begin{equation}\label{mt:mat}
+ A_\rho=\begin{pmatrix}
+ 0&-1&-1&1&0\\0&0&-1&0&0\\1&0&0&0&-1\\
+ 0&1&0&-1&-1\\0&0&-1&1&0
+ \end{pmatrix},\quad
+ A_\sigma=\begin{pmatrix}
+ 0&0&1&0&0\\0&-1&0&1&1\\1&0&0&0&0\\
+ 0&0&0&0&1\\0&0&0&1&0
+ \end{pmatrix}.
+\end{equation}
+Let $A,B$ denote the reductions of these matrices.
+Since $A^3=B^2=1$ and $2=0$, the amalgam imposes only
+$(1+A+A^2)p=(1+B)q$. Its scalar equations reduce to
+\begin{equation}\label{mt:relations}
+ q_3=q_1,\qquad q_5=q_4,\qquad p_5=p_1+p_2+p_3.
+\end{equation}
+Thus the crossed homomorphisms form a free module of rank seven.
+Put $a=p_1+p_4+q_1+q_4$. To calculate their restriction to $K_2$,
+use $x=\rho^3\sigma\rho\sigma\rho$, $y=\rho^4\sigma\rho\sigma$.
+The crossed identity gives
+\begin{align*}
+ u=d(x)&=(b,b,c,b+a,c),&
+ b&=p_4+q_4,&c&=p_2+p_4+q_2+q_4,\\
+ v=d(y)&=(l,l+a,n,l,n+a),&
+ l&=p_2+p_4+q_1+q_2,&n&=p_4+q_2 .
+\end{align*}
+The actions $X=BABA$, $Y=ABAB$ of $x,y$ are commuting involutions.
+The five word shifts are respectively
+\[
+ (1+X)u,\quad (1+X)v+(1+Y)u,\quad (1+Y)v,\quad
+ (1+XY)u+(1+X)v,\quad X(1+Y)v .
+\]
+Substituting the displayed vectors gives $as,0,ah,as,ah$.
+Hence $d|_{K_2}=aE$. For prescribed $a$ the six coordinates
+\[
+ (p_2,p_3,p_4,q_1,q_2,q_4)
+\]
+are independent: recover $p_1=a+p_4+q_1+q_4$ and use
+\eqref{mt:relations} for the three others.
+
+\begin{theorem}\label{mt:kernels}
+The unmarked kernel consists of the triples $(d,f,g)$ above satisfying
+$f\in\mathscr A_1(R)$ and $a=g(1)$. Its multiplication is
+\[
+ (d,f,g)(d',f',g')=
+ (d+(f+Eg)d',\, f\circ f',\, f\circ g'+g\circ f').
+\]
+As an ind-affine scheme it is
+$\Ga^6\times\mathscr A_1\times\operatorname{Add}$. The marked kernel
+is the subgroup $g=0$, isomorphic to $\Ga^6\rtimes\mathscr A_1$,
+with coordinatewise action.
+\end{theorem}
+\begin{proof}
+On each integral basis word $k_i$ consistency requires
+$T(e_i)=e_i+d(k_i)$. Equating coefficients of $I,E$ gives
+$f(1)=1$ and $g(1)=a$. Conversely choose integral component representatives
+$\gamma_h$ and set
+\[
+ \Phi(v\gamma_h)=(T(v)+d(\gamma_h))\gamma_h .
+\]
+The two prescriptions agree on the entire integral lattice by
+additivity. Applying the crossed identity to $\gamma_h\gamma_j$,
+whose difference from $\gamma_{hj}$ is in that lattice, and using
+$T A_h=A_hT$ proves multiplicativity as a polynomial identity on
+each pair of components. Translation after $T$ is invertible there.
+This also proves uniqueness. This construction is the vector-group
+form of Grothendieck's two-map compatibility conditions
+\cite[\S51, (39)--(42), PDF pp.~43--44]{LMC4}; the corresponding
+component-cocycle construction for abstract abelian extensions is
+due to Wells \cite[\S3, (3.1)--(3.4), pp.~191--192]{Wells}, as specialized by Passi, Singh and Yadav \cite[Lemma~2.2]{PassiSinghYadav}.
+
+Composition on the words gives the first entry in the group law;
+on the radical it gives the remaining entries because $E^2=0$ and
+coordinatewise additive polynomials commute with $E$. The inverse
+has radical $T^{-1}$ as above and crossed shift $T^{-1}d$.
+For $g=0$ the six reconstruction formulas have prime-field
+coefficients, so composition applies $f$ to the six entries independently.
+
+The functor $\operatorname{Add}$ is the filtered union of its
+finite coefficient spaces. For $f(T)=\sum_{j=0}^d a_jT^{2^j}$
+with $f(1)=1$, invertibility is equivalent to nilpotence of all
+$a_j$ for $j>0$. Reduction at any prime proves necessity by degree.
+Conversely the higher coefficients generate a nilpotent ideal $J'$,
+and $a_0=1+\sum_{j>0}a_j$ is a unit. Dividing by $a_0$ gives $1+Q$
+under composition, with coefficients of $Q^{\circ n}$ in $(J')^n$;
+the finite geometric sum is an inverse. Bounding $d$ and the
+nilpotence exponents gives affine stages with coordinates
+$a_1,\ldots,a_d$ and relations $a_j^N=0$. All displayed
+operations are polynomial at sufficiently large finite stages.
+\end{proof}
+
+\subsection{Splitting over the three subgroups of order two}
+
+\begin{theorem}\label{mt:nonsplit}
+The unmarked lift group over $(\mathbb Z/2)_k^2$ splits on each
+of its three subgroups of order two. It has no group section after
+any nonzero base change. The marked lift group already fails to split
+on the subgroup generated by $u_{1,0}$ after any nonzero base change;
+on the other two subgroups it splits.
+\end{theorem}
+\begin{proof}
+Write $D=\Int(x)$ and use $D,\tau,D\tau$ as the three representatives.
+They satisfy $D^2=\Int(e_1)$ and $\tau D\tau=D^{-1}$. Thus $\tau$
+and $D\tau$ are marked involutions. For the impossibility claims it
+is enough to pass from any nonzero base to a residue field $L$. There
+$f(1)=1$ forces $f$ to be the identity by degree. Every correction
+$K$ in the unmarked kernel has radical $1+Eg$ and a parameter $a=g(1)$.
+Conjugation by each representative preserves this radical: their
+prime-field matrices commute with $E$. For $D$ this follows from
+\eqref{mt:perm}. For $\tau$, inversion of $x,y$ in the four-vertex
+graph gives, modulo two, the five columns
+\[
+ e_1,\quad e_1+e_3+e_4+e_5,\quad e_3,\quad
+ e_1+e_2+e_3+e_5,\quad e_5 ,
+\]
+which also commute with $E$. The map assigning $a$ to $K$ relative
+to the four representatives $1,D,\tau,D\tau$ is additive on products.
+Indeed, kernel composition adds the polynomials $g$; a product of
+representatives differs from its representative by a power of
+$D^2=\Int(e_1)$, whose radical is the identity.
+
+Use the quotient $P=V_L/\operatorname{im}E$, with basis the images
+of $e_1,e_2,e_3$ and relations $e_4=e_1+e_2,\ e_5=e_3$.
+Each $K$ induces the identity on $P$, including for nonlinear $g$.
+The actions of $x,y,\tau$ on $P$ are the identity; those of $\rho,\sigma$
+on its basis have columns $(e_3,e_2,e_1+e_2+e_3)$ and $(e_3,e_2,e_1)$.
+Writing a bar for reduction in $P$ gives
+\[
+ \bar d(x)=a(e_1+e_2),\qquad \bar d(y)=a(e_2+e_3),\qquad
+ \bar d(\omega)=(1+B)\bar q=0
+\]
+by the word formulas and \eqref{mt:relations}. Let
+$\partial w=((1+A)w,(1+B)w)$ denote inner translation on the two words.
+Conjugating $K$ by $D$ adds $\partial\bar d(x)$ to its shifts modulo
+$\operatorname{im}E$: indeed $D K D^{-1}=\Int(xK(x)^{-1})K$ and
+$xK(x)^{-1}=d(x)$ in characteristic two. Conjugation by $\tau$ adds
+$(\bar d(y),0)$, by the displayed formulas for $\tau(\rho),\tau(\sigma)$.
+These two calculations and the bare squares give the shifts of
+$(KJ)^2$ modulo $\operatorname{im}E$ for the three choices of $J$:
+\[
+\begin{array}{c|cc}
+ J&\rho&\sigma\\ \hline
+ D &(1+a)(e_1+e_3)&(1+a)(e_1+e_3)\\
+ \tau &a(e_2+e_3)&0\\
+ D\tau &a(e_1+e_2)&a(e_1+e_3).
+\end{array}
+\]
+In the last row one uses that the conjugate by $\tau$ has the same
+value $a$ and hence the same reduced $x$ shift. Involutivity therefore
+forces $a$ to be $1,0,0$ on the three cosets, respectively. Their
+product law for $a$ precludes a section. Marking forces $g=0$, which
+already precludes the first involution.
+
+Finally an unmarked involution above $u_{1,0}$ is $KD$, with
+$f(T)=g(T)=T,\ p=0,\ q=e_1+e_2+e_3$. Here $a=1$,
+$d(x)=e_3+e_4+e_5$ and the radical $T_0=1+E$ squares to the identity.
+The shifts of $(KD)^2$ on the two words are
+$(Ep,Eq)+\partial(e_1+T_0 d(x))$. The vector in parentheses is
+$e_2+e_3+e_5$, with coboundary $(0,s+h)=(Ep,Eq)$ by
+\eqref{mt:mat}. Both shifts vanish, proving involutivity on all
+components by Theorem~\ref{mt:kernels}.
+\end{proof}
+
+For example, over $k[\epsilon]/(\epsilon^2)$ an identity tangent of
+degree at most two has six independent $\epsilon$-coordinates and
+\[
+ f(T)=T+\epsilon\alpha(T^2-T),\qquad
+ g(T)=\epsilon(\beta_0T+\beta_1T^2).
+\]
+Thus, in degree at most two, the unmarked and marked tangent dimensions are $9$ and $7$.
+Fixing every word amounts to $p=q=0$, hence to all six coordinates
+vanishing and $g(1)=0$. This gives dimensions $2$ and $1$, with the
+two unmarked directions acting through $I$ and $E$. In unbounded
+degree each such direction is the direct sum of $T^{2^j}-T$ for $j\ge1$.
+Over $k$ itself, $1+E(T^2-T)$ is a nonidentity, word-fixing unmarked
+involution. Over the dual numbers, $T+\epsilon(T^2-T)$ fixes every
+dual-number point of $\Ga$ yet is a nonidentity marked scheme map.
+
+\section{Automorphisms of the class-two Hall model}
+\label{sec:scaled-hall-automorphisms}
+
+Let \(R\) be a commutative ring, \(r\geq2\), and \(\lambda\in R\).
+Write \(V,W\) for the vector groups of \(R^r,\bigwedge^2R^r\) in
+their standard bases. Set \(B(v,w)_{ij}=v_iw_j\) for \(i<j\).
+The group \(H_{r,\lambda}\) on \(V\times W\) has product
+\[
+ (v,z)(w,t)=(v+w,z+t+\lambda B(v,w)).
+\]
+The commutator is \((0,\lambda v\wedge w)\). On every test algebra
+\(S\), commuting with the coordinate vectors gives
+\(Z(H_{r,\lambda}(S))=\{(v,z):\lambda v=0\}\).
+The commutators of \((s e_i,0)\) and \((e_j,0)\) generate
+\(0\times\lambda W(S)\). Thus \(H_{r,1}/W=V\) is the
+abelianization and every automorphism preserves \(W\). For general
+\(\lambda\) we consider automorphisms preserving the designated \(W\)
+in both directions.
+
+The unscaled model is Rossmann's graphical group for the complete
+graph \(K_r\). Replacing \(z_{ij}\) by \(z_{ij}-v_iv_j\) gives his
+ordered cocycle \(-v_jw_i\). His presentation, center and derived
+subgroup work over arbitrary commutative rings
+\cite[Example~1.1(ii), Propositions~2.2--2.3]{HallRossmann}.
+For the abstract rank-two group over such a ring, Levchuk classifies
+automorphisms using a coefficient-ring automorphism, a matrix and two
+central functions \cite[Theorem~3, (17)--(18), Corollary~4]{HallLevchuk}.
+We compute the automorphisms given by polynomial morphisms over the
+base, allowing every rank and scalar.
+
+\begin{theorem}\label{thm:scaled-hall-lifts}
+Let \(F\) be an additive polynomial automorphism of \(V\), and write
+\(F(v)=Av+N(v)\) with \(A=dF_0\). It lifts to \(H_{r,\lambda}\)
+if and only if
+\begin{equation}\label{eq:scaled-hall-test}
+ \lambda N=0,\qquad
+ \lambda A_{ji}A_{ki}\in2R\quad(i=1,\ldots,r,\ j<k).
+\end{equation}
+Equivalently, \(F\) is linear modulo \(\mathrm{Ann}(\lambda)\)
+and \(A\) is monomial locally on the open-and-closed pieces of
+\(\operatorname{Spec}(R/(2R:\lambda))\), where
+\((2R:\lambda)=\{a:\lambda a\in2R\}\).
+
+All lifts have the form \((v,z)\mapsto(F(v),g(z)+h(v))\).
+Here \(g\) is any additive polynomial automorphism of \(W\)
+with \(g(\lambda z)=\lambda(\bigwedge^2 A)z\). Put
+\[
+ D(v,w)=\lambda\bigl(B(Av,Aw)-(\bigwedge^2 A)B(v,w)\bigr).
+\]
+Choose \(u_i\in W(R)\) with \(2u_i=D(e_i,e_i)\). Then
+\begin{equation}\label{eq:scaled-hall-correction}
+ h(v)=\sum_i u_i v_i^2+\sum_{i<j}D(e_i,e_j)v_i v_j+\alpha(v),
+\end{equation}
+where \(\alpha:V\to W\) ranges over additive polynomial maps.
+\end{theorem}
+
+\begin{proof}
+The factorization \((v,z)=(v,0)(0,z)\) gives the asserted triangular
+form of any lift. Differentiating the inverse of \(F\) shows that
+\(A\) is invertible. Preservation of commutators gives
+\[
+ g(\lambda v\wedge w)=\lambda F(v)\wedge F(w)
+\]
+as a polynomial identity. The degree-\(m\) part of \(g\) contributes
+only in bidegree \((m,m)\) on the left. Comparing bidegree \((1,m)\)
+for \(m>1\) gives \(\lambda(Av)\wedge F_m(w)=0\), with \(F_m\)
+the homogeneous degree-\(m\) part. Substitution of \(A^{-1}e_i\)
+for \(v\) detects every coefficient of \(\lambda F_m\), since a vector
+wedging to zero with every basis vector is zero for \(r\geq2\).
+Now put \(v=s e_i,w=e_j\). Additivity along the basis of \(W\) gives
+\(g(\lambda z)=\lambda(\bigwedge^2 A)z\).
+
+The remaining condition on the group law is
+\(h(v+w)-h(v)-h(w)=D(v,w)\).
+The identity \(B(v,w)-B(w,v)=v\wedge w\) makes \(D\) symmetric.
+Substituting \(v=s e_i,w=t e_i\) shows that \(D(e_i,e_i)\)
+is twice the quadratic coefficient of \(h(T e_i)\), by comparison
+of \(st\). Its \(jk\)-coordinate is \(\lambda A_{ji}A_{ki}\).
+Conversely, \eqref{eq:scaled-hall-correction} has polarization \(D\).
+Any two solutions differ by an additive polynomial. The choice
+\(g=\bigwedge^2 A\) is always available, and inverting \(F\) and
+then \(g\) gives the polynomial inverse of any listed lift.
+
+For the equivalent matrix test, work over \(R/(2R:\lambda)\).
+Equation~\eqref{eq:scaled-hall-test} says that entries in each column
+have pairwise zero products. The signed permutation summands of
+\(\det A\) are therefore pairwise orthogonal. Dividing them by
+\(\det A\) yields orthogonal idempotents summing to one. In the
+summand belonging to a permutation, the selected entries have
+invertible product. Each is a unit and annihilates all other entries
+of its column. Conversely a monomial matrix on each such summand
+has the asserted zero products.
+\end{proof}
+
+\begin{corollary}\label{cor:hall-monomial-image}
+For every \(\mathbf F_2\)-algebra \(R\), let
+\(M_r=\mathbb G_m^r\rtimes\underline{S_r}\), with \(\underline{S_r}(R)\)
+the locally constant permutations. There is a functorial splitting
+\[
+ \operatorname{Aut}_{R\text{-grp}}(H_{r,1})
+ \simeq \operatorname{Hom}_{R\text{-grp}}(V,W)\rtimes M_r(R).
+\]
+The second factor is the full image on \(V\), including when
+\(R\) has nilpotents. It acts on the additive kernel by
+\(\alpha\mapsto(\bigwedge^2 A)\alpha A^{-1}\).
+\end{corollary}
+
+\begin{proof}
+Equation~\eqref{eq:scaled-hall-test} forces \(N=0\) and gives the
+monomial condition over \(R\) itself. The center action is
+\(\bigwedge^2 A\). Taking all \(u_i=0,\alpha=0\) in
+\eqref{eq:scaled-hall-correction} gives the unique lift sending
+\((t e_i,0)\) to \((tAe_i,0)\) for every \(i\): an additive
+correction vanishing on all coordinate axes vanishes. Locally on
+the idempotent summands, \(A\) takes each axis to an axis.
+Compositions therefore satisfy the same normalization, giving the
+section. Conjugation of a central shear gives the stated action.
+\end{proof}
+
+\paragraph{The marked rank-five action.}
+In the marked basis, the supports of the six reduced boundary vectors
+\(b_1,\ldots,b_6\) are
+\[
+ \{1\},\quad\{2,4\},\quad\{3\},\quad\{5\},\quad\{3,4\},
+ \quad\{1,2,5\}.
+\]
+Their indices are permuted by
+\(\rho=(1\,3\,6)(2\,4\,5)\) and \(\sigma=(1\,3)(2\,4)(5\,6)\).
+The partition \(12|34|56\) is preserved. On these pairs the
+generators induce \(S_3\). Ordering the pairs as written, the two
+signed permutation matrices have determinant \(+1\), and
+\((\sigma\rho)^2=(3\,4)(5\,6)\) and its conjugates generate the four
+even pair flips. Thus the group is the rotation group of the cube,
+of order \(24\), isomorphic to \(S_4\) by its action on the four body
+diagonals. Its action on \(V\) is faithful since the six vectors
+are distinct and span.
+
+A permutation of the five basis coordinates preserving the six
+vectors must preserve their singleton supports \(1,3,5\).
+The supports \(\{2,4\}\) and \(\{3,4\}\) meet that set in zero and
+one places respectively, so each is fixed. Their intersection
+fixes \(4\), whence \(2\) and \(3\) are fixed as well. Swapping the
+remaining coordinates \(1,5\) would induce the boundary transposition
+\((1\,4)\), which breaks the pair partition. Thus the monomial
+intersection of this \(S_4\) is trivial. On any nonzero
+\(\mathbf F_2\)-algebra the same binary matrices have the same
+supports. Every nonidentity element has a column with two entries
+equal to \(1\), so \eqref{eq:scaled-hall-test} excludes that constant
+matrix whenever \(\lambda\ne0\). For a locally constant marked action,
+the same assertion applies on each clopen summand. Where \(\lambda=0\),
+the entire group lifts with identity on \(W\).
+For example \(\rho e_2=e_1+e_4\) and the
+\(14\)-coordinate of the square of every lift of \(\rho e_2\)
+is \(\lambda\). For the finite special \(2\)-group square
+invariant see \cite[\S2.1, Proposition~2.2 and Remark~2.3]{HallKaurKulshrestha}.
+
+\paragraph{The scaled Heisenberg law.}
+For \(r=2\), write \(A=\left(\begin{smallmatrix}a&b\\c&d\end{smallmatrix}\right)\).
+The two divisibility tests become \(\lambda ac,\lambda bd\in 2R\).
+One may take \(g(z)=(ad-bc)z\) and
+\[
+ h(x,y)=u x^2+\lambda bc\,xy+w y^2,\qquad
+ 2u=\lambda ac,\quad 2w=\lambda bd.
+\]
+The unscaled \(bcxy\) term and the defects \(acxx',bdyy'\) occur
+explicitly in Fr\k{a}cek and Kowalski's field calculation
+\cite[Lemma~2.3, Theorem~2.6]{HallFracekKowalski}.
+For any rank, consider \(F=(f_i(v_i))_i\) with each \(f_i\) an
+additive polynomial automorphism and \(f_i(1)=1\). Such \(F\) lifts
+exactly when \(\lambda(f_i(T)-T)=0\) for every \(i\). Indeed, put
+\(a_i=f_i'(0)\). The column products vanish, and the remaining
+equation is \(\lambda(f_i-a_iT)=0\). Evaluation at one gives
+\(\lambda a_i=\lambda\), and differentiation proves the reverse
+implication. Thus for \(\lambda=1\) every \(f_i\) is the identity.
+
+For example, over \(\mathbf Z/4\) the normalized additive
+involution \(f(T)=3T+2T^2\) lifts coordinatewise at scale \(2\)
+and fails at scale \(1\). Over \(\mathbf Z\) at scale \(1\),
+a linear upper shear with entry \(d\) lifts exactly when \(d\)
+is even. On the discrete integral point group every such shear
+has the integer-valued correction \(d\binom{y}{2}\)
+\cite[(5)--(6), Theorem~1]{HallOsipov}. For odd \(d\), its
+quadratic coefficient does not belong to \(\mathbf Z\).
+
+\section{A quadratic obstruction for the six boundary classes}\label{sec:quadratic}
+
+Let \(k=\F_2\), \(V=k^6/k(1,\ldots,1)\) with the six classes \(b_i\) of
+Section~\ref{mt:section}, and \(W=\bigwedge^2V\). For any finite-dimensional
+\(k\)-space we use the same letter for its additive vector group.
+The pairs interchanged by \(i\mapsto i^*\) are
+\(\{1,2\},\{3,4\},\{5,6\}\).
+The classical square map of a central extension of elementary abelian
+two-groups refines its commutator pairing. Pakianathan and Yal\c{c}{\i}n
+give the correspondence and its cocycle description in
+\cite[\S2, Propositions 2.1--2.2]{PY}. Here the exterior-square
+coefficient module carries the specific modular action on the six cusps.
+
+\begin{theorem}\label{th:exterior}
+No central extension \(1\to W\to G\to V\to1\) of group schemes over \(k\)
+with commutator \(v\wedge w\) admits lifts of both of the given linear
+actions \(\rho,\sigma\) on \(V\). This holds even if the two automorphisms
+are chosen separately and after extension to any nonzero \(k\)-algebra.
+
+The largest possible dimension of a quotient of \(W\) in which such a pair
+of individual lifts exists is nine. One attaining it is
+\[
+ W'=W/k\Omega,\qquad \Omega=\sum_{1\le i<j\le6} b_i\wedge b_j.
+\]
+There is a central extension with commutator \(v\wedge w\bmod k\Omega\)
+in which every permutation of the six classes lifts individually, and
+the modular action lifts as a homomorphism from \(\Gamma\).
+\end{theorem}
+
+\begin{proof}
+Squaring a lift of \(v\) gives a well-defined element \(q(v)\) in \(W\),
+since \(W\) is central and killed by two. This defines a morphism by fppf
+descent. Its polarization is \(v\wedge w\). A lift of a linear map \(A\)
+acts on the central subgroup by \(\bigwedge^2 A\): comparison on pairs of
+coordinate axes gives its values on each \(t(b_i\wedge b_j)\), and these
+axes span the vector group. Thus both lifts would make \(q\) equivariant
+under the modular group. It suffices to evaluate it on the six \(b_i\).
+All the following fixed-space calculations hold over an arbitrary
+nonzero \(k\)-algebra \(R\).
+
+The element \(\sigma\rho\) fixes \(b_1,b_2\) and runs through the cycle
+\((3\,5\,4\,6)\). Omit \(b_2\) to get a permuted basis of \(V_R\). On
+the ten exterior basis vectors there are three orbits. Their sums form
+a basis of the fixed submodule of \(W_R\):
+\[
+ b_1\wedge b_2,\qquad
+ (b_3+b_4)\wedge(b_5+b_6),\qquad
+ b_3\wedge b_4+b_5\wedge b_6.
+\]
+The element \(y\) interchanges \(b_1,b_2\) and fixes these three
+expressions. It fixes \(q(b_1)\), whence \(q(b_2)=q(b_1)\).
+Transitivity on the three pairs gives the same equality for each pair.
+But the square of the sum of all six classes gives
+\[
+ 0=q(0)=\sum_i q(b_i)+\sum_{i<j}b_i\wedge b_j=\Omega.
+\]
+Substituting \(b_6=\sum_{i=1}^5 b_i\) expresses \(\Omega\) as the sum of
+the ten distinct exterior basis vectors on the first five. This is nonzero
+over every such \(R\).
+
+For the positive assertion define
+\[
+ q'\left(\sum_i a_i b_i\right)
+   =\sum_{i<j}a_i a_j\,b_i\wedge b_j\pmod{k\Omega}.
+\]
+Adding \(t\) to every \(a_i\) changes the quadratic expression by
+\(t(\sum a_i b_i)\wedge(\sum b_i)+t^2\Omega\). Thus \(q'\) descends on
+every algebra, is permutation equivariant, and has the projected exterior
+pairing as its polarization. In any ordered basis of \(V\), put its pure
+square coefficients on the diagonal of a bilinear map \(B\), its mixed
+coefficients strictly above the diagonal, and zero below. The group law
+\((v,z)(w,t)=(v+w,z+t+B(v,w))\) has square \(q'\).
+For a permutation acting by \(A,D\) on \(V,W'\), the bilinear map
+\(B(Av,Aw)-D B(v,w)\) has zero diagonal and is symmetric. Summing its
+upper-triangular coefficients times the corresponding quadratic
+monomials gives a polynomial \(h\) with this polarization. Then
+\((v,z)\mapsto(Av,Dz+h(v))\) is an automorphism. This gives the individual
+lifts claimed. Since \(\dim W=10\) and \(\Omega\ne0\), the dimension
+bound follows.
+
+For the simultaneous modular lifts choose any one lift \(P\) of \(\rho\).
+Its cube is a central additive shear, which has order dividing two.
+Thus \(P^4\) still lifts \(\rho\) and its cube is the identity.
+Choose a \(k\)-basis permuted by the involution \(\sigma\): each nontrivial
+Jordan block of length two has the basis \(e,\sigma e\). Write
+\(\ell_i(t)=(te_i,0)\). Every element has a unique ordered expression
+\(\prod_i\ell_i(t_i)\cdot z\). Sending \(\ell_i(t)\) to
+\(\ell_{\sigma i}(t)\), and applying \(\bigwedge^2\sigma\) on \(W'\),
+respects products: multiplying factors on the same axis uses
+\(B(e_i,e_i)=q'(e_i)\), interchanging two factors uses their commutator,
+and both prescriptions are equivariant. This is a polynomial lift of
+\(\sigma\) with square one. The two lifts satisfy the defining relations
+of \(\Gamma\), with \(\omega\) acting trivially.
+\end{proof}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[baseline,scale=.85,every node/.style={inner sep=2pt}]
+ \node (a) at (-3.1,.65) {$b_1$}; \node (b) at (-3.1,-.65) {$b_2$};
+ \draw[densely dashed] (a)--(b);
+ \node (p) at (0,1.15) {$b_3$}; \node (q) at (1.55,0) {$b_5$};
+ \node (r) at (0,-1.15) {$b_4$}; \node (s) at (-1.55,0) {$b_6$};
+ \draw[->] (p)--(q); \draw[->] (q)--(r);
+ \draw[->] (r)--(s); \draw[->] (s)--(p);
+ \draw[densely dashed] (p)--(r); \draw[densely dashed] (q)--(s);
+ \node[anchor=west] at (2.1,.36) {\small arrows: \(\sigma\rho\)};
+ \node[anchor=west] at (2.1,-.36) {\small dashed: antipodal pairs};
+\end{tikzpicture}
+\caption{The orbit calculation in Theorem~\ref{th:exterior}.
+The fixed pair contributes one exterior orbit, via \(b_1\wedge b_2\).
+The cyclic square supplies its four edges and its two diagonals.}
+\end{figure}
+
+\subsection{The largest central quotient carrying the octahedral action}
+\label{sec:coherent-octahedral}
+
+Let \(k=\mathbf F_2\), \(V=k^6/k\mathbf{1}\), \(W=\bigwedge^2V\), and
+let \(H=\langle r,s\rangle\) act on the six boundary classes by
+\[
+ r=(1\,3\,6)(2\,4\,5),\qquad s=(1\,3)(2\,4)(5\,6).
+\]
+This octahedral group has presentation
+\(\langle r,s\mid r^3=s^2=(sr)^4=1\rangle\).
+Write \(P_i=b_{2i-1}\wedge b_{2i}\) for the three antipodal pairs.
+Consider an \(H\)-stable \(k\)-subspace \(K\subset W\), the vector group
+\(U=W/K\), and central extensions of \(V\) by \(U\) whose commutator
+is the projection of \(v\wedge w\). A coherent lift is an action of
+the whole group \(H\) inducing the indicated action on \(V\).
+
+\begin{theorem}\label{th:coherent-octahedral-max}
+The largest \(\dim_k U\) admitting a coherent lift is seven. One such
+kernel is
+\[
+ K=\langle\Omega,P_1+P_2,P_1+P_3\rangle.
+\]
+For each fixed \(k\)-defined quotient of dimension eight or more
+the obstruction persists after extension to any nonzero \(k\)-algebra,
+for every central extension with the stated commutator. The maximum
+here ranges over \(k\)-defined subspaces \(K\).
+\end{theorem}
+
+\begin{proof}
+Put \(e_i=b_i\) for \(1\le i\le5\), so \(b_6=\sum e_i\).
+Write \(E_{ij}\) for the image of \(b_i\wedge b_j\) in \(U\).
+Let \(A_g,C_g\) be the matrices on \(V,U\) induced by \(g=r,s\).
+The central action is forced to be \(C_g\), since the commutators
+above \(te_i,e_j\) give \(tE_{ij}\), which generate \(U(R)\)
+over every test algebra \(R\).
+
+We first give two independent linear tests. They apply on the
+subgroup \(k^5\subset V(R)\) for every nonzero \(k\)-algebra \(R\).
+The fibers above \(e_1,\ldots,e_5\) are vector-group torsors over
+\(\operatorname{Spec}R\) and have sections. Choose lifts \(x_1,\ldots,x_5\)
+and set \(x_6=(x_1\cdots x_5)^{-1}\). Put \(d_i=x_i^2\in U(R)\).
+Squaring the product of all six generators gives the first equation below.
+Equivariance of their squares supplies the other twelve:
+\begin{equation}\label{eq:six-squares}
+ \sum_{i=1}^6d_i=\overline\Omega,\qquad
+ C_g d_i=d_{g(i)} \quad(g=r,s,\ 1\le i\le6).
+\end{equation}
+For each \(g\) write its lift as \(x_i\mapsto x_{g(i)}L_{g,i}\), with
+\(L_{g,i}\in U(R)\) central. Reordering the product of the six images
+in increasing order gives
+\begin{equation}\label{eq:six-reorder}
+ \sum_{i=1}^6 L_{g,i}=I_g,\qquad
+ I_g=\sum_{i<j,\ g(i)>g(j)}E_{g(i),g(j)}.
+\end{equation}
+The three relators give a further eighteen linear equations in the
+twelve \(L_{g,i}\). For each input \(i=1,\ldots,6\) and each letter
+sequence \(rrr,ss,rsrsrsrs\), start at \((j,z)=(i,0)\), and for
+each successive letter \(g\) make the substitution
+\begin{equation}\label{eq:six-recursion}
+ (j,z)\gets (g(j), C_g z+L_{g,j}).
+\end{equation}
+Require the resulting \(z\) to vanish. These tests use all possible
+lifts on binary inputs, including the restrictions of higher-degree
+polynomial maps.
+
+Over \(k\) the tests are also sufficient. Given the six \(d_i\),
+use on \(V\times U\) the central cocycle
+\[
+ B(v,w)=\sum_{i<j\le5}v_iw_jE_{ij}+\sum_{i=1}^5v_iw_i d_i .
+\]
+Take \(x_i=(e_i,0)\) for \(i\le5\) and \(x_6\) as above.
+The first equation of \eqref{eq:six-squares} gives \(x_6^2=d_6\).
+The \(x_i\) and the central elements present the binary point group
+by their squares, their commutators, centrality and \(x_1\cdots x_6=1\).
+Indeed, eliminating \(x_6\) and putting the five remaining factors
+in order gives exactly one normal form per quotient vector and
+central element. Thus \eqref{eq:six-squares}--\eqref{eq:six-recursion}
+induce the required action on points.
+
+To promote it to schemes, let \(t_{g,i}\) be the central coordinate
+of the point \(x_{g(i)}L_{g,i}\) for \(i\le5\). Set
+\(D_g(v,w)=B(A_gv,A_gw)+C_g B(v,w)\).
+This is symmetric bilinear with zero diagonal by the commutator
+and square conditions on the basis. Lift \(g\) by
+\[
+ (v,z)\longmapsto
+ \left(A_gv,\ C_g z+\sum_{i<j\le5}D_g(e_i,e_j)v_i v_j
+                  +\sum_{i=1}^5 t_{g,i}v_i^2\right).
+\]
+The polarization of its central correction is \(D_g\).
+Every relator's central correction is an additive homogeneous
+quadratic polynomial, hence a sum of pure squares. It vanishes
+on each basis vector by the point relations. It consequently
+vanishes as a polynomial on every algebra. The squares on the
+last summand are essential to this deduction.
+
+Here are the ranks for the two tests. Encode a vector in \(W\) by
+an integer with bits from the least significant upwards indexing
+\(12,13,14,15,23,24,25,34,35,45\). Each tuple is a basis of \(K\).
+Let \(m=\dim U\). The first rank pair is for the \(13m\) scalar
+equations \eqref{eq:six-squares} in \(6m\) unknowns, the second
+for the \(20m\) equations \eqref{eq:six-reorder}--\eqref{eq:six-recursion}
+in \(12m\) unknowns. Each pair lists the coefficient and augmented
+ranks in that order.
+\[
+\begin{array}{c|l|c|c}
+ m&\text{kernel basis}&\text{squares}&\text{central shifts}\\ \hline
+10&()&(57,58)&(70,71)\\
+9&(54)&(51,52)&(63,64)\\
+9&(969)&(52,52)&(64,65)\\
+9&(1023)&(51,51)&(63,64)\\
+8&(789,234),\ (803,220)&(46,46)&(57,58)\\
+8&(841,129)&(46,47)&(56,56)\\
+8&(969,54)&(45,45)&(56,57)\\
+7&(789,220,54)&(40,40)&(50,51)\\
+7&(840,128,1)&(41,41)&(49,49)\\
+7&(841,129,54)&(40,41)&(49,49)\\
+7&(841,129,55)&(40,40)&(48,48)\\
+7&(860,207,54)&(39,40)&(48,49)\\
+7&(902,91,54)&(40,41)&(49,49)
+\end{array}
+\]
+
+The following enumeration reproduces all entries. First enumerate
+the \(1023\) nonzero \(x\in W\). For each, start with \(T=kx\)
+and replace \(T\) by \(T+rT+sT\) until stationary. Retain the distinct
+results of dimension at most three. Start a set \(\mathcal S=\{0\}\).
+For each retained \(T\), adjoin all \(T+L\) with \(L\in\mathcal S\)
+and \(\dim(T+L)\le3\). Every invariant space of dimension at most
+three is the sum of its cyclic submodules and occurs. This gives
+\(1,3,4,6\) kernels of dimensions \(0,1,2,3\) respectively.
+To form \(U\), eliminate the highest set-bit pivots of each row basis
+and use the surviving exterior basis vectors in increasing order.
+The columns of \(A_g\) are \(b_{g(i)}\), and their pairwise wedges
+reduced modulo \(K\) give \(C_g\). Before projection, \(\Omega,I_r,I_s\)
+have masks \(1023,841,894\). For each system let \(F(t)\) be the
+column of differences of its two sides, taking the final \(z\) in
+\eqref{eq:six-recursion}. For each unit input \(t_j\) append the
+column \(F(t_j)+F(0)\), then append \(F(0)\) and reduce by binary
+Gaussian elimination. Whenever the augmented rank is larger, an
+\(\mathbf F_2\)-sum of equations gives \(0=1_R\) over any nonzero
+\(R\). In particular all rank-nine refinements fail, including those
+on \(W/k\Omega\) which admit individual lifts.
+
+For an explicit positive model observe that
+\(\langle\Omega,P_1+P_2,P_1+P_3\rangle\) has reduced basis
+\((841,129,55)\). In this quotient the three masks \(1023,841,894\)
+vanish. Taking all \(d_i,L_{g,i}=0\) therefore satisfies both tests:
+the two automorphisms simply permute the six normalized boundary lifts
+on binary points. The homogeneous quadratic formulas above realize this
+action over every algebra. The other attaining kernel is
+\(\langle P_1,P_2,P_3\rangle\), of reduced basis \((840,128,1)\).
+\end{proof}
+
+\section{A nonzero commutator is detected on a finite thickening}
+\label{sec:height}
+
+For the two-variable Frobenius expansion of biadditive polynomials and
+the corresponding central cocycles, see Kl\"uver
+\cite[\S1.3, pp.~11--12]{Kluver}. We use the differences of their two
+exponent indices to detect infinitesimal automorphisms.
+
+\begin{theorem}\label{th:height}
+Let \(k\) be a field of characteristic two. Let \(G\) be a central extension
+of a vector group \(V=\Ga^r\) by a vector group \(W=\Ga^s\), both of finite
+dimension, with nonzero commutator morphism \(\beta:V\times V\to W\).
+There exists \(N\ge2\) such that, over \(R=k[t]/(t^N)\), no endomorphism
+of \(G_R\) induces the coordinatewise quotient automorphism
+\[
+                 f_t(X)=(1+t)X+tX^2.
+\]
+The least such order is unbounded, already among three-dimensional smooth
+central extensions.
+\end{theorem}
+
+\begin{proof}
+Centrality makes the commutator additive in each variable and independent
+of the chosen lifts, so it descends to \(\beta\). Restrict it to a pair of
+coordinate axes on which it is nonzero, allowing the same axis twice.
+The result is a finite polynomial
+\[
+ B(a,b)=\sum_{i,j}c_{ij}a^{2^i}b^{2^j},\qquad c_{ij}\in k^s.
+\]
+Indeed additivity in each variable kills exponents other than powers of
+two by the binomial theorem. Pick \(c_{ij}\ne0\) for which \(i-j\) is
+maximal. A putative lift induces an additive morphism \(g:W_R\to W_R\)
+with \(g(B(a,b))=B(f_t(a),f_t(b))\). Each coordinate of \(g\) is a sum
+of single-coordinate \(2\)-power monomials, also over the nonreduced ring
+\(R\). Every monomial on the left has a pair of exponent indices
+\((i',j')\) with \(i'-j'\le i-j\): applying a Frobenius power shifts
+both indices equally. On the right the coefficient at \((i+1,j)\) is
+\[
+                  c_{ij}\,t^{2^i}(1+t)^{2^j}.
+\]
+The three other possible sources have index differences greater than
+\(i-j\), and hence zero coefficient. For \(N=2^i+1\) the displayed
+vector is nonzero. Finally \(f_t\) fixes one and has a polynomial inverse,
+since \(1+t\) is a unit and the nonlinear coefficient is nilpotent.
+
+For sharpness let \(G_h\) have coordinates \((x,y,z)\) with central
+cocycle \((xy')^{2^h}\), \(h\ge0\). On the two separate axes its
+commutator is \((ab)^{2^h}\), so the argument rules out the lift at
+\(N=2^h+1\). Whenever \(t^{2^h}=0\), the equality
+\(f_t(x)^{2^h}=x^{2^h}\) makes \((f_t(x),f_t(y),z)\) an automorphism.
+\end{proof}
+
+Even commutative extensions can retain a square obstruction. Over
+\(\F_2\) the law on \(\Ga^2\) with central cocycle \(xy+(xy)^4\)
+is commutative and has square \(q(x)=x^2+x^8\). Take
+\(R=\F_4[t]/(t^3)\) and a primitive cube root \(\xi\).
+Then \(q(\xi)=0\), but \(f_t(\xi)=\xi+t\) and \(q(\xi+t)=t^2\).
+Any lift would preserve the zero locus of \(q\).
+
+\section{Compatible lifts across the tower}\label{sec:tower}
+
+At every level \(n\), the projection to the minimal stage has lattice
+image exactly \(n\Z^2\): the exponent sums of a word in \(K_n\) are
+divisible by \(n\), and \(x^n,y^n\) supply the two generators.
+For even \(n\) the radical map at two is zero and the section images
+over a minimal component give the four points of \(\F_2^2\), since
+the words \(1,x,y,xy\) give them all. The schematic image is therefore
+the same constant \(H_2\) as in Section~\ref{mt:section}. The same grid
+test gives the necessary and sufficient condition \(t^2=t\) for
+\(u_{t,e}\) to lift: its sufficiency follows from \(\Int(x)^t\tau^e\).
+For odd \(n\), \(\Int((t/n)[x^n])\tau^e\) instead gives a lift for every
+\(t\); \(\tau\) negates \([x^n]\) and so acts trivially on this vector
+line in characteristic two.
+
+\begin{proposition}\label{pr:rational}
+At the first projection the inner family \(\Int(tx)\) lifts
+homomorphically to \(\Int((t/2)[x^2])\) over \(\Z[1/2]\).
+Over \(\Q\) the lifts of a fixed member by conjugation by a vector form
+a \(\Ga^3\)-torsor. Over any \(\Q\)-algebra, an automorphism of
+\(\Cs_0\) inducing a unit scalar on its vector group and either the
+identity or the action of \(\tau\) on the component group, locally on
+clopen subsets, lifts compatibly to all \(\Cs_n\).
+\end{proposition}
+
+\begin{proof}
+In the first assertion the vector maps to \(tx\); the kernel of the
+rank-two projection on rational vector groups has dimension three.
+The six-class permutation module over \(\Q\), modulo its constant line,
+has no invariant vector, by transitivity and averaging. The same holds
+over every \(\Q\)-algebra, so the resulting inner automorphisms are
+distinct. The minimal vector module also has no invariants
+(\(1-\rho\) has determinant three); hence an inner lift of the given
+automorphism must map to \(tx\).
+
+For \(n\mid m\), write \(J_{mn}:\Lambda_m\to\Lambda_n\).
+Every element of \(K_n\) has a positive power in \(K_m\), so
+\(J_{mn,\Q}\) is onto. In any rational vector extension of a finite group
+\(H\) with action \(A_h\) and cocycle \(c\), the choice
+\(d(h)=|H|^{-1}\sum_{s\in H}c(h,s)\) satisfies
+\(c(h,k)=d(h)+A_hd(k)-d(hk)\). Changing the section by \(-d\) yields
+a finite complement. A complement at level \(m\) maps to a complement
+at \(n\), since the finite kernel of \(H_m\to H_n\) maps into a
+torsion-free rational vector group. Two complements differ by conjugation
+by a vector: for a crossed difference \(b(h)\), averaging gives
+\(b(h)=v-A_hv\) with \(v=|H|^{-1}\sum_h b(h)\).
+That vector lifts along \(J_{mn,\Q}\). Choose complements successively on
+the factorial chain, and take their images at all other levels.
+In these coordinates every projection is \((w,h)\mapsto(J_{mn}w,\bar h)\).
+
+Work on a clopen piece and remove the given finite action by composing
+with \(\tau^{-e}\). The remaining automorphism of the minimal stage is
+\((w,h)\mapsto(\alpha w+v-A_hv,h)\) by the same averaging, with
+\(\alpha=(-1)^e\mu\) if the original scalar was \(\mu\).
+Choose compatible lifts \(v_n\) using rational linear right inverses
+along the factorial chain and scalar extension. Use \(\alpha\) and
+\(v_n\) in the displayed formula upstairs, then restore the actual
+automorphism \(\tau^e\) at each level.
+\end{proof}
+
+In characteristic two every \(f\in\mathscr A_1(R)\) commutes
+coordinatewise with integral linear substitutions reduced modulo two,
+and fixes integral points. It therefore commutes with the component
+actions, the integral translations of the section, the connecting
+maps and changes of coordinates in the abelian models \(\Cs_n\).
+Any line generated by an integral vector \(b\) is preserved because
+\(f(tb)=f(t)b\). We now construct an integral tower with the same
+property at every nilpotence class.
+
+\begin{theorem}\label{th:tower}
+For \(n,c\ge1\) there are smooth affine integral group schemes
+\(\Cs_{n,c}\) over the constant \(H_n\), with marked maps
+\(\Gamma\to\Cs_{n,c}(\Z)\). They have commuting level projections for
+\(n\mid m\) and class truncations, and \(\Cs_{n,1}=\Cs_n\) in the chosen
+coordinates. The rational identity component is the class-\(c\) free
+unipotent completion of \(K_n\). The special identity component at two
+is a vector group. For every \(\F_2\)-algebra \(R\), every
+\(f\in\mathscr A_1(R)\) acts by a compatible family of automorphisms on
+the entire special-fibre tower, fixing the marked words. The resulting
+maps are natural in \(R\) and respect composition of \(f\)'s.
+\end{theorem}
+
+\begin{proof}
+For a free group of rank \(r\) with chosen basis take the truncated free
+graded Lie ring \(L_{\le c}=\bigoplus_{j=1}^cL_j\) on \(r\) generators.
+Choose an integral Hall basis in each degree. Hall's basis theorem
+is proved by bracket rewriting and independence of the corresponding
+tensor words; see Casselman \cite[Proposition 9.1 and the proof of
+Theorem 9.2, pp.~17--18]{Casselman}. Over \(\Q\) the
+Baker--Campbell--Hausdorff law on this Lie algebra is the desired
+unipotent group: exponential identifies unipotent groups in
+characteristic zero with nilpotent Lie algebras
+\cite[Propositions 14.32, 14.36 and Theorem 14.37, pp.~289--291]{Milne},
+and the free Lie algebra represents arbitrary assignments of its
+generators. Thus specifying the images of the free group generators in
+any unipotent group of class at most \(c\) gives a unique homomorphism
+from this rational group.
+
+We fix integer scales simultaneously in all ranks and all classes.
+For \(l\ge2\) take \(D_l\) to be the least positive denominator of the
+homogeneous term of bracket length \(l\) in the two-variable
+Baker--Campbell--Hausdorff series in the free Lie ring. These are the
+universal denominators used by Cornulier \cite[Appendix A,
+Definition A.2 and footnote 1, p.~28]{Cornulier}. His strong subrings
+are closed under the corresponding divided brackets. Here the nonlinear
+terms must also vanish modulo two and all substitutions of group words
+must preserve the integral log coordinates. Put \(s_1=1\) and let \(s_j\)
+be the least common multiple of the following positive integers:
+\[
+\begin{array}{ll}
+ 2D_l\,s_{a_1}\cdots s_{a_l},
+   & l\ge2,\quad a_1+\cdots+a_l=j,\\
+ s_i\,s_{a_1}\cdots s_{a_i},
+   & 2\le i<j,\quad a_1+\cdots+a_i=j ,
+\end{array}
+\qquad a_h\ge1.
+\]
+Only earlier \(s_a\) occur. Use coordinates \(X_j=s_jU_j\), where \(U_j\)
+is the degree-\(j\) component of the logarithm. In these coordinates the
+product in degree \(j\) is \(X_j+Y_j\) plus integral polynomials with even
+coefficients. In fact a bracket of length \(l\) on degrees \(a_h\)
+acquires the factor \(s_j/\prod_h s_{a_h}\), divisible by \(2D_l\).
+The inverse is \(-X\). These operations on affine space satisfy the group
+identities over \(\Z\) since they do so over \(\Q\). Reduction at two gives
+addition. In class two \(D_2=2,\ s_2=4\), and the law is explicitly
+\[
+ (v,z)(w,t)=(v+w,z+t+2v\wedge w).
+\]
+In particular its rational commutator is \(4v\wedge w\).
+
+Map every free group generator to its degree-one basis vector with all
+higher coordinates zero. The integral law makes the coordinates of every
+word integral. A homomorphism of based free groups is a substitution of
+words. Rationally it extends to the linear Lie homomorphism given by the
+logarithms of those words. To check integrality in the scaled coordinates,
+take an input Hall bracket of length \(i\), and expand its value on the
+images of its letters in output degree \(j\). There is no term for
+\(j<i\). Each term for \(j\ge i\) is an integral bracket multiplied by
+\(s_j/(s_i\prod_{h=1}^i s_{a_h})\), where \(\sum a_h=j\). For \(i=1\)
+or \(j=i\) that coefficient is one. In all other cases it is integral
+by the second divisibility condition. Thus every substitution extends by
+an integral linear matrix. Composition, changes of basis and class
+truncation agree over \(\Q\) and hence integrally. In particular
+conjugation by a word extends to inner conjugation by its integral point:
+both maps agree on the free generators, so agree over \(\Q\), then over
+\(\Z\).
+
+Apply this construction to \(K_n\), writing \(U_{n,c}\) for its integral
+group and \(\iota_n\) for the word map. Choose representatives
+\(s(h)\in\Gamma\) for \(H_n\), with \(s(1)=1\). Conjugation by \(s(h)\)
+extends to \(\alpha_h\) on \(U_{n,c}\), and put
+\(d(h,k)=\iota_n(s(h)s(k)s(hk)^{-1})\). On the disjoint union of
+copies of \(U_{n,c}\) indexed by \(H_n\) set
+\[
+ (u,h)(v,k)=(u\,\alpha_h(v)d(h,k),hk).
+\]
+The identities
+\(\alpha_h\alpha_k=\Int(d(h,k))\alpha_{hk}\) and
+\(d(h,k)d(hk,l)=\alpha_h(d(k,l))d(h,kl)\) follow from word
+multiplication. They give associativity, the identity and inverses,
+and \(a\,s(h)\mapsto(\iota_n(a),h)\) is the marked homomorphism.
+Inclusion \(K_m\hookrightarrow K_n\) extends by an integral linear map
+\(L_{mn}\); on component \(h\) the projection sends \(u\) to
+\(L_{mn}(u)\,\iota_n(s_m(h)s_n(\bar h)^{-1})\) on component \(\bar h\).
+Word multiplication and the same conjugation identities give a group
+map; the section factors cancel under composition. Class truncations
+commute with it. These formulas also give the identifications for changes
+of sections and bases. In class one they are precisely the original
+abelian extension and its maps.
+
+In the special fibre all identity-component laws are additive, the linear
+matrices have prime-field entries, and all translation vectors come from
+integral words. Applying \(f\) coordinatewise therefore commutes with the
+displayed products, projections and coordinate changes. Its inverse is
+coordinatewise \(f^{-1}\), and every marked word is fixed.
+\end{proof}
+
+\section*{Authorship and license}
+GPT-6 Astra (OpenAI), ChatGPT Pro mode obtained the first projection, marked polynomial kernel, rational two-stage lifts, word-fixing maps, and initial Heisenberg and Hall examples in two earlier unpublished manuscripts (\emph{Lie Approximations of Galois--Teichm\"uller Structures: Manuscript definitions, exactness, special Teichm\"uller groups, and CM Galois actions}, 13 November 2026, Propositions B.24--B.24c; and \emph{Full profinite questions and their comparison maps}, 15 November 2026, H.3--H.6 and H.9--H.10), and obtained the explicit unmarked kernel in a third unpublished manuscript (\emph{Integral Fermat stages and actual signed modular actions: After Grothendieck's La Longue Marche}, 3 December 2026, Theorems A--C and G). GPT-6.2 Astra (OpenAI), in Codex, at reasoning effort ultra wrote the present text and proved the nonsplitting, the all-scale Hall criterion and modular intersection, the exterior-square and thickening obstructions, and the compatible higher-stage constructions. Proofreading, bibliography hygiene, and independent recomputation of the finite octahedral rank table were carried out by Gemini 4 Neon (Google) at extra high effort. No human has checked this paper.
+
+To the extent that rights exist in it, they are dedicated to the public domain under the \href{https://creativecommons.org/publicdomain/zero/1.0/}{CC0 1.0 Universal} public domain dedication.
+
+\begingroup\raggedright
+\begin{thebibliography}{99}
+\bibitem{Casselman}
+B. Casselman, \emph{Free Lie algebras}, notes, 10 April 2020,
+\S\S7--9. \href{https://personal.math.ubc.ca/~cass/research/pdf/Free.pdf}{Author\textquoteright s notes (PDF)}.
+\bibitem{Cornulier}
+Y. Cornulier, Nilpotent Lie algebras and systolic growth of nilmanifolds,
+\emph{Int. Math. Res. Not. IMRN} (2019), 2763--2799,
+Appendix A. \url{https://arxiv.org/abs/1612.00818}.
+\bibitem{DPW}
+R. Davis, R. Pries and K. Wickelgren, The Galois action on the lower
+central series of the fundamental group of the Fermat curve,
+\emph{Israel J. Math.} 261 (2024), 171--203,
+Theorem 1.1. \url{https://arxiv.org/abs/1808.04917v3}.
+\bibitem{HallFracekKowalski}
+M. Fr\k{a}cek and P. Kowalski, Some model theory of the Heisenberg
+group, \href{https://arxiv.org/abs/2512.09414v2}{arXiv:2512.09414v2}
+(2026).
+\bibitem{LMC4}
+A. Grothendieck, \emph{La Longue Marche \`a travers la th\'eorie de
+Galois}, manuscript (1981), C4, \S51, fols.~664--669, physical PDF
+pp.~33--44.
+\url{https://grothendieck.umontpellier.fr/140-4.pdf}.
+\bibitem{HallKaurKulshrestha}
+D. Kaur and A. Kulshrestha, Characters of real special \(2\)-groups,
+\href{https://arxiv.org/abs/1510.06583v1}{arXiv:1510.06583v1}
+(2015).
+\bibitem{KS}
+M. Kazalicki and A. J. Scholl, Modular forms, de Rham cohomology and
+congruences, \S7, \url{https://arxiv.org/abs/1301.5876v2}.
+\bibitem{Kluver}
+H. C. Kl\"uver, \emph{Representation theory of unipotent linear algebraic
+groups and a generalized Kirillov theory for a class of nilpotent groups},
+doctoral thesis (2006), \S1.3, pp.~11--12.
+\url{https://noah.nrw/ulbmshsnoah/download/pdf/4288239}.
+\bibitem{HallLevchuk}
+V. M. Levchuk, Connections between the unitriangular group and certain
+rings. II. Groups of automorphisms, \emph{Siberian Math. J.}
+24 (1983), no.~4, 543--557.
+\href{https://doi.org/10.1007/BF00969552}{doi:10.1007/BF00969552}.
+\bibitem{Milne}
+J. S. Milne, \emph{Algebraic Groups}, Cambridge University Press, 2017,
+corrected 2022 printing, \S\S2, 14.
+\url{https://jmilne.org/math/Books/iAG2022.pdf}.
+\bibitem{HallOsipov}
+D. V. Osipov, The discrete Heisenberg group and its automorphism group,
+\emph{Math. Notes} 98 (2015), no.~1, 185--188.
+\href{https://arxiv.org/abs/1505.00348v1}{arXiv:1505.00348v1}.
+\bibitem{PY}
+J. Pakianathan and E. Yal\c{c}{\i}n, Quadratic maps and Bockstein
+closed group extensions, \emph{Trans. Amer. Math. Soc.} 359
+(2007), 6079--6110, \S2.
+\url{https://arxiv.org/abs/math/0606374}.
+\bibitem{PassiSinghYadav}
+I. B. S. Passi, M. Singh and M. K. Yadav, Automorphisms of abelian
+group extensions, \emph{J. Algebra} 324 (2010), 820--830,
+Lemma 2.2. \url{https://arxiv.org/abs/0911.4250}.
+\bibitem{HallRossmann}
+T. Rossmann, Enumerating conjugacy classes of graphical groups over finite
+fields, \emph{Bull. Lond. Math. Soc.} 54 (2022), no.~5,
+1923--1943. \href{https://doi.org/10.1112/blms.12665}{doi:10.1112/blms.12665}.
+\bibitem{Wells}
+C. Wells, Automorphisms of group extensions, \emph{Trans. Amer. Math.
+Soc.} 155 (1971), 189--194, \S3, equations (3.1)--(3.4).
+\url{https://doi.org/10.1090/S0002-9947-1971-0272898-8}.
+\end{thebibliography}
+\endgroup
+\end{document}

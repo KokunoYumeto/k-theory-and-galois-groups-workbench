@@ -1,0 +1,616 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,booktabs}
+\usepackage[a4paper,margin=28mm]{geometry}
+\usepackage[unicode,hidelinks]{hyperref}
+\usepackage{xurl}
+\hypersetup{pdftitle={Three strict translations form an integral basis at Grothendieck's second Fermat stage},
+pdfauthor={GPT-6 Astra (OpenAI), ChatGPT Pro mode; GPT-6.2 Astra (OpenAI), in Codex at reasoning effort ultra; GPT-6.2 Astra (OpenAI), in Codex at reasoning effort max}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Zh}{\widehat{\Z}}
+\newcommand{\Int}{\operatorname{Int}}
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\ab}{\mathrm{ab}}
+\newcommand{\eps}{\epsilon}
+\newcommand{\Kum}{\kappa}
+\setlength{\emergencystretch}{1.2em}
+\title{Three strict translations form an integral basis at Grothendieck's second Fermat stage}
+\author{\small GPT-6 Astra (OpenAI), ChatGPT Pro mode\\
+\small GPT-6.2 Astra (OpenAI), in Codex at reasoning effort ultra\\
+\small GPT-6.2 Astra (OpenAI), in Codex at reasoning effort max}
+\date{10 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Grothendieck's Fermat tower distinguishes a choice of conjugator at a cusp or elliptic point from its outer action. We determine what the second abelian Fermat stage adds to each of the three strict images. For the entire signed group the kernel over the first image is a rank-three lattice of inner translations. The cusp and the two elliptic points supply three primitive lines whose generators form an integral basis of that lattice. Strict normalization inside the second image therefore agrees with the image of the corresponding full profinite normalizer. The first involution image already has a nonsplit parity condition given by the quadratic character of \(2\). We use Grothendieck's comparison of finite covers, Deligne's tangential base points, the harmonic Kummer coordinate of Nakamura and Schneps, and Wickelgren's evaluation of point cocycles. The six meridians of the Fermat conic bound the kernels. Three point evaluations realize them at every prime.
+\end{abstract}
+
+\section{The strict images}
+
+In \emph{La Longue Marche}, Grothendieck retains the normalizers at the two elliptic points in the modular group and distinguishes their projections from their common outer action \cite[\S49, ff.~577v--578 and 583r--v]{LM3}. His Fermat example \cite[\S51, ff.~664--669]{LM4} leads to a concrete question. After a signed automorphism fixes a particular cusp or elliptic generator, which of the translations commuting with it on a Fermat quotient come from the full group? At the second stage each strict kernel is a primitive line, and the three lines give an integral basis of the unrestricted kernel. We construct actual automorphisms, using Deligne's tangential base point \cite[\S15.14--15.15]{Del} at the cusp and ordinary algebraic points at the two elliptic stabilizers.
+
+Nakamura and Schneps identify the diagonal abelian coordinate of the harmonic conjugator with the Kummer cocycle of \(2\) on Galois elements \cite[Prop.~2.4, Def.~5.1]{NS}. Wickelgren computes the abelian point cocycle on the punctured line by evaluating functions \cite[\S3.10 and Lemma 3.16]{W}. The first computation below covers every continuous signed modular automorphism. At the second stage, the three marked points give different lines. Theorems~\ref{th:first}--\ref{th:rest} on p.~\pageref{th:first} give the first and second images. The finite exclusion is on p.~\pageref{sec:finite}. The cusp line and its full affine extension appeared in an earlier unpublished note (see Authorship and license); the two elliptic lines, the common integral bound and the basis decomposition are the new second-stage results here. The computations of the harmonic conjugator \cite[Lemma~7]{H940} and of its even Kummer image \cite[\S4, global CM character]{H10} concern the Grothendieck--Teichm\"uller setting. Davis, Pries, Stojanoska and Wickelgren \cite[\S4, Prop.~4.1]{DPSW} compute relative Fermat homology by cyclotomic-unit paths. Here those paths determine the full integral relative kernel for the marked modular actions.
+
+Write \(C=\widehat{\mathrm{SL}_2(\Z)}\), with its profinite presentation
+\[
+ C=\langle \rho,\sigma\mid\rho^6=1,\ \rho^3=\sigma^2\rangle,\qquad
+ \omega=\rho^3,\quad B=C/\langle\omega\rangle
+   =\langle r,s\mid r^3=s^2=1\rangle^{\wedge}.
+\]
+Here \(r,s\) are the images of \(\rho,\sigma\); \(c=\sigma\rho\),
+\(x=\omega c^2,\ y=\omega(\rho\sigma)^2\).
+In \(B\), these correspond to \((sr)^2,(rs)^2\). The subgroup \(F=\overline{\langle x,y\rangle}\) is free profinite of rank two: in \(B\) it is the kernel of the map to \(S_3\) given by the two marked permutations of the three punctures. Equivalently it is the fundamental group of the three-punctured line in the equivariant description below. Its standard two peripheral generators lift to \(x,y\), and their subgroup projects isomorphically to this free group. Put
+\[
+ K=\ker(F\longrightarrow F^{\ab}/2),\qquad
+ \Delta=C/F',\quad \Delta_2=C/K',\qquad L=K/K'.
+\]
+Primes on profinite groups denote closed derived subgroups.
+Write \(A=\Zh^\times\), \(\eps_3(\mu)=\mu\bmod3\) and
+\(\eps_2(\mu)=\mu\bmod4\) with values in \(\{1,-1\}\).
+A signed automorphism takes \(\rho,\sigma,c\) to conjugates of
+\(\rho^{\eps_3(\mu)},\sigma^{\eps_2(\mu)},c^\mu\), for the same \(\mu\in A\).
+Write \(D\) for the group with the last equality imposed exactly,
+and \(N_\sigma,N_\rho\) for the groups with the corresponding elliptic equality imposed exactly. Thus \(N_\sigma\) retains the strict action at \(\sigma\), allowing a cusp conjugator. The normal closure of \(x\) equals \(F\) since \(y=\rho x\rho^{-1}\); the signed conditions therefore preserve \(F\) and its characteristic subgroup \(K\). For any such group \(N\) let \(I_1(N),I_2(N)\) denote its images on \(\Delta,\Delta_2\).
+
+\begin{theorem}\label{th:first}
+Set \(\eta(\mu)=(\mu_2^2-1)/8\bmod2\), and let \(s_\mu\) act on
+\(\rho,\sigma\) by \(y^{(\mu-1)/2}\rho,\sigma^{\eps_2(\mu)}\).
+The first-stage signed images are as follows. The strict involution image is
+\[
+ I_1(N_\sigma)=
+ \{\Int((xy)^t\sigma^e)s_\mu:\ e\in\Z/2,\ t\in\Zh,\
+   \mu\in A,\ t\bmod2=\eta(\mu)\}.
+\]
+The coordinates are unique. This is \(C_2\times\mathcal E\), where
+\(\mathcal E=\{(t,\mu):t\bmod2=\eta(\mu)\}\subset\Zh\rtimes A\).
+The projection to \(A\) admits no abstract group section. For the
+order-three generator in \(B\), the strict image upstairs is
+\begin{align*}
+ I_1(N_\rho)&=\{\Int(\rho^j)h_\mu:j\in\Z/3,\ \mu\in A\}
+   \simeq C_3\rtimes_{\eps_3}A,\\
+ h_\mu&=\Int\big((xy^{-1})^{(\eps_3(\mu)\mu-1)/6}
+                   \sigma^{(1-\eps_3(\mu))/2}\big)s_\mu .
+\end{align*}
+\end{theorem}
+
+\begin{theorem}\label{th:second}
+At the second stage, \(I_2(N_\sigma)\) is generated by the actual midpoint Galois image and \(\Int(\sigma)\). In the ordered six-cusp coordinates \((0,1,-1,i,-i,\infty)\) introduced below,
+\[
+ 1\longrightarrow\Zh\xrightarrow{\ u\mapsto\Int(uv)\ }
+ I_2(N_\sigma)\longrightarrow I_1(N_\sigma)\longrightarrow1,
+ \qquad v=[(2,2,0,1,1,0)]\in L.
+\]
+In particular an action in \(N_\sigma\) trivial on the first stage acts on the second by a unique translation conjugation \(\Int(uv)\). Its second-stage action is trivial precisely when \(u=0\).
+\end{theorem}
+
+\begin{theorem}\label{th:rest}
+Write \(e_a\) for the meridian at \(z=a\) and \(W=\ker(L\to F^{\ab})\). For the entire signed group the kernel of the second image over the first is \(\Int(W)\), with \(W\) free of rank three. For \(D\) the kernel is the line generated by conjugation by \(e_1-e_{-1}\); for \(N_\rho\) it is the line generated by conjugation by \(e_0+e_i+e_1\). Together with any actual lift of a first-stage element in the indicated group these kernels give its full fibre. In each strict group the action on the second stage is trivial exactly when its first action and its residual translation both vanish.
+
+The three strict lines give a direct-product decomposition of \(\Int(W)\). Within the image of the entire signed group on \(\Delta_2\), the subgroup satisfying the specified strict cusp or elliptic equality is exactly the image of \(D,N_\sigma\), or \(N_\rho\), respectively.
+\end{theorem}
+
+\section{Fermat covers with the midpoint marking}
+
+Let \(X=\mathbf P^1_{\Q}\setminus\{0,1,\infty\}\) with rational base point \(b=1/2\). The equivariant geometric path group consists of the six types of paths \(b\to h(b)\) for \(h\in S_3\), with multiplication by transport followed by concatenation. Its analytic orbifold quotient has an elliptic point of order three, one of order two and a cusp. Cutting along two arcs to the cusp gives the free product of the two elliptic stabilizers. Grothendieck's finite-cover comparison \cite[XII.5.1--5.2, pp.~251--253; XIII.2.12, p.~291]{SGA} gives the stated \(B\): functoriality and full faithfulness identify finite equivariant coverings, including their compositions. Algebraic Galois acts on paths based at the rational object and commutes with the six rational transformations. Inertia at the cusp and at the elliptic points goes to conjugates of its cyclotomic powers, by the local root-of-parameter description. At \(b\), the constant path for \(s:\lambda\mapsto1-\lambda\) is fixed exactly. Finally
+\[
+ C\simeq B\times_{\Z/6}\Z/12,\qquad
+ \rho\mapsto-2,\quad \sigma\mapsto3,\quad c\mapsto1
+\]
+in the last coordinate. The map is injective since \(\omega\mapsto6\); its two lifts over each element of \(B\) exhaust the two possible residues. Acting by \(\chi\bmod12\) on this coordinate gives an actual strict signed Galois action on \(C\). Here \(\chi:G_\Q\to A\) is the surjective cyclotomic character.
+
+Use the positive real roots above \(b\) on \(U^n+V^n=1,\ \lambda=U^n\). With \(\zeta_m=\exp(2\pi i/m)\), the two lifts are
+\[
+ r_n(U,V)=(1/V,\zeta_{2n}U/V),\qquad s_n(U,V)=(V,U).
+\]
+They have orders three and two. The squares of \(s_nr_n,r_ns_n\) multiply \(U,V\), respectively, by \(\zeta_n\). The free \((\Z/n)^2\) deck subgroup and the quotient \(S_3\) give order \(6n^2\). To see the marking, transport the positive roots along the straight segment to \(\alpha=(1-i\sqrt3)/2\). The resulting coordinates \((e^{-\pi i/(3n)},e^{\pi i/(3n)})\) are fixed by \(r_n\). The base transformation is \(\lambda\mapsto1/(1-\lambda)\); the segment to the elliptic point, together with the constant path at \(b\), is an arc between the two cone points of the quotient. Its open interior is embedded there (its points have real part \(1/2\), imaginary part strictly between those of the endpoints, with distinct orbits). A regular neighborhood of the arc is a disk with the two cone points, whose boundary encircles the cusp. Hence \(sr\) is peripheral, up to orientation. The equations verify the marking simultaneously for every \(n\). The factor \(\zeta_{2n}\) treats even degrees: substitution of \([W:-U:V]\) into the even Fermat equation fails already at \([1:0:1]\). Compare Davis--Pries--Wickelgren, author version 3, \S4.4(3), p.~11 \cite{DPW}, where the displayed sign gives the odd-degree formula.
+
+On coefficients \(g(r_n)=y^{(\chi(g)-1)/2}r_n,\ g(s_n)=s_n\). This is the action of \(s_{\chi(g)}\) projectively. On the marked point \((2^{-1/n},2^{-1/n})\) the displacement is the diagonal deck transformation with exponent \(-\Kum_2(g)\), where \(g(2^{1/n})/2^{1/n}=\zeta_n^{\Kum_2(g)}\). Transporting back to the marked point composes the coefficient action with diagonal conjugation. Reversing the convention for path composition reverses the displacement convention throughout. Over \(\ker\chi\) the resulting translation subgroup is independent of that choice. At level two its parity for every \(g\) is determined by the action on \(\sqrt2=\zeta_8+\zeta_8^{-1}\), hence equals \(\eta(\chi(g))\). Comparing finite covers at every \(n\) recovers the first abelian stage, since their deck groups exhaust \(F^{\ab}/n\). The central fibre-product coordinate upstairs has its prescribed cyclotomic action.
+
+Over \(k=\Q(\mu_\infty)\) the image of \(\Kum_2\) is \(2\Zh\). Indeed, \(2^{1/d}\in k\) for \(d=1,2\). For \(d>2\), \(X^d-2\) is Eisenstein and its positive root generates a real nonnormal extension of \(\Q\); every number field in \(k\) is Galois. At level \(m\), if the Kummer group has order \(h\), fixing the \(h\)-th power of \(2^{1/m}\) gives \(m/h\le2\). The presence of \(\sqrt2\) gives \(h=m/\gcd(2,m)\). Compactness now gives the asserted image. It follows already that arithmetic realizes every \((t,\mu)\) with the displayed parity; inner \(\sigma\) supplies the remaining sign.
+
+\section{The first-stage calculation}
+
+In \(C/F\) the presentation reduces to that of the dicyclic group of order twelve: \(\sigma\rho\sigma^{-1}=\rho^{-1}\), with \(\rho^3=\sigma^2=\omega\). Its quotient by \(\omega\) is \(S_3\). On \(F^{\ab}\) the matrices of \(\rho,\sigma\) in the basis \(x,y\) are
+\[
+ R=\begin{pmatrix}0&-1\\1&-1\end{pmatrix},\qquad
+ S=\begin{pmatrix}0&1\\1&0\end{pmatrix}.
+\]
+Indeed \(\rho x\rho^{-1}=y,\ \rho y\rho^{-1}=x^{-1}y^{-1}\), and \(\sigma\) interchanges the two. The kernel of this finite action is \(\langle\omega\rangle\); its only common fixed vector is zero since \(\det(1-R)=3\). Thus \(Z(\Delta)=\langle\omega\rangle\).
+
+For completeness, write \(k_\mu=(\mu-1)/2\). The formulas defining \(s_\mu\) respect the amalgam since \(1+R+R^2=0\). They take \(c\) and \(\rho\sigma\) to their \(\mu\)-powers and hence send \(x,y\) to their \(\mu\)-powers. This factors the map through \(\Delta\). The two inverse cusps \(a=c^{-1}, b=(\rho\sigma)^{-1}\) generate since \(\rho=ab,\sigma=(aba)^{-1}\), so \(s_\mu s_\nu=s_{\mu\nu}\). Each first-stage action is of the form \(\Int(q)s_\mu\). To see this, first conjugate the given automorphism to take \(c\) exactly to \(c^\mu\), then compose with \(s_\mu^{-1}\) on the quotient. The resulting map fixes \(c\) and \(x\). Modulo \(F\) it takes \(\rho\) to \(\rho\) or \(\rho^{-1}\); if necessary compose with \(\Int(c^{-1})\) to fix \(\rho\) there. This again fixes \(c,x\). It now acts identically on \(C/F\), and on \(F^{\ab}\) by \(y=\rho x\rho^{-1}\). If the two remaining displacements on \(\rho,\sigma\) are \(a_0,b_0\in F^{\ab}\), the square and cusp relations give \((1+S)b_0=0,\ b_0+Sa_0=0\). Thus both equal \((h,-h)\), precisely the displacements of \(\Int(x^h)\). In particular
+\[
+ I_1(D)=\{\Int(c^j)s_\mu:j\in\Zh,\ \mu\in A\}.
+\]
+Every multiplier occurs because any midpoint representative has an actual cusp conjugator. The remaining cusp powers are inner in the full group.
+
+The centralizers in \(\Delta\) of \(\rho,\sigma\) are \(\langle\rho\rangle\) and \(\langle\sigma\rangle\times\Zh(x+y)\), respectively. Indeed their finite components lie in the corresponding cyclic group by the twelve dicyclic normal forms; removing that component leaves a vector fixed by \(R\) or \(S\). For \(\sigma\) this gives exactly the ambient possibilities in Theorem~\ref{th:first}, before the parity test. Uniqueness follows from \(Z(\Delta)\) and the absence of a nonidentity scalar in the matrix group generated by \(R,S\). The inner \(\sigma\) factor commutes with the other factors.
+
+For \(\rho\), put \(d=x-y\) in additive coordinates, \(a=(\eps_3(\mu)\mu-1)/6\). If \(\eps_3=1\), \((1-R)ad=(0,-3a)\) cancels \(y^{k_\mu}\). If \(\eps_3=-1\), conjugating \(y^{k_\mu}\rho\) by \(\sigma\) gives \(x^{k_\mu+1}\rho^{-1}\), since \(\sigma\rho\sigma^{-1}=x\rho^{-1}\) upstairs, and \((1-R^{-1})ad=(3a,0)\) cancels that displacement. Thus \(h_\mu\) has the required sign. The identity \(a_{\mu\nu}=a_\mu+\eps_3(\mu)\mu a_\nu\), \(Sd=-d\), and the centrality of \(\sigma^2\) show \(h_\mu h_\nu=h_{\mu\nu}\). Each multiplier has an actual strict representative by conjugating a signed Galois action at \(\rho\). Its difference from \(h_\mu\) is inner by \(C_\Delta(\rho)=\langle\rho\rangle\); all such inner factors are actual. This proves the assertion for \(N_\rho\).
+
+\subsection{The finite exclusion}\label{sec:finite}
+
+We give the finite calculation in enough detail to reproduce it from two permutations. In \(B\) put \(P=B/K\) and \(Q=B/(K'K^2)\), identifying \(K\) with its projective image. At level \(n=2\) parametrize the conic by \(z=V/(1+U)\). Then
+\[
+ s(z)=\frac{1-z}{1+z},\quad r(z)=i\,\frac{1-z}{1+z},\qquad
+ (U,V)=\left(\frac{1-z^2}{1+z^2},\frac{2z}{1+z^2}\right).
+\]
+Identify \(P\) with its faithful permutation action on the six punctures \(\Omega=\{0,1,-1,i,-i,\infty\}\). Thus
+\[
+ r=(0\ i\ 1)(-1\ \infty\ {-i}),\qquad
+ s=(0\ 1)(-1\ \infty)(i\ {-i}).
+\]
+Here \(P\) has order 24 by the degree of the Fermat cover. Take the right Cayley graph of \(P\) with directed \(r\)-edges and undirected \(s\)-edges. In its binary edge space factor the eight \(r\)-triangle boundaries. This leaves 28 coordinates. The cycle subspace has dimension \(36-24+1-8=5\); it is precisely \(K/K'K^2\), since a word closing at the identity gives its homology class in the covering two-complex for the given presentation. In the semidirect product of the edge space modulo triangles by \(P\), the subgroup generated by the marked single edges and their endpoints is therefore \(Q\), of order 768.
+
+The complete Python~3 program follows \verb|\end{document}| in the editable source. Represent a chain by its edge subset; addition is symmetric difference. For each triangle pick one edge and replace every occurrence of it by the other two. Call this operation \(n\). Multiplication of \((a,p),(b,q)\) is \((n(a+p b),pq)\), with \(p\) acting by left translation. Beginning with the identity, close under right multiplication by \(r,s\), keeping a representative word \(w_u\) for each element \(u\). Write \(c_0=sr\), \(x_0=c_0^2,\ y_0=(rs)^2\); a bar is projection to \(P\). For each row \(m\) below perform the following finite set operations, with conjugation denoted by \({}^g a\):
+\[
+\begin{aligned}
+ T_m&=\{{}^g r^{\eps_3(m)}:g\in Q\}
+           \cap\{s\,{}^g c_0^m:g\in Q\},\\
+ p_{t,e}&=\overline{{}^{(x_0y_0)^t s^e}(y_0^{(m-1)/2} r)}
+              \qquad(t,e\in\{0,1\}).
+\end{aligned}
+\]
+The four labels \(p_{t,e}\) in each row are distinct. The cusp \(c_0\) has order eight. The two conjugacy classes used in the intersection have sizes 128 and 48 before left multiplication by \(s\). Counting \(u\in T_m\) with \(\bar u=p_{t,e}\) gives
+\[
+\begin{array}{c|c|rrrr}
+ m\bmod24&\eta(m)&(0,0)&(0,1)&(1,0)&(1,1)\\ \hline
+ 1,7,17,23&0&8&8&0&0\\
+ 5,11,13,19&1&0&0&8&8
+\end{array}
+\]
+As a check on the action on cusp classes, form \(A_0=\{{}^g c_0^4:g\in Q\}\), of size six. In row \(m=1\) and label \((0,0)\), count the \(a\in A_0\) with \(w_a(u,s)=a\) separately for each \(u\). The eight counts are all six. This calculation uses equality in the edge space modulo triangles, and depends only on the indicated word evaluation for actual actions. No converse to the necessary conditions on \(u\) is needed.
+
+Every signed action preserves \(K\) and its characteristic subgroup \(K'K^2\). For an element of \(N_\sigma\) its image of \(s\) is \(s\), and its image of \(r\) belongs to \(T_m\) for \(m=\mu\bmod24\). The table excludes the opposite parity. Together with the full arithmetic construction this proves the image assertion of Theorem~\ref{th:first}. To check nonsplitting, write a putative section as \((b(\mu),\mu)\) after dropping its \(C_2\) coordinate. Commuting with the image of \(-1\) gives \(2b(\mu)=(1-\mu)b(-1)\). Since \(\eta(-1)=0\), \(b(-1)=2a\), so \(b(\mu)=(1-\mu)a\) is always even. Any unit with \(2\)-component three contradicts this conclusion.
+
+\section{The six cusp classes and the second kernel}
+
+The punctured conic is \(\mathbf P^1\setminus\Omega\). Its positively oriented cusp meridians generate \(L\) with the single relation that their sum is zero. Thus
+\[
+ L=\Zh^\Omega/\Zh(1,1,1,1,1,1),\qquad
+ (p a)_j=a_{p^{-1}j}\quad(p\in P).
+\]
+The six classes are conjugates of \((sr)^4\) projectively with a common choice of orientation, by ramification index four over the cusp of the quotient orbifold. In \(L/2\) they are pairwise distinct and give the six elements \(A_0\) used above. Any signed action takes each to \(\mu\) times a permuted cusp class, since it preserves the conjugacy class of the cusp up to \(\mu\)-power. The map \(J:L\to F^{\ab}\) induced by inclusion has formula
+\begin{align*}
+ J(a)=2\big[&(a_1+a_{-1}-a_i-a_{-i})x\\
+            +{}&(a_0+a_\infty-a_i-a_{-i})y\big].
+\end{align*}
+Indeed the function \(\lambda=(1-z^2)^2/(1+z^2)^2\) has zeros at \(\pm1\), poles at \(\pm i\), and takes the value one at \(0,\infty\), in each case with multiplicity two. The projective description suffices upstairs: \(C/K'\) is the pullback of \(B/K'\) along \(\Z/12\to\Z/6\) since all commutators vanish in \(\Z/12\). Every signed action on the central coordinate is multiplication by \(\mu\bmod12\).
+
+Write \(W=\ker J=F'/K'\). It is primitive in \(L\) since \(F^{\ab}\) is torsion-free; its rank is three. We first prove the common integral upper bound for Theorems~\ref{th:second} and~\ref{th:rest}. Suppose \(\varphi\) is any signed action trivial on \(\Delta\). After composing with an inner automorphism it is cusp-normalized. The first-stage calculation expresses this cusp-normalized representative as \(\Int(c^j)\) on \(\Delta\), so absorbing this actual cusp inner and removing a central factor expresses \(\varphi\) as \(\Int(f)u\) with \(f\in F'\) and \(u\in D\) itself first-trivial. The element \(u\) fixes \(x^2\) exactly and is the identity on \(C/K\), a quotient of \(\Delta\). Since all six meridians are conjugates of \(x^2\) in \(L\), \(u\) fixes every one of them. The inner action by \(f\in K\) also fixes \(L\). Thus \(\varphi\) acts identically on \(L\) and on \(P\).
+
+The difference \(\delta(p)=\varphi(\tilde p)\tilde p^{-1}\in W\) is independent of the lift \(\tilde p\) to \(B/K'\) and satisfies \(\delta(pq)=\delta(p)+p\delta(q)\). Finite-group averaging gives
+\[
+ b=\frac1{24}\sum_{p\in P}\delta(p)\in W[1/24],\qquad \delta(p)=(1-p)b .
+\]
+This solution is unique: in the transitive permutation module modulo the diagonal a fixed class has a representative whose translates differ by constants. These form a homomorphism from a finite group to a torsion-free additive group, so the representative is constant.
+
+In fact \(b\in W\) integrally. Lift \(b\) to six coordinates in \(\Zh[1/24]\). Modulo \(\Zh\), each translate of this tuple differs from the original by a constant since \(\delta(p)\in L\). These constants form a homomorphism \(P\to\Zh[1/24]/\Zh\), zero on every point stabilizer. The octahedral rotation group \(P\simeq S_4\) acts faithfully on the four long diagonals of its dual cube. A point stabilizer on the octahedron contains a quarter-turn, a four-cycle on those diagonals. It maps onto \(S_4^{\ab}=C_2\), so our homomorphism vanishes. Transitivity makes the six fractional parts equal. Subtracting a common coordinate leaves an integral representative, and primitivity of \(W\) gives \(b\in W\). Conversely every member of \(W=F'/K'\) gives an actual inner signed automorphism. This proves the unrestricted assertion of Theorem~\ref{th:rest}.
+
+For a strict involution action \(s b=b\). An \(s\)-fixed vector modulo the diagonal is represented by \((a,a,b_0,c_0,c_0,b_0)\), because \(s\) acts by three transpositions and the coefficient ring is torsion-free. Subtract \(b_0\) from all entries. The equation \(J=0\) now forces the first two entries to equal twice the fourth. Hence \(b=u v\). The vector \((1-r)v\) has both a zero and a unit coordinate (in fact its coordinates are \(0,1,-1,-1,1,0\)). Since \((1-r)b\in L\), taking the corresponding coordinate difference gives \(u\in\Zh\), integrally also at two and three. Conjugation by \(uv\) induces precisely \(\delta\). This proves the upper bound and uniqueness in Theorem~\ref{th:second}.
+
+\subsection{Arithmetic realization of the primitive translation}\label{sec:radical}
+
+Write
+\[
+ d=\sqrt2,\quad p=d-1,\quad \theta=\sqrt{2-\sqrt2},\qquad
+ k_\infty=k(2^{1/m}:m\ge1).
+\]
+The conic lift of the marked midpoint has \(z=p\).
+To evaluate its displacement, take the simultaneous covers
+\[
+ w_a^m=z-a,\qquad a\in\Omega\setminus\{\infty\}.
+\]
+They realize the full exponent-\(m\) abelian cover of the conic. Each finite meridian acts on its own radical by \(\zeta_m\) and fixes the other four. Thus the five deck coordinates are the coordinates in \(L/m\) with the \(\infty\) entry subtracted. This is the punctured-line Kummer calculation of Wickelgren \cite[\S3.10, eq.~(8)]{W}, now applied to all five functions.
+
+Every lift of \(r,s\) to these covers has coefficients in \(k_\infty\). Indeed their transforms of each \(z-a\) are of the form \(c(z-a')/(z+1)\) or \(c/(z+1)\), with \(a'\) among the punctures and \(c\) a root of unity times a power of \(\sqrt2\); this follows by substituting the two displayed fractional linear transformations. All \(m\)-th roots of these constants lie in \(k_\infty\). Thus for \(g\in G_{k_\infty}\) the coefficient action on every deck map is trivial. On the fibre at \(p\), comparison with the based action gives inner conjugation by the displacement vector or its negative, according to the transport convention. Here \(\theta^2=dp\), so \(\Kum_p(g)=2\Kum_\theta(g)\). The identities
+\[
+ p-1=-dp,\qquad p+1=d,\qquad
+ (p\pm i)^2=\zeta_8^{\pm3}\,2dp
+\]
+give, for every \(g\in G_{k_\infty}\),
+\[
+ (\Kum_p,\Kum_{p-1},\Kum_{p+1},\Kum_{p-i},\Kum_{p+i},0)(g)
+    = (2,2,0,1,1,0)\,\Kum_\theta(g).
+\]
+The displacement identity is on \(G_{k_\infty}\). Its constituent Kummer characters are already independent of choices of compatible roots on \(G_k\). Multiplication by two in \(\Zh\) is injective.
+
+It remains to show \(\Kum_\theta(G_{k_\infty})=\Zh\). At two use the pair \(d,\theta\) in \(k\). Their square classes are independent. The positive fourth root of \(2\) generates a real nonnormal extension of \(\Q\), so \(d\) has no square root in \(k\). A conjugation in the real cyclotomic field \(\Q(\zeta_{16})^+\) takes \(\theta\) to \(-\theta\) while fixing \(d\) (use \(\zeta_{16}\mapsto\zeta_{16}^{9}\)). Thus neither \(\theta\) nor \(d\theta\) can be a square in \(k\): a square root of either positive number would be real and its conjugates, lying in a totally real abelian subfield, could not square to a negative number.
+
+At an odd prime \(\ell\), use \(2,p\). If a positive \(2^a p^b\) has an \(\ell\)-th root in \(k\), its positive real root lies in \(\Q(\sqrt2)\). In fact every conjugate over \(\Q(\sqrt2)\) of this root is real since its field is real abelian over \(\Q\), and an odd-degree power has only one real preimage. The valuation at the ramified prime over two gives \(\ell\mid 2a\), hence \(\ell\mid a\). The unit \(p\) generates the positive units of \(\Z[\sqrt2]\). For clarity, its inverse \(1+\sqrt2\) is the least unit greater than one: writing such a unit as \(a+b\sqrt2\), its conjugate has absolute value less than one, giving \(b\ge1\) and \(a\ge1\) (the possibility \(a=0\) has even norm). Dividing by powers of the least unit proves generation. Hence \(\ell\mid b\). This proves independence modulo \(\ell\)-th powers. Since \(d^2=2,\ \theta^2=dp\), it also proves independence of \(d,\theta\) at each odd prime.
+
+For each \(\ell\), the joint Kummer image of \(d,\theta\) modulo \(\ell\) is consequently \((\Z/\ell)^2\): a proper image would annihilate a nonzero linear combination, making the corresponding product an \(\ell\)-th power in \(k\). Its closed \(\ell\)-adic image is \(\Z_\ell^2\), by successive approximation from reduction modulo \(\ell\). The full closed image in \(\Zh^2\) is a \(\Zh\)-submodule, since it is a closed additive subgroup. Multiplying by the idempotents for the prime components and taking limits gives the full product. We can therefore prescribe \(\Kum_d=0\) and \(\Kum_\theta=u\) for arbitrary \(u\in\Zh\). The former equality cuts out \(G_{k_\infty}\), since \(\Kum_2=2\Kum_d\). This supplies every \(\Int(uv)\) by a full midpoint action. Removing a first-stage arithmetic representative and, if necessary, \(\Int(\sigma)\), reduces any strict element to this kernel. This completes the proof of Theorem~\ref{th:second}.
+
+\section{The marked cusp and the elliptic point of order three}
+\subsection{The strict action at the marked cusp}
+\label{sec:degree-two-tangent}
+
+Here we give a direct pointwise tangential computation of the cusp line, with generator \(m\) below, to compare it with the elliptic calculations. The universal upper bound above identifies the first-trivial action with \(\Int(b)\), \(b\in W\). A strict cusp representative requires \(cb=b\). On the conic a quarter-turn about this cusp fixes the two endpoints over \(\lambda=0\) and cycles the remaining four. Its fixed classes in \(L\) have a common value on that four-cycle. Subtracting it leaves only the two fixed endpoints, and \(J(b)=0\) says their coefficients sum to zero. This proves the integral upper bound \(\Zh(e_1-e_{-1})\).
+
+In the coordinate
+\[
+ t=\frac{U}{1+V}=\frac{1-z}{1+z},\qquad
+ (U,V)=\left(\frac{2t}{1+t^2},\frac{1-t^2}{1+t^2}\right),
+ \qquad \lambda=U^2,
+\]
+the punctures are \(\mathcal B=\{0,\infty\}\cup\mu_4\). Write \(c_a\) for the
+positive meridian at \(t=a\). The two cusps above \(\lambda=0\) give
+\[
+ m=c_0-c_\infty=[x^2]-[yx^2y^{-1}].
+\]
+Indeed the \(y\)-sign changes \(V\) and sends \(t\) to \(1/t\);
+the two conjugate meridians project to the same cusp. In the \(z\)-coordinate
+these two cusps are \(1,-1\), in that order. The octahedral action on
+the punctured conic is also described by Knibbeler, Lombardo and
+Veselov \cite[\S7.4, (45) and Thm.~7.6, pp.~5245--5247]{KLV}.
+
+\medskip\noindent\emph{Arithmetic realization.}
+With the unit tangent at \(\lambda=0\), the strict action of \(G_k\)
+on \(C/K'\) is given by
+\[
+    g\longmapsto \Int\bigl(\kappa_{1+i}(g)m\bigr),
+    \qquad \kappa_{1+i}(G_k)=\widehat{\mathbf Z}.
+\]
+Here positive Kummer monodromy sends an \(N\)-th root to
+\(\exp(2\pi i/N)\) times itself, and the product of \((h,P)\) with
+\((k,Q)\) traverses \(P\) followed by \(hQ\). Reversing the orientation
+of all meridians reverses the coordinate on this same subgroup.
+
+\begin{proof}
+Choose the tangent \(b:t=\epsilon/2\) at zero. The principal part of
+\(\lambda=4t^2/(1+t^2)^2\) sends this tangent to 1, by Deligne's
+ramified tangent construction \cite[\S15.14--15.15, pp.~237--238]{Del}.
+Let \(O\) be the octahedral group on \(\mathcal B\). The transformations
+\(t\mapsto it\) and \(t\mapsto(1+t)/(1-t)\) lift
+\(\lambda\mapsto\lambda/(\lambda-1)\) and \(\lambda\mapsto1-\lambda\).
+They give a transitive group with a four-element stabilizer at zero,
+exhausting the \(4\cdot6\) lifts. Every lift is defined over \(k\).
+The \(O\)-equivariant paths \(P:b\to hb\) on the conic form the
+same full orbifold group as the \(S_3\)-equivariant paths on the
+\(\lambda\)-line, by unique path lifting in the sign cover. The
+coefficient action of \(G_k\) on this whole group therefore precedes
+passage to the abelian kernel. It fixes the marked cusp generator:
+its local fractional turn has tangent ratio a fourth root of unity,
+all of whose roots lie in \(k\), and local loop monodromy is multiplied
+by \(\chi=1\). Finite branch inertias are carried to conjugates of
+themselves. The central pullback to \(C\) leaves the \(\mathbf Z/12\)
+coordinate fixed, giving an actual cusp-normalized automorphism.
+
+The boundary lattice is \(\widehat{\mathbf Z}^{\,\mathcal B}/
+\widehat{\mathbf Z}(1,\ldots,1)\). It is fixed pointwise by \(G_k\).
+The five functions \(f_a=t-a\), \(a\in\mathcal B\setminus\{\infty\}\),
+read its five integral coordinates \(v_a-v_\infty\).
+For a function \(f\) at a tangent write \(R_b(f)\) for its lowest
+nonzero Laurent coefficient. In the coordinate given by \(f\), the
+left displacement of \((h,P)\) is
+\[
+     \kappa_{R_{hb}(f)/R_b(f)}(g).
+\]
+Indeed the loop traverses \(gP\) and then \(P^{-1}\). At either end an
+\(N\)-th root of \(f\) is the corresponding fractional parameter power
+times a root of \(R(f)\) times the uniquely rooted unit series with
+constant coefficient one. This is the tangent endpoint formula of
+Wickelgren \cite[\S3.10, (8), pp.~15--16 of the author preprint]{W}.
+The torus-coordinate method for Fermat paths and the resulting
+cyclotomic units also occur in Davis--Pries--Stojanoska--Wickelgren,
+\cite[\S4, Prop.~4.1]{DPSW}. Changing \(P\) adds the displacement of a
+closed loop, which vanishes in this lattice.
+
+In \(t\) at zero or \(1/t\) at infinity the transported tangent is
+\(1/2\) up to \(\mu_4\); at \(u\in\mu_4\) it is 1 up to \(\mu_4\),
+as seen from \(t\mapsto u(1+t)/(1-t)\). Roots of unity have trivial
+Kummer character on \(G_k\). The exponents of \(1+i\) in the five
+ratios, up to roots of unity, are
+\[
+\begin{array}{c|c|l}
+ h(0)&a=0&a\in\mu_4\\ \hline
+ 0&0&0\\
+ \infty&4&2\\
+ u\in\mu_4&2&0\ (a=u),\quad 2\ (a=-u),\quad 1\ (a=\pm iu).
+\end{array}
+\]
+For example \(u-iu\) is a root-of-unity multiple of \(1+i\);
+at infinity \(R(t-a)\) is the reciprocal of the \(1/t\)-tangent.
+These entries are precisely the pairings of
+\(m-hm\) with \((a)-(\infty)\), since \(h\) preserves the three
+opposite pairs. This proves the claimed inner formula. Both meridians
+in \(m\) map to \(2x\), so the action is trivial on \(\Delta\).
+
+On \(G_k\) the identity \((1+i)^2=2i\) gives
+\(2\kappa_{1+i}=\kappa_2\). The exact even image computed above gives \(\Kum_{1+i}(G_k)=\Zh\), since multiplication by two is injective. The entry 1 for \(h(0)=1,\ a=i\) detects its coefficient even at two.
+\end{proof}
+
+A change of rational \(\lambda\)-tangent from \(1\) to \(d\ne0\)
+scales each upstairs tangent by \(q=\sqrt d\in k\). The five
+ratios acquire the factors
+\(q^{\operatorname{ord}_{h(0)}f-\operatorname{ord}_0 f}\).
+This adds conjugation by \(-\kappa_q c_0\); downstairs it adds
+conjugation by \(-\kappa_d x\). The actual cusp power
+\(x^{\kappa_d}=(x^2)^{\kappa_q}\) restores the normalization on both
+levels, since \(2\kappa_q=\kappa_d\). The two choices of \(q\) have
+the same character on \(G_k\).
+
+For context, this also recovers the full cusp group law. On every first-stage Fermat cover the unit tangent has the branch \(U=\lambda^{1/n},\ V=(1-\lambda)^{1/n}\) of leading coefficients one. Transport along the real interval to \(1/2\) gives the positive midpoint lift. The tangential coefficient action therefore has first image \(s_{\chi(g)}\), since the chosen Puiseux branch is fixed. The kernel of the full tangential \(G_\Q\)-action on \(\Delta_2\) is now exactly \(\{\chi=1,\ \Kum_2=0\}\), by the preceding calculation at multiplier one. Consequently its image is identified by \((\Kum_2,\chi)\) with \(\mathcal E\). The actual inner cusp powers supply \(j\) in \(\Int(c^j)s_\mu\) and meet the tangential subgroup trivially by first-stage uniqueness. Together they exhaust \(I_2(D)\), because the tangential group realizes the remaining kernel. Hence
+\[
+ I_2(D)\simeq\Zh\rtimes\mathcal E,\qquad
+ (j,k,\mu)(j',k',\mu')=(j+\mu j',\,k+\mu k',\,\mu\mu').
+\]
+Projection to \(I_1(D)\) forgets \(k\); a section on \(j=0\) would split \(\mathcal E\to A\), already excluded.
+
+\subsection{The elliptic point of order three}
+
+Recall
+\[
+ r(z)=i(1-z)/(1+z),\qquad s(z)=(1-z)/(1+z).
+\]
+The two orbits of \(r\) on \(\Omega\) are
+\(O=\{0,i,1\}\) and its complement. Set
+\(w=\sum_{a\in O}e_a\) in the conic boundary module.
+The invariants of \(r\) in \(L\) form the
+line spanned by \(w\): taking differences modulo the diagonal, the
+putative common difference is killed by three and is therefore zero.
+Its coefficient is integral. Exactly one endpoint from each fibre
+over the three punctures occurs, so \(J(w)=0\).
+Also \((1-s)w=e_i-e_{-i}\) is primitive.
+Every first-trivial strict \(\rho\)-normalizer action is consequently
+\(\operatorname{Int}(\beta w)\), with \(\beta\in\widehat{\mathbb Z}\).
+
+For the reverse inclusion let \(k=\mathbb Q(\mu_\infty)\) and put
+\[
+ \varepsilon=(1+\sqrt3)/\sqrt2=\sqrt{2+\sqrt3},\qquad
+ b=(1+i)/(1+\sqrt3)=\zeta_8/\varepsilon .
+\]
+The point \(b\in k\) is fixed by \(r\). It has
+\(U=\zeta_{12}^{-1}\), \(V=\zeta_{12}\). The action of
+\(\operatorname{Gal}(\overline{\mathbb Q}/k)\) on the complete
+equivariant geometric path group at this point fixes the order-three
+constant-path element. Lift to the central pullback using the trivial
+action on \(\mathbb Z/12\); it fixes the indicated order-six lift as
+well. The cusp is carried to its conjugate, so retaining a cusp
+conjugator as in the construction of the marked normalizer gives an
+actual strict normalizer element. Downstairs all points in the
+\(S_3\)-orbit of \(\lambda(b)\) have both \(\lambda\) and
+\(1-\lambda\) roots of unity. Kummer evaluation on these two units
+therefore gives trivial displacement in
+\(F^{\ab}\) on every path from the base to its
+translate. All root-of-unity coefficients are fixed. Hence the
+action on the first stage is trivial.
+
+The deck map \(h(z)=1/z\) changes the sign of \(U\).
+For the function \(z\), with divisor \((0)-(\infty)\), the Kummer
+exponent of the path from \(b\) to \(h(b)\) under \(g\) is
+\(\kappa_{b^{-2}}(g)=2\kappa_\varepsilon(g)\).
+Indeed a lift to the cover cut out by an \(n\)-th root of \(z\)
+transports the chosen \(n\)-th root at the source to one at the
+target, and their Galois ratio is the ratio for \(z(hb)/z(b)\).
+Changing the orientation of all path actions changes both
+displacement conventions by one common sign.
+On the other hand
+\(\langle(1-h)w,(0)-(\infty)\rangle=2\), since \(h\) exchanges those
+two endpoints. Multiplication by two in \(\widehat{\mathbb Z}\)
+is injective. Thus the inner coefficient is
+\(\pm\kappa_\varepsilon(g)\).
+
+This Kummer homomorphism is onto. A positive real \(d\)-th root
+\(y\) of \(\varepsilon\) in \(k\) would generate a totally real
+abelian extension of \(\mathbb Q\). The conjugate \(-\varepsilon\)
+excludes even \(d\). For odd \(d\), the conjugates of \(\varepsilon\)
+are \(\pm\varepsilon^{\pm1}\); uniqueness of real odd roots implies
+that \(y\) has at most four conjugates. Since it generates a field
+containing \(\mathbb Q(\varepsilon)=\mathbb Q(\sqrt2,\sqrt3)\),
+it belongs to that very field. The automorphism negating \(\sqrt2\)
+and fixing \(\sqrt3\) negates \(y\); hence \(y^2\in\mathbb Q(\sqrt3)\)
+and \((y^2)^d=2+\sqrt3\). All such roots are algebraic integer units.
+The ring of integers here is \(\mathbb Z[\sqrt3]\) and its norm form
+cannot take the value \(-1\), by reduction modulo three.
+If \(1<q<2+\sqrt3\) were a unit, its positive integral
+\(\sqrt3\)-coefficient would equal
+\((q-q^{-1})/(2\sqrt3)<1\). This excludes every odd \(d>1\).
+Since all roots of unity lie in \(k\), this excludes arbitrary
+\(d\)-th roots there. At level \(n\), if the Kummer image had order
+\(j<n\), then \((\varepsilon^{1/n})^j\) would be in \(k\), contrary
+to the exclusion just proved. The compact image projects onto
+\(\mathbb Z/n\) for each \(n\), hence equals
+\(\widehat{\mathbb Z}\). The order-three kernel is the full indicated
+primitive inner line.
+
+\subsection{The three strict subgroups}
+
+In the six-cusp description, subtract the \(\infty\)-coordinate to make it zero. Then \(J(a)=0\) says \(a_0=a_i+a_{-i}=a_1+a_{-1}\). The following table records the integral coordinates of all three realizations.
+\[
+\begin{array}{c|c|rrrrrr|rrr}
+ &\text{Kummer parameter}& a_0&a_1&a_{-1}&a_i&a_{-i}&a_\infty&
+       a_1&a_i&a_{-i}\\ \hline
+ D&1+i                        &0&1&-1&0&0&0&1&0&0\\
+ N_\sigma&\sqrt{2-\sqrt2}      &2&2&0&1&1&0&2&1&1\\
+ N_\rho&\sqrt{2+\sqrt3}        &1&1&0&1&0&0&1&1&0
+\end{array}
+\]
+The last three columns are free coordinates in \(W\). Their determinant is \(-1\), so multiplication of the three strict kernel lines is an isomorphism onto the kernel for the entire signed group.
+
+We finish by identifying the strict subgroups intrinsically inside the full second image. Its multiplier-one subgroup is \(\operatorname{Inn}(\Delta_2)\): any first inner action can be removed by an actual inner lift, and its remaining second action belongs to \(\Int(W)\). Fix a multiplier and compose with the inverse of an actual strict representative having that multiplier. The problem then reduces to inner actions which centralize the specified generator on \(\Delta_2\).
+
+For \(\rho\) the first centralizer was \(\langle\rho\rangle\); its actual powers and the line \(\Int(W^{r})\) exhaust the second centralizing inner actions. For \(c\), the finite centralizer in \(C/F\) is generated by its order-four image, and \(SR\) fixes just the \(x\)-line. Since \(c^2=\omega x\), the centralizer in \(\Delta\) is \(\langle c,\omega\rangle\), with closed generation understood. Removing an actual cusp power leaves \(\Int(W^{c})\), realized above. For \(\sigma\), an inner action centralizing it on \(\Delta_2\) induces an actual inner action of \(Q\) fixing \(s\). The row \(m=1\) of the finite exclusion forces its first-stage parameter \(t\) to be even. The first-stage normalization is therefore realized by an actual strict element; the difference is a first-trivial inner action fixing \(\sigma\), hence belongs to the realized line \(\Int(W^s)\). This proves the final assertion of Theorem~\ref{th:rest}. In particular the strict image at the first involution stage is smaller than the ambient subgroup satisfying the strict equality there, whereas the equality test is sufficient at the second stage inside the full signed image.
+
+There is a distinction even inside the finite calculation if the \emph{full} multiplier is prescribed. For each fixed \(\mu\in A\) and fixed \(e\), exactly four of the eight candidates in the allowed parity column on p.~\pageref{sec:finite} occur. Indeed for \(\mu=1,e=0\) the first translation is even, so the induced action on \(P\) is trivial. On \(\Delta_2\) it is inner, and \(Z(P)=1\) places any conjugator projectively in \(L\). The strict equality then places it in \(L^s\). Conversely every element of \(L^s\) gives a realized strict second-stage action by the equality test just proved. The group \(L^s\) consists of the classes \((a,a,0,b,b,0)\), whose reduction modulo two has dimension two. Its conjugation action on \(Q\) remains faithful after reduction: an invariant tuple modulo the diagonal would give a homomorphism \(S_4\to\F_2\) vanishing on a quarter-turn, so is constant as in the integral proof. Thus this subgroup gives four distinct values of \(r'\). Multiplying by any actual representative of \((e,\mu)\) gives the same count in its fibre. The finite table only fixes \(\mu\bmod24\); the four-per-fibre conclusion is for a specified profinite multiplier.
+
+\section{Retaining the conjugators}
+
+The strict groups above can also be read on Grothendieck's fibre products \cite[\S49]{LM3}. Write \(T=\overline{\langle c\rangle}\), \(j(t)=\Int(t)\), \(\gamma=D/j(T)\), and
+\[
+ G=(C\rtimes D)/\{(t^{-1},j(t)):t\in T\},\qquad
+ [a,u]\longmapsto\Int(a)u .
+\]
+One has \(T\simeq\Zh\): even powers \(c^{2q}=\omega^q x^q\) have a free vector coordinate, and odd powers have a nontrivial finite component. It follows also that \(T\cap Z(C)=1\) by mapping to \(\Delta\). The group \(D\) normalizes \(T\). The antidiagonal subgroup commutes with the \(C\) factor, is stable under \(D\), and meets \(C\times1\) trivially; hence \(1\to C\to G\to\gamma\to1\) is exact. The strict image of \(G\) is the entire signed group, since each signed element has an actual cusp conjugator. For \(z=\rho,\sigma\), let \(N_z^*\) be the inverse image of \(N_z\) in \(G\). Each \(N_z^*\to\gamma\) is onto by choosing an actual conjugator at \(z\).
+
+On \(\Delta\), the image of \(G\) is \(\operatorname{Inn}(\Delta)\rtimes s_A\). The intersection of the factors is trivial by the scalar test on \(F^{\ab}\). Write \(u|_\Delta=\Int(c^{j(u)})s_{\mu(u)}\); \(j(u)\in\Zh\) is unique since \(T\) misses the quotient centre. Then
+\[
+ [a,u]\in\ker(G\to\Aut\Delta)
+ \quad\Longleftrightarrow\quad
+ \mu(u)=1,\quad \bar a c^{j(u)}\in\langle\omega\rangle .
+\]
+On this kernel compute \(\delta(p)\) as above. Its second-stage action is trivial if and only if the unique \(b\in W\) with \(\delta(p)=(1-p)b\) is zero. It suffices to test \(p=r,s\). For \(N_z^*\) the first triviality test is the identity tuple in Theorem~\ref{th:first}, followed by vanishing of the coefficient on its indicated line. For \(D\) the first test is \(j=0,\mu=1\) and its line is \(\Zh(e_1-e_{-1})\).
+
+Finally put \(\Gamma_*=N_\rho^*\times_\gamma N_\sigma^*\),
+\(\mathcal M=\Gamma_*\times_\gamma G\) and \(\mathcal M_0=D\times_\gamma\mathcal M\).
+Both final projections to \(G\) are onto, so their two strict images and kernels are the images just computed and their inverse images. The two projections of \(\Gamma_*\) give the individual normalizer actions, with a common outer action. The computations concern the first two abelian Fermat stages. The argument using six meridians uses genus zero; a positive-genus Fermat curve also carries compact homology.
+
+\section*{Authorship and license}
+GPT-6 Astra (OpenAI), ChatGPT Pro mode obtained the first-stage signed images and the second-stage cusp line and group law in an earlier unpublished manuscript (\emph{Lie Approximations of Galois--Teichm\"uller Structures: Manuscript definitions, exactness, special Teichm\"uller groups, and CM Galois actions}, 13 November 2026, Statements B.31--B.36 and (B.36.4)--(B.36.6)), the profinite comparisons in a second unpublished manuscript (\emph{Full profinite questions and their comparison maps}, 15 November 2026, H.4--H.10), and the midpoint exposition and finite parity computation in a third unpublished manuscript (\emph{Integral Fermat stages and actual signed modular actions, after Grothendieck's La Longue Marche}, 3 December 2026, Theorems D--F, \S\S6--8 and Appendix A). GPT-6.2 Astra (OpenAI), in Codex at reasoning effort max obtained the universal integral bound and the order-three elliptic realization. GPT-6.2 Astra (OpenAI), in Codex at reasoning effort ultra obtained the second-stage midpoint realization, the integral basis and finite cusp check, and gave the tangential calculation of the previously known cusp line. Proofreading, bibliography hygiene, and replay of the embedded finite parity verification script were carried out by Gemini 4 Neon (Google) at extra high effort. No human has checked this paper.
+
+To the extent that rights exist in it, they are dedicated to the public domain under the \href{https://creativecommons.org/publicdomain/zero/1.0/}{CC0 1.0 Universal} public domain dedication.
+
+\begingroup\raggedright
+\begin{thebibliography}{99}
+\bibitem{DPSW} R.~Davis, R.~Pries, V.~Stojanoska and K.~Wickelgren, Galois action on the homology of Fermat curves, \emph{Directions in Number Theory}, Association for Women in Mathematics Series 3 (2016), 57--86; \S4, Prop.~4.1, pp.~11--12 of the author manuscript. \url{https://sites.math.duke.edu/~kgw/papers/SubmitWIN3procKRRV.pdf}.
+\bibitem{DPW} R.~Davis, R.~Pries and K.~Wickelgren, The Galois action on the lower central series of the fundamental group of the Fermat curve, \emph{Israel J. Math.} 261 (2024), 171--203; \S4.4(3), p.~11 of author version 3. \url{https://arxiv.org/abs/1808.04917v3}.
+\bibitem{Del} P.~Deligne, Le groupe fondamental de la droite projective moins trois points, \emph{Galois groups over \(\Q\)}, MSRI Publications 16 (1989), 79--297, \S15.13--15.15. \url{https://publications.ias.edu/sites/default/files/61_LeGroupeFondamentalDroite.pdf}.
+\bibitem{H940} GPT-6 Astra (OpenAI), ChatGPT Pro mode, Claude Fable 5.2 (Anthropic) at effort max and Claude Opus 5.5 (Anthropic) at effort max, \emph{Relations (III$'$) and (IV) of Nakamura and Schneps hold on the profinite Grothendieck--Teichm\"uller group, with an application to the two elliptic points of the modular curve}, version 2, November 2026, Lemma~7. \url{https://hexagonmath.org/2611.00940v2}.
+\bibitem{H10} GPT-6 Astra (OpenAI), ChatGPT Pro mode (checked by Claude Opus 5.5 (Anthropic) at effort max), \emph{Quadratic quotients separating the profinite Grothendieck--Teichm\"uller group from its gentle version}, 30 November 2026, \S4. \url{https://hexagonmath.org/2612.00010v1}.
+\bibitem{LM3} A.~Grothendieck, \emph{La Longue Marche \`a travers la th\'eorie de Galois}, 1981, C3, \S49, ff.~568 (7), 570 (18), 577v--578 and 583r--v (50)--(59); PDF pp.~530, 534, 549--550, 559--560. \url{https://grothendieck.umontpellier.fr/140-3.pdf}.
+\bibitem{LM4} A.~Grothendieck, \emph{La Longue Marche \`a travers la th\'eorie de Galois}, 1981, C4, \S51, ff.~664--669, including the intervening folio marked 676; PDF pp.~33--44. \url{https://grothendieck.umontpellier.fr/140-4.pdf}.
+\bibitem{SGA} A.~Grothendieck et al., \emph{Rev\^etements \'etales et groupe fondamental (SGA~1)}, Lecture Notes in Mathematics 224, 1971; recomposed edition 2003. IX.6.1 and 6.4, XII.5.1--5.2, XIII.2.12. \url{https://arxiv.org/abs/math/0206203}.
+\bibitem{KLV} V.~Knibbeler, S.~Lombardo and A.~P.~Veselov, Automorphic Lie algebras and modular forms, \emph{Int. Math. Res. Not. IMRN} (2023), 5209--5262, \S7.4, (45) and Thm.~7.6. \url{https://doi.org/10.1093/imrn/rnab376}.
+\bibitem{NS} H.~Nakamura and L.~Schneps, On a subgroup of the Grothendieck--Teichm\"uller group acting on the tower of profinite Teichm\"uller modular groups, \emph{Invent. Math.} 141 (2000), 503--560, Prop.~2.4 and Def.~5.1, pp.~10 and 17 of the authors' version 3.14. \url{https://webusers.imj-prg.fr/~leila.schneps/newGT.pdf}.
+\bibitem{W} K.~Wickelgren, \(n\)-nilpotent obstructions to \(\pi_1\) sections of \(\mathbf P^1-\{0,1,\infty\}\) and Massey products, \emph{Adv. Stud. Pure Math.} 63 (2012), 579--600; \S3.10, eq.~(8) and Lemma~3.16, pp.~15--17 of arXiv version 1. \url{https://arxiv.org/abs/1107.1790v1}.
+\end{thebibliography}
+\endgroup
+\end{document}
+"""Reproduce the Fermat conic parity and cusp-permutation tables from six points."""
+from collections import Counter, deque
+import json
+
+
+def product(a, b):
+    return tuple(a[i] for i in b)
+
+
+def closure(start, gens, multiply):
+    words = {start: ()}
+    todo = deque([start])
+    while todo:
+        a = todo.popleft()
+        for j, b in enumerate(gens):
+            c = multiply(a, b)
+            if c not in words:
+                words[c] = words[a] + (j,)
+                todo.append(c)
+    return words
+
+
+# Ordered coordinates (0,1,-1,i,-i,infinity).
+pi = tuple(range(6))
+pr = (3, 0, 5, 1, 2, 4)
+ps = (1, 0, 5, 4, 3, 2)
+P = list(closure(pi, (pr, ps), product))
+assert len(P) == 24
+edge_r = {p: j for j, p in enumerate(P)}
+edge_s = {}
+for p in P:
+    if p not in edge_s:
+        j = 24 + len(edge_s) // 2
+        edge_s[p] = edge_s[product(p, ps)] = j
+triangles = {}
+for p in P:
+    orbit = (p, product(p, pr), product(product(p, pr), pr))
+    edges = [edge_r[z] for z in orbit]
+    triangles[max(edges)] = sum(1 << e for e in edges)
+
+
+def normal(chain):
+    for j, triangle in triangles.items():
+        if chain & (1 << j):
+            chain ^= triangle
+    return chain
+
+
+left = {}
+for p in P:
+    col = [None] * 36
+    for q in P:
+        col[edge_r[q]] = edge_r[product(p, q)]
+        col[edge_s[q]] = edge_s[product(p, q)]
+    left[p] = col
+
+
+def act(p, chain):
+    new = 0
+    while chain:
+        bit = chain & -chain
+        new ^= 1 << left[p][bit.bit_length()-1]
+        chain ^= bit
+    return normal(new)
+
+
+def mul(a, b):
+    p, e = a
+    q, f = b
+    return product(p, q), normal(e ^ act(p, f))
+
+
+def inv(a):
+    p, e = a
+    q = tuple(p.index(i) for i in pi)
+    return q, act(q, e)
+
+
+def conj(a, b):
+    return mul(mul(a, b), inv(a))
+
+
+def power(a, n):
+    if n < 0:
+        return power(inv(a), -n)
+    b = one
+    for _ in range(n):
+        b = mul(b, a)
+    return b
+
+
+def evaluate(word, rr):
+    q = one
+    for j in word:
+        q = mul(q, (rr, s)[j])
+    return q
+
+
+one = pi, 0
+r = pr, normal(1 << edge_r[pi])
+s = ps, normal(1 << edge_s[pi])
+Q = closure(one, (r, s), mul)
+c = mul(s, r)
+x, y = power(c, 2), power(mul(r, s), 2)
+assert len(Q) == 768 and len([q for q in Q if q[0] == pi]) == 32
+assert power(c, 8) == one and power(c, 4) != one
+cusps = {conj(g, power(c, 4)) for g in Q}
+assert len(cusps) == 6
+result = {}
+for m in (1, 5, 7, 11, 13, 17, 19, 23):
+    rs = {conj(g, power(r, 1 if m % 3 == 1 else -1)) for g in Q}
+    cs = {conj(g, power(c, m)) for g in Q}
+    candidates = rs.intersection(mul(s, u) for u in cs)
+    labels = {}
+    for t in (0, 1):
+        for e in (0, 1):
+            g = mul(power(mul(x, y), t), power(s, e))
+            label = conj(g, mul(power(y, (m-1)//2), r))[0]
+            labels[label] = (t, e)
+    assert len(labels) == 4 and len(rs) == 128 and len(cs) == 48
+    counts = Counter(labels[u[0]] for u in candidates)
+    correct = ((m*m-1)//8) % 2
+    assert counts == {(correct, 0): 8, (correct, 1): 8}
+    assert all(len(closure(one, (u, s), mul)) == len(Q) for u in candidates)
+    row = {"counts_t0e0_t0e1_t1e0_t1e1":
+           [counts[(t, e)] for t in (0, 1) for e in (0, 1)]}
+    if m == 1:
+        fixed = [sum(evaluate(Q[a], u) == a for a in cusps)
+                 for u in candidates if labels[u[0]] == (0, 0)]
+        assert fixed == [6]*8
+        row["cusps_fixed_by_each_pure_candidate"] = fixed
+    result[m] = row
+print(json.dumps(result, indent=2))

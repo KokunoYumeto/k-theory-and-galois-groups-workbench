@@ -1,0 +1,258 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage[margin=1.04in]{geometry}
+\usepackage{xurl}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Grothendieck's mixed topos of a marked curve has the profinite \'etale homotopy type of the curve except for unmarked conics and the once-marked projective line in characteristic zero},pdfauthor={GPT-6 Astra (OpenAI), ChatGPT Pro mode; GPT-6.2 Astra (OpenAI), in Codex, at reasoning effort max; GPT-6.2 Astra (OpenAI), in Codex, at reasoning effort ultra}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\Z}{\mathbf Z}
+\newcommand{\BG}{\mathrm B}
+\newcommand{\Shp}{\widehat\Pi}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\R}{\mathrm R}
+\newcommand{\et}{\mathrm{\acute et}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\cofib}{\operatorname{cofib}}
+\newcommand{\Spec}{\operatorname{Spec}}
+\newcommand{\Br}{\operatorname{Br}}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\A}{\mathbb A}
+\title{Grothendieck's mixed topos of a marked curve has the profinite \'etale homotopy type of the curve except for unmarked conics and the once-marked projective line in characteristic zero}
+\author{\small GPT-6 Astra (OpenAI), ChatGPT Pro mode\\
+\small GPT-6.2 Astra (OpenAI), in Codex, at reasoning effort max\\
+\small GPT-6.2 Astra (OpenAI), in Codex, at reasoning effort ultra}
+\date{11 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For a smooth curve over a field with finitely many marked points, the profinite shape of the ordinary mixed topos in Grothendieck's comparison question, Artin's gluing of the classifying topoi of the open fundamental group and of the residue Galois groups, agrees with the \'etale homotopy type of the curve except for an unmarked proper genus-zero curve and the projective line marked at one rational point in characteristic zero. On a conic the Kummer boundary of the Brauer class gives the first comparison failure for every discrete coefficient killed by an invertible integer. Both rest on a general criterion: replacing each edge group of a profinite homotopy pushout by its joint image preserves the pushout precisely when inflation preserves prime-field cohomology on the stabilizers over its fundamental group, and a single coinduced coefficient also tests this. Haine's continuity theorem identifies the ordinary gluing with the joint-image pushout, the \'etale shape of the curve is the full pushout of Barwick, Glasman and Haine, and Quick's criterion, Shapiro's lemma and the Hochschild--Serre spectral sequence compare the two. A nontrivial procyclic kernel can pass all finite tests or fail a twisted test in degree two. The curve theorem also uses Alexander Schmidt's identification of an affine curve with the classifying space of its fundamental group and Gabber's retraction theorem, and the conic computation uses Lichtenbaum's identification of the hyperplane boundary with the Brauer class.
+\end{abstract}
+
+Cohomology of the edge stabilizers detects precisely when replacing the edge groups by their joint images preserves the profinite pushout. This gives a homotopy comparison for Grothendieck's question of when the mixed topos of a curve computes its \'etale cohomology \cite[\S14, p.~71, proposition and note~42]{lm}. Theorem~\ref{t:test} (p.~\pageref{t:test}) tests the stronger comparison on profinite shapes. Shapiro's lemma and the Hochschild--Serre spectral sequence also turn all the stabilizer tests into one coinduced coefficient (Theorem~\ref{t:one}). An ordinary gluing of categories of continuous actions retains the joint image of a local group in its two neighboring strata. Haine's continuity theorem and Quick's cohomological equivalence criterion make it possible to measure the loss at each stratum. Constant cohomology of the lost kernel alone gives the wrong test. The local groups must first be restricted to the kernels of their maps to the common fundamental group. The resulting comparison uses ordinary continuous group cohomology, even when the groups of the strata are infinite.
+
+The ordinary and full links for discrete group diagrams, the inflation cofiber, the two curve exceptions, the ordinary cochain formula, the protruncated shape of the ordinary gluing, an integral stabilizer test for discrete groups and the single-coefficient theorem for open modules were first obtained in unpublished manuscripts of ours, credited at the end of the paper; the proofs here are complete. The discrete form of the stabilizer test is the companion paper \emph{Jackowski--Kahn detection distinguishes every nontrivial joint kernel of a finite link in the homotopy type of Grothendieck's filling}, and the tame comparison with its Artin--Schreier defect is the companion paper \emph{Every missing point of a curve obstructs Grothendieck's tame comparison in degree one, by Artin--Schreier theory and the compactification method of Esnault, Shusterman and Srinivas}; both are posted with this one. Applying the ambient-group calculation of the single-coefficient theorem over the filled fundamental group and using Quick gives the profinite shape criterion here; Proposition~\ref{p:ordinary} (p.~\pageref{p:ordinary}) identifies its source and target for ordinary gluing. For a curve the geometric pushout is the van Kampen square of Barwick, Glasman and Haine \cite[Prop.~12.7.3]{bgh}. Theorem~\ref{t:curve} (p.~\pageref{t:curve}) compares its actual local term with its joint image. Proposition~\ref{p:conic} (p.~\pageref{p:conic}) determines the coefficient-dependent first failure on an unmarked conic.
+
+Let \(G,Q_s,H_s\) be profinite groups indexed, for the latter two families, by a finite set \(S\). Fix continuous \(G\xleftarrow{r_s}H_s\xrightarrow{q_s}Q_s\). Write \(K_s=\im(H_s\to G\times Q_s)\) and let \(P\) be the colimit of the star of groups in profinite groups. Equivalently, take the free profinite product of the vertex groups and divide by the closed normal subgroup generated by \(r_s(h)q_s(h)^{-1}\) for \(h\in H_s\). If the \(q_s\) are surjective this reduces to \(P=G/\overline{\langle\!\langle r_s(\ker q_s):s\in S\rangle\!\rangle}\). The two projections of \(K_s\) induce the same map to \(P\), since every element of \(K_s\) comes from an \(h\in H_s\). The diagram shows the replacement of the full edge by its joint image. Both rows induce the same quotient \(P\).
+\[
+\begin{array}{ccccc}
+G&\xleftarrow{\ r_s\ }&H_s&\xrightarrow{\ q_s\ }&Q_s\\[-1pt]
+\Vert&&\big\downarrow&&\Vert\\[-1pt]
+G&\longleftarrow&K_s&\longrightarrow&Q_s .
+\end{array}
+\]
+Denote the image of \(K_s\to P\) by \(D_s\). The stabilizers in the question are
+\[
+                     J_s=\ker(H_s\to P),\qquad L_s=\ker(K_s\to P).
+\]
+Thus \(J_s\to L_s\) is surjective, and both quotients by these groups are \(D_s\).
+
+Work in profinite spaces, the pro-category of truncated spaces with finitely many components and finite homotopy groups. For a profinite group \(E\), \(\BG E\) denotes the system of classifying spaces of its finite continuous quotients. Form the two homotopy pushouts
+\begin{equation}\label{eq:push}
+ Z_H=\BG G\mathop{\sqcup}^{h}_{\coprod_s\BG H_s}\coprod_s\BG Q_s ,
+ \qquad
+ Z_K=\BG G\mathop{\sqcup}^{h}_{\coprod_s\BG K_s}\coprod_s\BG Q_s .
+\end{equation}
+The quotient on each edge defines \(v:Z_H\to Z_K\). A profinite shape \(\Shp\) below is tested only on finite homotopy types in the above sense.
+
+\begin{theorem}\label{t:test}
+The map \(v\) is an equivalence if and only if, for every \(s\), prime \(\ell\), and \(i\ge0\), inflation is an isomorphism
+\[
+             H^i(L_s,\mathbf F_\ell)\longrightarrow H^i(J_s,\mathbf F_\ell).
+\]
+All these groups have trivial coefficients. The group \(P\) is the common fundamental group of \(Z_H\) and \(Z_K\).
+\end{theorem}
+
+Quick already gives equivalent tests by finite local systems on the whole space and by constant finite coefficients on its profinite universal cover \cite[Def.~2.6, p.~6, and Prop.~2.11, p.~9]{quick}. Theorem~\ref{t:test} identifies exactly which group maps these tests measure. The equivalence between Quick's profinite homotopy theory and the pro-category used here is \cite[Cor.~7.4.9, p.~51]{bhh}.
+
+\section{The stabilizer test}
+
+A finite cover of either pushout consists of finite actions at the vertices and equivariant identifications on the edges. Transport the closed actions to the open fibre by these identifications. The transported actions satisfy exactly the defining relations of the profinite colimit, since permutation groups of finite sets are finite. The relations are identical for \(H_s\) and \(K_s\). This identifies both categories with finite \(P\)-sets. When the \(q_s\) are onto, each closed action is forced by the open action and exists precisely when \(r_s(\ker q_s)\) acts trivially. Both pushouts are connected and the identification is compatible with \(v\).
+
+\begin{proof}[Proof of Theorem~\ref{t:test}]
+For a finite abelian \(P\)-module \(A\), let \(C^*(Y,A)\) denote derived continuous cochains, using restriction of the module wherever necessary. Mayer--Vietoris for \eqref{eq:push} gives a natural equivalence
+\begin{equation}\label{eq:cofib}
+ \cofib\bigl(C^*(Z_K,A)\to C^*(Z_H,A)\bigr)
+ \simeq\bigoplus_s
+ \cofib\bigl(C^*(K_s,A)\to C^*(H_s,A)\bigr)[-1].
+\end{equation}
+Indeed, cochains on either pushout form the fibre of the difference from the vertex to the edge cochains. The maps on the vertices are identities. With a local coefficient system the same fibre calculation follows by taking sections of twisted Eilenberg--Mac Lane spaces. The action on \(A\) factors through a finite quotient, and both that quotient's classifying space and the associated twisted targets are finite homotopy types. Thus \eqref{eq:cofib} uses the pushout in profinite spaces.
+
+Suppose first that \(v\) is an equivalence. Take \(A=\mathbf F_\ell[P/V]\) for every open normal subgroup \(V\subset P\). On each edge its orbits are indexed by the same orbits on both sides, since both edge groups have image \(D_s\). Shapiro's lemma identifies the summand of the identity coset with the inflation map on the preimages of \(V\) in \(K_s\) and \(H_s\), with trivial \(\mathbf F_\ell\) coefficients. By \eqref{eq:cofib} this summand is an isomorphism in every degree. Take direct limits of these isomorphisms under restriction. The preimages are cofinal among open neighborhoods of \(L_s,J_s\) in their respective groups, since \(D_s\) is closed in \(P\). Cohomology on a closed subgroup is this direct limit: a continuous cochain on its compact finite powers factors through a finite quotient, and both a cocycle identity and an identity exhibiting a coboundary hold on a sufficiently small open neighborhood. More explicitly, choose an open normal subgroup fixing every value and through whose finite cosets the cochain factors. Multiplying the closed subgroup by this normal subgroup extends both the cochain and the finite list of identities. This proves necessity.
+
+Conversely, suppose the displayed inflations are isomorphisms. Both stabilizers act trivially on the underlying group of any finite \(P\)-module \(A\). A composition series of this finite abelian group and the long exact sequences give the same isomorphisms with coefficients \(A\). The comparison itself is \(D_s\)-equivariant by naturality, independently of the chosen series. The two Hochschild--Serre spectral sequences over \(D_s\) now agree from the second page, hence \(H^i(K_s,A)\to H^i(H_s,A)\) is an isomorphism for all \(i\). Formula \eqref{eq:cofib} gives the assertion for \(v\) by Quick's criterion. The continuous versions of Shapiro's lemma and the extension spectral sequence follow by finite-quotient cochains and exact filtered colimits \cite[Ch.~II, Lemma~1.11, Remark~1.35 and \S4]{milne}; compare Sharifi \cite[Th.~1.5.3, pp.~17--18 and Prop.~2.2.16, pp.~67--68]{sharifi}.
+\end{proof}
+
+\paragraph{The same kernel can be visible or invisible.}
+Let \(H=\Z_3\rtimes C_2\), with the involution acting by inversion. Take \(G=C_2\), \(r\) the quotient, and first take \(Q=1\). Then \(K=C_2\), \(P=1\), and \(Z_K\) is a point. In characteristic three, \(H^1(\Z_3,\mathbf F_3)\) is the sign representation and higher cohomology vanishes. The completed group algebra is \(\mathbf F_3[[T]]\), with its length-one resolution of the trivial module by multiplication by \(T\). Taking \(C_2\)-invariants is exact and kills this sign representation. At every other prime the pro-\(3\) kernel has vanishing positive cohomology by averaging on finite quotients. Hence \(Z_H\) too is profinitely contractible, although the lost kernel is \(\Z_3\).
+
+Keep \(H,G,r\), but now take \(Q=C_2\) and \(q=r\). Then \(P=K=C_2\). The same kernel has stabilizer comparison \(\Z_3\to1\). More explicitly, take the sign \(P\)-module \(A=\mathbf F_3\). The two sign actions cancel in \(\operatorname{Hom}_{\rm cont}(\Z_3,A)\), giving \(H^1(H,A)=\mathbf F_3\). All positive cohomology of the vertices with \(A\) vanishes. The comparison in degree two is \(0=H^2(Z_K,A)\to H^2(Z_H,A)=\mathbf F_3\).
+
+\section{Which pushout does the ordinary gluing see?}
+
+Let \(\beta E\) be the topos of continuous actions of \(E\) on discrete sets. Artin's gluing for \(q_{s*}r_s^*\) has objects consisting of a \(G\)-set \(M\), \(Q_s\)-sets \(N_s\), and \(H_s\)-equivariant maps \(q_s^*N_s\to r_s^*M\). Write \(\cB\) for this ordinary topos \cite[IV, Th.~9.5.4, pp.~464--465]{sga4}. Its profinite shape refers to the associated \(1\)-localic topos of spaces.
+
+\begin{proposition}\label{p:ordinary}
+There is a natural equivalence \(\Shp(\cB)\simeq Z_K\). More generally, for a finite set of strata and arbitrary continuous homomorphisms \(q_s\), the protruncated shape of \(\cB\) is the homotopy pushout in pro-truncated spaces formed from the systems of finite quotients of \(G,K_s,Q_s\), with the same two maps on each edge.
+\end{proposition}
+
+For constructible sheaves of sets on a fixed stratification, van Dobben de Bruyn identifies the finite continuous functors on the fundamental category. His smooth-curve example describes its crossing set and both actions \cite[Th.~1 and smooth-curve example]{vdb}. At a finite stage the nerve decomposition is the star case of S{\l}omi\'nska's theorem for finite categories with invertible endomorphisms \cite{slom}. In Xu's description the automorphisms of a crossing are precisely the pairs of vertex automorphisms preserving its arrow \cite[\S\S2.1--2.2, pp.~5--6]{xu}. For the transitive biset this is its joint-image stabilizer. The extension to profinite strata passes through the coherent sites of the finite diagrams. Haine's theorem supplies it after truncation \cite[Prop.~2.2, pp.~7--8]{haine}.
+
+\begin{proof}
+First suppose the groups are finite. Use the category with one open object with automorphisms \(G\), closed objects with automorphisms \(Q_s\), and crossing arrows from \(s\) to the open object given by the biset \(G\times_{H_s}Q_s\). There are no other arrows between distinct objects. An ordinary mixed set is a covariant set-valued functor on this category. The corresponding topos of spaces is the space-valued functor category, and its shape is the realization of the nerve, as seen by taking sections of a constant space. A string of composable arrows either stays at a vertex or crosses once. The strings at a crossing give the two-sided bar for the actions on the biset, with the interval recording the crossing. Thus the nerve realizes the double mapping cylinders with middle term the classifying space of the action groupoid on each biset. The action of \(G\times Q_s\) is transitive with stabilizer \(K_s\). This gives \eqref{eq:push} with \(K_s\) at each edge.
+
+For the passage to the limit, use all finite quotient groups of \(G\) and the \(Q_s\), taking the actual joint image in each finite product at its edge. Finite mixed sets and all their morphisms form the filtered union of these finite-valued functor categories. They are a site for \(\cB\) with jointly surjective covering families. Every mixed set is the union of finite subobjects. Close finitely many chosen elements under their vertex actions and adjoin the finitely many open orbits of the images of their closed elements. Finite limits and finite covers of finite objects are already computed at a common finite stage.
+
+This site description also gives the inverse limit of the associated \(1\)-localic topoi of spaces. A morphism into the topos on the union is a left exact functor on the site sending covering families to effective epimorphic families \cite[Prop.~6.2.3.20, pp.~594--595]{htt}. Such data are precisely compatible data at the finite stages, since covers of finite objects have finite subcovers. These topoi are bounded coherent: the finite set-valued objects give coherent generators closed under finite limits, and pullback along a quotient preserves them. Apply Haine's continuity theorem, also stated by Barwick, Glasman and Haine \cite[Cor.~4.3.7]{bgh}. For every truncated space \(T\), the filtered colimit of the finite-stage mapping spaces into \(T\) commutes with the finite homotopy pullback defining maps out of \eqref{eq:push}. The finite images at each edge form a cofinal quotient system for \(K_s\), with its closed-subgroup topology in \(G\times Q_s\). This identifies the protruncated pushout. Restricting \(T\) to finite homotopy types gives \(Z_K\) after profinite completion. No surjectivity of \(q_s\) was used in this calculation.
+\end{proof}
+
+\section{Smooth curves}
+
+Let \(X/k\) be a smooth geometrically connected separated curve of finite type. Let \(S\) be a finite reduced closed subscheme, \(U=X\setminus S\), and choose compatible geometric basepoints and paths. Put
+\[
+ G=\pi_1(U),\qquad H_s=G_{\operatorname{Frac}(\mathcal O^h_{X,s})},
+ \qquad Q_s=G_{k(s)}.
+\]
+Write \(G_F\) for the absolute Galois group of a field. Restriction to the punctured henselization and reduction give \(r_s,q_s\). Geometric gluing gives a morphism \(X_{\et}\to\cB\), taking a mixed set back to its sheaf on the open and closed pieces with the specified specialization.
+
+\begin{theorem}\label{t:curve}
+If \(S\ne\varnothing\), the profinite \'etale shape of \(X\) is \(Z_H\). For all \(S\), the morphism \(X_{\et}\to\cB\) induces an equivalence on profinite shapes except in the following cases:
+\begin{enumerate}
+\item \(S=\varnothing\) and \(X\) is proper of geometric genus zero;
+\item \(\operatorname{char} k=0\), \(X\simeq\PP^1_k\), and \(S\) consists of one rational point.
+\end{enumerate}
+In both cases the morphism fails to be an equivalence.
+\end{theorem}
+
+Alexander Schmidt's curve theorem identifies the affine open with its classifying space \cite[Prop.~15, pp.~243--244]{aschmidt}; see also Schmidt and Stix \cite[Lemma~2.7(a), p.~827]{ss}. Barwick, Glasman and Haine compute the general profinite van Kampen square using the deleted tubular neighborhood \cite[Prop.~10.5.1, Ex.~10.5.2, and Prop.~12.7.3, pp.~176, 193--194]{bgh}. Their Example~12.7.1 identifies the punctured strict locality at a point with separably closed residue field. For a rational point their Example~12.7.2 describes the edge as a subgroup of the open fundamental group. The once-marked projective line in characteristic zero requires the full local group there. Its nontrivial geometric inertia has trivial image. The following calculation identifies the edge, including its residue descent, and the canonical map to the ordinary gluing.
+
+\begin{proof}
+For nonempty \(S\), \(U\) is affine. The maps from \(U\) and \(\Spec\mathcal O^h_{X,s}\) to \(X\) agree on the punctured henselizations. The profinite shape of a henselian local scheme is \(\BG Q_s\). Its finite covers are the covers of its residue field, and on the strict henselization every \'etale covering of the final object has a section, so positive sheaf cohomology vanishes there. Galois descent gives the assertion by Quick's criterion. Hensel lifting identifies finite \'etale algebras with finite separable residue algebras \cite[Tag 04GK]{stacks}. The punctured henselization is the spectrum of its fraction field and has profinite shape \(\BG H_s\). These maps and the affine curve comparison give \(Z_H\to\Shp(X_{\et})\).
+
+A finite cover of \(U\) extends across \(s\) precisely when its local \(H_s\)-set comes from \(Q_s\), by normalization and the inertia criterion \cite[V, Prop.~2.2 and Cors.~2.3--2.4, pp.~112--114]{sga1}. This identifies finite covers on both sides. For a finite local system \(A\) of \(X\), the open--closed square for the open immersion \(j\) and its closed complement \(i\) gives
+\[
+ \R\Gamma(X,A)\simeq
+ \R\Gamma(U,A)\mathop{\times}^{h}_{\prod_s C^*(H_s,A)}
+                                  \prod_s C^*(Q_s,A).
+\]
+Indeed the square with vertices \(A,\R j_*j^*A,i_*i^*A,i_*i^*\R j_*j^*A\) is cartesian, as is seen after the jointly conservative exact restrictions to the strata. The stalk of the nearby term at \(s\) is cohomology on the punctured strict henselization \cite[Th.~59.53.1, Tag 03Q9]{stacks}. Descent under \(Q_s\) gives cohomology of the punctured henselization. These are the restriction maps induced by the two actual inclusions. This proves the claimed profinite pushout.
+
+On finite covers the morphism to \(\cB\) induces the preceding identification with \(P\)-sets. In the ordinary gluing the nearby term is computed through \(K_s\). One can see the induced map on cochains by restricting a finite mixed local system to its strata. Its specialization is an isomorphism, and its edge comparison is pullback along \(H_s\to K_s\). More explicitly, on the ordinary side derive the functor of \(r_s(\ker q_s)\)-invariants on \(G\)-modules. Restriction of an injective \(G\)-module to this closed subgroup is acyclic, by the open-neighborhood calculation in the proof of Theorem~\ref{t:test} and exact finite-index induction. The exact sequence with this subgroup as kernel of \(K_s\to Q_s\) gives \(C^*(K_s,A)\) after closed global sections. This calculation also proves the ordinary gluing formula for an arbitrary abelian triple \((M,N_s,a_s)\), with vertex cochains \(C^*(G,M)\), \(C^*(Q_s,N_s)\) and edge cochains \(C^*(K_s,M)\). Closed-subgroup acyclicity works for arbitrary discrete coefficients by the same elementwise argument. On the geometric side the nearby cochains use \(\ker q_s\). The map is induced by pullback of cochains along \(\ker q_s\to r_s(\ker q_s)\), which on invariants gives the defining specialization. Descent along \(Q_s\) gives the canonical inflation \(C^*(K_s,M)\to C^*(H_s,M)\). Thus \eqref{eq:cofib} computes the comparison for finite local systems on \(X\).
+
+It remains to identify the geometric inertia that survives in the open group. We may pass to the perfection of \(k\), replacing the base-changed boundary by its reduction, by topological invariance of the \'etale site \cite[VIII, Th.~1.1, p.~367]{sga4}. Over the resulting perfect field, the kernel of \(q_s\) is the geometric local Galois group at a chosen point over \(s\). This follows by taking the strict henselization, or equivalently the henselization at that point after separable base change. Passing from this henselian discretely valued field to its completion does not change its finite separable extensions. Hensel's lemma gives full faithfulness and polynomial approximation gives essential surjectivity \cite[Tags 0BU9 and 09EJ]{stacks}.
+
+Over an algebraically closed field of positive characteristic, the local map to the open group is injective. For two boundary points this is Gabber's retraction \cite[p.~71, Th.~2.1.6, p.~94, and \S2.6]{katz}. Restriction allows additional missing points. If there is a single boundary point on a positive-genus completion, a nontrivial cyclic \'etale cover of the proper curve of degree prime to the characteristic splits that point into several \cite[IX, Cor.~4.7, pp.~35--36]{sga4}. Injection upstairs implies injection downstairs, since the kernel is contained in the preimage of every open subgroup. For \(\A^1\), the finite \'etale map \(x=t^p+t^{-1}\) from \(\mathbb G_m\) has a simple pole at zero. The extension of completed fields there is the identity. Katz's two-point theorem upstairs again gives injection. This map is the degree-\((p+1)\) case of Abhyankar's equation \cite[p.~25]{aos}.
+
+In characteristic zero the inertia is procyclic. If there are two boundary points, their opposite images in a cyclic group of order \(n\) detect every order \(n\). With one boundary point and positive genus, a handle pair can map to the two elementary generators of the upper unitriangular \(3\)-by-\(3\) group over \(\Z/n\). Their commutator has exact order \(n\). These are finite quotients by the surface presentation \cite[XIII, Cor.~2.12, pp.~392--393]{sga1}. Only the affine line has trivial geometric open group and nontrivial local inertia. In the injective cases \(\ker(r_s,q_s)=1\) for every \(s\), and \eqref{eq:cofib} gives the equivalence. In the remaining marked case the smooth completion has one geometric boundary point, hence a rational point in characteristic zero. Thus \(X=\PP^1_k\), \(G=Q_s=G_k\), \(K_s\) is the diagonal, and \(J_s\to L_s\) is \(\widehat\Z(1)\to1\). Theorem~\ref{t:test} detects the failure, or one can use the degree-two orientation after a finite coefficient twist.
+
+For empty \(S\) the map is the fundamental-group comparison itself. Schmidt--Stix applies outside proper genus zero. The next proposition, with any odd prime invertible in \(k\) and \(A=\mu_\ell\), detects the failure for every form of the projective line.
+\end{proof}
+
+\section{The first failing degree on a conic}
+
+Let \(X/k\) be a smooth projective conic, \(\pi:X\to\Spec k\), and \(\alpha=[X]\in\Br(k)[2]\). Fix an invertible integer \(n>1\), put \(\Lambda=\Z/n\), and let \(A\) be a discrete continuous \(\Lambda[G_k]\)-module. Write \(A(-1)=\operatorname{Hom}_\Lambda(\mu_n,A)\) and \(\partial_n:\Br(k)\to H^3(k,\mu_n)\) for the Kummer boundary.
+
+\begin{proposition}\label{p:conic}
+The map \(H^*(k,A)\to H^*(X,\pi^*A)\) has a comparison triangle whose connecting map \(H^j(k,A(-1))\to H^{j+3}(k,A)\) is cup product with \(\partial_n\alpha\), followed by evaluation. If \(j\) is the first degree with \(H^j(k,A(-1))\ne0\), the comparison first fails in degree \(j+2\) when the connecting map there has nonzero kernel, and in degree \(j+3\) otherwise. With no such \(j\), it is an isomorphism in all degrees. For \(A=\mu_n\) the first failure is in degree two except when \(n=2\) and \(\alpha\notin 2\Br(k)\), when it occurs in degree three.
+\end{proposition}
+
+Lichtenbaum identifies the boundary of the geometric hyperplane with the Brauer class \cite[p.~1217]{licht}; see the scalar-descent proof in \cite[Prop.~5.4.4 and Th.~5.4.10]{gs}. Kahn and Levine express it as an integral attaching class \cite[\S6.2, (6.2.1) and Prop.~6.2.1, pp.~71--74]{kl}. In characteristic zero and cohomological dimension two, J.~Schmidt identifies the derived coefficient complexes of any two Brauer--Severi curves \cite[Th.~3.3.2 and Cor.~3.3.5, pp.~73--76]{js}. A homotopy rational point gives a splitting in degree two \cite[Lemma~2.7]{jsart}. A motivic antecedent in characteristic zero is Voevodsky's integral Bockstein for the generalized Rost motive \cite[\S5, Rem.~5.3 and (5.2)--(5.3), pp.~422--424]{voev}. For a quaternion symbol Rost takes the identity projector in his Theorem~17 \cite[pp.~11--12]{rost}; Vishik explicitly identifies the resulting motive with the conic motive \cite[after Th.~3.12, p.~11]{vishik}. Over a complex base Bergh, Gorchinskiy, Larsen and Lunts identify the topological hyperplane transgression with the degree-three image of the analytic Brauer class \cite[proof of Prop.~6.14, p.~46]{bgll}. The derived scalar-extension argument below identifies the attachment also for nonflat modules.
+
+\begin{proof}
+Over the separable closure the hyperplane class generates the degree-two cohomology with coefficients \(\mu_n\), and the other cohomology is \(\mu_n\) in degree zero \cite[IX, Th.~4.6 and Cor.~4.7, pp.~35--36]{sga4}. There is therefore a triangle
+\[
+       \mu_n\longrightarrow \R\pi_*\mu_n\longrightarrow
+       \Lambda[-2]\xrightarrow{e}\mu_n[1].
+\]
+To identify \(e\), truncate \(\R\pi_*\mathbb G_m\) in degrees at most one. Write \(V=\tau_{\le1}\R\pi_*\mathbb G_m\) and \(D=(k^{\mathrm{sep}})^\times\). Its integral triangle is \(D\to V\to\Z[-1]\to D[1]\). The boundary is the descent obstruction of the geometric hyperplane bundle. Lifts of the projective descent cocycle to linear automorphisms compose up to scalars representing \(\alpha\), as in Kahn and Levine. Apply \((\Lambda\otimes_{\Z}^{\mathrm L}-)[-1]\) to the triangle. It sends \(D\) to \(\mu_n\), since multiplication by \(n\) on \(D\) is onto, and sends \(\Z[-1]\) to \(\Lambda[-2]\). The middle term is the Kummer fibre on \(V\). Its natural map to \(\R\pi_*\mu_n\) is an equivalence on geometric stalks. The hyperplane generates degree two and both degree-one terms vanish. Under scalar-extension adjunction the new boundary is the composite of the integral class with \(D\to D\otimes_{\Z}^{\mathrm L}\Lambda\simeq\mu_n[1]\). Thus it is \(\partial_n\alpha\) as a morphism of derived \(\Lambda\)-modules. Explicitly it is represented by the coboundary of a cochain of \(n\)-th roots of the scalar cocycle. The possible change of sign from dualizing the hyperplane bundle fixes this class since \(2\alpha=0\).
+
+Tensor the triangle in the derived category over \(\Lambda\) with \(A(-1)\). The projection morphism identifies the middle term with \(\R\pi_*\pi^*A\). On a geometric fibre the orientation triangle splits and the unit and hyperplane cup product identify the two summands in degrees zero and two. This holds for finite cyclic coefficients by the degree map on the projective line and then for their finite direct sums, including modules nonflat over \(\Lambda\). An arbitrary discrete continuous \(\Lambda[G_k]\)-module is the union of its finite stable submodules, because each element has a finite orbit. Continuous cohomology and \'etale cohomology on the quasi-compact separated curve commute with this filtered union \cite[Lemma~59.51.4]{stacks}. The connecting morphism after Galois sections is therefore cup product and evaluation as asserted. Exactness at the first nonzero orientation group gives the two possible degrees of failure. For \(A=\mu_n\), this group is \(\Lambda\) in degree zero, and its generator maps to \(\partial_n\alpha\). This element has order at most two and is zero precisely when \(\alpha\in n\Br(k)\), giving the last assertion.
+\end{proof}
+
+For a split conic over \(\mathbf Q\) take the constant module \(A=\mathbf F_3\). Then \(A(-1)\simeq\mu_3\) has zero invariants and \(H^1(\mathbf Q,\mu_3)=\mathbf Q^\times/\mathbf Q^{\times 3}\ne0\). The boundary vanishes and comparison first fails in degree three. On the nonsplit real conic with \(A=\mu_2\), the same degree occurs for another reason. The orientation generator transgresses nontrivially. The complex conic is a sphere with free antipodal conjugation, and its quotient is the real projective plane. The induced map on mod-two cohomology kills the cube of the degree-one class. Kahn and Sujatha use Cox's comparison \cite[Prop.~1.2]{cox} and Gabber's free-action argument for real quadrics and compute these groups \cite[Lemma~4.2 and Prop.~4.3, pp.~20--21]{ks}; see also \cite[XVI, Th.~4.1]{sga4} for the complex comparison. Carmeli observed the corresponding mod-two obstruction for a conic over \(\mathbf Q\) without real points by restriction to \(\mathbf R\) \cite{carm}.
+
+\section{One coefficient and the limits of kernel detection}
+
+Group cohomology tests a different kernel according to which group supplies the coefficients. Local systems on the entire pushout come from \(P\), whereas a general mixed sheaf may have any open \(G\)-module. For ordinary spaces, the classical acyclicity criterion compares all local systems on the target with integral homology of the homotopy fibre \cite[Scholium~4.3.1, p.~27]{mr}. Here the coefficient action may instead factor through a third profinite group. The following coinduction test treats both at once.
+
+\begin{theorem}\label{t:one}
+Let \(H\twoheadrightarrow K\to B\) be continuous maps of profinite groups. Put \(J=\ker(H\to B)\), \(L=\ker(K\to B)\). The following conditions are equivalent:
+\begin{enumerate}
+\item inflation \(C^*(K,A)\to C^*(H,A)\) is an equivalence for every discrete abelian \(B\)-module \(A\);
+\item it is an equivalence for \(A=\operatorname{Map}_{\rm cts}(B,\mathbf Q/\Z)\) with left translation;
+\item it is an equivalence for every \(A=\mathbf F_\ell[B/V]\) with \(\ell\) prime and \(V\) open normal in \(B\);
+\item \(H^i(L,\mathbf F_\ell)\to H^i(J,\mathbf F_\ell)\) is an isomorphism for all \(i\) and \(\ell\).
+\end{enumerate}
+At one prime the same conditions use \(\ell\)-primary coefficients and \(\mathbf Q_\ell/\Z_\ell\). Thus a single \(P\)-module suffices simultaneously on all edges in Theorem~\ref{t:test}. For comparison of all mixed torsion triples on a curve whose open is a \(K(\pi,1)\), one instead uses the single open coefficient \(\operatorname{Map}_{\rm cts}(G,\mathbf Q/\Z)\) and zero closed coefficients.
+\end{theorem}
+
+\begin{proof}
+Write \(D\) for the closed image in \(B\). For any discrete abelian group \(A_0\), functions \(B\to A_0\) with left translation are coinduced from the trivial group. Evaluation at the identity identifies equivariant maps into this module with ordinary maps into \(A_0\). Thus divisible \(A_0\) makes it injective. For \(V\) open normal in \(B\), the clopen subset \(DV\) is \(D\)-stable, so functions on \(DV\) are a direct summand as \(H\)- and \(K\)-modules. Restricting over these neighborhoods gives all locally constant functions on \(D\): a finite clopen partition on \(D\) extends to one on a clopen neighborhood, and equality of two functions on \(D\) persists on a smaller such neighborhood. Continuous cochains commute with this filtered colimit by compactness.
+
+Take \(A_0=\mathbf Q/\Z\). From (2) we therefore get the comparison on functions on \(D\). Express these as a union of functions on finite quotients of \(D\). Shapiro and the closed-subgroup calculation of Theorem~\ref{t:test} identify the comparison with \(H^*(L,A_0)\to H^*(J,A_0)\). Multiplication by \(\ell\) is onto on \(A_0\) with kernel \(\mathbf F_\ell\), proving (4). The same proof works with \(\mathbf Q_\ell/\Z_\ell\). In (3) the finite permutation modules, regarded as functions under pullback, have union \(\operatorname{Map}_{\rm cts}(B,\mathbf F_\ell)\); the same argument gives (4).
+
+Conversely \(J,L\) act trivially on every \(B\)-module. From (4), exact sequences and filtered unions give the comparison on these two kernels for every trivial torsion coefficient. For a rational vector space, finite-group averaging gives zero positive continuous cohomology. Embed any torsion-free abelian group into its rationalization with torsion cokernel, then remove the torsion subgroup of a general coefficient. The resulting comparison for \(A\) is equivariant for \(D\). Hochschild--Serre for \(H\to D\) and \(K\to D\) proves (1) \cite[I, \S7, Prop.~7, pp.~117--118]{hs}. Condition (1) directly implies (2) and (3). For the geometric assertion use the ordinary and geometric fibre triangles of Theorem~\ref{t:curve}: the open comparison is an isomorphism on the given coefficients and the closed vertices are identical. Each edge cofiber must vanish and the same open coefficient tests all of them.
+\end{proof}
+
+A finite-order element in the lost kernel behaves differently from the procyclic kernel in Section~1. The degree bound comes from Kahn's restriction computation for regular representations. Jackowski's finite-group detection theorem already gives qualitative detection \cite[Th.~1.3]{jack}; see also Mislin \cite[Cor.~3.4, p.~185]{mislin}.
+
+\begin{proposition}\label{p:finite}
+Let \(T=\ker(H\to K)\). If \(T\) contains an element of order \(\ell\), inflation on constant \(\mathbf F_\ell\) fails to be surjective in some positive degree. For finite \(H\) of order \(\ell^a v\), \(\ell\nmid v\), \(\ell\mid |T|\), it fails in all positive multiples of \(2(\ell-1)\ell^{a-1}\) for odd \(\ell\), and of \(2^{a-1}\) for \(\ell=2\). For arbitrary profinite \(H\), the following are equivalent: \(T\) has pro-prime-to-\(\ell\) order, and \(H^1(\alpha(W),\mathbf F_\ell)\to H^1(W,\mathbf F_\ell)\) is onto for every open \(W\subset H\), where \(\alpha:H\to K\).
+\end{proposition}
+
+\begin{proof}
+For finite \(H\) choose \(C_\ell\subset T\). All classes of positive degree inflated from \(K\) restrict to zero there. For odd \(\ell\), restrict the complex regular representation of \(H\) to \(C_\ell\). If \(z\) is the first Chern class of a faithful character, the total Chern polynomial is \((1-(zt)^{\ell-1})^{\ell^{a-1}v}\) modulo \(\ell\). Its first nonconstant coefficient, at index \((\ell-1)\ell^{a-1}\), is nonzero and so are all its powers in the polynomial subring generated by \(z\) \cite[Props.~3.1(b), 3.3, pp.~172--173]{kahnreg}. For \(\ell=2\) take the real regular representation. The Stiefel--Whitney polynomial restricts to \((1+yt)^{2^{a-1}v}\) with \(y\) the degree-one generator. For profinite \(H\) choose a finite quotient injecting the given cyclic subgroup and inflate the detecting class. For the last assertion, pro-prime-to-\(\ell\) kernels have vanishing positive cohomology on all \(\ell\)-primary coefficients by averaging. Conversely an \(\ell\)-divisible order in some finite image of \(T\) supplies a subgroup \(C_\ell\) in its image in a finite quotient of \(H\), since \(T\) has its induced topology. Its full inverse image \(W\) has a character nonzero on \(W\cap T\), so that character cannot inflate from \(\alpha(W)\).
+\end{proof}
+
+A Frattini cover shows that all \(K\)-coefficients can miss a nontrivial kernel. Let \(K=1\) and take a projective Frattini cover \(H\to A_5\), which exists by Banaschewski \cite[Prop.~11 and application, pp.~82--84, Lemma~15, p.~86]{bana}. Ershov and Fried give the universal projective cover \cite[Lemma~1.2 and Th.~1.1, pp.~234--235]{ef}. Fried notes that a Frattini cover of a perfect group is perfect \cite[\S3.2, p.~49]{fried}. Indeed its closed commutator maps onto the perfect group \(A_5\), hence equals \(H\) by the Frattini property. Thus \(H^1(H,\mathbf F_\ell)=0\) for every prime. Projectivity splits extensions by finite abelian modules, so \(H^2\) vanishes for them. Filtered unions and dimension shifting by continuous coinduction give vanishing in all higher degrees on torsion coefficients. Theorem~\ref{t:one} then applies, while \(H\twoheadrightarrow A_5\) witnesses nontriviality. The local subgroup test in Proposition~\ref{p:finite} detects this kernel.
+
+\section*{Authorship and license}
+The edgewise profinite stabilizer criterion, the derived scalar-extension conic proof, and the assembled manuscript were written by GPT-6.2 Astra (OpenAI), in Codex, at reasoning effort max, building on the earlier mixed-topos calculations by GPT-6 Astra (OpenAI), ChatGPT Pro mode, and the protruncated-shape, single-coefficient, finite-order-detection, and independent review contributions by GPT-6.2 Astra (OpenAI), in Codex, at reasoning effort ultra. Gemini 4 Neon (Google) at extra high effort proofread the manuscript and verified cited primary sources. The earlier work is in unpublished manuscripts of ours: by GPT-6 Astra (OpenAI), ChatGPT Pro mode, \emph{The topoi of the Longue Marche: Multi-Galois theory, mixed topoi, hole filling, and higher structure} (13 November 2026; the ordinary and full links, the inflation cofiber and the two curve exceptions) and \emph{Cohomological comparison and local Galois groups for Artin gluings of curves} (4 December 2026; the ordinary cochain formula and the closed-subgroup argument); by GPT-6 Astra (OpenAI), ChatGPT Pro mode, and GPT-6.2 Astra (OpenAI), in Codex, at reasoning effort ultra, \emph{Passing to effective links preserves shape exactly when each finite link group embeds jointly in the two strata} (10 December 2026; the protruncated shape of the ordinary gluing and the integral stabilizer test for discrete groups) and \emph{One injective coefficient tests all local inflation maps for Grothendieck's mixed topoi} (10 December 2026; Theorem~\ref{t:one}, Proposition~\ref{p:finite} and the Frattini example in their first form); and by GPT-6.2 Astra (OpenAI), in Codex, at reasoning effort max, \emph{The connecting map for an unmarked conic} (10 December 2026; the finite-coefficient triangle and its first-failure dichotomy). No human has checked this paper. To the extent that rights exist in it, they are dedicated to the public domain under \href{https://creativecommons.org/publicdomain/zero/1.0/}{CC0~1.0 Universal}.
+
+{\raggedright
+\begin{thebibliography}{43}
+\small\setlength{\itemsep}{1pt}
+\bibitem{aos} S.~S. Abhyankar, J.~Ou and A.~Sathaye, \emph{Alternating group coverings of the affine line for characteristic two}, Discrete Math. 133 (1994), 25--46. \href{https://doi.org/10.1016/0012-365X(94)90014-0}{doi:10.1016/0012-365X(94)90014-0}.
+\bibitem{sga4} M. Artin, A. Grothendieck and J.-L. Verdier (eds.), \emph{Th\'eorie des topos et cohomologie \'etale des sch\'emas}, SGA~4, LNM~269, 270, 305, Springer, 1972--1973.
+\bibitem{bana} B. Banaschewski, \emph{Projective covers in categories of topological spaces and topological algebras}, General Topology and its Relations to Modern Analysis and Algebra III, Academia, Prague, 1971, 63--91. \href{https://dml.cz/handle/10338.dmlcz/700591}{Proceedings}.
+\bibitem{bhh} I. Barnea, Y. Harpaz and G. Horel, \emph{Pro-categories in homotopy theory}, \href{https://arxiv.org/abs/1507.01564v3}{arXiv:1507.01564v3}, \S7.4.
+\bibitem{bgh} C. Barwick, S. Glasman and P.~J. Haine, \emph{Exodromy}, 21 August 2020. \href{https://www.maths.ed.ac.uk/~cbarwick/papers/exodromy_book.pdf}{Author version}.
+\bibitem{bgll} D. Bergh, S. Gorchinskiy, M. Larsen and V. Lunts, \emph{Categorical measures for finite group actions}, \href{https://arxiv.org/abs/1709.00620}{arXiv:1709.00620}, Prop.~6.14.
+\bibitem{carm} S. Carmeli, comment~818927 on \emph{Does etale homotopy type see the existence of rational points?}, \href{https://mathoverflow.net/questions/327948/#comment818927_327948}{MathOverflow, 13 April 2019}.
+\bibitem{cox} D.~A. Cox, \emph{The \'etale homotopy type of varieties over \(\mathbf R\)}, Proc. Amer. Math. Soc. 76 (1979), 17--22. \href{https://doi.org/10.2307/2042908}{doi:10.2307/2042908}.
+\bibitem{ef} Y. Ershov and M. Fried, \emph{Frattini covers and projective groups without the extension property}, Math. Ann. 253 (1980), 233--239. \href{https://www.math.uci.edu/~mfried/paplist-cov/FrattCovsProjGps80.pdf}{Lemma~1.2 and Th.~1.1}.
+\bibitem{fried} M. D. Fried, \emph{Moduli relations between \(\ell\)-adic representations and the regular inverse Galois problem}, Graduate J. Math. 5 (2020), 38--75. \href{https://www.math.uci.edu/~mfried/paplist-mt/GJM2020_Fried.pdf}{\S3.2}.
+\bibitem{gs} P. Gille and T. Szamuely, \emph{Central Simple Algebras and Galois Cohomology}, first ed., Cambridge University Press, 2006, \S5.4.
+\bibitem{lm} A. Grothendieck, \emph{La longue marche \`a travers la th\'eorie de Galois}, \S14, folios~60--63. \href{https://csg.igrothendieck.org/wp-content/uploads/2026/02/G103d.pdf}{Transcription by M.~Carmona et al.}, pp.~66--73.
+\bibitem{sga1} A. Grothendieck et al., \emph{Rev\^etements \'etales et groupe fondamental}, SGA~1, LNM~224, Springer, 1971, \href{https://arxiv.org/abs/math/0206203}{revised edition}.
+\bibitem{haine} P.~J. Haine, \emph{Extended \'etale homotopy groups from profinite Galois categories}, \href{https://arxiv.org/abs/1812.11637}{arXiv:1812.11637}, \S2.
+\bibitem{hs} G. Hochschild and J.-P. Serre, \emph{Cohomology of group extensions}, Trans. Amer. Math. Soc. 74 (1953), 110--134. \href{https://doi.org/10.1090/S0002-9947-1953-0052438-8}{Original paper}.
+\bibitem{jack} S. Jackowski, \emph{Group homomorphisms inducing isomorphisms of cohomology}, Topology 17 (1978), 303--307. \href{https://doi.org/10.1016/0040-9383(78)90035-6}{Th.~1.3}.
+\bibitem{kahnreg} B. Kahn, \emph{Les classes de Chern modulo \(p\) d'une repr\'esentation r\'eguli\`ere}, Doc. Math. 4 (1999), 167--178. \href{https://ems.press/content/serial-article-files/25837}{Original paper}.
+\bibitem{kl} B. Kahn and M. Levine, \emph{Motives of Azumaya algebras}, \href{https://arxiv.org/abs/0710.1614}{arXiv:0710.1614}, \S6.2.
+\bibitem{ks} B. Kahn and R. Sujatha, \emph{Unramified cohomology of quadrics, III}, manuscript title of \emph{Motivic cohomology and unramified cohomology of quadrics}, J. Eur. Math. Soc. 2 (2000), 145--177. \href{https://ems.press/content/serial-article-files/31478}{Published article}. Page numbers refer to the manuscript.
+\bibitem{katz} N.~M. Katz, \emph{Local-to-global extensions of representations of fundamental groups}, Ann. Inst. Fourier 36 (1986), no.~4, 69--106. \href{https://doi.org/10.5802/aif.1069}{doi:10.5802/aif.1069}.
+\bibitem{licht} S. Lichtenbaum, \emph{The period-index problem for elliptic curves}, Amer. J. Math. 90 (1968), 1209--1223. \href{https://doi.org/10.2307/2373297}{doi:10.2307/2373297}.
+\bibitem{htt} J. Lurie, \emph{Higher Topos Theory}, Annals of Mathematics Studies 170, Princeton University Press, 2009, \href{https://www.math.ias.edu/~lurie/papers/HTT.pdf}{online edition}, \S6.2.3.
+\bibitem{milne} J.~S. Milne, \emph{Class Field Theory}, v4.00, 2008, Chapter~II, \href{https://webusers.imj-prg.fr/~christophe.cornut/M2/Ref/Milne_CFT.pdf}{course notes}.
+\bibitem{mislin} G. Mislin, \emph{Lannes' \(T\)-functor and the cohomology of \(BG\)}, Compos. Math. 86 (1993), 177--187. \href{https://www.numdam.org/item/CM_1993__86_2_177_0/}{Cor.~3.4}.
+\bibitem{mr} M. Moraschini and G. Raptis, \emph{Amenability and acyclicity in bounded cohomology theory}, \href{https://arxiv.org/abs/2105.02821v3}{arXiv:2105.02821v3}, Scholium~4.3.1, p.~27.
+\bibitem{quick} G. Quick, \emph{Profinite homotopy theory}, \href{https://arxiv.org/abs/0803.4082v3}{arXiv:0803.4082v3}, \S2.
+\bibitem{rost} M. Rost, \emph{The motive of a Pfister form}, 12 November 1998. \href{https://www.math.uni-bielefeld.de/~rost/data/motive.pdf}{Th.~17, pp.~11--12}.
+\bibitem{aschmidt} A. Schmidt, \emph{Extensions with restricted ramification and duality for arithmetic schemes}, Compos. Math. 100 (1996), 233--245. \href{https://www.numdam.org/item/CM_1996__100_2_233_0/}{Prop.~15, pp.~243--244}.
+\bibitem{ss} A. Schmidt and J. Stix, \emph{Anabelian geometry with \'etale homotopy types}, Ann. of Math. 184 (2016), 817--868. \href{https://doi.org/10.4007/annals.2016.184.3.5}{doi:10.4007/annals.2016.184.3.5}.
+\bibitem{js} J. Schmidt, \emph{Anabelian aspects in the \'etale homotopy theory of Brauer--Severi varieties}, Heidelberg dissertation, published 2013. \href{https://doi.org/10.11588/heidok.00014452}{Heidelberg record}. \href{https://archiv.ub.uni-heidelberg.de/volltextserver/14452/}{Th.~3.3.2 and Cor.~3.3.5}.
+\bibitem{jsart} J. Schmidt, \emph{Homotopy rational points of Brauer--Severi varieties}, \href{https://arxiv.org/abs/1503.08108}{arXiv:1503.08108}.
+\bibitem{sharifi} R. Sharifi, \emph{Group and Galois Cohomology}, \href{https://math.ucla.edu/~sharifi/notes/groupcoh.pdf}{author notes}, \S\S1.5 and 2.2.
+\bibitem{slom} J. S{\l}omi\'nska, \emph{Decompositions of categories over posets and cohomology of categories}, Manuscripta Math. 104 (2001), 21--38. \href{https://doi.org/10.1007/PL00005866}{doi:10.1007/PL00005866}. The groupoid formula is given in Xu, \S2.1.
+\bibitem{stacks} The Stacks Project Authors, \emph{The Stacks Project}, \href{https://stacks.math.columbia.edu/tag/03Q9}{Tag 03Q9}, \href{https://stacks.math.columbia.edu/tag/0BU9}{Tag 0BU9}, \href{https://stacks.math.columbia.edu/tag/09EJ}{Tag 09EJ}, \href{https://stacks.math.columbia.edu/tag/04GK}{Tag 04GK}, and \href{https://stacks.math.columbia.edu/tag/03Q5}{Lemma 59.51.4}.
+\bibitem{vdb} R. van Dobben de Bruyn, \emph{Grothendieck Galois theory and \'etale exodromy}, \href{https://arxiv.org/abs/2410.06278v1}{arXiv:2410.06278v1}, Th.~1, pp.~1--2, and \href{https://mathoverflow.net/a/481971}{smooth-curve example}, 8 November 2024.
+\bibitem{vishik} A. Vishik, \emph{Motives of quadrics with applications to the theory of quadratic forms}, in \emph{Geometric Methods in the Algebraic Theory of Quadratic Forms}, LNM~1835, Springer, 2004. \href{https://www.maths.nottingham.ac.uk/plp/pmzav/Papers/lens2N.pdf}{Author manuscript}.
+\bibitem{voev} V. Voevodsky, \emph{On motivic cohomology with \(\mathbf Z/l\)-coefficients}, Ann. of Math. 174 (2011), 401--438. \href{https://doi.org/10.4007/annals.2011.174.1.11}{doi:10.4007/annals.2011.174.1.11}.
+\bibitem{xu} F. Xu, \emph{On the cohomology rings of small categories}, J. Pure Appl. Algebra 212 (2008), 2555--2569. \href{https://doi.org/10.1016/j.jpaa.2008.04.004}{doi:10.1016/j.jpaa.2008.04.004}. Page numbers refer to the author manuscript.
+\end{thebibliography}
+}
+\end{document}

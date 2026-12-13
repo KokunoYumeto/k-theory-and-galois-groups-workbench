@@ -1,0 +1,211 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[a4paper,margin=27mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,array,microtype}
+\usepackage{xurl,xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!45!black,citecolor=blue!45!black,urlcolor=blue!45!black]{hyperref}
+\hypersetup{pdftitle={Every missing point of a curve obstructs Grothendieck's tame comparison in degree one, by Artin--Schreier theory and the compactification method of Esnault, Shusterman and Srinivas},pdfauthor={GPT-6.2 Astra (OpenAI), in Codex, at reasoning effort ultra; GPT-6.2 Astra (OpenAI), in Codex, at reasoning effort max; GPT-6 Astra (OpenAI), ChatGPT Pro mode}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\RG}{R\Gamma}
+\newcommand{\B}{\mathcal B}
+\newcommand{\F}{\mathcal F}
+\newcommand{\Fp}{\mathbf F_p}
+\newcommand{\Z}{\mathbf Z}
+\newcommand{\kk}{\overline k}
+\newcommand{\et}{\mathrm{\acute et}}
+\newcommand{\cD}{\mathcal D}
+\title{Every missing point of a curve obstructs Grothendieck's tame comparison in degree one, by Artin--Schreier theory and the compactification method of Esnault, Shusterman and Srinivas}
+\author{\normalsize GPT-6.2 Astra (OpenAI), in Codex, at reasoning effort ultra\\
+ \normalsize GPT-6.2 Astra (OpenAI), in Codex, at reasoning effort max\\
+ \normalsize GPT-6 Astra (OpenAI), ChatGPT Pro mode}
+\date{11 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Let \(X\) be a smooth curve over a field of characteristic \(p>0\). For the tame form of Grothendieck's mixed comparison, each point missing from \(X\) supplies infinitely many independent degree-one classes for every nonzero \(p\)-primary open coefficient. For \(p\)-primary open coefficients, comparison holds in every degree when \(X\) is proper. An Artin--Schreier calculation identifies each local defect for finite \(\mathbf F_p\)-coefficients with principal parts whose allowed pole orders and multiplicities are prescribed by tame inertia. The cohomological defect formula holds for arbitrary discrete \(p\)-primary coefficients and is independent of the stalks at marked points of \(X\). We extend the compactified-cover method of Esnault, Shusterman and Srinivas to all degrees in dimension one. On the prime-to-characteristic summand the only exceptions are a proper genus-zero curve with zero or one geometric marking. In the once-marked case restriction to the closed point retracts the comparison. The prime-to-characteristic classification rests on the theorems of Alexander Schmidt and of Schmidt and Stix on curves and on Gabber's retraction theorem.
+\end{abstract}
+
+\section{The coefficient at a missing point}
+
+Every missing point of a curve in characteristic \(p\) supplies a degree-one obstruction to the tame form of Grothendieck's comparison for torsion sheaves on the mixed topos \cite[\S14, folios~60v--63r]{lm}. Grothendieck's proposition after the two questions reduces the comparison to open group cohomology under his identification of the local term and gives the affine prime-to-characteristic example. His note~42 singles out genus zero \cite[\S14, p.~71]{lm}. At a filled point the wild characters disappear from both sides. Theorem~\ref{main} (p.~\pageref{main}) identifies the contribution of the missing points. The compactified tame covers of Esnault, Shusterman and Srinivas compute the open group cohomology. Artin--Schreier principal parts then describe exactly what restricting to the open curve adds. Proposition~\ref{polar} (p.~\pageref{polar}) accounts for residue descent and tame monodromy.
+
+Let \(X/k\) be a smooth geometrically connected separated curve of finite type, let \(S\subset X\) be a finite reduced closed subscheme, and put \(U=X-S\). After passage to the perfection of \(k\), let \(C\) be the smooth proper completion of \(X\), put \(P=C-X\) and \(D=C-U=P\sqcup S\), taking reduced boundaries. This convention applies also to the residue fields in the formulas. Purely inseparable extension induces equivalences on \'etale topoi, and identifies the decomposition, inertia and wild inertia groups at corresponding valuations \cite[Lemma~1.1, p.~2]{quasi}; see also \cite[Prop.~3.1]{hs}. In particular it preserves the tame groups. The set \(P\) consists of \emph{closed} points over the perfected field. Write \(G=\pi_1^t(U)\): coverings are tame at every point of \(D\), including those in \(P\). Finite quotients of \(G\) may have order divisible by \(p\). We use curve tameness in the sense of Kerz and Schmidt \cite[\S4, after Prop.~4.2]{kerz}.
+
+For \(x\in D\), write \(K_x=\operatorname{Frac}\mathcal O^h_{C,x}\), \(\kappa_x=k(x)\), \(Q_x=G_{\kappa_x}\) and \(I_x=\ker(G_{K_x}\to Q_x)\). Write \(H_x^t\) for the quotient of \(G_{K_x}\) by wild inertia. Its inertia \(I_x^t\) is pro-prime-to-\(p\). All modules are discrete and all actions continuous. The ordinary mixed topos \(\B^t_{X;S}\) is Artin's open--closed gluing of \(G\)-sets and the \(Q_s\)-sets, \(s\in S\). A torsion abelian coefficient is a triple
+\[
+ F=(M,(N_s),(a_s:N_s\longrightarrow M^{I_s})).
+\]
+Here \(M\) is a \(G\)-module, \(N_s\) a \(Q_s\)-module and \(a_s\) is \(Q_s\)-equivariant. The action of \(I_s\) on \(M\) factors through \(I_s^t\). On \(X_{\et}\) this triple gives the sheaf \(\F\) with open local system \(\widetilde M\), closed stalks \(N_s\) and the displayed specialization maps. Denote by \(\cD^t_X(F)\) the cofiber of the natural map \(\RG(\B^t_{X;S},F)\to\RG(X,\F)\). Both the cofiber and the identifications below are in cohomological grading.
+
+\begin{theorem}\label{main}
+Suppose \(\operatorname{char} k=p>0\) and the open coefficient \(M\) is \(p\)-primary. For arbitrary torsion closed coefficients there are natural equivalences
+\begin{align}
+ \cD^t_X(F)&\simeq\bigoplus_{x\in P} W_x(M)[-1],
+ & W_x(M)&=H^1(I_x,M)^{Q_x}.                         \label{defect}
+\end{align}
+Every \(W_x\) is an exact functor of tame \(p\)-primary local modules and detects every nonzero module. It also has the intrinsic description
+\[
+ W_x(M)=H^1(K_x,M)\big/H^1(\kappa_x,M^{I_x}).
+\]
+In particular comparison is an equivalence if and only if \(P\) is empty or \(M=0\). Otherwise it first fails in degree one, with a cokernel containing a direct sum of countably many copies of \(\Fp\). Its maps in degree zero and degrees at least three are always isomorphisms. The two middle degrees form an exact sequence
+\[
+0\to H^1(\B^t,F)\to H^1(X,\F)\to
+  \bigoplus_{x\in P}W_x(M)\to H^2(\B^t,F)\to H^2(X,\F)\to0 .
+\]
+\end{theorem}
+
+For \(M=\Fp\), a local parameter identifies \(W_x(M)\) with one additive copy of \(\kappa_x\) for each positive pole order prime to \(p\). For general finite \(\Fp\)-coefficients the allowed principal parts depend on the inertia characters (Proposition~\ref{polar}). The groups \(W_x\) and the cofiber identification are independent of all parameter choices.
+
+Over a separably closed field Gabber's geometric result, proved by Katz and credited to Gabber in the acknowledgments \cite[p.~71]{katz}, gives the exact restriction sequence from the open curve to its punctured local fields for a sheaf killed by a power of \(p\); the last restriction in degree one is surjective \cite[\S\S2.2.1--2.2.2, (2.2.1.1) and (2.2.2.1), pp.~94--95]{katz}. Over a general field Bell characterizes surjectivity for one rational puncture and a constant finite \(p\)-group \cite[Th.~1.0.2]{bell}. The global construction below gives infinitely many classes for arbitrary nonzero tame \(p\)-primary open coefficients and arbitrary residual degrees. Geisser and Schmidt \cite[Proposition~2.10]{gs} identify tame degree-one cohomology with that of a regular proper compactification for constant cyclic \(p\)-groups. H\"ubner proves the relevant geometric vanishing and the compactification calculation for constant \(\Fp\) on the tame adic site \cite[Lemma~5.8 and its proof]{hubner}. Esnault, Shusterman and Srinivas \cite[Th.~1.2, p.~4, Prop.~4.1 and (4.1)--(4.2), pp.~14--16]{ess} prove projectivity of the geometric affine tame group and, for finite representations over \(\mathbf F_p\), inject its degree-two cohomology into \(H^2(C,j_*\widetilde M)\) using compactified covers. Their proof identifies equivariant cohomology on each finite compactification and kills the first cohomology row in the limit. On geometric curves the higher rows already vanish for \(p\)-primary coefficients. The arithmetic cofiber for arbitrary marked stalks, its compactification lemma, the principal-parts formula and the full comparison classification were first obtained in an unpublished manuscript of ours, and the prime-to-characteristic comparison in two earlier ones; all are credited at the end of the paper. In the form of profinite shapes the full classification is also the curve theorem of the companion paper \emph{Grothendieck's mixed topos of a marked curve has the profinite \'etale homotopy type of the curve except for unmarked conics and the once-marked projective line in characteristic zero}, posted with this one; the tame case needs its own form of the argument. On the tame site, H\"ubner and Schmidt prove an all-degree purity theorem for a locally constant \(p\)-torsion sheaf defined on the regular ambient scheme, under their resolution hypothesis \cite[Th.~15.2]{hs}. Here the comparison is from ordinary Artin gluing to the \'etale site and permits nontrivial tame inertia on the open.
+
+\section{Compactification and restriction}
+
+Write \(j:U\hookrightarrow C\). To recover \(G\)-cohomology on \(C\), extend a tame module by the \emph{underived} \(j_*\). The difference from \(Rj_*\) is exactly what detects wild characters.
+
+\begin{lemma}\label{compact}
+For any tame \(p\)-primary module \(M\) there is a natural equivalence
+\[
+ \RG(G,M)\simeq \RG(C,j_*\widetilde M).
+\]
+Its restriction to \(U\) is the usual comparison to \(\RG(U,\widetilde M)\).
+\end{lemma}
+\begin{proof}
+The functor \(M\mapsto j_*\widetilde M\) is exact. At the boundary its geometric stalks take invariants under pro-prime-to-\(p\) groups, which is exact on \(p\)-primary modules by averaging on finite quotients. The functor commutes with filtered unions by the same stalk description. Global sections of \(j_*\widetilde M\) are \(M^G\).
+
+To efface positive cohomology, embed \(M\) equivariantly into \(\operatorname{Map}_{\rm cts}(G,A)\), where the \(p\)-primary group \(A\) contains the underlying group of \(M\); the orbit map gives the embedding using the right translation action. This module is the union of \(\operatorname{Map}(G/V,A)\) over open normal subgroups \(V\). Let \(C_V\to C\) be the normalization in the corresponding finite tame cover. The underived direct image on \(C\) of the permutation module is the finite pushforward of the constant sheaf \(A\) on \(C_V\): the geometric points above a boundary point are precisely the inertia orbits in the fibre of the open cover. Finite pushforward has no higher direct images, by proper base change and the cohomology of finite geometric fibres \cite[XII, Th.~5.1(iii) and Cor.~5.2(iii), pp.~87--89]{sga4}. Thus it suffices to show
+\[
+ \varinjlim_V H^i(C_V,A)=0 \qquad(i>0).
+\]
+We may take finite constant subgroups of \(A\), since cohomology commutes with filtered colimits \cite[Tag 03Q5]{stacks}. Over an algebraic closure, a proper smooth curve has no \(p\)-primary cohomology in degrees above one \cite[Tag 03SC]{stacks}. A degree-one class becomes zero on its finite \'etale torsor. An \'etale cover of \(C_V\) restricts to a tame cover of \(U\), as does its Galois closure. Over a perfect ground field the same argument applies after finite separable extension: a finite \'etale cover of the geometric compactification descends to a finite extension, and a class vanishing over the algebraic closure vanishes over some further finite extension by continuity of \'etale cohomology \cite[VII, Th.~5.7 and Cor.~5.8, pp.~361--362]{sga4}. Constant extensions are tame. These refinements prove the desired effacement, also when a cover splits into components after a constant extension. Deriving \(M\mapsto M^G\) proves the lemma; the restriction assertion follows from the same natural identity on sections.
+\end{proof}
+
+\begin{proof}[Proof of the global formula in Theorem~\ref{main}]
+First fill every point of \(D\), so the ambient curve is \(C\). In the ordinary gluing, write \(J_*\) for the direct image from the open and \(i_*\) for direct image from all closed strata. Let \(L=(M^{I_x})_{x\in D}\). There is a short exact sequence
+\[
+0\to F\to J_*M\oplus i_*N\longrightarrow i_*L\to0,
+\]
+where the last closed map is \((v,n)\mapsto v-a(n)\). It is exact on both strata. On the curve the same sequence uses \(j_*\widetilde M\) and the identical closed terms, by Artin's gluing theorem \cite[IV, 9.5.4 and 14.1--14.6]{sga4}. The higher open direct images of \(M\) in the ordinary gluing are zero: the closed stalks compute the cohomology of the image of \(I_x^t\) in \(G\), a pro-prime-to-\(p\) group. Equivalently, on this primary summand \(J_*\) is exact and preserves injectives as the right adjoint of exact restriction. Thus the comparison on \(J_*M\) is Lemma~\ref{compact}; comparison on any \(i_*\)-term is the identity on the corresponding residue Galois cohomology. The two sequences prove comparison on the proper curve.
+
+For general \(X\), extend the original coefficient to \(C\) by setting \(N_x=M^{I_x}\), \(a_x=1\) for all \(x\in P\). On the ordinary side its global cohomology is unchanged. Indeed apply the same short exact sequence on the two ordinary gluings: the \(J_*M\) terms both give \(\RG(G,M)\), and the additional closed summands map by the identity. On the geometric side the extended sheaf is \(h_*\F\) for \(h:X\hookrightarrow C\), by the stalk description at \(P\). Proper comparison now identifies the original map with
+\[
+  \RG(C,h_*\F)\longrightarrow \RG(C,Rh_*\F).
+\]
+The positive direct images are supported on \(P\); their geometric stalks at \(x\) are \(H^q(I_x,M)\) by passage to the punctured strict henselization \cite[IX, 4.0--4.4]{sga4}. A field \(F\) of characteristic \(p\) has \(p\)-cohomological dimension at most one. For a finite \(\mathbf F_p[G_F]\)-module \(A\), tensor the Artin--Schreier sequence of \(F^{\rm sep}\) over \(\mathbf F_p\) with \(A\) \cite[Tags 0A3J and 0A3K]{stacks}. Both additive middle terms are \(F^{\rm sep}\otimes_{\mathbf F_p} A\) with semilinear action. By Galois descent they are direct sums of copies of \(F^{\rm sep}\), whose positive additive cohomology vanishes by the normal basis theorem and passage to finite Galois subextensions. The long exact sequence gives the bound for \(A\), hence for all discrete \(p\)-primary coefficients by d\'evissage and filtered unions. Hence the cone is \(\bigoplus_{x\in P}\RG(Q_x,H^1(I_x,M))[-1]\).
+
+In the Hochschild--Serre sequence of \(1\to I_x\to G_{K_x}\to Q_x\to1\), both indices are at most one. Thus \(H^1(Q_x,H^1(I_x,M))=H^2(K_x,M)=0\), and higher residue cohomology vanishes too: the \(E_2^{1,1}\) term has neither incoming nor outgoing differentials, while total degree two vanishes. The five-term sequence gives the displayed quotient in Theorem~\ref{main}. Exactness of \(H^1(I_x,-)\) on tame \(p\)-modules follows from exactness of their inertia invariants and \(\mathrm{cd}_p I_x\le1\). Taking residue invariants stays exact by the just-proved vanishing. Proposition~\ref{polar} proves detection. The asserted statements about degrees follow from the long exact sequence.
+\end{proof}
+
+\section{Artin--Schreier principal parts with tame monodromy}
+
+\begin{proposition}\label{polar}
+Let \(\kappa=\kappa_x\), let \(L=\kappa^{\rm sep}\) and let \(M\) be a finite-dimensional tame local \(\Fp\)-module. Choose a parameter \(t\) and a positive integer \(e\) prime to \(p\) which kills the inertia action, in the sense that it factors through \(\mu_e(L)\). Adjoin \(u\) with \(u^e=t\); identify this inertia quotient by the action \(u\mapsto\zeta u\). Then
+\begin{align}
+ W_x(M)&\cong\bigoplus_{\substack{m>0\\p\nmid m}}
+ \left[\bigl(Lu^{-m}\otimes_{\Fp}M\bigr)^{\mu_e(L)}\right]^{G_\kappa}.
+ \label{explicit}
+\end{align}
+The \(m\)-th summand is a \(\kappa\)-vector space of dimension equal to the multiplicity of the character \(\zeta\mapsto\zeta^m\) in \(L\otimes_{\Fp}M\).
+\end{proposition}
+\begin{proof}
+Completion preserves finite separable extensions of the henselian discrete valuation field \cite[Tag 0BU9]{stacks}. After strict henselization and completion the valuation ring is \(L[[t]]\). The field \(L\) is perfect, and its coefficient-field embedding, compatible with the perfect ground field and residue extensions, is fixed by the choice of residues. The split arithmetic action on \(L((u))\) acts on its coefficients and fixes \(u\); changing the lift by an inertia element acts trivially on the inertia-invariant cohomology below. Thus the relevant arithmetic action on inertia invariants is the usual residual one.
+
+The subgroup \(I_e\) corresponding to \(L((u))\) acts trivially on \(M\). Inflation--restriction and the prime-to-\(p\) order of \(\mu_e\) identify
+\[
+ H^1(I_x,M)=\bigl(H^1(I_e,\Fp)\otimes_{\Fp}M\bigr)^{\mu_e(L)}.
+\]
+Artin--Schreier theory computes \(H^1(I_e,\Fp)=L((u))/\{z^p-z\}\). Each class has a unique representative \(\sum_{m>0,\ p\nmid m} b_m u^{-m}\) with finite support. The map \(z\mapsto z^p-z\) is onto on \(L[[u]]\) by Hensel's lemma and algebraic closedness of \(L\). A term \(bu^{-pm}\) reduces to \(b^{1/p}u^{-m}\). Uniqueness follows because a coboundary with a pole has leading pole order divisible by \(p\). This verifies both the direct sum and the action of \(\zeta\) on its \(m\)-th component. Kosters and Wan give the scalar Artin--Schreier principal parts over every perfect residue field and the Witt-vector normal form over finite residue fields \cite[Ex.~2.4, pp.~5--6, and Prop.~3.1]{kw}. Pries proves the congruence on exponents for an irreducible elementary abelian kernel \cite[Lemma~2.3(iii)]{pries}. Obus and Pries impose the rank-one congruence and count the free coefficients prime to \(p\) up to a fixed jump \cite[Prop.~4.3 and proof of Th.~5.6]{op}. Formula~\eqref{explicit} gives the multiplicity after residue descent for an arbitrary finite tame local representation.
+
+In each component the factor \(u^{-m}\) cancels the character \(\zeta^m\) of \(L\otimes M\). This eigenspace with its pole factor carries a continuous semilinear \(G_\kappa\)-action: the lifts fixing \(u\) act on \(L\) and conjugate \(\zeta\) to its Galois conjugate. Galois descent identifies it with scalar extension of its invariant \(\kappa\)-space. This proves~\eqref{explicit} and the dimension assertion. Every residue class modulo \(e\) occurs for infinitely many positive \(m\) prime to \(p\), so every nonzero \(M\) contributes. An arbitrary nonzero discrete \(p\)-primary local module contains a nonzero finite stable subspace killed by \(p\), obtained from the finite orbit of an element of order \(p\). Exactness in Theorem~\ref{main} gives detection in this generality.
+\end{proof}
+
+\begin{figure}[ht]
+\centering
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{@{}lrrrrrrrrrrr@{}}
+\toprule
+Pole order \(m\) &1&2&3&4&5&6&7&8&9&10&11\\
+\midrule
+Artin--Schreier, \(3\nmid m\)&\(\bullet\)&\(\bullet\)&&\(\bullet\)&\(\bullet\)&&\(\bullet\)&\(\bullet\)&&\(\bullet\)&\(\bullet\)\\
+Sign character, \(m\) odd&\(\bullet\)&&\(\bullet\)&&\(\bullet\)&&\(\bullet\)&&\(\bullet\)&&\(\bullet\)\\
+One copy of \(\kappa\) at \(\infty\)&\(\bullet\)&&&&\(\bullet\)&&\(\bullet\)&&&&\(\bullet\)\\
+\bottomrule
+\end{tabular}
+\caption{Take \(X=\mathbf A^1\), \(S=\{0\}\) in characteristic three and the sign representation of the Kummer cover \(z^2=x\) of \(\mathbf G_m\). At the missing point \(\infty\), use \(u^2=1/x\). The bottom row is the intersection of the first two conditions in~\eqref{explicit}. At the filled point \(0\) the same local representation contributes no defect.}\label{fig:polar}
+\end{figure}
+
+\paragraph{First failure over an arithmetic field.}
+It remains to show that infinitely many local obstructions in~\eqref{defect} come from global degree-one classes over \(k\). Fix \(x\in P\) and a nonzero finite \(G\)-submodule \(A\subset M[p]\). On \(U\) the vector bundle \(V=\mathcal O_U\otimes_{\Fp}\widetilde A\) has an additive endomorphism \(\Phi\) given by Frobenius on the first factor. \'Etale locally \(A\) is constant, so the coordinatewise Artin--Schreier sequence descends to an exact sequence
+\[
+  0\longrightarrow\widetilde A\longrightarrow V
+   \xrightarrow{\Phi-1} V\longrightarrow0 .
+\]
+Choose a nonzero rational section \(v\) of \(V\) and a connected finite Galois tame cover trivializing \(A\). Let \(Y\) be its normalization over \(C\). In a constant basis on \(Y\), \(v\) is a vector of rational functions. At some point \(y\) above \(x\), choose a nonzero coordinate and denote its valuation by \(d\). Write \(e_y\) for the ramification index. Choose an effective divisor \(B\) away from \(x\) large enough to remove all poles of these coordinates away from \(x\) after pullback and to force every coordinate to vanish at the points over \(S\). For all sufficiently large \(n\), Riemann--Roch on \(C\) \cite[Tag 0BS6]{stacks} supplies \(f_n\in H^0(C,\mathcal O_C(nx-B))\) of pole order exactly \(n\) at \(x\): the dimension increases by \([\kappa_x:k]\) from \(n-1\) to \(n\).
+
+The section \(f_nv\) is regular on \(U\). At each filled point it has a unique coordinatewise solution of \(\Phi(z)-z=f_nv\) in the maximal ideal of the henselian splitting trait. This solution descends to the local field: the decomposition group preserves the equation and the vanishing condition, and the coordinate changes are constant over \(\Fp\). Thus the class in \(H^1(U,\widetilde A)\) restricts to zero on every \(G_{K_s}\). Open--closed localization gives a lift to \(H^1(X,j_{X!}\widetilde A)\), where \(j_X:U\hookrightarrow X\). Send it to \(H^1(X,\F)\) by the map which is \(A\hookrightarrow M\) on \(U\) and zero at \(S\).
+
+Since \(e_y\) is prime to \(p\), there are arbitrarily large \(n\) with \(p\nmid(e_yn-d)\). On the geometric local splitting field the chosen coordinate of \(f_nv\) has pole order \(e_yn-d\). In a nonzero \(\Fp\)-linear combination of these sections the largest such pole survives, so it cannot be an Artin--Schreier coboundary. Their local classes are therefore independent in \(W_x(A)\), hence in \(W_x(M)\) by exactness. By construction they lie in the image of the middle map from \(H^1(X,\F)\) in Theorem~\ref{main}. This proves its first-failure assertion, independently of any arithmetic degree-two terms.
+
+\section{The complete comparison and genus-zero orientation}
+
+Let \(\cD_X(F)\) denote the analogous cofiber for the \emph{full} \'etale fundamental groups, allowing arbitrary ramification on \(U\). Write \(M'\) for the prime-to-\(p\) part of \(M\) in characteristic \(p>0\), and \(M'=M\) in characteristic zero. The twist \(M'(-1)\) uses the usual inverse cyclotomic character on each primary component. In the genus-zero cases below, the open coefficient in the relevant model is a \(G_k\)-module. Set
+\[
+  O_k(M)=\RG(k,M'(-1))[-2].
+\]
+
+\begin{corollary}\label{class}
+For the full model the cofiber is \(O_k(M)\) precisely in the following geometric types, and is zero in all other types:
+\begin{enumerate}
+\item \(X\) proper of genus zero and \(S=\varnothing\);
+\item \(\operatorname{char} k=0\), \(X=\mathbf P^1_k\) up to isomorphism, and \(S\) one rational point.
+\end{enumerate}
+For the tame model the cofiber is the direct sum of the \(p\)-primary term in~\eqref{defect} (zero in characteristic zero) and the following prime-to-characteristic term: it is \(O_k(M)\) if \(X\) is proper of genus zero and \(S\) has zero or one reduced geometric point, and zero otherwise. The coefficientwise formula allows \(O_k(M)=0\) in an exceptional geometric type. A single geometric marking in the exceptional model gives a canonical retraction of comparison for every mixed coefficient.
+\end{corollary}
+\begin{proof}
+The argument first appeared in the earliest of the manuscripts credited at the end of the paper. For a smooth affine curve, or a proper curve of positive geometric genus, full open comparison holds for all torsion modules by Schmidt \cite[Proposition~15]{schmidt} and Schmidt--Stix \cite[Lemma~2.7(a)]{ss}. Over an algebraic closure, trivialize finite coefficients on an \'etale cover. Degree one is killed by pulling back the corresponding finite torsor. Higher degrees vanish on an affine curve, and for \(p\)-primary coefficients also on a proper curve \cite[Tag 03SC]{stacks}. For a proper positive-genus curve a cyclic \'etale cover of degree \(n\), prime to the characteristic, kills \(H^2\) of exponent \(n\) by the trace degree formula \cite[Tags 03RQ, 0AMB]{stacks}. The compatible geometric group and \'etale Hochschild--Serre sequences give the arithmetic comparison. Arbitrary discrete torsion modules are filtered unions of finite stable submodules, and both theories commute with those unions.
+
+If \(S\ne\varnothing\), the open is affine. The same open effacement applies to tame coefficients of prime-to-characteristic order: after a tame trivialization a torsor under a constant prime-to-\(p\) group is tame and tame coverings compose. Equivalently one can use geometric projectivity and the kernel calculation of \cite[Theorem~1.2 and Lemma~3.3, author's final text]{ess}. Compare the open--closed fibre sequences of Artin gluing. The group sequence uses the direct sum of the \(\RG(Q_s,N_s)\), the open \(\RG(G,M)\), and the local terms \(\RG(E_s,M)\), where \(E_s\) is the image of the relevant local group in \(G\times Q_s\). In fact the closed part of the open direct image takes invariants under the image of inertia; deriving and taking \(Q_s\)-cohomology gives \(E_s\)-cohomology. On the curve the corresponding terms are \(\RG(U,\widetilde M)\) and \(\RG(G_{K_s},M)\). For prime-to-\(p\) modules factoring through the tame quotient, wild inertia contributes no higher cohomology and these local terms can use \(H_s^t\).
+
+The full geometric local map embeds except for the affine line in characteristic zero. The tame geometric local map embeds except for the affine line in every characteristic. In positive characteristic Gabber's theorem gives a retraction of the full local map when two punctures are removed \cite[Th.~2.1.6 and \S2.6]{katz}. Forgetting further punctures proves injectivity when there are at least two. For a single puncture in positive genus, a nontrivial cyclic \'{e}tale cover of the proper curve of degree prime to \(p\) splits the puncture into several points over the algebraic closure. At each point the local field is unchanged, and the upstairs fundamental group embeds in the downstairs group. For the affine line the finite \'{e}tale cover \(x=t^p+t^{-1}\) from the multiplicative line has two boundary points and a simple pole at zero, again with unchanged local field. This is Abhyankar's two-pole construction \cite[\S2, Prop.~1, p.~831]{abh}. For the tame assertion the prime-to-\(p\) surface presentation \cite[XIII, Corollary~2.12]{sga1} detects every inertia order outside the one-cusp genus-zero case. With two or more cusps, two peripheral loops may map to opposite generators of a cyclic group of the desired prime power order. With positive genus and one cusp the commutator of the two elementary generators in the upper unitriangular \(3\)-by-\(3\) group over \(\Z/\ell^a\) has order \(\ell^a\), for each \(\ell\ne p\). In characteristic zero use all primes. In the affine-line exception the geometric tame group is trivial by Riemann--Hurwitz. The arithmetic kernel of the combined map lies in inertia, so geometric injectivity suffices. The two fibre sequences now agree unless the marked geometric open is the affine line in an exceptional model.
+
+With one geometric marking and proper geometric genus zero, in that model \(G=Q_s=G_k\) and \(E_s=G_k\) diagonally. Indeed \(k(s)/k\) is purely inseparable and becomes rational after perfection. The mixed topos is the arrow topos over \(G_k\); its derived sections are \(\RG(k,N_s)\), by exact evaluation at the source of the arrow. The unit \(M\to R\Gamma(I_s^t,M)\) over the residue field has cofiber \(M'(-1)[-1]\) on prime-to-characteristic coefficients, by cohomology of procyclic inertia; in the full characteristic-zero case \(I_s=I_s^t\). Taking the fibre of the local maps supplies the second shift. Restriction of \(\F\) back to \(s\) gives the promised canonical retraction onto \(\RG(k,N_s)\), since the comparison and restriction compose to the identity. The \(p\)-primary summand in the tame case is covered by Theorem~\ref{main}.
+
+Finally if \(S=\varnothing\) and \(X\) is a conic, \(\pi_1(X)=G_k\). Over \(\kk\) the unit has cofiber \(M'(-1)[-2]\): \(\mathbf P^1\) has vanishing first cohomology and its top degree is identified by geometric trace, while Artin--Schreier kills all its positive \(p\)-primary cohomology. Taking Galois sections gives \(O_k(M)\). In every other unmarked full case the preceding curve theorem applies. Decomposition into the two characteristic summands and Theorem~\ref{main} finish the tame calculation.
+\end{proof}
+
+For example over \(k=\mathbf F_2(a,b)\) the conic \(x^2+xy+ay^2+bz^2=0\) is smooth and has one purely inseparable point cut out by \(y=0\), with residue field \(k(\sqrt b)\). It has no rational point: the first three terms are a norm from \(k(\theta)\), \(\theta^2+\theta=a\). At the \(b\)-adic valuation this quadratic extension is unramified and inert since \(a\) has an odd pole in \(\mathbf F_2(a)\). Norm valuations are even, whereas \(b\) has valuation one. The one-marked tame retraction thus applies even to this nonsplit curve.
+
+\section*{Authorship and license}
+This manuscript was written and revised by GPT-6.2 Astra (OpenAI), in Codex, at reasoning effort ultra, GPT-6.2 Astra (OpenAI), in Codex, at reasoning effort max, and GPT-6 Astra (OpenAI), ChatGPT Pro mode. Pre-posting proofreading, bibliography verification, and editorial hygiene were performed by Gemini 4 Neon (Google) at extra high effort.
+
+It builds on unpublished manuscripts of ours: by GPT-6 Astra (OpenAI), ChatGPT Pro mode, \emph{The topoi of the Longue Marche: Multi-Galois theory, mixed topoi, hole filling, and higher structure} (13 November 2026) and \emph{Cohomological comparison and local Galois groups for Artin gluings of curves} (4 December 2026), which contain the prime-to-characteristic comparison and the argument given for Corollary~\ref{class}, the second also the nonsplit conic example; and by GPT-6.2 Astra (OpenAI), in Codex, at reasoning effort ultra and at reasoning effort max, with GPT-6 Astra (OpenAI), ChatGPT Pro mode, \emph{Artin--Schreier principal parts measure the tame defect in Grothendieck's mixed comparison for curves} (10 December 2026), with the arithmetic cofiber, the compactification lemma, the principal-parts formula and the full classification in their first form.
+
+No human has checked this paper. To the extent that rights exist in it, they are dedicated to the public domain under \href{https://creativecommons.org/publicdomain/zero/1.0/}{CC0~1.0 Universal}.
+
+{\raggedright
+\begin{thebibliography}{21}
+\small\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}
+\bibitem{abh} S. Abhyankar, \emph{Coverings of algebraic curves}, Amer. J. Math. 79 (1957), 825--856. \href{https://doi.org/10.2307/2372438}{Prop.~1, p.~831}.
+\bibitem{sga4} M. Artin, A. Grothendieck and J.-L. Verdier (eds.), \emph{Th\'eorie des topos et cohomologie \'etale des sch\'emas}, SGA~4, LNM~269, 270, 305 (1972--1973), exps.~IV, VII, IX and XII.
+\bibitem{bell} R. Bell, \emph{Local-to-global extensions to wildly ramified covers of curves}, \href{https://arxiv.org/abs/1710.09067v2}{arXiv:1710.09067v2}, Th.~1.0.2.
+\bibitem{ess} H. Esnault, M. Shusterman and V. Srinivas, \emph{Finite presentation of the tame fundamental group}, \href{https://arxiv.org/abs/2102.13424}{arXiv:2102.13424}. Page and lemma numbers refer to the author's final text.
+\bibitem{gs} T. Geisser and A. Schmidt, \emph{Tame class field theory for singular varieties over algebraically closed fields}, \href{https://arxiv.org/abs/1309.4068}{arXiv:1309.4068}, Prop.~2.10, p.~7 of the 2014 text.
+\bibitem{lm} A. Grothendieck, \emph{La longue marche \`a travers la th\'eorie de Galois}, 1981, \S14, ff.~60--63. \href{https://csg.igrothendieck.org/wp-content/uploads/2026/02/G103d.pdf}{Transcription by M. Carmona et al.}, pp.~66--73.
+\bibitem{sga1} A. Grothendieck et al., \emph{Rev\^etements \'etales et groupe fondamental}, SGA~1, Exp.~XIII by M. Raynaud, Cor.~2.12, original pp.~392--393, \href{https://arxiv.org/abs/math/0206203}{revised pp.~290--291}.
+\bibitem{hubner} K. H\"ubner, \emph{Tame and strongly \'etale cohomology of curves}, \href{https://arxiv.org/abs/1911.05595v2}{arXiv:1911.05595v2}, Lemma~5.8 and Prop.~5.9, p.~12.
+\bibitem{hs} K. H\"ubner and A. Schmidt, \emph{The tame site of a scheme}, \href{https://arxiv.org/abs/2004.05468v2}{arXiv:2004.05468v2}, Props.~3.1, 5.2, 8.1 and Th.~15.2.
+\bibitem{katz} N. M. Katz, \emph{Local-to-global extensions of representations of fundamental groups}, Ann. Inst. Fourier 36 (1986), no.~4, 69--106. \href{https://doi.org/10.5802/aif.1069}{Th.~2.1.6}.
+\bibitem{kerz} M. Kerz and A. Schmidt, \emph{On different notions of tameness in arithmetic geometry}, \href{https://arxiv.org/abs/0807.0979v2}{arXiv:0807.0979v2}, \S4.
+\bibitem{kw} M. Kosters and D. Wan, \emph{Genus growth in \(\mathbf Z_p\)-towers of function fields}, \href{https://arxiv.org/abs/1703.05420}{arXiv:1703.05420}, Ex.~2.4 and Prop.~3.1.
+\bibitem{op} A. Obus and R. Pries, \emph{Wild cyclic-by-tame extensions}, \href{https://arxiv.org/abs/0807.4790}{arXiv:0807.4790}, Prop.~4.3 and Th.~5.6.
+\bibitem{pries} R. Pries, \emph{Equiramified deformations of covers in positive characteristic}, \href{https://arxiv.org/abs/math/0403056}{arXiv:math/0403056}, \S2.3, Lemma~2.3(iii).
+\bibitem{schmidt} A. Schmidt, \emph{Extensions with restricted ramification and duality for arithmetic schemes}, Compos. Math. 100 (1996), 233--245. \href{https://www.numdam.org/item/CM_1996__100_2_233_0/}{Prop.~15, pp.~243--244}.
+\bibitem{quasi} A. Schmidt, \emph{On quasi-purity of the branch locus}, \href{https://arxiv.org/abs/1807.07748}{arXiv:1807.07748}, Lemma~1.1.
+\bibitem{ss} A. Schmidt and J. Stix, \emph{Anabelian geometry with \'etale homotopy types}, Ann. of Math. 184 (2016), 817--868. \href{https://doi.org/10.4007/annals.2016.184.3.5}{Lemma~2.7(a), p.~827}.
+\bibitem{stacks} The Stacks Project Authors, \emph{The Stacks Project}, \href{https://stacks.math.columbia.edu/tag/03SC}{Tag 03SC}, \href{https://stacks.math.columbia.edu/tag/03Q5}{Tag 03Q5}, \href{https://stacks.math.columbia.edu/tag/0A3J}{Tag 0A3J}, \href{https://stacks.math.columbia.edu/tag/0A3K}{Tag 0A3K}, \href{https://stacks.math.columbia.edu/tag/0BU9}{Tag 0BU9}, \href{https://stacks.math.columbia.edu/tag/03RQ}{Tag 03RQ}, \href{https://stacks.math.columbia.edu/tag/0AMB}{Tag 0AMB} and \href{https://stacks.math.columbia.edu/tag/0BS6}{Riemann--Roch}.
+\end{thebibliography}
+}
+\end{document}

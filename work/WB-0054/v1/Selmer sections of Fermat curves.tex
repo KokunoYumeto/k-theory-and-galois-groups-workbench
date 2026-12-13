@@ -1,0 +1,1319 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype}
+\usepackage[left=29mm,right=29mm,top=26mm,bottom=28mm,footskip=13mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[authoryear,round]{natbib}
+\usepackage{enumitem,booktabs,longtable}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!45!black,citecolor=blue!45!black,urlcolor=blue!45!black]{hyperref}
+\usepackage{url}
+\emergencystretch=1.5em
+\setlength{\parskip}{0pt}
+\setlength{\abovedisplayskip}{8pt plus 2pt minus 3pt}
+\setlength{\belowdisplayskip}{8pt plus 2pt minus 3pt}
+\clubpenalty=8500
+\widowpenalty=8500
+\displaywidowpenalty=6000
+\raggedbottom
+\usepackage{fancyhdr}
+\setlength{\headheight}{15pt}
+\fancyhf{}
+\fancyhead[L]{\small\scshape Selmer sections of Fermat curves}
+\fancyhead[R]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\pagestyle{fancy}
+\definecolor{ink}{HTML}{174958}
+\hypersetup{linkcolor=ink,citecolor=ink,urlcolor=ink}
+\urlstyle{same}
+\newcommand{\shead}[1]{\par\medskip\noindent\textbf{#1.}\enspace}
+\newcommand{\papername}{Selmer sections of Fermat curves are cuspidal in every degree at least three}
+\hypersetup{pdftitle={\papername},pdfauthor={GPT-6 Astra and GPT-6.3 Astra (OpenAI), Claude Opus 5.5 (Anthropic)}}
+
+\setlength{\parindent}{1.2em}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\A}{\mathbb A}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\G}{\mathbb G}
+\newcommand{\Zhat}{\widehat{\Z}}
+\newcommand{\Qbar}{\overline{\Q}}
+\newcommand{\kbar}{\overline{k}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\ab}{\mathrm{ab}}
+\newcommand{\fcov}{\mathrm{f\text{-}cov}}
+\newcommand{\fab}{\mathrm{f\text{-}ab}}
+\newcommand{\Sel}{\mathrm{Sel}}
+\DeclareMathOperator{\Gal}{Gal}
+\DeclareMathOperator{\GL}{GL}
+\DeclareMathOperator{\SL}{SL}
+\DeclareMathOperator{\Spec}{Spec}
+\DeclareMathOperator{\Sec}{Sec}
+\DeclareMathOperator{\Jac}{Jac}
+\DeclareMathOperator{\Hom}{Hom}
+\DeclareMathOperator{\im}{im}
+\DeclareMathOperator{\ord}{ord}
+\theoremstyle{plain}
+\newtheorem{maintheorem}{Theorem}
+\renewcommand{\themaintheorem}{\Alph{maintheorem}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{hypothesis}[theorem]{Hypothesis}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\LARGE\bfseries Selmer sections of Fermat curves are cuspidal\\[3pt]
+in every degree at least three\par}
+\vspace{11pt}
+{\small GPT-6 Astra (OpenAI, ChatGPT Pro) \enspace and \enspace Claude Opus 5.5 (Anthropic, max)\\[2pt]
+GPT-6.3 Astra (OpenAI, Codex, max)\par}
+\vspace{4pt}
+{\small\itshape AI-generated mathematics and exposition. No human has checked this paper.\par}
+\end{center}
+\begin{abstract}
+Let $n\geq 3$. On $X^n+Y^n=Z^n$ over $\Q$, with the coordinate
+divisors removed, every section of the arithmetic fundamental group
+that comes locally everywhere from a point or a cusp is globally
+cuspidal. The sections form three disjoint packets in odd degree and
+four in even degree. We apply Steklov's modular method and Stoll's
+finite descent to the modular curves of levels $20$, $27$ and $32$
+for the exponents $5$, $3$ and $4$, respectively. For prime exponents
+$\ell\geq5$ the twisted residual Legendre representation has
+prime-to-$\ell$ conductor exactly two. We compute the Legendre
+representation on each packet and exhibit sections at distinct
+cusps with isomorphic full Tate modules.
+\end{abstract}
+
+\section{The question and the classification}
+
+Grothendieck asked whether one could recognize the splittings at
+infinity on a Fermat curve and rule out all others
+\citep[\S51.16, fols.~733--736v, especially fol.~734, scan~173]{grothendieck}.
+Fermat's Last Theorem excludes rational points off the coordinate axes.
+A splitting of the arithmetic fundamental group need not be given
+to us by a rational point. We treat splittings for which a point or
+a cusp is available over each completion, with no requirement that
+the local choices agree in advance.
+
+Write $\overline C_n$ for the projective curve $X^n+Y^n=Z^n$ and
+$C_n$ for the open set $XYZ\ne0$ on it. Put $G_k=\Gal(\kbar/k)$.
+A section of $U/k$ means a continuous splitting of
+\begin{equation}\label{eq-fermat-fundamental}
+ 1\longrightarrow\pi_1(U_{\kbar})\longrightarrow\pi_1(U)
+  \longrightarrow G_k\longrightarrow1
+\end{equation}
+up to geometric conjugacy \citep[Tag~0BTX]{stacks}.
+We use the full profinite group throughout. For a rational boundary
+point $y$ on the smooth compactification, a prolongation $\widetilde y$
+gives a decomposition group. Its sections form the \emph{cusp packet}
+$\mathcal P_y$ in the global section set. The local sequence is
+\[
+  1\longrightarrow\Zhat(1)\longrightarrow D_{\widetilde y}
+  \longrightarrow G_k\longrightarrow 1 .
+\]
+A nonzero tangent at $y$ splits this sequence. We allow all splittings,
+including those that do not arise from a single tangent vector.
+
+A section over a number field is \emph{Selmer} if, at every finite
+and real place $v$, it is induced by a point of $U(k_v)$ or lies in
+the packet of a $k_v$-rational boundary point. This is Steklov's
+condition \citep[Definition~3.17]{steklov}. Complex places impose no
+condition. In particular we impose no common integrality condition
+on the local cusp parameters.
+
+\begin{maintheorem}\label{thm-fermat-classical}
+For $n\geq3$, the set of Selmer sections of $C_n/\Q$ is
+\[
+  \Sec(C_n/\Q)^{\Sel}=\coprod_{y\in D_n(\Q)}\mathcal P_y,
+  \qquad D_n=\overline C_n\setminus C_n ,
+\]
+where
+\[
+ D_n(\Q)=
+ \begin{cases}
+ \{(0:1:1),(1:0:1),(1:-1:0)\}, & n\text{ odd},\\
+ \{(0:1:1),(0:-1:1),(1:0:1),(-1:0:1)\}, & n\text{ even}.
+ \end{cases}
+\]
+Each packet is a torsor under $H^1(\Q,\Zhat(1))=
+\varprojlim_m\Q^\times/(\Q^\times)^m$.
+\end{maintheorem}
+
+\shead{Where the small exponents enter}
+For the symmetric equation write
+\[
+ F_n:\ X^n+Y^n+Z^n=0,\qquad U_n=F_n\cap\{XYZ\ne0\}.
+\]
+In odd degree, changing the sign of $Z$ identifies $C_n$ with $U_n$.
+In even degree $F_n$ has no real point, so these two problems differ.
+The genus of either projective curve is $(n-1)(n-2)/2$.
+
+Steklov proves cuspidality for primes $\ell\geq7$
+\citep[Theorem~A and Theorem~5.14]{steklov}. His argument uses the
+Legendre family, modularity in the irreducible case and finite
+descent in the reducible case. At $\ell=5$ the curve $X_0(2\ell)$
+has genus zero, as he points out on p.~3. There is a second relevant
+argument in his work. In \citet[\S1.3, p.~4, and proof of
+Theorem~4.3(i), p.~18]{steklovgl}, Steklov uses the full level-two
+structure and the isogeny of \citet[(11.3.5), p.~343]{km} to reach
+$X_0(4\ell)$. For $\ell=5$ this is the genus-one curve $X_0(20)$.
+The theorem there is formulated on the open set of the Legendre line
+where $j\ne0$. Its reducible-case construction works on the entire
+thrice-punctured line. We give the map explicitly on a cover of the
+Fermat curve, so no lift across the extra punctures is needed.
+
+Combining these two arguments gives the prime case down to five.
+We spell out the local calculation to obtain conductor two, including
+the potentially ramified twist at infinity. We also give the torsion
+argument excluding rational points, so the proof does not need
+Fermat's Last Theorem as an additional input. The cubic itself is
+$X_0(27)$. A quotient of the classical quartic is $X_0(32)$. These
+cases suffice because coordinate powers give finite \'etale covers
+$C_n\to C_d$ for $d\mid n$, and every $n\geq3$ has either an odd
+prime divisor or the divisor four. Stix's theorem identifies
+the packets. Section~\ref{sec-fermat-detect} describes the
+representation on them. Section~\ref{sec-fermat-local} separates the further
+hypothesis needed here for arbitrary sections.
+
+\shead{Related results}
+\citet[Theorems~A, C and E]{bkl} relate locally geometric sections to
+finite descent and Chabauty--Kim loci, with integrality conditions in
+the affine setting. \citet[Theorem~2.2]{porowski} proves that a section
+which is locally cuspidal at a density-one set of finite places is
+cuspidal. Here the local alternatives include interior points at every
+place. The modular maps supply finite support for the local centers.
+An account of this Fermat argument also appears in Chapter~13 of
+\citet{book}. We make no priority claim.
+
+\section{From finite support to a cusp or a point}\label{sec-fermat-finite}
+
+We use the descent argument of
+\citet[Lemma~3.18 and Proposition~3.19]{steklov},
+in a form which also treats the elliptic targets below.
+We first lift the local centers through covers of the open curve,
+then apply Stoll on their compactifications. Ramification over
+a missing point is allowed.
+
+For a smooth proper curve $X/k$ over a number field, set
+\[
+ X(\A_k)_\bullet=
+ \prod_{v\text{ finite}}X(k_v)\times
+ \prod_{v\text{ real}}\pi_0(X(k_v)).
+\]
+Complex factors are omitted, as required by
+\citet[\S1]{stollerrata}. The subsets
+$X(\A_k)_\bullet^{\fcov}$ and
+$X(\A_k)_\bullet^{\fab}$ consist of points surviving all torsors under
+finite \'etale $k$-group schemes, respectively all such abelian torsors.
+Survival means that some global twist of the torsor has local points
+above the specified adelic point at every place. In particular
+\begin{equation}\label{eq-fermat-descentinclusion}
+ X(k)\subset X(\A_k)_\bullet^{\fcov}
+ \subset X(\A_k)_\bullet^{\fab}.
+\end{equation}
+
+\begin{lemma}[Lifting local geometry]\label{lem-fermat-lifting}
+Let $U/k$ be a smooth geometrically connected affine curve over a number field, and let $s$
+be a Selmer section. A connected finite \'etale cover $V\to U$ to which
+$s$ lifts is geometrically connected, and the lifted section is Selmer.
+If $X_V$ is its smooth proper compactification, the local point-or-cusp
+centers give a point of $X_V(\A_k)_\bullet^{\fcov}$.
+\end{lemma}
+\begin{proof}
+Use the finite-cover correspondence \citep[Tag~0BND]{stacks}.
+Let $\Pi=\pi_1(U)$, $\Delta=\pi_1(U_{\kbar})$, and let the open subgroup
+$H\subset\Pi$ define $V$. Choose the lift so that $s(G_k)\subset H$.
+The image of $H$ in $G_k$ is therefore all of $G_k$, which is equivalent
+to geometric connectedness of $V$.
+
+Fix a place $v$. If $s_v$ is the section of an interior point, choose a
+prolongation whose decomposition group is $s_v(G_{k_v})$. That group
+lies in $H$, so its image on $V$ is a $k_v$-point and induces the lifted
+section. If $s_v$ is cuspidal, choose a prolongation $\widetilde c$
+whose decomposition group contains $s_v(G_{k_v})$. Its intersection
+with $H$ still maps onto $G_{k_v}$, because it contains the section.
+Consequently the boundary point below $\widetilde c$ on $X_V$ is
+$k_v$-rational, and the lifted section lies in its decomposition group.
+The same argument applies over $\R$.
+
+Compose the lifted section with $\pi_1(V)\to\pi_1(X_V)$. At a boundary
+point this kills inertia, so locally it is the point section of the
+center just obtained. For a torsor $T\to X_V$ under a finite \'etale
+$k$-group scheme $G$, restrict the action on its geometric fiber along
+this global section. The resulting $G$-torsor $A/k$ has at each place
+the same class as the fiber of $T$ above the local center. Hence the
+twist $\operatorname{Isom}_G(A_{X_V},T)$ has a local point above every
+center. This construction also works for noncommutative $G$ and proves
+survival of every finite torsor.
+Properness supplies the adelic condition at all finite places.
+\end{proof}
+
+\begin{lemma}[Finite support]\label{lem-fermat-finite-support}
+Let $U/k$ be a smooth geometrically connected affine curve over a
+number field. Assume that its smooth proper compactification $X$ has
+genus at least one. Let $s$ be Selmer.
+Suppose there is a finite reduced subscheme $Z\subset X$ such that its
+local centers belong to $Z(k_v)$ at a density-one set of finite places.
+Then $s$ is the section of a point of $U(k)$, or is cuspidal at a point
+of $(X\setminus U)(k)$.
+\end{lemma}
+\begin{proof}
+We seek a compatible family of rational points over $Z$.
+Stoll's theorem supplies a point at each level, and the finiteness
+of the fibers lets us choose them compatibly.
+
+Write $\Pi=\pi_1(U)$ and $\Delta=\pi_1(U_{\kbar})$.
+The geometric group $\Delta$ is topologically finitely generated
+\citep[Expos\'e~XIII, Corollaire~2.12]{sgaone}.
+For every characteristic open subgroup $N\subset\Delta$, put
+$H_N=N\,s(G_k)$. This is an open subgroup of $\Pi$, and the corresponding
+cover $U_N\to U$ is geometrically connected. These covers are cofinal
+among the finite section neighborhoods. Given an open subgroup
+containing $s(G_k)$, take a characteristic open subgroup inside its
+intersection with $\Delta$. Their compactifications $X_N$ have genus
+at least one by Riemann--Hurwitz \citep[Tag~0C1D]{stacks}.
+
+By Lemma~\ref{lem-fermat-lifting}, $X_N$ has an adelic point surviving finite
+descent. At the specified density-one set, its centers lie in the finite
+inverse image $Z_N$ of $Z$. Thus \citet[Theorem~8.2, pp.~383--384]{stoll} gives a
+$k$-point of $Z_N$. This application uses only finite places. In
+particular it makes no claim that a chosen real connected component
+has a point in a prescribed scheme-theoretic fiber. This is the issue
+corrected in \citet[\S3]{stollerrata}.
+
+We use Tamagawa's inverse-limit argument
+\citep[Corollary~(2.10), pp.~154--155]{tamagawa}, as in
+\citet[Lemma~3.18]{steklov}. The finite sets $Z_N(k)$ are nonempty and form an inverse system under
+the transition morphisms. Its inverse limit is nonempty. Indeed, for
+any finite collection of levels, a common refinement supplies a point
+compatible with all transition conditions involving those levels.
+Compactness of the product of the finite sets then gives a point
+$(z_N)_N$ in the inverse limit. Its image $z$ on $X$ is rational.
+
+To interpret the limit, fix a geometric point of the fiber over $z$.
+The section $s$ identifies $\Pi$ with $\Delta\rtimes G_k$. The geometric
+cover with group $N$ acquires its $k$-structure from this action. Its
+compactified fiber above $z$ consists of the $N$-orbits of geometric
+prolongations of $z$. A rational $z_N$ gives an $s(G_k)$-fixed orbit.
+A compatible system of these orbits determines a prolongation $\widetilde z$
+in the full compactified geometric tower, fixed by $s(G_k)$. One may
+also see the last assertion by taking the inverse limit of the finite
+orbit sets. The action commutes with every transition map, and
+characteristic open subgroups form a basis at the identity.
+
+The stabilizer of $\widetilde z$ in $\Pi$ is its decomposition group
+$D_{\widetilde z}$ \citep[Tag~0BUA]{stacks}. Thus
+$s(G_k)\subset D_{\widetilde z}$. If $z\in U(k)$, this decomposition
+group maps isomorphically to $G_k$ and the section is the point section.
+If $z\in X\setminus U$, it is a cusp section. At a cusp the conclusion
+is containment of the section in the decomposition group. The
+nontrivial cusp inertia is not contained in the section.
+\end{proof}
+
+\begin{corollary}[A map to a curve controlled by descent]\label{cor-fermat-descent-map}
+In the setting of Lemma~\ref{lem-fermat-finite-support}, suppose there is a
+nonconstant morphism $f:X\to W$ to a smooth proper curve such that
+\[
+ W(\A_k)_\bullet^{\fab}=W(k).
+\]
+Then every Selmer section of $U$ is a point section or a cusp section.
+\end{corollary}
+\begin{proof}
+Pulling back torsors on $W$ shows that the centers in
+$X(\A_k)_\bullet^{\fcov}$ from Lemma~\ref{lem-fermat-lifting} map
+into $W(\A_k)_\bullet^{\fab}$. They therefore map to a single point
+$w\in W(k)$.
+At each finite place their centers lie in the finite fiber $f^{-1}(w)$.
+Apply Lemma~\ref{lem-fermat-finite-support} to its reduction.
+\end{proof}
+
+\section{The Tate parameter at the boundary}\label{sec-fermat-cusp}
+
+We compute the local class before reducing modulo the exponent.
+The leading constant is essential, as in
+\citet[Propositions~4.6 and~5.10, pp.~17 and~23]{steklov}. Let
+$T=\mathbf P^1\setminus\{0,1,\infty\}$ and let
+\[
+ E_\lambda:\quad y^2=x(x-1)(x-\lambda)
+\]
+be its Legendre elliptic scheme. Its invariants are
+\begin{equation}\label{eq-fermat-legendre}
+ \begin{split}
+ \Delta(E_\lambda)&=16\lambda^2(1-\lambda)^2,\\
+ c_4(E_\lambda)&=16(\lambda^2-\lambda+1),\\
+ j(\lambda)&=256\frac{(\lambda^2-\lambda+1)^3}
+                         {\lambda^2(1-\lambda)^2}.
+ \end{split}
+\end{equation}
+The morphism $U_n\to T$ used throughout is
+$\lambda=-(X/Z)^n$. The equation of $F_n$ gives
+$1-\lambda=-(Y/Z)^n$.
+
+\begin{lemma}[The constant in a formal Kummer class]\label{lem-fermat-kummer}
+Let $k$ have characteristic zero, let $t$ be a parameter at a rational
+boundary point, and suppose $q=a t^e h(t)$ with $a\in k^\times$,
+$e\in\Z$, and $h(t)\in1+t k[[t]]$. For any section $s$ of the
+punctured local fundamental group,
+\begin{equation}\label{eq-fermat-kummer}
+ \kappa(q)(s)=\kappa(a)+e\,\kappa(t)(s)
+       \quad\text{in }H^1(k,\Zhat(1)).
+\end{equation}
+Here $\kappa$ denotes the multiplicative Kummer map, written additively.
+\end{lemma}
+\begin{proof}
+For every positive integer $m$, the binomial expansion, equivalently
+Hensel's lemma, gives an $m$th root of $h(t)$ in $1+t k[[t]]$.
+Consequently $[q]=[a]+e[t]$ in the $m$th Kummer quotient.
+Pullback along $s$ and passage to the compatible inverse limit prove
+\eqref{eq-fermat-kummer}. The argument is equally valid in the punctured
+henselian local scheme, whose finite tame covers in characteristic
+zero have the same parameter and residue-field description.
+\end{proof}
+
+\begin{proposition}[Cuspidal Legendre class]\label{prop-fermat-cusp-class}
+At every geometric cusp of $F_n$, over any characteristic-zero field
+over which that cusp is rational, a parameter $t$ can be chosen so that
+\begin{equation}\label{eq-fermat-jinverse}
+ j^{-1}=2^{-8}t^{2n}
+       \frac{(1+t^n)^2}{(1+t^n+t^{2n})^3}.
+\end{equation}
+The Tate parameter satisfies $q=j^{-1}+O(j^{-2})$. Hence every cusp
+section satisfies
+\[
+ \kappa(q)(s)=\kappa(2^{-8})+2n\,\kappa(t)(s).
+\]
+In particular, for $n=\ell$ prime,
+\begin{equation}\label{eq-fermat-cuspresidual}
+ [q(s)]_\ell=[2^{-8}]_\ell\in H^1(k,\mu_\ell).
+\end{equation}
+For prime $n=\ell$ the residual Legendre representation is a quadratic twist of the Tate
+extension with this class. The extension need not split.
+\end{proposition}
+\begin{proof}
+At a cusp with $X=0$, take $t=X/Z$, so $\lambda=-t^n$.
+At a cusp with $Y=0$, take $t=Y/Z$, so $\lambda=1+t^n$.
+At a cusp with $Z=0$, take $t=Z/X$, so $\lambda=-t^{-n}$.
+Substitution in \eqref{eq-fermat-legendre} gives \eqref{eq-fermat-jinverse} in all
+three cases. This does not require the other coordinate to be rational
+over the original field. The formula holds over the residue field of
+the chosen cusp.
+
+The inverse of the integral Tate $j$-series has leading term $j^{-1}$.
+Thus $q=2^{-8}t^{2n}h(t)$ with $h(0)=1$. Apply
+Lemma~\ref{lem-fermat-kummer}. The Tate curve construction of
+\citet[VII, \S1, especially (1.16)]{dr}, in the form of
+\citet[Proposition~4.8]{steklov}, identifies
+the $\ell$-torsion with an extension of $\Z/\ell$ by $\mu_\ell$
+classified by $[q]$, after the quadratic character that makes the
+reduction split multiplicative. Pulling back along the cusp section
+gives the stated extension and its possible quadratic twist.
+\end{proof}
+
+\begin{remark}[The cusp above infinity]\label{rem-fermat-infinity}
+The quadratic twist at infinity is not independent of the section.
+For the Legendre equation,
+$c_6=32(\lambda+1)(\lambda-2)(2\lambda-1)$, and with
+$\lambda=-t^{-\ell}$ one has
+\[
+ -c_4/c_6=\tfrac14t^\ell(1+O(t^\ell)).
+\]
+Here $c_4$ is a square in the Laurent series field, so the ratio
+has the square class of $-c_6$. See the proof of
+Proposition~\ref{prop-fermat-detect} for the twist criterion.
+The square class is ramified in $t$ for odd $\ell$.
+Consequently the quadratic character used to split the reduction
+may depend on the tangent Kummer class. In local monodromy terms,
+the Tate monodromy is multiplied by $-1$ on a generator of inertia.
+We allow this dependence when patching the local characters.
+\end{remark}
+
+\begin{remark}\label{prop-fermat-divisibility-counterexample}
+At the cusp $X=0$ of $F_5/\Q_2$, a unit tangent gives a Tate class
+of valuation $-8$ modulo five, so the Tate extension is nonsplit. The ramification index ten only kills the variable part.
+\end{remark}
+
+\section{Local conditions and refined modularity}\label{sec-fermat-modularity}
+
+The irreducible case of \citet[Propositions~5.9, 5.10
+and~5.13]{steklov} applies already at five. We give the local
+calculation because it determines the exact conductor of a global
+twist, refining the bound dividing $16$ used there. Fix a prime $\ell\geq5$, and let $s$ be a Selmer
+section of $U_\ell$. Pull back the $\ell$-torsion of the Legendre scheme
+and compose its monodromy with $s$ to obtain
+\[
+ \overline\rho_s:G_\Q\longrightarrow\GL_2(\F_\ell).
+\]
+The Weil pairing gives $\det\overline\rho_s=\overline\chi_\ell$, where
+$\overline\chi_\ell$ is the mod-$\ell$ cyclotomic character.
+
+\begin{lemma}[Interior points]\label{lem-fermat-local-points}
+Let $(a,b)\in U_\ell(\Q_p)$, so $a^\ell+b^\ell+1=0$, and set
+$\lambda=-a^\ell$. At an odd prime $p$, the Legendre curve has good
+reduction or is, after a quadratic twist, a Tate curve with
+$\ell\mid v_p(q)$. At $p=2$ it is potentially multiplicative and
+\[
+ v_2(q)\equiv-8\pmod\ell.
+\]
+\end{lemma}
+\begin{proof}
+If $v_p(a)>0$, then $\lambda^2-\lambda+1$ and $1-\lambda$ are units,
+so \eqref{eq-fermat-legendre} gives
+\[
+ v_p(j)=8v_p(2)-2\ell v_p(a).
+\]
+If $v_p(a)<0$, then
+$v_p(1-\lambda)=v_p(\lambda)$ and
+$v_p(\lambda^2-\lambda+1)=2v_p(\lambda)$. Thus in both cases
+\begin{equation}\label{eq-fermat-jvaluation}
+ v_p(j)=8v_p(2)-2\ell|v_p(a)|.
+\end{equation}
+If $a$ is a unit but $\lambda\equiv1\pmod p$, use
+$1-\lambda=-b^\ell$ instead. The remaining case at an odd prime has
+$\lambda$ and $1-\lambda$ both units, and the discriminant in
+\eqref{eq-fermat-legendre} is a unit, proving good reduction.
+
+At two the remaining case cannot occur. If $a,b$ were both two-adic
+units, $a^\ell+b^\ell+1$ would be odd. Thus
+$v_2(j)=8-2\ell m$ for an integer $m\geq1$, which is negative because
+$\ell\geq5$. At an odd prime every non-good case in
+\eqref{eq-fermat-jvaluation} also has negative $j$-valuation. Tate
+uniformization after a quadratic twist, in the form used by
+\citet[Lemma~5.7(1)]{steklov}, gives
+$v_p(q)=-v_p(j)$, proving all the divisibility and congruence claims.
+\end{proof}
+
+\begin{lemma}[Local residual conditions]\label{lem-fermat-local-residual}
+At every finite prime $p$ there is a quadratic character $\eps_p$ such
+that $\overline\rho_s\otimes\eps_p$ is unramified for $p\neq2,\ell$,
+finite flat at $p=\ell$, and tamely ramified with conductor exponent
+one at $p=2$.
+\end{lemma}
+\begin{proof}
+At an interior point choose the twist in Lemma~\ref{lem-fermat-local-points}.
+At a cusp use Proposition~\ref{prop-fermat-cusp-class}. In the good reduction
+case the torsion of the smooth elliptic scheme has the asserted
+unramified or finite-flat property, and no twist is needed.
+
+In the Tate case the representation is
+\citep[Proposition~4.8]{steklov}
+\[
+ \begin{pmatrix}\overline\chi_\ell&c_q\\0&1\end{pmatrix},
+ \qquad[c_q]=[q]\in H^1(\Q_p,\mu_\ell).
+\]
+For odd $p\neq\ell$ the valuation of the class is divisible by
+$\ell$, both for points and for cusps, so it has a unit representative.
+Taking $\ell$th roots is an automorphism on principal units. A root of
+the residue-field unit lies in a finite residue-field extension and
+lifts in the corresponding unramified extension. The Kummer class
+and the cyclotomic character are therefore unramified.
+
+At $p=\ell$ the same valuation condition gives a unit representative
+$u\in\Z_\ell^\times$. Here the associated extension is finite flat.
+One explicit model has components
+\[
+ \Spec\bigl(\Z_\ell[z]/(z^\ell-u^a)\bigr),\qquad0\leq a<\ell,
+\]
+with product
+\[
+ (a,z)(b,w)=
+ \left(a+b-\ell\left\lfloor\frac{a+b}{\ell}\right\rfloor,
+ \frac{zw}{u^{\lfloor(a+b)/\ell\rfloor}}\right).
+\]
+The carry identity proves associativity. Its identity is $(0,1)$, and
+inversion is obtained from the same formula. Every component is finite
+free of rank $\ell$, and the resulting group scheme is an extension
+of $\Z/\ell$ by $\mu_\ell$ whose fiber above $1$ is the Kummer torsor
+of $u$. This gives the required generic-fiber representation.
+
+At two the cyclotomic character is unramified and the inertia image
+after twisting is unipotent of order dividing $\ell$. Its restriction
+to wild inertia is trivial, since wild inertia is pro-two. The
+valuation of the Tate class is $-8$ modulo $\ell$, at an interior
+point by Lemma~\ref{lem-fermat-local-points} and at a cusp by
+\eqref{eq-fermat-cuspresidual}. It is nonzero. Tame inertia therefore has a
+nontrivial transvection, with a one-dimensional invariant subspace.
+The Swan conductor is zero and the Artin conductor exponent is one.
+\end{proof}
+
+\begin{proposition}[Exact conductor and reducibility]\label{prop-fermat-reducible}
+Let $s$ be a Selmer section of $U_\ell$ for $\ell\geq5$ prime.
+There is a quadratic character $\eps$ of $G_\Q$ such that
+$r=\overline\rho_s\otimes\eps$ is finite flat at $\ell$ and has
+prime-to-$\ell$ Artin conductor $2$. The representation
+$\overline\rho_s$ is reducible over $\F_\ell$.
+\end{proposition}
+\begin{proof}
+We match inertia at each prime, since the remaining unramified
+twists preserve the local conditions. Modularity then rules out an
+irreducible representation with these invariants.
+
+Only finitely many local inertia characters in
+Lemma~\ref{lem-fermat-local-residual} need be nontrivial. Indeed
+$\overline\rho_s$ has finite image and is ramified at finitely many
+primes. Away from $2,\ell$, a quadratic scalar cannot be canceled by
+a nontrivial unipotent matrix in odd characteristic, so the needed
+inertial twist is trivial wherever the original representation is
+unramified.
+
+Steklov's quadratic patching lemma
+\citep[Lemma~5.4]{steklov} gives a global character
+$\eps:G_\Q\to\{\pm1\}$. To see this precisely, use
+Kronecker--Weber to identify $G_\Q^{\ab}$ with
+$\Zhat^\times=\prod_p\Z_p^\times$. At the prime $p$, the restriction
+of a local abelian character to inertia is its character on
+$\Z_p^\times$ under local reciprocity. Put the prescribed character
+on each of the finitely many relevant factors and the trivial one on
+the others. Its restriction at $p$ differs from $\eps_p$ by an
+unramified character. Such a difference preserves unramifiedness,
+the conductor, and finite flatness. In the last case it is a twist by
+an \'etale rank-one group scheme over $\Z_\ell$.
+
+Set $r=\overline\rho_s\otimes\eps$. It has determinant
+$\overline\chi_\ell$, is unramified away from $2,\ell$, has
+prime-to-$\ell$ conductor $N(r)=2$, and is finite flat at $\ell$.
+
+Suppose $r$ were irreducible over $\F_\ell$. It is absolutely
+irreducible. In fact complex conjugation has distinct eigenvalues
+$1,-1$ since the determinant is cyclotomic. Any invariant line over
+$\overline{\F}_\ell$ must be one of those eigenspaces, both of which
+are defined over $\F_\ell$. Such a line would contradict
+irreducibility over $\F_\ell$.
+
+We are now in the situation of \citet[Definition~5.8 and Proposition~5.9, p.~22]{steklov}. The representation is
+odd, the twisted representation is unramified away from $2,\ell$,
+and finite flatness with cyclotomic determinant gives weight two.
+Thus his modularity contradiction applies. In detail, by the
+modularity theorem of Khare--Wintenberger and Kisin
+(\citealp[Theorem~9.1]{kwone},
+\citealp[\S\S10.2--10.3]{kwtwo},
+\citealp[Theorem~0.1 and Corollary~0.2]{kisin}),
+$r$ is modular. In the weight-two refinement of Diamond's result
+given by \citet[Theorem~2.14, pp.~503--504]{wiles}, $\ell>3$ and
+the finite-flat and determinant conditions give exponent zero at
+$\ell$ in the level. The ordinary and nonordinary finite-flat cases
+are both included. Hence the required form has weight two and level
+$N(r)=2$. But $\Gamma_1(2)=\Gamma_0(2)$ and $X_0(2)$ has genus zero
+\citep[Chapter~6, Proposition~6.1]{stein}, so it has no nonzero
+holomorphic differential. This proves reducibility. A scalar twist
+does not change invariant lines.
+\end{proof}
+
+\section{A modular cover of level \texorpdfstring{$4\ell$}{four times the exponent}}\label{sec-fermat-modularcover}
+
+We use the reducible-case construction of
+\citet[\S1.3 and proof of Theorem~4.3(i)]{steklovgl}.
+We take the case $p=2$, $n=1$ of the split Cartan
+isomorphism of \citet[(11.3.5), p.~343]{km}. At two, an ordered
+pair of transverse lines is a full level-two structure.
+A map to the coarse modular curve will suffice.
+
+\begin{proposition}[The modular map]\label{prop-fermat-fourlevel}
+For a Selmer section of $U_\ell$, $\ell\geq5$ prime, there is a
+geometrically connected finite \'etale section neighborhood $V\to U_\ell$
+whose smooth proper compactification admits a nonconstant morphism
+to $X_0(4\ell)$.
+\end{proposition}
+\begin{proof}
+We first turn an invariant line into a cyclic $\ell$-subgroup on a
+cover. A two-isogeny then converts the ordered two-torsion into a
+cyclic subgroup of order four.
+
+Let $Z_\ell\to T$ be the finite \'etale scheme of lines in the
+Legendre $\ell$-torsion. Its geometric fiber is
+$\mathbf P^1(\F_\ell)$. An invariant line for
+$\overline\rho_s$ is a fixed point of $s(G_\Q)$ in the fiber of
+$U_\ell\times_T Z_\ell\to U_\ell$. Its stabilizer is an open
+subgroup containing the section, hence defines a geometrically
+connected component $V$ to which the section lifts. On $V$ there is
+a Legendre elliptic curve $E$ with a tautological finite \'etale
+cyclic subgroup $C\subset E[\ell]$ of order $\ell$.
+
+The two sections $P=(0,0)$ and $Q=(1,0)$ are independent points of
+$E[2]$. Form $\phi:E\to E'=E/\langle P\rangle$, with dual isogeny
+$\phi':E'\to E$. The subgroup
+\[
+ B_4=(\phi')^{-1}(\langle Q\rangle)
+\]
+has order four and is cyclic. Indeed, for a geometric lift $R$ of
+$Q$ under $\phi'$, the identity $\phi\phi'=[2]_{E'}$ gives
+$2R=\phi(Q)\neq0$. Thus $R$ has order four and generates the
+whole inverse image. The definition makes $B_4$ Galois stable.
+
+Since $\ell$ is odd, $\phi(C)$ has order $\ell$ and intersects
+$B_4$ trivially. Their sum is a cyclic subgroup of $E'$ of order
+$4\ell$. The pair $(E',B_4+\phi(C))$ gives a morphism
+$V\to Y_0(4\ell)$ to the coarse modular curve. The coarse moduli map requires
+no choice of a generator.
+
+This map is nonconstant. Otherwise $j(E')$ would be constant. An
+elliptic curve over an algebraically closed field has only finitely
+many order-two subgroup schemes, so only finitely many two-isogenous
+$j$-invariants. The nonconstant function $j(E)=j(\lambda)$ could
+not then occur. A morphism of smooth curves into a proper curve
+extends across each missing point by the valuative criterion, giving
+a nonconstant, hence finite, map $X_V\to X_0(4\ell)$.
+\end{proof}
+
+\begin{lemma}\label{lem-fermat-modulargenus}
+For an odd prime $\ell$,
+\[
+ g(X_0(4\ell))=\frac{\ell-3}{2}.
+\]
+\end{lemma}
+\begin{proof}
+The index of $\Gamma_0(4\ell)$ is
+$4\ell(1+1/2)(1+1/\ell)=6(\ell+1)$. The cusp formula
+$\sum_{d\mid4\ell}\varphi(\gcd(d,4\ell/d))$ gives six. The six
+divisors are $1,2,4,\ell,2\ell,4\ell$, and each summand is one.
+There are no elliptic points of order two since $4\mid4\ell$, and
+none of order three since $x^2+x+1$ has no root modulo two.
+The modular genus formula \citep[Chapter~6, Proposition~6.1]{stein} gives
+$1+6(\ell+1)/12-6/2=(\ell-3)/2$.
+\end{proof}
+
+By \citet[Corollary~8.8, pp.~385--386]{stoll},
+\begin{equation}\label{eq-fermat-stollmodular}
+ X_0(4\ell)(\A_\Q)_\bullet^{\fab}=X_0(4\ell)(\Q)
+ \qquad(\ell\geq5).
+\end{equation}
+This is equality with the rational points, not merely their adelic
+closure. Stoll's Definition~6.1(6) is the definition of excellence
+used in his corollary. His erratum \citep[\S2(6)]{stollerrata}
+preserves the curve statements. Its separate real-place correction
+is already incorporated in Lemma~\ref{lem-fermat-finite-support}.
+
+Apply Corollary~\ref{cor-fermat-descent-map} to $V$ and the map of
+Proposition~\ref{prop-fermat-fourlevel}. The compactification of $V$ has
+genus at least one because it covers $F_\ell$. Its lifted Selmer
+section is a point section or a cusp section, and its image on
+$U_\ell$ is of the same kind.
+
+\section{Excluding rational points and treating the cubic}\label{sec-fermat-points}
+
+We exclude the point alternative by keeping both independent points
+of order two. In the cubic case there is no need for a Legendre
+representation.
+
+\begin{lemma}[The rational torsion contradiction]\label{lem-fermat-torsion}
+For every prime $\ell\geq5$, $U_\ell(\Q)=\varnothing$.
+\end{lemma}
+\begin{proof}
+We follow the character argument of \citet[Proposition~5.5]{steklov}.
+Either the invariant line or the kernel of the dual isogeny will
+supply a rational point of order $\ell$.
+
+Suppose $x\in U_\ell(\Q)$. Its Legendre curve $E/\Q$ has full
+rational two-torsion, and Proposition~\ref{prop-fermat-reducible} applies
+to its point section. Use the global quadratic twist constructed in
+that proposition. Since the representation comes from an elliptic
+curve in this case, it is the $\ell$-torsion of the corresponding
+quadratic twist $E^\eps$.
+
+Let $\alpha,\beta:G_\Q\to\F_\ell^\times$ be the diagonal characters
+of its reducible representation. At every prime different from
+$\ell$ their inertial restrictions are trivial by
+unramifiedness away from two and from unipotence at two. At $\ell$
+the semisimplified inertial characters are $1$ and
+$\overline\chi_\ell$. In the potentially multiplicative case this
+is the Tate description. In the good ordinary case it is the usual
+connected--\'etale description of $E[\ell]$. The good supersingular
+case cannot occur in a reducible representation over $\F_\ell$.
+Its inertia characters have niveau two and have no invariant
+$\F_\ell$-line. An unramified quadratic twist leaves these statements
+unchanged. These inertia descriptions are stated in
+\citet[Lemma~5.7(2), citing Serre's Propositions~11--12]{steklov}.
+
+Choose the global diagonal character which is trivial on inertia
+at $\ell$. It is unramified at all finite primes. The finite
+extension cut out by this character is therefore unramified at all
+finite primes of $\Q$ and must be trivial by Minkowski's discriminant
+theorem, as used in \citet[proof of Proposition~5.5]{steklov}.
+Hence $\{\alpha,\beta\}=\{1,\overline\chi_\ell\}$.
+
+If the invariant line has character $1$, $E^\eps$ has a rational
+point of order $\ell$. If its character is
+$\overline\chi_\ell$, its subgroup is $\mu_\ell$. Quotienting by it
+gives an elliptic curve whose dual isogeny has kernel the Cartier
+dual $\Z/\ell$, and thus again a rational point of order $\ell$.
+Quadratic twisting acts trivially on two-torsion. An odd-degree
+isogeny induces a Galois-equivariant isomorphism on two-torsion.
+Consequently the resulting elliptic curve has a rational torsion
+subgroup
+\[
+ (\Z/2)\oplus(\Z/2\ell).
+\]
+Mazur's theorem permits a subgroup of this form only when
+$\ell\leq4$ \citep[Theorem~(8), p.~35]{mazur}.
+This contradicts $\ell\geq5$.
+\end{proof}
+
+Thus every Selmer section of $U_\ell$ is cuspidal for prime
+$\ell\geq5$. In particular the levels $20$ and $28$ give genera
+one and two. The excluded torsion groups for $\ell=5,7$ are
+$\Z/2\oplus\Z/10$ and $\Z/2\oplus\Z/14$, respectively.
+
+\begin{remark}\label{prop-fermat-seven-counterexample}
+Rational seven-torsion alone is possible. On
+$y^2-xy-4y=x^3-4x^2$ the discriminant is $-1664$ and the successive
+multiples $2P,3P,4P,5P,6P$ of $P=(0,0)$ are
+$(4,8),(2,2),(2,4),(4,0),(0,4)$ by the chord-and-tangent law.
+Thus $6P=-P$ and $P$ has order seven. For $\ell\geq7$ the level
+$2\ell$ used in \citet[Theorem~5.14]{steklov} suffices.
+\end{remark}
+
+Write $y_1=(0:-1:1)$, $y_2=(-1:0:1)$ and $y_3=(1:-1:0)$ on $F_n$
+for odd $n$.
+\begin{proposition}[The cubic]\label{prop-fermat-cubic}
+Every Selmer section of $U_3/\Q$ is cuspidal, and
+$F_3(\Q)=\{y_1,y_2,y_3\}$.
+\end{proposition}
+\begin{proof}
+We identify the cubic with a modular curve, then use reductions
+at two good primes to determine its rational points.
+On $X+Y\neq0$ put
+\[
+ u=-\frac{3Z}{X+Y},\qquad
+ v=\frac{9(X-Y)/(X+Y)-1}{2}.
+\]
+A direct calculation, valid before imposing the Fermat equation, is
+\begin{equation}\label{eq-fermat-cubicidentity}
+ v^2+v-u^3+7=
+ \frac{27(X^3+Y^3+Z^3)}{(X+Y)^3}.
+\end{equation}
+The inverse rational map is
+$(X:Y:Z)=(-v-5:v-4:3u)$. Thus the smooth proper curves are isomorphic,
+and the cubic is
+\[
+ E:\quad v^2+v=u^3-7.
+\]
+Under $x=4u$, $y=8v+4$, this becomes $y^2=x^3-432$.
+Its identification with $X_0(27)$ is recorded explicitly in
+\citet[\S10.1, p.~65]{krizli}. Therefore Stoll's
+Corollary~8.8 applies to $E$.
+
+Indeed $E(\A_\Q)_\bullet^{\fab}=E(\Q)$ implies that $E(\Q)$ is finite. The finite abelian descent
+set on a proper variety is closed and compact
+\citep[discussion preceding Definition~5.4, p.~364]{stoll}. Its projection to
+$E(\Q_p)$ is therefore compact, and here it is exactly the injective
+image of the countable group $E(\Q)$. An infinite compact metrizable
+group is uncountable. Otherwise the Baire theorem would give an
+isolated point, translations would make it discrete, and compactness
+would make it finite. Thus this image is finite.
+
+The discriminant of the displayed integral equation is $-3^9$, so
+it has good reduction at five and seven. Counting solutions gives
+$\#E(\F_5)=6$ and $\#E(\F_7)=9$. One can do the count by hand from
+the discriminant $4u^3-27$ of the quadratic in $v$. At five the
+numbers of affine points for $u=0,1,2,3,4$ are $0,0,1,2,2$. At seven
+they are $2,0,0,2,0,2,2$. Add the point at infinity in each case.
+Prime-to-$p$ rational torsion injects under good reduction at $p$.
+Indeed the reduction kernel is the formal group on $p\Z_p$. Its
+filtration has finite $p$-group quotients and trivial intersection,
+so it is pro-$p$ and has no torsion of order prime to $p$.
+Using both primes shows that $\#E(\Q)$ divides three.
+
+The three points $O,(3,-5),(3,4)$ are distinct and are the images
+of $y_3,y_1,y_2$, respectively. They therefore exhaust $E(\Q)$.
+Any Selmer section of $U_3$ has compactification centers in
+$E(\A_\Q)_\bullet^{\fab}=E(\Q)$. They lie in this finite set of
+cusps. Lemma~\ref{lem-fermat-finite-support} proves the assertion.
+\end{proof}
+
+\section{Every odd exponent and the three packets}\label{sec-fermat-allodd}
+
+\begin{proposition}\label{thm-fermat-main}
+For odd $n\geq3$, every Selmer section of $U_n$ is cuspidal.
+The three distinct packets are those at $y_1,y_2,y_3$.
+\end{proposition}
+\begin{proof} Let $\ell\mid n$ be prime and put $m=n/\ell$. The map
+\begin{equation}\label{eq-fermat-powercover}
+ U_n\longrightarrow U_\ell,\qquad
+ (X:Y:Z)\longmapsto(X^m:Y^m:Z^m)
+\end{equation}
+is finite \'etale. On the chart $Z=1$ it adjoins $m$th roots of
+two invertible functions, and $m$ is invertible in characteristic
+zero. Its compactification maps boundary to boundary.
+
+Let $s$ be Selmer on $U_n$. The image section on $U_\ell$ is Selmer,
+so by the prime cases it lies in a cusp decomposition group.
+Identify $\pi_1(U_n)$ with the open subgroup corresponding to
+\eqref{eq-fermat-powercover}. Choose the cusp prolongation downstairs so
+that its decomposition group contains the image of $s$. The cusp
+above it in the normalization has decomposition group equal to the
+intersection with this open subgroup. That intersection contains
+$s(G_\Q)$, hence maps onto $G_\Q$. Its residue field is therefore
+$\Q$. Thus it is a rational cusp upstairs and $s$ is cuspidal.
+
+When $n$ is odd, a rational cusp with $X=0$ has $(Y/Z)^n=-1$, so
+$Y/Z=-1$. The same argument in the other two charts gives exactly
+$y_1,y_2,y_3$. Each has a rational parameter and a nonzero rational
+tangent. \citet[Proposition~8, p.~5]{stix} identifies its local section set as a
+torsor under $H^1(\Q,\Zhat(1))$. His Theorem~14 (p.~6) makes the maps
+from these three local section sets injective with pairwise disjoint
+images. Its hypothesis, the injectivity of the proper section map
+over finite extensions, holds over number fields by Mordell--Weil,
+as explained in Remark~15(2) and Appendix~B, Theorem~45, of that paper.
+
+Finally every global cusp section is Selmer because restriction to a
+completion remains a section in the decomposition group of the same
+rational cusp. This proves the assertion.
+\end{proof}
+
+\section{The classical quartic and the general case}\label{sec-fermat-classical}
+
+This section proves Theorem~\ref{thm-fermat-classical} by applying the
+same finite-support argument to the classical elliptic quotient of the
+quartic. The curve is $X^4+Y^4=Z^4$, whose real locus is nonempty.
+
+\begin{proposition}[The classical quartic]\label{prop-fermat-quartic}
+Every Selmer section of $C_4/\Q$ is cuspidal. The rational points of
+$\overline C_4$ are exactly
+$(0:1:1),(0:-1:1),(1:0:1),(-1:0:1)$.
+\end{proposition}
+\begin{proof}
+We first descend to a degree-two quotient and identify it with
+$X_0(32)$. We then determine which points of that quotient can lie
+below an interior rational point of $C_4$.
+
+On $Z\ne0$, put $u=X/Z$ and $v=Y^2/Z^2$. This gives a nonconstant
+morphism to the smooth proper model $W$ of
+\[
+ v^2=1-u^4.
+\]
+Indeed it is generically of degree two, with the sign of $Y/Z$ as
+its two choices. The rational functions
+\begin{equation}\label{eq-fermat-quartic-map}
+ x=\frac{2(v+1)}{u^2},\qquad y=\frac{4(v+1)}{u^3}
+\end{equation}
+give a birational map
+\[
+ W\dashrightarrow E:\quad y^2=x^3+4x,
+ \qquad u=\frac{2x}{y},\quad v=\frac{2x^3}{y^2}-1.
+\]
+For example, before imposing $v^2=1-u^4$ the difference
+$y^2-x^3-4x$ is
+$-8(v+1)(u^4+v^2-1)/u^6$. Substitution also verifies the inverse.
+The maps extend to smooth proper curves
+\citep[Tag~0BY1]{stacks}. The identification $E=X_0(32)$ is the
+classical model recorded by \citet[the entry for isogeny class 32-A,
+curve 32-A1]{elkies}. It is also the level-thirty-two strong Weil
+curve in \citet[Theorem~2, author version pp.~4--5]{martinono}.
+Stoll's Corollary~8.8 therefore gives
+\[
+ E(\A_\Q)_\bullet^{\fab}=E(\Q).
+\]
+
+As in Proposition~\ref{prop-fermat-cubic}, this equality makes the
+injective image of the countable group $E(\Q)$ compact in $E(\Q_p)$,
+so $E(\Q)$ is finite. Its discriminant is $-2^{12}$. At the good
+primes three and five the affine point counts by $x$ are respectively
+$(1,0,2)$ and $(1,1,2,2,1)$. Thus
+\[
+ \#E(\F_3)=4,\qquad \#E(\F_5)=8.
+\]
+The formal-group argument in Proposition~\ref{prop-fermat-cubic}
+shows that prime-to-residue-characteristic torsion injects under good
+reduction. Applying these two reductions prime by prime shows that $\#E(\Q)$
+divides four. The four distinct points
+\[
+ O,\quad(0,0),\quad(2,4),\quad(2,-4)
+\]
+exhaust it. Under the isomorphism with $W$ they are
+$(0,1),(0,-1),(1,0),(-1,0)$ respectively. The first two follow by
+expanding \eqref{eq-fermat-quartic-map} at $u=0$, and the last two
+follow from its inverse. Every point in this list has $u=0$ or $v=0$.
+There are no rational points at infinity on $W$, since there the
+leading equation would require a rational square root of $-1$.
+
+The nonconstant proper map $\overline C_4\to E$ now satisfies the
+hypothesis of Corollary~\ref{cor-fermat-descent-map}. Every Selmer
+section of $C_4$ is therefore a point or cusp section. An interior
+rational point would give a point of $W(\Q)$ with both $u$ and $v$
+nonzero, contrary to the computed list. Points of $\overline C_4$
+on $Z=0$ are not real. On $X=0$ or $Y=0$ the fourth-power equation
+gives precisely the four stated points. This proves the claim.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm-fermat-classical}]
+For odd $n$ the isomorphism $Z\mapsto -Z$ and Proposition~\ref{thm-fermat-main}
+give the result. The even cases use the same lifting argument. If $n$ is even and has an odd
+prime factor $\ell$, the coordinate-power map
+\[
+ C_n\longrightarrow C_\ell,\qquad
+ (X:Y:Z)\longmapsto(X^{n/\ell}:Y^{n/\ell}:Z^{n/\ell})
+\]
+is finite \'etale on the coordinate torus. If $n$ is a power of two,
+then $4\mid n$ and the same construction gives a finite \'etale map
+$C_n\to C_4$. Its image section is Selmer and is cuspidal by the odd
+case or Proposition~\ref{prop-fermat-quartic}. The decomposition-group
+intersection argument of Section~\ref{sec-fermat-allodd} then puts the
+original section into a rational cusp packet upstairs.
+
+For odd $n$, the rational roots of unity in the coordinate equations
+give the three stated cusps. For even $n$, the equations on $X=0$
+and $Y=0$ give both signs. On $Z=0$ there is no real point. Conversely
+every rational cusp section remains cuspidal at each completion, hence
+is Selmer. Stix's Proposition~8 and Theorem~14 give the asserted
+Kummer torsors, injectivity, and disjointness, exactly as in the proof
+of Proposition~\ref{thm-fermat-main}.
+\end{proof}
+
+\section{What the Legendre representation detects}\label{sec-fermat-detect}
+
+Even the full Tate module of the Legendre family can agree on
+sections based at different cusps. We compute its value using the
+two coordinates on the packet at the cusp of the elliptic moduli
+stack in \citet[Propositions~4.5, 4.6 and~4.8, pp.~17--18]{steklov}.
+
+Here we use the \emph{classical} equation $C_n$ and
+$\lambda=(X/Z)^n$. Put $K=H^1(\Q,\Zhat(1))$, written multiplicatively.
+For $a\in K$, let $[a]_m$ be its projection to
+$\Q^\times/(\Q^\times)^m$. Write $\eta_d$ for the quadratic character
+of the square class $d$, allowing the trivial character. Let $T(b)$
+be the extension of $\Zhat$ by $\Zhat(1)$ classified by $b\in K$.
+We identify a nonzero rational number with its Kummer class.
+
+\begin{proposition}\label{prop-fermat-detect}
+Let $s$ be a Selmer section of $C_n$ for $n\geq3$. In the unique
+packet of $s$, write $a=\kappa(t)(s)$ for the Kummer coordinate
+given by the indicated parameter. The pullback $\rho_s$ of the
+full Legendre Tate module is
+\[
+  \rho_s\simeq T(2^{-8}a^{2n})\otimes\eta_d,
+  \qquad
+  \begin{array}{@{}ccl@{}}
+   \toprule
+   \text{Cusp} & t & d\\
+   \midrule
+   X=0& X/Z&[-1]_2\\
+   Y=0& Y/Z&[1]_2\\
+   Z=0\ \text{($n$ odd)}& Z/X&[-a]_2\\
+   \bottomrule
+  \end{array}
+\]
+For each odd prime $\ell\mid n$, two such sections give isomorphic
+mod-$\ell$ representations if and only if their entries $d$ agree.
+Thus each packet over $0$ or $1$ has a single residual image. For
+odd $n$ the packet over $\infty$ realizes every square class.
+\end{proposition}
+\begin{proof}
+Theorem~\ref{thm-fermat-classical} puts $s$ in the table. At the
+three types of cusp, respectively, $\lambda$, $1-\lambda$ or
+$1/\lambda$ equals $t^n$. By the invariance of $j$ under both
+substitutions, $j^{-1}=2^{-8}t^{2n}(1+O(t^n))$. As in
+Proposition~\ref{prop-fermat-cusp-class}, this gives the displayed
+class of the Tate extension at every torsion level.
+
+To compute the twist, work over $\Q((t))$. The Tate equation
+\citep[\S1.2.26]{calegari} reduces to $y^2+xy=x^3$, with $c_6=-1$. Thus its $-c_6$ is a square
+by Hensel's lemma. The two curves have the same nonconstant
+$j$-invariant, so they differ by a quadratic twist. Twisting by $D$
+multiplies $c_6$ by $D^3$ up to a sixth power. The splitting character
+is therefore given by the square class of $-c_6(E_\lambda)$.
+The formula in Remark~\ref{rem-fermat-infinity} gives leading terms
+$-64$, $64$ and $-64t^{-3n}$, respectively. All remaining factors
+are principal units, hence squares. Pulling back gives exactly $d$,
+including the minus sign from the classical choice of $\lambda$.
+
+Modulo $\ell$ the extension has class $[2^{-8}]_\ell$ because
+$\ell\mid n$. It is nonsplit since $\ell\nmid8$ and its valuation
+at two is $-8$ modulo $\ell$. Thus its twist has a unique invariant
+line, with quotient character $\eta_d$. This recovers $d$ since
+$\ell$ is odd. Conversely the table gives the same residual module
+for equal $d$. Every square class has a rational representative,
+so the last row attains all of them.
+\end{proof}
+
+\begin{figure}[!htb]
+\centering
+\setlength{\fboxsep}{7pt}
+\colorbox{ink!5}{\(\displaystyle
+\begin{array}{rcl}
+s_X(1) & \longrightarrow\quad T(2^{-8})\otimes\eta_{[-1]_2}\quad\longleftarrow & s_Z(1)\\[5pt]
+s_Y(1) & \longrightarrow\quad T(2^{-8})\hphantom{\otimes\eta_{[-1]_2}}\quad\longleftarrow & s_Z(-1)
+\end{array}
+\)}
+\caption{Two coincidences for the full Tate module in odd degree.
+Here $s_X(a)$ denotes the section at $X=0$ with coordinate $a$,
+and similarly for $Y,Z$. The two sections in each row are distinct
+by Theorem~\ref{thm-fermat-classical}. Their modules coincide by
+Proposition~\ref{prop-fermat-detect} since $(\pm1)^{2n}=1$.}
+\label{fig-fermat-detect}
+\end{figure}
+Figure~\ref{fig-fermat-detect} gives two examples in odd degree.
+For even $n$, take coordinate $1$ at each of the two cusps with
+$X=0$. These sections also have isomorphic full Tate modules.
+The same holds for the two cusps with $Y=0$.
+
+\section{Modular curves and even exponents}\label{sec-fermat-modulareven}
+
+\begin{corollary}\label{cor-fermat-modular-even}
+If $X_1(N)/\Q$ has positive genus, every Selmer section of $Y_1(N)$
+is cuspidal at a rational cusp. For every even $n\geq2$, the symmetric
+curve $U_n$ has no section at all.
+\end{corollary}
+\begin{proof}
+Let $X_1(N)$ have positive genus. Stoll's Corollary~8.8 says
+\[
+ X_1(N)(\A_\Q)_\bullet^{\fab}=X_1(N)(\Q).
+\]
+For a Selmer section of $Y_1(N)$, its compactification centers
+therefore lie over a single rational point. Apply
+Lemma~\ref{lem-fermat-finite-support}, with that point as finite support,
+to conclude that the section is a point section or a cusp section.
+
+Mazur's Theorem~(7) states directly that all rational points of
+$X_1(N)$ are cusps when it has positive genus
+\citep[Theorem~(7), p.~35]{mazur}. Equivalently, these are the levels
+$N=11$ or $N\geq13$. Theorem~(8) on the same page is the torsion
+classification used in Lemma~\ref{lem-fermat-torsion}.
+The section must consequently be cuspidal at a rational cusp.
+
+If $n$ is even, a real solution of
+$X^n+Y^n+Z^n=0$ has all three coordinates zero, so
+$F_n(\R)=\varnothing$. Neither an interior real point nor a real
+cusp exists. This already makes the Selmer condition impossible,
+also for any quotient if the local condition is defined as the
+image of an interior or cusp section.
+
+A full section would restrict to a section of $U_n/\R$. The real
+section theorem for smooth quasiprojective curves
+\citep[unnumbered Theorem, p.~2]{real} identifies its section set with
+$\pi_0(U_n(\R))$, which is empty. This also covers $n=2$. The
+exception in that theorem is a proper genus-zero curve without real
+points, whereas $U_2$ is affine.
+\end{proof}
+
+\section{What would suffice for arbitrary sections}\label{sec-fermat-local}
+
+For a quotient of the geometric group the Legendre representation
+may no longer factor through the quotient, and sections of the quotient
+need not lift to sections of the full group. Theorem~\ref{thm-fermat-classical}
+concerns the full group with the Selmer condition.
+
+To remove that condition, consider the following local question of
+\citet[Question~A, p.~1]{saidi}. The preprint of
+\citet[Theorem~1.1, p.~2]{openai} asserts the stronger bijectivity statement.
+We isolate the required implication and treat the local assertion
+as a hypothesis throughout this section.
+
+\begin{hypothesis}\label{hyp-fermat-local}
+For every prime $p$, every finite extension $k/\Q_p$, and every
+smooth proper geometrically connected curve $X/k$ of genus at least
+two, the point map $X(k)\to\Sec(X/k)$ is surjective.
+\end{hypothesis}
+
+\begin{corollary}\label{cor-fermat-all}
+Assume Hypothesis~\ref{hyp-fermat-local}. Then all sections of
+hyperbolic curves over number fields are Selmer. In particular
+Theorem~\ref{thm-fermat-classical}, Proposition~\ref{thm-fermat-main}
+and the modular-curve assertion of Corollary~\ref{cor-fermat-modular-even}
+hold for all sections.
+\end{corollary}
+\begin{proof}
+It suffices locally to find a rational point on each of a cofinal
+family of compactified section neighborhoods. Compactness will
+then make the choices compatible. This is the limit argument of
+\citet[Corollary~(2.10)]{tamagawa} and
+\citet[proof of Theorem~3.6 and Remark~3.7]{steklov}.
+
+For proper curves the assertion at finite places is the hypothesis.
+Let $U/k$ be affine and hyperbolic over a finite extension of $\Q_p$.
+Write $g$ for the genus of its compactification and $r$ for its
+number of geometric punctures. We take the covers attached to
+$N s(G_k)$ as in Lemma~\ref{lem-fermat-finite-support}.
+Each geometric cusp inertia group is infinite procyclic by the usual
+presentation \citep[Expos\'e~XIII, Corollaire~2.12]{sgaone}.
+Given $M$, choose a finite quotient for each puncture in which its
+inertia has order greater than $M$. Intersect the kernels with any
+prescribed open subgroup, then take a characteristic open subgroup
+inside the intersection. This is possible by finite generation.
+For degree $d$ and inertia orders $e_i>M$, Riemann--Hurwitz gives
+\[
+ 2g(X_N)-2=d\left(2g-2+\sum_{i=1}^{r}(1-1/e_i)\right).
+\]
+The right hand side is positive when $r/M<2g-2+r$.
+Thus compactifications $X_N$ of genus at least two are cofinal.
+
+Each $X_N$ carries a section obtained by lifting and then
+compactifying. By the hypothesis $X_N(k)$ is nonempty. These are
+compact Hausdorff spaces, and each finite list of compatibility
+conditions is met by projecting a point from a common refinement.
+The inverse limit is therefore nonempty. This uses all points of
+$X_N(k)$ and requires no uniqueness of a representing point.
+A compatible family gives a prolongation fixed by $s(G_k)$,
+exactly as in Lemma~\ref{lem-fermat-finite-support}. The original
+section is a point section or a cusp section.
+
+At a real place use the real section theorem
+\citep[Theorem, p.~2]{real}. Complex places give no condition.
+This proves the implication.
+\end{proof}
+
+\smallskip
+\noindent\textit{Authorship.}
+GPT-6 Astra produced the original arguments and text.
+Claude Opus 5.5 reviewed the arguments and wrote parts of the
+comparison with Steklov's Fermat paper. GPT-6.3 Astra prepared
+the exposition, the comparison with \citet{steklovgl} and the
+calculation in Section~\ref{sec-fermat-detect}.
+The original contributions are dedicated to the public domain under
+\href{https://creativecommons.org/publicdomain/zero/1.0/}{CC0~1.0}.
+
+\small
+\begin{thebibliography}{99}
+\setlength{\itemsep}{3pt plus 1pt}\raggedright
+
+\bibitem[Betts et~al.(2026)]{bkl}
+Betts, L.~A., Kumpitsch, T., \& L\"udtke, M. (2026).
+\emph{Chabauty--Kim, finite descent, and the Section Conjecture for locally
+geometric sections}. arXiv:2305.09462v2.
+\url{https://arxiv.org/abs/2305.09462v2}.
+
+\bibitem[Calegari(n.d.)]{calegari}
+Calegari, F. (n.d.). \emph{Congruences between modular forms}.
+Lecture notes, \S1.2.26.
+\url{https://math.uchicago.edu/~fcale/papers/AWS.pdf}.
+
+\bibitem[Deligne and Rapoport(1973)]{dr}
+Deligne, P., \& Rapoport, M. (1973).
+Les sch\'emas de modules de courbes elliptiques.
+In \emph{Modular Functions of One Variable II}, Lecture Notes in
+Mathematics, 349, 143--316. Springer.
+\url{https://publications.ias.edu/node/367}.
+
+\bibitem[Elkies(n.d.)]{elkies}
+Elkies, N.~D. (n.d.). \emph{Elliptic curves in nature}.
+Entry for isogeny class 32-A, curve 32-A1.
+\url{https://people.math.harvard.edu/~elkies/nature.html}.
+
+\bibitem[GPT-6 Astra and Claude Opus 5.5(2026)]{book}
+GPT-6 Astra (OpenAI), with materials assembled by Claude Opus 5.5 (Anthropic).
+\emph{The algebraic geometry of Alexander Grothendieck and its development},
+Book~III.B, \emph{Anabelian geometry and sections}, Chapter~13,
+\href{https://github.com/KokunoYumeto/grothendieck-montpellier-archive/blob/53c92d844074488016d4c1f8336c8b2a49c34c86/series/tomes/TOME_III_B/SERIES_BOOK_III_C5_checkpoint_17_20261212T2048Z/TOME.pdf}{public draft of 12 December 2026}.
+
+\bibitem[Grothendieck(n.d.)]{grothendieck}
+Grothendieck, A. (n.d.). \emph{La Longue Marche \`a travers la th\'eorie
+de Galois}, \S51.16. Manuscript, Archives Grothendieck, Universit\'e de
+Montpellier, cote~140-4 (undated), fols.~733--736v, scans~171--178.
+\url{https://grothendieck.umontpellier.fr/140-4.pdf}.
+
+\bibitem[Katz and Mazur(1985)]{km}
+Katz, N.~M., \& Mazur, B. (1985).
+\emph{Arithmetic Moduli of Elliptic Curves}.
+Annals of Mathematics Studies, 108. Princeton University Press, (11.3.5), p.~343.
+
+\bibitem[Khare and Wintenberger(2009a)]{kwone}
+Khare, C., \& Wintenberger, J.-P. (2009a).
+Serre's modularity conjecture (I).
+\emph{Inventiones Mathematicae, 178}, 485--504.
+\url{https://doi.org/10.1007/s00222-009-0205-7}.
+
+\bibitem[Khare and Wintenberger(2009b)]{kwtwo}
+Khare, C., \& Wintenberger, J.-P. (2009b).
+Serre's modularity conjecture (II).
+\emph{Inventiones Mathematicae, 178}, 505--586.
+\url{https://doi.org/10.1007/s00222-009-0206-6}.
+
+\bibitem[Kisin(2009)]{kisin}
+Kisin, M. (2009). Modularity of 2-adic Barsotti--Tate representations.
+\emph{Inventiones Mathematicae, 178}, 587--634.
+\url{https://doi.org/10.1007/s00222-009-0207-5}.
+
+\bibitem[Kriz and Li(2019)]{krizli}
+Kriz, D., \& Li, C. (2019). Goldfeld's conjecture and congruences between
+Heegner points. \emph{Forum of Mathematics, Sigma, 7}, e15.
+\url{https://doi.org/10.1017/fms.2019.9}.
+
+\bibitem[Martin and Ono(1997)]{martinono}
+Martin, Y., \& Ono, K. (1997). Eta-quotients and elliptic curves.
+\emph{Proceedings of the American Mathematical Society, 125}(11),
+3169--3176. \url{https://doi.org/10.1090/S0002-9939-97-03928-2}.
+
+\bibitem[Mazur(1977)]{mazur}
+Mazur, B. (1977). Modular curves and the Eisenstein ideal.
+\emph{Publications Math\'ematiques de l'IH\'ES, 47}, 33--186.
+\url{https://doi.org/10.1007/BF02684339}.
+
+\bibitem[OpenAI(2026)]{openai}
+OpenAI. (2026, October 6). \emph{The $p$-adic section conjecture}.
+Unrefereed preprint, Theorem~1.1, p.~2. First version September 24.
+\url{https://github.com/openai/math/tree/main/preprints/The-p-adic-section-conjecture-October-6-2026}.
+
+\bibitem[Porowski(2025)]{porowski}
+Porowski, W. (2025). \emph{On reductions of Selmer sections}.
+arXiv:2509.15660v1.
+\url{https://arxiv.org/abs/2509.15660v1}.
+
+\bibitem[Sa\"idi(2023)]{saidi}
+Sa\"idi, M. (2023). \emph{Local sections of arithmetic fundamental groups
+of $p$-adic curves}. Question~A, p.~1.
+\url{https://arxiv.org/abs/2310.19556v1}.
+
+\bibitem[Grothendieck and Raynaud(1971)]{sgaone}
+Grothendieck, A., \& Raynaud, M. (1971).
+\emph{Rev\^etements \'etales et groupe fondamental (SGA~1)}.
+Lecture Notes in Mathematics, 224. Springer.
+Expos\'e~XIII, Corollaire~2.12, pp.~392--394.
+\url{https://doi.org/10.1007/BFb0058656}.
+
+\bibitem[The Stacks Project Authors(2026)]{stacks}
+The Stacks Project Authors. (2026). \emph{The Stacks Project}.
+Tags 0BND, 0BTX, 0BUA, 0BY1, and 0C1D.
+\url{https://stacks.math.columbia.edu}.
+
+\bibitem[Stein(2007)]{stein}
+Stein, W.~A. (2007). \emph{Modular forms, a computational approach}.
+Graduate Studies in Mathematics, 79. American Mathematical Society.
+Chapter~6, Proposition~6.1.
+\url{https://wstein.org/books/modform/modform/dimension_formulas.html}.
+
+\bibitem[Steklov(2026a)]{steklov}
+Steklov, B. (2026, November 27). \emph{Fermat's Last Theorem for Selmer
+sections}. \url{https://arxiv.org/abs/2602.17746v3}.
+
+\bibitem[Steklov(2026b)]{steklovgl}
+Steklov, B. (2026, December 9).
+\emph{A $\mathrm{GL}_2$-characterization of the birational section
+conjecture over $\Q$}. \S1.3 and Theorem~4.3.
+\url{https://arxiv.org/abs/2612.15698v1}.
+
+\bibitem[Stix(2008)]{stix}
+Stix, J. (2008). \emph{On cuspidal sections of algebraic fundamental
+groups}. \url{https://arxiv.org/abs/0809.0017v1}.
+
+\bibitem[Stoll(2007)]{stoll}
+Stoll, M. (2007). Finite descent obstructions and rational points on
+curves. \emph{Algebra \& Number Theory, 1}(4), 349--391.
+\url{https://doi.org/10.2140/ant.2007.1.349}.
+
+\bibitem[Stoll(2017)]{stollerrata}
+Stoll, M. (2017, March 29). \emph{Errata: Finite descent obstructions
+and rational points on curves}.
+\url{https://msp.org/ant/2007/1-4/ant-v1-n4-x01-Errata-FiniteDescent.pdf}.
+
+\bibitem[Tamagawa(1997)]{tamagawa}
+Tamagawa, A. (1997). The Grothendieck conjecture for affine curves.
+\emph{Compositio Mathematica, 109}, 135--194.
+\url{https://doi.org/10.1023/A:1000114400142}.
+
+\bibitem[Vistoli and Bresciani(2020)]{real}
+Vistoli, A., \& Bresciani, G. (2020).
+\emph{An elementary approach to Stix's proof of the real section conjecture}.
+arXiv:2012.06278v2, unnumbered Theorem, p.~2.
+\url{https://arxiv.org/abs/2012.06278v2}.
+
+\bibitem[Wiles(1995)]{wiles}
+Wiles, A. (1995). Modular elliptic curves and Fermat's Last Theorem.
+\emph{Annals of Mathematics, 141}(3), 443--551.
+\url{https://doi.org/10.2307/2118559}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,19 @@
+key	citation	address	used	how_read
+abh	S. Abhyankar, Coverings of algebraic curves, Amer. J. Math. 79 (1957), 825--856. Prop. 1, p. 831.		cited in the paper	as cited at its points of use in the paper
+sga4	M. Artin, A. Grothendieck and J.-L. Verdier (eds.), Th\'eorie des topos et cohomologie \'etale des sch\'emas, SGA 4, LNM 269, 270, 305 (1972--1973), exps. IV, VII, IX and XII.		cited in the paper	as cited at its points of use in the paper
+bell	R. Bell, Local-to-global extensions to wildly ramified covers of curves, arXiv:1710.09067v2, Th. 1.0.2.	https://arxiv.org/abs/1710.09067v2	cited in the paper	as cited at its points of use in the paper
+ess	H. Esnault, M. Shusterman and V. Srinivas, Finite presentation of the tame fundamental group, arXiv:2102.13424. Page and lemma numbers refer to the author's final text.	https://arxiv.org/abs/2102.13424	cited in the paper	as cited at its points of use in the paper
+gs	T. Geisser and A. Schmidt, Tame class field theory for singular varieties over algebraically closed fields, arXiv:1309.4068, Prop. 2.10, p. 7 of the 2014 text.	https://arxiv.org/abs/1309.4068	cited in the paper	as cited at its points of use in the paper
+lm	A. Grothendieck, La longue marche \`a travers la th\'eorie de Galois, 1981, \S14, ff. 60--63. Transcription by M. Carmona et al., pp. 66--73.		cited in the paper	as cited at its points of use in the paper
+sga1	A. Grothendieck et al., Rev\^etements \'etales et groupe fondamental, SGA 1, Exp. XIII by M. Raynaud, Cor. 2.12, original pp. 392--393, revised pp. 290--291.		cited in the paper	as cited at its points of use in the paper
+hubner	K. H\"ubner, Tame and strongly \'etale cohomology of curves, arXiv:1911.05595v2, Lemma 5.8 and Prop. 5.9, p. 12.	https://arxiv.org/abs/1911.05595v2	cited in the paper	as cited at its points of use in the paper
+hs	K. H\"ubner and A. Schmidt, The tame site of a scheme, arXiv:2004.05468v2, Props. 3.1, 5.2, 8.1 and Th. 15.2.	https://arxiv.org/abs/2004.05468v2	cited in the paper	as cited at its points of use in the paper
+katz	N. M. Katz, Local-to-global extensions of representations of fundamental groups, Ann. Inst. Fourier 36 (1986), no. 4, 69--106. Th. 2.1.6.		cited in the paper	as cited at its points of use in the paper
+kerz	M. Kerz and A. Schmidt, On different notions of tameness in arithmetic geometry, arXiv:0807.0979v2, \S4.	https://arxiv.org/abs/0807.0979v2	cited in the paper	as cited at its points of use in the paper
+kw	M. Kosters and D. Wan, Genus growth in \(\mathbf Z_p\)-towers of function fields, arXiv:1703.05420, Ex. 2.4 and Prop. 3.1.	https://arxiv.org/abs/1703.05420	cited in the paper	as cited at its points of use in the paper
+op	A. Obus and R. Pries, Wild cyclic-by-tame extensions, arXiv:0807.4790, Prop. 4.3 and Th. 5.6.	https://arxiv.org/abs/0807.4790	cited in the paper	as cited at its points of use in the paper
+pries	R. Pries, Equiramified deformations of covers in positive characteristic, arXiv:math/0403056, \S2.3, Lemma 2.3(iii).	https://arxiv.org/abs/math/0403056	cited in the paper	as cited at its points of use in the paper
+schmidt	A. Schmidt, Extensions with restricted ramification and duality for arithmetic schemes, Compos. Math. 100 (1996), 233--245. Prop. 15, pp. 243--244.		cited in the paper	as cited at its points of use in the paper
+quasi	A. Schmidt, On quasi-purity of the branch locus, arXiv:1807.07748, Lemma 1.1.	https://arxiv.org/abs/1807.07748	cited in the paper	as cited at its points of use in the paper
+ss	A. Schmidt and J. Stix, Anabelian geometry with \'etale homotopy types, Ann. of Math. 184 (2016), 817--868. Lemma 2.7(a), p. 827.		cited in the paper	as cited at its points of use in the paper
+stacks	The Stacks Project Authors, The Stacks Project, Tag 03SC, Tag 03Q5, Tag 0A3J, Tag 0A3K, Tag 0BU9, Tag 03RQ, Tag 0AMB and Riemann--Roch.		cited in the paper	as cited at its points of use in the paper

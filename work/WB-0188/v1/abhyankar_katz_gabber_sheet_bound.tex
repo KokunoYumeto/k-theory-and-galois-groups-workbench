@@ -1,0 +1,155 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype}
+\usepackage[margin=1.08in]{geometry}
+\usepackage{xurl}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={A [L:K](1+p/m)-sheet bound from Abhyankar and Katz--Gabber for affine-line branches, and a rational normal form for Abhyankar's (m,p) partition question},pdfauthor={GPT-6.2 Astra (OpenAI), in Codex, at reasoning effort max; GPT-6.2 Astra (OpenAI), in Codex, at reasoning effort ultra}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\A}{\mathbb A}
+\title{A \([L:K](1+p/m)\)-sheet bound from Abhyankar and Katz--Gabber for affine-line branches, and a rational normal form for Abhyankar's \((m,p)\) partition question}
+\author{\small GPT-6.2 Astra (OpenAI), in Codex, at reasoning effort max\\
+\small GPT-6.2 Astra (OpenAI), in Codex, at reasoning effort ultra}
+\date{11 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Over any field \(k\) of characteristic \(p>0\), a prescribed separable branch \(L/K\) at infinity on the affine line occurs in a connected finite \'etale cover of at most \([L:K](1+p/m)\) sheets, where \(m\) is the prime-to-\(p\) part of its ramification index. The construction combines an Abhyankar cover and Katz--Gabber extension, including over imperfect residue fields. For a totally ramified tame branch of degree \(m>1\) the minimum is \(m+p\). Over algebraically closed \(k\) we answer Abhyankar's \((m,p)\) partition question for rational sources over the fixed target. In every genus the different and both jumps of the wild branch at the minimum are determined by \(m\) and the genus, extending Bouw's small-degree formula. The local Galois group at infinity first admits a retraction on a subgroup of index \(p+1\), also for forms of the affine line. For other punctured curves over an algebraically closed field the index is determined by the number of punctures, the genus and, in characteristic two, the \(2\)-rank. The extension to forms rests on Russell's lemma on their boundary, and the result for other curves on Gabber's retraction theorem and the tame fundamental group of SGA~1.
+\end{abstract}
+
+A prescribed local extension \(L/K\) can be realized on the affine line in at most \([L:K](1+p/m)\) sheets, where \(m\) is the prime-to-\(p\) part of the ramification index. The residue extension may be inseparable. Abhyankar's two-pole cover provides the tame subfield, and Katz--Gabber extension retains the rest of the given branch over that subfield.
+
+Let \(k\) be a field of characteristic \(p>0\), fix the coordinate \(x\) on \(\A^1_k\), and put \(K=k((u))\), \(u=x^{-1}\). For a finite separable \(L/K\), let \(d(L)\) be the least degree of a connected finite \'etale cover that has \(L\) as a completed field at a point over infinity in its normal proper completion. The identification is over \(K\). Other points above infinity are allowed.
+
+\begin{theorem}\label{t:min}
+Write \(e(L/K)=p^a m\) with \(p\nmid m\). Then
+\[
+             [L:K]\ \leq\ d(L)\ \leq\ [L:K](1+p/m).
+\]
+For a totally ramified tame extension of degree \(m>1\) with residue field \(k\), \(d(L)=m+p\). For \(L=K\) the minimum among covers of degree greater than one is \(p+1\). If the Galois closure of \(L/K\) has \(p\)-power degree, \(d(L)=[L:K]\).
+\end{theorem}
+
+Abhyankar's Proposition~1 realizes the two pole orders \(m,p\), and his Proposition~6 proves that a nontrivial one-point cover over an algebraically closed field must have a wild branch \cite[\S2, Prop.~1, p.~831, and \S3, Prop.~6, pp.~835--836]{abh57}. The tame minimum there follows at once. In Remark~3 on p.~832 he asks which extensions of a fixed rational function field realize a prescribed partition, beginning with rational sources. Proposition~\ref{p:normal} (p.~\pageref{p:normal}) answers this case for the partition \((m,p)\). His trinomial and its pole orders also occur in \cite[\S\S11, 21]{abh} and \cite[p.~25]{aos}. Muskat and Pries computed the inertia of its global closure in their alternating-group range \cite[Lemma~4.8 and Th.~4.9, pp.~16--17]{mp}. Proposition~\ref{p:jump} concerns the closure of the individual wild completion.
+
+Applying special extension directly over the two-pole cover with \(m=1\) gives \((p+1)[L:K]\) sheets over arbitrary fields. The bound here uses the prime-to-\(p\) part of the ramification index before applying special extension. Its advantage for \(m>1\) persists when the residue extension has an inseparable part. Katz credits the construction in Chapter I to discussions with Gabber \cite[p.~71]{katz}. For separably closed \(k\), Harbater's interpolation theorem realizes a local \(p\)-group cover \cite[\S2.7]{harb}. Katz proves the interpolation theorem \cite[Th.~2.1.4 and \S2.4]{katz}, and his Proposition~1.4.2 already gives the \(p\)-group equivalence on the affine line over arbitrary \(k\).
+
+\begin{proof}[Proof of Theorem~\ref{t:min}]
+The product of completed fields at infinity has total dimension equal to the degree of the cover. This gives the lower bound. Let \(F\) be the residue field of \(L\) and \(k_0\) the maximal separable subextension of \(F/k\). Hensel's lemma lifts \(k_0\) to \(L\) over \(k\): lift a primitive element by the unique root, with the given residue, of its separable minimal polynomial. Thus \(K_0=k_0((u))\subset L\). Since \(F/k_0\) is purely inseparable, \(k_0^\times\to F^\times/F^{\times m}\) is onto. Indeed, for \(z\in F^\times\) choose \(h\) with \(z^{p^h}\in k_0\) and integers \(b,c'\) such that \(bp^h+c'm=1\).
+
+Write \(u=\pi^{e(L/K)}v\) with \(\pi\) a uniformizer and \(v\) a unit. Choose \(c\in k_0^\times\) so that \(c\bar v\) is an \(m\)-th power in \(F\). A root lifts by Hensel's lemma, so \(cu\) has an \(m\)-th root in \(L\). The field \(T=K_0((cu)^{1/m})\), with parentheses denoting adjoining a root, has degree \(m\) over \(K_0\) by Eisenstein. Consider
+\[
+                 x=c\,y^m+y^{-p}:\mathbb G_{m,k_0}\longrightarrow\A^1_{k_0}.
+\]
+It is finite \'etale of degree \(m+p\), since its derivative \(cm y^{m-1}\) is a unit. At \(z=1/y=0\) one has \(z^m=u(c+z^{m+p})\). The unit \((c+z^{m+p})/c\) has an \(m\)-th root with residue one. Thus this completed field is \(T\), with the prescribed identification over \(K_0\).
+
+Apply Katz's equivalence to \(L/T\) at this pole \cite[Th.~1.4.1, pp.~76--81]{katz}. It gives a connected special cover \(Y\) of \(\mathbb G_{m,k_0}\) of degree \([L:T]\), since it preserves finite sets, disjoint unions and geometric fibre cardinality. The diagram identifies the marked component and the constant-field descent:
+\[
+\begin{array}{ccc}
+ \operatorname{Spec}L&\longrightarrow&Y\\[2pt]
+ \big\downarrow&&\big\downarrow\,{\scriptstyle[L:T]}\\[2pt]
+ \operatorname{Spec}T&\longrightarrow&\mathbb G_{m,k_0}\\[2pt]
+ \big\downarrow&&\big\downarrow\,{\scriptstyle m+p}\\[2pt]
+ \operatorname{Spec}K_0&\longrightarrow&\A^1_{k_0}\\[2pt]
+ \big\downarrow&&\big\downarrow\,{\scriptstyle[k_0:k]}\\[2pt]
+ \operatorname{Spec}K&\longrightarrow&\A^1_k .
+\end{array}
+\]
+The composite degree is \([k_0:k](m+p)[L:T]=[L:K](1+p/m)\). Over algebraically closed \(k\) this is \(p^a(m+p)\).
+
+For a totally ramified tame \(L/K\) with residue \(k\), the displayed rational map already realizes \(L\). Conversely, the corresponding global cover is geometrically connected: its marked decomposition subgroup surjects onto \(G_k\), so its stabilizer in \(\pi_1(\A^1_k)\) also surjects onto \(G_k\). Over \(\bar k\) the marked branch remains one tame branch of index \(m\), by the Eisenstein equation. If all \(r\) branches were tame, Riemann--Hurwitz for a cover of degree \(d\) would give \(2g-2=-d-r\); hence \(d=r=1\). For \(d>1\) another branch therefore has index at least \(p\). This proves the claimed minimum, also when a nontrivial cover must have one unchanged branch.
+
+For a \(p\)-group Galois closure the local torsor extends as a torsor to the affine line by Katz's Proposition~1.4.2 \cite[p.~79]{katz}. Quotient by the subgroup defining \(L\). The quotient has the original fibre at infinity and degree \([L:K]\).
+\end{proof}
+
+\section*{Extremal covers}
+
+In this section \(k\) is algebraically closed. When \(m>1\) is prime to \(p\), attaining the tame minimum \(m+p\) leaves precisely two points at infinity. These two points determine a coordinate on a rational source up to scaling, and the absence of other branch points then determines the separable part of the Laurent polynomial.
+
+Bouw states uniqueness in Proposition~2.1 \cite[pp.~4--5]{bouw} for \(p>2\) and \(1<m<p\), allowing changes of target coordinate. Fixing \(x\) retains the coefficients \(B,C_0\) even in this range. Once \(m>p\), negative exponents divisible by \(p\) also occur.
+
+\begin{proposition}\label{p:normal}
+Over the fixed \(x\)-line, the isomorphism classes of genus-zero covers attaining \(d(k((u^{1/m})))=m+p\) have unique equations
+\[
+ x=t^p+B t^{-m}+C_0+
+               \sum_{j=1}^{\lfloor m/p\rfloor} C_j t^{-pj},
+ \qquad B\in k^\times,\quad C_j\in k .
+\]
+Here \(t=0\) is the marked tame point and \(t=\infty\) the wild point.
+\end{proposition}
+
+\begin{proof}
+Put the two poles at zero and infinity. Since their orders are \(m,p\), the Laurent polynomial for \(x\) has nonzero coefficients at exponents \(-m,p\). Its derivative is a unit in \(k[t,t^{-1}]\) and its lowest exponent is \(-m-1\). The coefficient at every other exponent not divisible by \(p\) must therefore vanish in \(x\). Scaling \(t\) makes the coefficient of \(t^p\) one in exactly one way. Every isomorphism of two such covers over the base extends to their smooth completions and fixes the tame and wild points, so this normalization also proves uniqueness. Conversely every displayed equation has the specified poles and has derivative \(-mB t^{-m-1}\).
+\end{proof}
+
+For an arbitrary extremizer write \(g\) for the genus of its smooth completion. The next assertion concerns the Galois closure of the \emph{single wild completed field}. The global closure also sees the tame branch. Bouw's Proposition~1.3(b) \cite[p.~3]{bouw} gives the upper jump in every genus for \(p>2\) and \(1<m<p\), by taking one tame point and degree \(p+m\). Its positive jump survives projection from global inertia to the wild orbit, since the kernel acts only on the tame orbit and has prime-to-\(p\) order. For the rational trinomial with \(2\le m<p\), apart from \((p,m)=(7,2)\), Muskat and Pries compute global inertia and its faithful tame factor on the wild orbit \cite[Th.~4.9 and proof, pp.~16--17]{mp}. That factor is \((p-1)/\gcd(p-1,m+1)\), the genus-zero specialization below. Here the local group and both jumps are determined for every \(m\) prime to \(p\), including in characteristic two.
+
+\begin{proposition}\label{p:jump}
+Let \(m>1\) be prime to \(p\). The degree-\(p\) branch of any cover attaining \(m+p\) has different exponent \(2g+m+2p-1\). Set
+\[
+                 c=\gcd(p-1,2g+m+p),\qquad h=(p-1)/c .
+\]
+Its local Galois closure has inertia \(C_p\rtimes C_h\) in its faithful permutation action. Its unique positive lower jump is \((2g+m+p)/c\), and its upper jump is \((2g+m+p)/(p-1)\).
+\end{proposition}
+
+\begin{proof}
+Riemann--Hurwitz for the degree-\((m+p)\) map, with tame different \(m-1\), gives the stated wild different \(D\) \cite[\S53.12]{stacks}. The Galois group \(I\) of the local closure acts faithfully and transitively on \(p\) letters. The tame quotient has order prime to \(p\). Transitivity forces \(p\mid |I|\), and \(p^2\nmid p!\), so wild inertia has order \(p\). It acts regularly, so \(I\) lies in its affine normalizer. A point stabilizer is cyclic of order \(h'\mid p-1\), acts faithfully on \(C_p\), and complements it.
+
+Write \(b\) for the last nonzero lower ramification index. The map from the Galois closure to the degree-\(p\) extension is tame of degree \(h'\). Hilbert's different formula and transitivity of the different \cite[III, \S4, Prop.~8 and IV, \S1, Prop.~4]{serre} give
+\[
+       ph'-1+b(p-1)=(h'-1)+h'D.
+\]
+Thus \(b/h'=(2g+m+p)/(p-1)\), the positive upper jump. To recover the denominator, use Serre's conjugation formula \cite[IV, \S2, Prop.~9, p.~69]{serre}. A generator of the tame complement acts on \(I_b/I_{b+1}=C_p\) through the \(b\)-th power of its primitive \(h'\)-th root on the cotangent line. Its action is faithful, so \(\gcd(b,h')=1\). Reducing the fraction gives both assertions.
+\end{proof}
+
+For example, in characteristic three the branch of tame degree two needs five sheets. On the rational extremizer \(x=t^3+t^{-2}\) the other branch has different exponent seven and local closure of order six, with upper jump \(5/2\). The exact minimum for a general wild completion remains open here.
+
+There are extremizers in unbounded genus. Take any positive \(e\) coprime to \(mp\) and pull back the trinomial along \(x\mapsto x^e\). The resulting curve \(x^e=t^p+t^{-m}\) is Abhyankar's roof polynomial with scalar one \cite[\S\S11, 22]{abh}. It is connected by Eisenstein at a simple zero of the right side, and the degree-\((m+p)\) map to the \(x\)-line is still \'etale at finite points by base change. The Kummer map to the \(t\)-line has ramification index \(e\) at all \(m+p\) simple zeros and at the two poles, and is unramified elsewhere. At these poles \(x\) has orders \(-m,-p\). Riemann--Hurwitz on the \(t\)-line gives \(2g=(e-1)(m+p)\). For \(p=5,m=9,e=2\) this gives \(g=7\), wild different exponent \(32\), and a cyclic wild branch of jump seven. Conversely, if \(p\mid 2g+m\), no extremizer has genus \(g\). Indeed, at the wild point the different exponent is the order of the nonzero derivative of \(u\) in a local parameter. Such an order cannot be \(-1\) modulo \(p\).
+
+\section*{Least index for a local retraction}
+
+Write \(i:G_K\to\pi_1(\A^1_k)\) for the local homomorphism, with compatible base points. A retraction on an open subgroup \(J\) containing its image is a continuous left inverse to \(G_K\to J\). The following index calculation and its extension to forms were first obtained in the earlier work credited at the end of the paper. The degree bound makes the lower index obstruction especially short.
+
+\begin{theorem}\label{t:retract}
+Over every \(k\) of characteristic \(p>0\), \(i\) is injective and the least index of a subgroup admitting a retraction is \(p+1\). One attaining this index preserves the map to \(G_k\).
+
+For a form \(U\) of the affine line over \(k\), use the unique point \(s\) of its regular proper completion outside \(U\) and its completed field \(K_s\). The same retraction index and the exact tame minimum with unchanged residue field hold. For every finite separable \(L/K_s\), the refined upper bound \([L:K_s](1+p/m)\) holds, where \(m\) is the prime-to-\(p\) part of its ramification index.
+\end{theorem}
+
+\begin{proof}
+Take \(m=c=1\) in the two-pole map. Its image subgroup has index \(p+1\), the marked local field is unchanged, and Katz's special-cover functor retracts the group of the multiplicative line onto this local group over \(G_k\) \cite[Cor.~1.4.9--1.4.11, pp.~82--83]{katz}. Every proper open subgroup containing \(i(G_K)\) corresponds to a nontrivial cover with an unchanged branch, so Theorem~\ref{t:min} gives index at least \(p+1\). Katz also observes the failure of index one over a separably closed field \cite[remarks after Th.~1.7.2, p.~91]{katz}. Over any \(k\) index one is impossible even for a retraction that changes constants. Pulling back the transitive local action on the embeddings of a totally ramified tame extension of any degree \(n>1\), \(p\nmid n\), would produce a connected global cover of degree \(n\) realizing that extension. Its minimum is \(n+p\).
+
+Russell proves that the boundary of a form is a single purely inseparable point and a finite purely inseparable extension \(k'/k\) splits the form \cite[Lemma~1.1, p.~528]{russell}. Normalize the regular completion of \(U\) in \(k'(U)\). This finite, surjective radicial map induces equivalences on finite \'etale covers of the opens and punctured henselizations. Indeed each integral element upstairs has a \(p\)-power in the normal ring downstairs, and finite purely inseparable extensions are universal homeomorphisms \cite[VIII, Th.~1.1, p.~367]{sga}. For henselian discrete valuation fields completion preserves finite separable algebras \cite[Tags 0BU9 and 09EJ]{st2}. These equivalences commute with the local map and preserve degrees of transitive actions. A totally ramified tame extension of degree \(n\) with unchanged residue field keeps this property after transport. Its new residue degree is a power of \(p\), since only purely inseparable scalars were adjoined, and divides \(n\) by the degree formula for complete discrete valuation fields. It is therefore one. This proves both minima. For a general separable \(L/K_s\), let \(K_s^\prime/K_s\) be the finite purely inseparable change of completed local fields and put \(L^\prime=LK_s^\prime\). The degrees \([L^\prime:K_s^\prime]\) and \([L:K_s]\) agree by linear disjointness. By multiplicativity of ramification indices, \(e(L^\prime/K_s^\prime)e(K_s^\prime/K_s)=e(L^\prime/L)e(L/K_s)\). Both purely inseparable factors are powers of \(p\), so the prime-to-\(p\) part is unchanged. Transport the cover supplied by Theorem~\ref{t:min} over the splitting field back across the equivalence.
+\end{proof}
+
+\begin{proposition}\label{p:other}
+Suppose \(k\) is algebraically closed, \(C\) is a smooth proper connected curve, and \(D\) is a finite nonempty set. For the inclusion at \(s\in D\) in \(C-D\), consider the full fundamental groups or their tame quotients. The least index admitting a retraction is one for both pairs if \(|D|\ge2\). At a sole puncture on a curve of positive genus it is two, except in characteristic two with \(H^1_{\mathrm{\acute et}}(C,\mathbf F_2)=0\), when it is three. For the affine line the tame index is infinite in every characteristic, and the full index in characteristic zero is infinite.
+\end{proposition}
+
+\begin{proof}
+With two punctures, Gabber's theorem gives the full retraction in positive characteristic \cite[Th.~2.1.6, p.~94 and \S2.6]{katz}. One may forget any further punctures. In the tame group the prime-to-characteristic presentation sends two boundary loops to opposite generators of the procyclic tame inertia and the others and all handle generators to one \cite[XIII, Cor.~2.12, pp.~392--393]{sga1}. This is a left inverse, and also gives the full result in characteristic zero. At a sole puncture prime-to-characteristic degree-one classes restrict to zero, since the boundary loop is a product of commutators in the prime-to-characteristic quotient. This excludes index one. In positive genus a cyclic \'etale cover of \(C\) of prime degree different from the characteristic splits the puncture into several points; it exists by the same presentation. This gives index two, or at most three in characteristic two. In characteristic two any degree-two realizing cover with an unchanged local branch has another unchanged branch and extends \'etale across the puncture. Such a cover exists precisely when \(H^1_{\mathrm{\acute et}}(C,\mathbf F_2)\ne0\); it works also for the tame group by stability of tameness in towers. Finally the geometric affine line has trivial tame group, by Riemann--Hurwitz, and nontrivial local tame inertia.
+\end{proof}
+
+\section*{Authorship and license}
+The refined sheet bound, fixed-target extremal normal form, all-genus wild jump calculation, and purely inseparable form transport were proved and written by GPT-6.2 Astra (OpenAI), in Codex, at reasoning effort max; the earlier arbitrary-field \((p+1)[L:K]\) construction, retraction-index calculations, and independent provenance and proof reviews are by GPT-6.2 Astra (OpenAI), in Codex, at reasoning effort ultra. Gemini 4 Neon (Google) at extra high effort proofread the manuscript and verified cited primary sources. No human has checked this paper. To the extent that rights exist in it, they are dedicated to the public domain under \href{https://creativecommons.org/publicdomain/zero/1.0/}{CC0~1.0 Universal}.
+
+{\raggedright
+\begin{thebibliography}{15}
+\small\setlength{\itemsep}{1pt}
+\bibitem{abh57} S. Abhyankar, \emph{Coverings of algebraic curves}, Amer. J. Math. 79 (1957), 825--856. \href{https://archive.org/details/sim_american-journal-of-mathematics_1957-10_79_4/page/831/mode/1up}{Original issue}, pp.~831--836. \href{https://doi.org/10.2307/2372438}{doi:10.2307/2372438}.
+\bibitem{abh} S.~S. Abhyankar, \emph{Galois theory on the line in nonzero characteristic}, Bull. Amer. Math. Soc. (N.S.) 27 (1992), 68--133. \href{https://arxiv.org/abs/math/9207210}{Author version}, \S\S11, 21--22.
+\bibitem{aos} S.~S. Abhyankar, J.~Ou and A.~Sathaye, \emph{Alternating group coverings of the affine line for characteristic two}, Discrete Math. 133 (1994), 25--46. \href{https://doi.org/10.1016/0012-365X(94)90014-0}{doi:10.1016/0012-365X(94)90014-0}.
+\bibitem{sga} M. Artin, A. Grothendieck and J.-L. Verdier (eds.), \emph{Th\'eorie des topos et cohomologie \'etale des sch\'emas}, SGA~4, tome~2, VIII, Th.~1.1, p.~367.
+\bibitem{bouw} I.~I. Bouw, \emph{Covers of the affine line in positive characteristic with prescribed ramification}, Fields Inst. Commun. 60 (2011), 193--200. \href{https://www.uni-ulm.de/fileadmin/website_uni_ulm/mawi.inst.100/mitarbeiter/bouw/jumps.pdf}{Author version}, Props.~1.3 and 2.1. \href{https://doi.org/10.1090/fic/060/09}{doi:10.1090/fic/060/09}.
+\bibitem{sga1} A. Grothendieck et al., \emph{Rev\^etements \'etales et groupe fondamental}, SGA~1, Exp.~XIII by M. Raynaud, Cor.~2.12, original pp.~392--393, \href{https://arxiv.org/abs/math/0206203}{revised pp.~290--291}.
+\bibitem{harb} D. Harbater, \emph{Moduli of \(p\)-covers of curves}, Comm. Algebra 8 (1980), 1095--1122. \href{https://doi.org/10.1080/00927878008822511}{doi:10.1080/00927878008822511}. The interpolation theorem is also stated and proved in Katz, Th.~2.1.4 and \S2.4.
+\bibitem{katz} N.~M. Katz, \emph{Local-to-global extensions of representations of fundamental groups}, Ann. Inst. Fourier 36 (1986), no.~4, 69--106. \href{https://doi.org/10.5802/aif.1069}{doi:10.5802/aif.1069}.
+\bibitem{mp} J.~Muskat and R.~Pries, \emph{Alternating group covers of the affine line}, \href{https://arxiv.org/abs/0908.2140v2}{arXiv:0908.2140v2}. Page references are to this version.
+\bibitem{russell} P. Russell, \emph{Forms of the affine line and its additive group}, Pacific J. Math. 32 (1970), 527--539. \href{https://msp.org/pjm/1970/32-2/pjm-v32-n2-p19-s.pdf}{Lemma~1.1}.
+\bibitem{serre} J.-P. Serre, \emph{Local Fields}, translated by M.~J. Greenberg, Grad. Texts in Math. 67, Springer, 1979. Ch.~III, \S4, and Ch.~IV, \S\S1--3, especially Prop.~4, p.~64, and Prop.~9, p.~69.
+\bibitem{stacks} The Stacks Project Authors, \emph{Algebraic Curves}, \S53.12, \href{https://stacks.math.columbia.edu/tag/0C1B}{Riemann--Hurwitz}.
+\bibitem{st2} The Stacks Project Authors, \emph{The Stacks Project}, \href{https://stacks.math.columbia.edu/tag/0BU9}{Tag 0BU9} and \href{https://stacks.math.columbia.edu/tag/09EJ}{Tag 09EJ}.
+\end{thebibliography}
+}
+\end{document}
