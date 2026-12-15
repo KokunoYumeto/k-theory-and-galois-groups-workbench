@@ -1,0 +1,1484 @@
+\documentclass[a4paper,11pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[textwidth=424pt,top=25mm,bottom=25mm,headheight=16pt,headsep=15pt,footskip=28pt]{geometry}
+\usepackage{amsmath,amssymb,mathtools,amsthm}
+\usepackage{newpxtext,newpxmath}
+\usepackage[scaled=.92]{helvet}
+\usepackage{microtype,booktabs,array,tabularx,graphicx,xcolor,tikz,fancyhdr,needspace,caption}
+\usetikzlibrary{arrows.meta,positioning}
+\definecolor{ink}{HTML}{15334A}
+\definecolor{sea}{HTML}{006660}
+\definecolor{rust}{HTML}{944321}
+\definecolor{muted}{HTML}{496171}
+\definecolor{pale}{HTML}{E9F4F0}
+\definecolor{soft}{HTML}{EAF0F5}
+\usepackage[colorlinks=true,urlcolor=sea,citecolor=sea,linkcolor=sea,unicode,pdfencoding=auto,
+pdftitle={A rank-two elliptic curve with no new points and a relative p-primary BSD formula in 167 cyclotomic towers},
+pdfsubject={Finite-layer Selmer groups and the relative Birch and Swinnerton-Dyer formula. AI co-writers: OpenAI GPT-6.3 Astra (Codex, reasoning effort max) and Claude Fable 5.2 (effort max).},
+pdfkeywords={elliptic curves, Iwasawa theory, Selmer groups, Mazur-Tate elements, Birch and Swinnerton-Dyer conjecture},
+bookmarksnumbered=true,bookmarksopen=true,bookmarksopenlevel=2,pdfdisplaydoctitle=true]{hyperref}
+\usepackage{bookmark}
+\pdfinfo{/Writers (\pdfescapestring{OpenAI GPT-6.3 Astra (Codex, reasoning effort max) and Claude Fable 5.2 (effort max)})}
+\linespread{1.045}
+\setlength{\parskip}{2.2pt plus .6pt minus .45pt}
+\setlength{\parindent}{1.2em}
+\setlength{\emergencystretch}{1.1em}
+\renewcommand{\arraystretch}{1.14}
+\raggedbottom
+\widowpenalty=10000 \clubpenalty=10000 \displaywidowpenalty=10000
+\setcounter{secnumdepth}{2}
+\makeatletter
+\renewcommand\section{\@startsection{section}{1}{\z@}{-15pt plus -3pt minus -1pt}{5pt}{\normalfont\sffamily\bfseries\color{ink}\fontsize{16}{18}\selectfont}}
+\renewcommand\subsection{\@startsection{subsection}{2}{\z@}{-11pt plus -2pt minus -1pt}{4pt}{\normalfont\sffamily\bfseries\color{sea}\fontsize{13}{15}\selectfont}}
+\makeatother
+\captionsetup{hypcap=false,font=small,labelfont={bf,sf,color=sea},labelsep=period,skip=5pt}
+\pagestyle{fancy}\fancyhf{}
+\renewcommand{\sectionmark}[1]{\markboth{\thesection\enspace #1}{}}
+\fancyhead[L]{\small\sffamily\color{muted}\hyperlink{top}{Relative BSD in 167 cyclotomic towers}}
+\fancyhead[R]{\small\sffamily\color{muted}\nouppercase{\leftmark}}
+\fancyfoot[L]{\small\sffamily\color{muted}\hyperlink{intro}{Introduction}\qquad\hyperlink{main}{Main theorem}\qquad\hyperlink{files}{Computations}\qquad\hyperlink{refs}{References}}
+\fancyfoot[R]{\sffamily\bfseries\color{ink}\thepage}
+\renewcommand{\headrulewidth}{.35pt}
+\fancypagestyle{first}{\fancyhead{}\renewcommand{\headrulewidth}{0pt}}
+\newcommand{\Q}{\mathbb Q}\newcommand{\Z}{\mathbb Z}\newcommand{\F}{\mathbb F}
+\newcommand{\C}{\mathbb C}\newcommand{\R}{\mathbb R}
+\newcommand{\A}{\mathcal A}\newcommand{\OO}{\mathcal O}
+\newcommand{\La}{\Lambda}\newcommand{\Ga}{\Gamma}
+\DeclareMathOperator{\Sel}{Sel}\DeclareMathOperator{\Gal}{Gal}
+\DeclareMathOperator{\res}{res}\DeclareMathOperator{\cor}{cor}
+\DeclareMathOperator{\rk}{rank}\DeclareMathOperator{\ord}{ord}
+\DeclareMathOperator{\im}{im}\DeclareMathOperator{\Tr}{Tr}
+\DeclareMathOperator{\Fitt}{Fitt}\DeclareMathOperator{\Nm}{N}
+\DeclareMathOperator{\AGM}{AGM}
+\DeclareFontFamily{U}{wncy}{}
+\DeclareFontShape{U}{wncy}{m}{n}{<->wncyr10}{}
+\DeclareSymbolFont{cy}{U}{wncy}{m}{n}
+\DeclareMathSymbol{\Sha}{\mathord}{cy}{"58}
+\newcommand{\lead}[1]{\par\noindent\textbf{\color{ink}#1}\enspace\ignorespaces}
+\newcommand{\sub}[1]{\par\smallskip\noindent{\sffamily\bfseries\color{ink}#1.}\enspace\ignorespaces}
+\newcommand{\p}[1]{\hyperref[sec:#1]{\S\ref*{sec:#1}}}
+\newcommand{\capn}[1]{\par\noindent #1\par}
+\newcommand{\prf}{\unskip\nobreak\hfill\penalty50\hskip1em\hbox{}\nobreak\hfill\(\square\)\par}
+\newtheoremstyle{result}{7pt}{6pt}{\normalfont}{}{\bfseries\color{ink}}{.}{.6em}{}
+\theoremstyle{result}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lem}[theorem]{Lemma}
+\newtheorem{corol}[theorem]{Corollary}
+\newtheorem*{proposition}{Proposition}
+\newtheorem*{mainthm}{Theorem A}
+\newcommand{\statement}[2]{\hyperref[th:#1]{#2~\ref*{th:#1}}}
+\newcommand{\thm}[1]{\statement{#1}{Theorem}}
+\newcommand{\lmm}[1]{\statement{#1}{Lemma}}
+\newcommand{\eqn}[1]{\hyperref[eq:#1]{(\ref*{eq:#1})}}
+
+\newcommand{\Zp}{\Z_p}\newcommand{\Fp}{\F_p}
+\newcommand{\Ul}{U}\newcommand{\Vl}{V}
+\newcommand{\CT}{\operatorname{char}_{\La}}
+\newcommand{\eo}{\mathrm{e}}\newcommand{\oo}{\mathrm{o}}
+\newcommand{\ih}{\mathbf H}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\ShaN}{\Sha(E/K_n)[p^\infty]}
+\newcommand{\traceL}{\mathfrak R}
+\newcommand{\ki}[2]{\href{https://kurihara.math.keio.ac.jp/RefinedConjectures\%28KimKuirhara\%29.pdf\#page=#1}{Kim--Kurihara, #2}~\cite{ki}}
+\newcommand{\cx}[2]{\href{https://arxiv.org/pdf/2611.38422v1\#page=#1}{Chang--Xiao, #2}~\cite{cx}}
+\newcommand{\pru}[2]{\href{https://arxiv.org/pdf/math/0509604v1\#page=#1}{Pollack--Rubin, #2}~\cite{pru}}
+\newcommand{\cas}[2]{\href{https://arxiv.org/pdf/2502.19618v2\#page=#1}{Castella, #2}~\cite{cas}}
+\newcommand{\sw}[2]{\href{https://wstein.org/papers/shark/shark.pdf\#page=#1}{Stein--Wuthrich, #2}~\cite{sw}}
+\newcommand{\pol}[2]{\href{https://arxiv.org/pdf/math/0407393v1\#page=#1}{Pollack, #2}~\cite{pol}}
+\newcommand{\katp}[2]{\href{https://www.numdam.org/item/AST_2004__295__117_0.pdf\#page=#1}{Kato, #2}~\cite{ka}}
+\newcommand{\lpp}[2]{\href{https://arxiv.org/pdf/2412.16629v3\#page=#1}{Lei--Pollack--Pratap, #2}~\cite{lpp}}
+\newcommand{\ka}{\href{https://www.numdam.org/item/AST_2004__295__117_0/}{Kato, Corollary 14.3}~\cite{ka}}
+\begin{document}
+\setlength{\abovedisplayskip}{7pt plus 1.5pt minus 1pt}
+\setlength{\belowdisplayskip}{7pt plus 1.5pt minus 1pt}
+\setlength{\abovedisplayshortskip}{3pt}\setlength{\belowdisplayshortskip}{4pt}
+\thispagestyle{first}
+\hypertarget{top}{}\pdfbookmark[0]{Relative BSD in 167 cyclotomic towers}{front}
+\begin{center}
+{\fontsize{19.5}{23.6}\selectfont\sffamily\bfseries\color{ink}
+A rank-two elliptic curve with no new points\\
+and a relative \mbox{p-primary} BSD formula\\
+in 167 cyclotomic towers\par}
+\vspace{8pt}
+{\sffamily\bfseries\color{sea}AI co-writers\par}
+{\large OpenAI GPT-6.3 Astra (Codex, reasoning effort max) \enspace and \enspace Claude Fable 5.2 (effort max)\par}
+\vspace{3pt}
+{\small\color{muted}14 December 2026\enspace $\cdot$\enspace AI-created research manuscript\enspace $\cdot$\enspace No human review\par}
+\end{center}
+
+\begingroup\small\leftskip=1em\rightskip=1em
+\noindent\textbf{Abstract.}
+For the elliptic curve $F\colon y^2=x(x^2-3387930x+2869809565545)$ and every prime $3\le p<1000$, we show that the group of points and the analytic rank remain unchanged in every finite layer of the cyclotomic $\Zp$-extension of $\Q$. Both ranks are two. We give presentations of the $p$-primary Tate--Shafarevich groups as Galois modules. At $3$ and at the exceptional ordinary primes $179$ and $277$ the group at degree $p^n$ is $(\Z/p^n\Z)^2$. At each step in all 167 towers the ratio of normalized leading terms is positive rational and its $p$-adic valuation equals the change in the base-$p$ logarithm of the group order. At $3$ we use a finite descent and a norm-compatible family of Tate points. A first-layer test applies at additive primes of potentially good ordinary reduction.\par
+\endgroup
+
+\hypertarget{intro}{}\section{Introduction}\label{sec:1}
+A point of infinite order contributes to the Selmer group over every field in a cyclotomic tower. If the Selmer group acquires two more dimensions modulo $p$, the dimensions alone do not tell us whether the curve has gained points or locally soluble torsors. For the curve $F$ above this distinction is already necessary over fields of degrees $179$ and $277$. We determine the source of the two dimensions and follow their Galois action through all higher layers.
+
+Write $K_n$ for the degree-$p^n$ subfield of $\Q(\mu_{p^{n+1}})$ and $Z_n=\Sha(F/K_n)[p^\infty]$. Let $\mathfrak S_n$ denote the quantity predicted by the Birch and Swinnerton-Dyer formula for the order of the full Tate--Shafarevich group. Its definition in \p{35} uses the leading term at $s=1$, the real periods, the discriminant, the regulator, torsion and the Tamagawa numbers.
+
+\hypertarget{main}{}\begin{mainthm}
+For every prime $3\le p<1000$ and every $n\ge0$,
+\[
+ F(K_n)=F(\Q),\qquad \rk F(\Q)=\ord_{s=1} L(F/K_n,s)=2,\qquad
+ Z_0=0 .
+\]
+The group $Z_n$ is finite and
+\[
+  \mathfrak S_n/\mathfrak S_0\in\Q_{>0},\qquad
+  v_p(\mathfrak S_n/\mathfrak S_0)=\log_p\#Z_n .
+\]
+\end{mainthm}
+\noindent Here $v_p(p)=1$, and $\log_p\# Z_n$ is the exponent of $p$ in the order of $Z_n$. The assertion compares two fields at the same prime. It leaves the absolute value of $\mathfrak S_0$ undetermined.
+
+\Needspace{5\baselineskip}\subsection{The groups and the arithmetic of the exceptions}
+Among the 147 good ordinary primes the quadratic coefficient of the ordinary $p$-adic $L$-function is a unit except at $179$ and $277$. At each exception it is divisible by exactly one power of $p$ and the quartic coefficient is a unit. Thus a quadratic factor remains after accounting for the two rational points. It gives the entire primary group over each layer. At a supersingular prime a similar quadratic factor can occur in just one coordinate of the local points.
+
+\begin{center}
+\begin{minipage}{.99\linewidth}
+\centering\small
+\begin{tabularx}{\linewidth}{@{}Xrl@{}}
+\toprule
+Primes of $F$ & Number & $Z_n$ or its presentation\\\midrule
+Good ordinary, quadratic unit & 145 & $0$ \\
+Good ordinary, $179$ and $277$ & 2 & $(\Z/p^n\Z)^2$ \\
+Supersingular, $p\ne23$ & 14 & $Z_n^\vee=\La/(A_n,B_n)$ \\
+Supersingular, $p=23$ & 1 & $Z_n^\vee=\La/(A_n,B_n g)$ \\
+Additive, $5,13,17$ & 3 & $0$\\
+Additive, $3$ & 1 & $(\Z/3^n\Z)^2$ \\
+Nonsplit multiplicative, $257$ & 1 & $0$\\\bottomrule
+\end{tabularx}
+\captionof{table}{The 167 towers. In the two supersingular rows $A_n,B_n$ are the even and odd products in \p{2}. At $23$ the ideal $(g)$ has an Eisenstein quadratic generator. The ordinary and supersingular actions are compared in \p{actions}.}
+\end{minipage}
+\end{center}
+
+The comparison curve $C\colon y^2=x^3+39x$ has complex multiplication. Using the first coefficients of \cx{10}{§4}, we find two supersingular exceptions of the same kind as $23$, namely $11$ and $503$ among $1{,}632$ inert primes $7\le p<30000$. In these three supersingular examples the last degree-$p$ step acts nontrivially exactly when $n$ is even. Each has an isotropic subgroup isomorphic to $(\Z/p^{\lfloor n/2\rfloor}\Z)^2$ with the same matrix form as the ordinary action on the full group at $179$ and $277$. The distinction is important for the Cassels--Tate pairing.
+
+\Needspace{5\baselineskip}\subsection{Relation to earlier results and plan of proof}
+Mazur and Tate~\cite{mt} relate group-ring elements to arithmetic over finite abelian extensions. For each level we use the coefficients of the cyclotomic Mazur--Tate element, which we call the \emph{row} at that level. In rank zero, \pol{1}{Theorem 1.1} gives a finite-layer presentation at a supersingular prime. In positive rank, \ki{10}{Theorem 1.20} determines a Fitting ideal under additional hypotheses on fine Selmer groups. Our starting point is a unit test on one of the two signed series. The corresponding signed Selmer group then consists precisely of the rational points tensored with $\Q_p/\Zp$. After quotienting by this group, localization is the graph of a homomorphism between the two trace components. The graph gives a presentation of the module itself (\thm{1}) and hence its elementary divisors and the action of the last Galois step (\thm{2} and \thm{3}).
+
+The two leading signed coefficients share a scalar. Taking their ratio eliminates it, so that two rational points and crystalline Frobenius predict when the other sign acquires a quadratic factor (\thm{5}). We apply the test to $C$ in \p{10} and to $F$ in \p{23}. At ordinary primes we instead combine two digits of the quadratic coefficient with a divisibility of the height determinant (\thm{8}). The necessary computations at conductors $179^3$ and $277^3$ become feasible after a quartic twist lowers the modular-symbol level from $2824230825$ to $50115$ (\p{20}).
+
+At additive primes, \lpp{17}{Theorem 4.7} predicts the form of the growth for sufficiently large levels under a leading-term conjecture and a bound on the row degree. In \thm{9} we impose different local and image hypotheses and a first-layer condition. A determinant of elliptic logarithms measures the effect of the change of minimal differential. Pairing with Kato's class then gives a result from the first layer onwards, without a BSD input. At $3$ the curve becomes multiplicative. A finite descent~\cite{s6} gives the residual input for \p{three}, where an explicit local logarithm identifies the characteristic ideal. The other 166 primes are independent of this descent. Finally \thm{10} compares the orders already obtained by descent with the character product in the analytic leading term. This proves the relative assertion of Theorem~A.
+
+\Needspace{8\baselineskip}\section{Signed descent in positive rank}\label{part:signed}
+Through \p{7}, $E$ denotes an elliptic curve with good supersingular reduction at $p$. We work with the usual Selmer group at finite levels. The signed groups enter at the infinite level, where their local conditions separate the characters by parity.
+
+\Needspace{5\baselineskip}\subsection{A presentation over the group ring}\label{sec:2}
+Let $E/\Q$ have good supersingular reduction at $p\ge5$, so $a_p=0$. Suppose $p$ divides no Tamagawa number. Assume either that $E$ has complex multiplication by the full ring of integers, or that its $p$-adic Galois representation is surjective. Let $K_n\subset\Q(\mu_{p^{n+1}})$ have degree $p^n$, $K_\infty=\bigcup K_n$ and $\Gamma=\Gal(K_\infty/\Q)$. Take $\gamma$ corresponding to $1+p$, and set
+\[
+ \La=\Zp[[\Gamma]]=\Zp[[T]],\qquad f_j=\Phi_{p^j}(1+T),\qquad
+ \omega_n=(1+T)^{p^n}-1=T A_n B_n,
+\]
+\[
+ A_n=\prod_{\substack{1\le j\le n\\j\ {\rm even}}} f_j,\qquad
+ B_n=\prod_{\substack{1\le j\le n\\j\ {\rm odd}}} f_j,\qquad
+ R_n=\La/(\omega_n).
+\]
+Use continuous Pontryagin duals with the contragredient action. For $D=\Q_p/\Zp$ write $S_n=\Sel_{p^\infty}(E/K_n)$ with the usual Kummer conditions and $M=E(\Q)\otimes D$. Restriction embeds $M$ in every $S_n$ by \p{4}. Put $Y_n=S_n/M$.
+
+\Needspace{14\baselineskip}\begin{theorem}[Signed presentation]\label{th:1}
+Suppose there are $r\ge1$ independent points over $\Q$. Let $U,V$ be the two bounded signed series on the trivial tame branch, with $U$ interpolating odd levels as specified in \p{3}. Suppose $U=T^r u$ with $u\in\La^\times$. Then the rank over $\Q$ is $r$, $\Sha(E/\Q)[p^\infty]=0$, and $V=T^r g$ with $0\ne g\in\La$.
+For all $n\ge0$ there are compatible isomorphisms
+\[
+     Y_n^\vee\simeq \La/(A_n,B_n g).
+\]
+The dual of restriction from $n-1$ to $n$ is the natural quotient. For $n\ge1$ the zeroth Fitting ideal in $R_n$ is
+\[
+ \Fitt_{R_n} S_n^\vee=T^r(A_n,B_n g)
+                 =(\Theta_n,f_n\Theta_{n-1}).
+\]
+If $g$ does not vanish at roots of $A_n$, then $Y_n=\ShaN$ is finite and $E(K_n)=E(\Q)$. The order of vanishing of the complex $L$-function at $1$ is unchanged from $\Q$ to $K_n$.
+
+\end{theorem}
+
+\lead{Proof of \thm{1}.}
+We first match the analytic signs to the trace conditions. A unit in the first sign forces the kernel of one localization map to consist entirely of base points. The resulting graph, intersected with the local points of $K_n$, has two defining relations. We descend these relations before taking Fitting ideals. The proof ends at the beginning of \p{6}.
+
+\sub{Reading the criterion from finite data}
+The divisibility by $T^r$ in both series already follows from the independent points and signed divisibility (\p{4}). Thus for the unit test it suffices to check that $[T^r]\Theta_1$ is a unit when $r<p$. The size and action formulas in \p{6}--\p{7} require the first nonzero coefficient of $g\bmod p$. Section~\ref{sec:5} gives a way to compute the full presentation from finite rows.
+
+For example, when $r=2$, $U_2$ a unit and $V_2$ a unit, we get $Y_1=0$ and $Y_2^\vee=\Fp[T]/(T^{p-1})$. When $V_2,V_3$ vanish modulo $p$ and $V_4$ is a unit the length of the module over $\Fp[T]$ becomes $p+1$. The last step in the tower detects the difference because $\gamma^p-1=T^p$ in characteristic $p$.
+
+\Needspace{5\baselineskip}\subsection{Mazur--Tate elements and signed interpolation}\label{sec:3}
+Let $f$ be the normalized newform, $\Omega=\int_{E(\R)}|\omega_E|$ the real Néron period and $N$ the conductor. Use all units in the sum
+\[
+ [x]^+=\frac{\Re(2\pi i\int_{i\infty}^{x} f(z)\,\dd z)}{\Omega},
+ \qquad
+ \Theta_n=\sum_{a\in(\Z/p^{n+1})^\times}[a/p^{n+1}]^+\,(1+T)^{j(a)},
+\]
+where $a$ is a Teichmüller unit times $(1+p)^{j(a)}$ and $j(a)$ is taken modulo $p^n$. The factor of two relative to a sum over units modulo sign is a unit. For a character $\chi$ of exact order $p^n>1$, Fourier summation gives $\chi(\Theta_n)=\tau(\chi)L(E,\bar\chi,1)/\Omega$, with $\tau(\chi)=\sum_a\chi(a)e^{2\pi ia/p^{n+1}}$.
+
+\lead{Interpolation.} Use Pollack~\cite{pos} for the analytic conventions, as in \ki{16}{§3.1.4}. On this branch $U=L_p^+$ and $V=L_p^-$. For positive rank the identities in $R_n$ are
+\[
+ \Theta_n=
+ \begin{cases}
+  (-1)^{(n+1)/2} A_n U & n\ {\rm odd},\\
+  (-1)^{n/2+1} B_n V & n\ {\rm even}.
+ \end{cases}                                                     \tag{1}\label{eq:1}
+\]
+Indeed the displayed identities at primitive characters are the interpolation formulas. At the trivial character $L(E,1)=0$ by \ka. The level-zero row is zero and the first row projects to zero. For $n\ge2$ the Hecke relation projects $\Theta_n$ to $-f_{n-1}\Theta_{n-2}$ in $R_{n-1}$, since $a_p=0$. Indeed the sum over lifts of a cusp $a/p^n$ is $a_p[a/p^n]^+-[a/p^{n-1}]^+$ by the weight-two Hecke formula. Multiplication by $f_{n-1}$ sums over lifts on the group ring side. The right side of \eqn{1} projects the same way, by \eqn{1} two levels down. Character evaluation is injective after inverting $p$, and $R_n$ is torsion-free. This proves (1).
+
+For the general finite-level comparison in higher weights see \href{https://arxiv.org/pdf/2302.05748v4\#page=2}{Gajek-Leonard, Theorem A}~\cite{gl}. Equation \eqn{1} fixes the unit in weight two for the chosen normalization.
+
+\sub{Two low coefficients}
+Writing $U_i=[T^i]U$ and similarly for $V$, we have
+\[
+ U_i\equiv-[T^i]\Theta_1\quad(i<p),\qquad
+ V_i\equiv[T^{p-1+i}]\Theta_2\quad(p-1+i<p^2)\pmod p.           \tag{2}\label{eq:2}
+\]
+Indeed $\omega_n\equiv T^{p^n}$ and $B_2=f_1\equiv T^{p-1}$ modulo $p$.
+
+\lead{Inversion.} Replacing $\gamma$ by $\gamma^{-1}$ preserves the two principal ideals. The Fricke substitution $a\mapsto-(Na)^{-1}$ gives $\Theta_n=w\gamma^{j(-1/N)}\Theta_n^\iota$, where $w$ is the root number and $\iota$ inverts $\gamma$. Also $f_j^\iota=\gamma^{-\deg f_j}f_j$. Hence $U=w\gamma^{j(-1/N)-a}U^\iota$, where $a$ is the $p$-adic sum of the even degrees. Compare at all odd primitive levels, where the omitted degrees are multiples of $p^n$, and use Weierstrass preparation. The odd degrees give the same assertion for $V$. This also handles either convention for dual actions. All the polynomials $A_n,B_n$ are themselves invariant up to units.
+
+\Needspace{5\baselineskip}\subsection{The two trace conditions}\label{sec:4}
+Write $S_\infty=\varinjlim S_n$ and $L_n=E(K_{n,p})\otimes D$, using the unique prime over $p$. Neither locally nor globally is there $p$-torsion in the tower. At the base, reduction has order $p+1$ and the formal logarithm is injective on $p\Zp$. Nonzero invariants over a higher layer would have nonzero invariants under a finite $p$-group already at the base. Thus restriction on $H^1$ with coefficients $E[p^\infty]$ is injective by inflation--restriction. This also embeds the local Kummer images in $L_\infty=\bigcup L_n$.
+
+\sub{Naming a sign by the levels it retains}
+We use the trace conditions of Kobayashi~\cite{kob} with the indexing of \ki{15}{§3.1.1}. For $\delta=\eo,\oo$ impose on formal points at level $n$ the conditions
+\[
+  \Tr_{n/m} P\in\widehat E(K_{m-1,p})
+      \quad(1\le m\le n,\ m\text{ of parity opposite to }\delta).
+\]
+Here formal points mean points in the kernel of reduction. Tensor with $D$ and take the union to obtain $L_\delta$ containing $L_0$. Let $S_\delta$ denote the inverse image of $L_\delta$ under $S_\infty\to L_\infty$ and put $X_\delta=S_\delta^\vee$.
+\begin{center}
+\begin{minipage}{\linewidth}\centering\small
+\begin{tabular}{cclc}
+\toprule
+Parity & Local group & Levels & Series\\\midrule
+Odd & $E^-$ & $1,3,5,\ldots$ & $U=L_p^+$\\
+Even & $E^+$ & $2,4,6,\ldots$ & $V=L_p^-$\\\bottomrule
+\end{tabular}
+\captionof{table}{Local trace conditions and the signed analytic series.}\label{tab:4}
+\end{minipage}
+\end{center}
+\lead{Comparison of conventions.} The correspondence follows \ki{15}{Remark 3.1 and §§3.1--3.3}. In \pru{7}{Definition 3.1 and Theorem 3.2(v)}, $d_n$ belongs to the local sign $\epsilon=(-1)^n$. Thus in (13) on p.~460 the test on $d_n$ pairs $h^\epsilon$ with $\omega_n^{-\epsilon}$ by Theorem 7.1. Theorems 3.2(iv) and 5.1 give $(-1)^{\lfloor n/2\rfloor}\chi(\Theta_n)$ on the other side. Comparing (10)--(11) gives $h^-=-U$, $h^+=-V$. In \pru{15}{the deduction after (13)}, it is the factor $\omega_n$ that takes the opposite sign to $d_n$. Thus the analytic labels in Theorems 7.2--7.3 must be exchanged relative to (10)--(11), as in \ki{17}{Conjecture 3.5 and Theorem 3.6}. For the effect on \cx{3}{Theorem A} see \p{11}.
+
+\sub{Minimality determines both characteristic ideals}
+The duals are torsion without finite submodules and $(U)\subseteq\CT X_\oo$, $(V)\subseteq\CT X_\eo$ by \ki{17}{Theorems 3.4, 3.6 and 3.8}. Rational points satisfy both trace conditions. The inclusion $M\subseteq S_\delta$ gives a quotient of each dual isomorphic to $(\La/T)^{\rk E(\Q)}$. Thus $U=T^r u$ forces rank $r$ and $\CT X_\oo=(T^r)$. The kernel has trivial characteristic ideal, so is finite and hence zero. Now $S_\oo=M$, which contains the full base Selmer image. This proves base vanishing.
+
+In the CM case both divisibilities are equalities. In general their quotients agree. Indeed \cas{10}{(5.6)} with Kato's class gives $\CT X_\delta/(L_\delta^{\rm an})$ as the characteristic ideal of the strict dual divided by that of global Iwasawa cohomology modulo the class, independently of $\delta$. Here $L_\oo^{\rm an}=U$, $L_\eo^{\rm an}=V$ by \ki{16}{Theorem 3.2}. Scaling the class multiplies both images equally. Hence $\CT X_\eo=(V)$ too.
+
+\Needspace{5\baselineskip}\subsection{Localization as a graph}\label{sec:5}
+Put $W_\delta=L_\delta/L_0$. The local sum and intersection of \pru{7}{Theorem 3.2(i)--(ii)} give $L_\infty/L_0=W_\eo\oplus W_\oo$. They are integral statements on formal points since the reduction group has order $p+1$. The trace lattices are saturated, being kernels of maps to torsion-free quotients by invariant sublattices. Thus tensoring with $D$ preserves the decomposition modulo the base.
+
+By \href{https://arxiv.org/pdf/1607.03612v1\#page=24}{Kitajima--Otsuki, Theorem 3.34}~\cite{ko} over $\Q_p$ on the trivial tame component, $L_\delta^\vee$ is free of rank one. The kernel of restriction to $L_0^\vee\simeq\Zp$ is $T\La$, so $W_\delta^\vee\simeq\La$. We have
+\[
+               L_n/L_0=W_\eo[A_n]\oplus W_\oo[B_n].              \tag{3}\label{eq:3}
+\]
+Indeed the logarithm and a normal basis identify the rationalized local lattice with the regular representation. The traces remove precisely the nontrivial characters of the opposite parity. This gives containment in \eqn{3} and matching coranks. Both sides are divisible, and a divisible subgroup of equal finite corank fills the right side.
+
+\begin{center}
+\begin{minipage}{\linewidth}\centering\small
+\begin{tikzpicture}[x=1cm,y=.78cm,>=Latex,font=\small]
+\node[fill=soft,rounded corners=3pt,inner sep=6pt](a)at(0,0){$Y=S_\infty/M$};
+\node[fill=pale,rounded corners=3pt,inner sep=6pt](b)at(4.5,0){$W_\eo$};
+\node[fill=pale,rounded corners=3pt,inner sep=6pt](c)at(8.7,0){$W_\oo$};
+\draw[->,sea,thick](a)--node[above]{$\sim$}node[below]{even projection}(b);
+\draw[->,thick,ink](b)--node[above]{$h^\vee$}node[below]{odd coordinate}(c);
+\node[muted]at(4.5,-1.15){$A_n y=0$};\node[muted]at(8.7,-1.15){$B_n h^\vee y=0$};
+\end{tikzpicture}
+\captionof{figure}{Localization modulo the base points. The two equations cut out the image of the finite layer.}\label{fig:5}
+\end{minipage}
+\end{center}
+Let $Y=S_\infty/M$. Its localization modulo $L_0$ maps to $W_\eo\oplus W_\oo$. The even projection is injective because its kernel is $S_\oo/M=0$. Its dual is a quotient map $\La\twoheadrightarrow Y^\vee$. The latter has rank at least one by Schneider's inequality, as recalled in the proof of \pol{4}{Proposition 2.3}, since $M^\vee$ is torsion. Hence it is an isomorphism. In these coordinates the other projection is dual to multiplication by $h\in\La$. Its kernel has dual $(S_\eo/M)^\vee=\La/(h)$, giving $(h)=(V/T^r)=(g)$.
+
+\lead{Descent.} The conditions in the diagram are necessary by \eqn{3}. Conversely, if $y$ satisfies the two conditions, then $A_n y=0$ in $Y$ by injectivity. Every lift to $S_\infty$ is therefore killed by $T A_n$ since $TM=0$, and hence by $\omega_n$. Away from $p$ the Tamagawa hypothesis persists. The layers are unramified there, and a nonzero $p$-part of the residue-field component group upstairs would have a nonzero fixed point under the local $p$-group. The lift descends to the relaxed group at $n$ by \pol{3}{Theorem 2.1 and Proposition 2.2}. Equation \eqn{3} and injectivity on local $H^1$ restore the Kummer condition. Dualizing gives the asserted compatible quotients.
+
+\lead{Fitting ideal.} Over $\La$ use a generator $z$ with relations $A_nz=B_ngz=0$, and $r$ lifts $e_i$ with $T e_i=v_i z$. These present $S_n^\vee$ by exactness. Maximal minors, base change to $R_n$ and (1) prove the formula. To recover $B_ng$ modulo $A_n$, take $\Theta_n$ at even $n$ or $f_n\Theta_{n-1}$ at odd $n$ up to sign and divide by $T^r$ there. This is unique since $T$ is injective on $\La/(A_n)$.
+
+\lead{The reversed case.} If instead $V/T^r$ is a unit, exchange the projections. Now $S_\eo=M$, the odd coordinate identifies $Y$ with $W_\oo$, and the even coordinate has multiplier generating $(U/T^r)$. This gives $Y_n^\vee\simeq\La/(A_n U/T^r,B_n)$. The supersingular examples take $U/T^r$ to be a unit.
+
+\Needspace{5\baselineskip}\subsection{Elementary divisors at every level}\label{sec:6}
+If $g$ avoids the roots of $A_n$, the two relations have no common root and the quotient is finite. Thus $Y_n$ is exactly $\ShaN$ by Kummer theory and the ranks agree. Prime-to-$p$ torsion injects under reduction at the totally ramified prime and has trivial Galois action. Galois differences of any point are therefore a homomorphism from a $p$-group to prime-to-$p$ torsion, hence zero. Interpolation gives nonvanishing for every nontrivial character through this layer. Artin factorization proves the analytic assertion of \thm{1}. \prf
+
+\Needspace{12\baselineskip}\begin{theorem}[Elementary divisors]\label{th:2}
+Assume the hypotheses of \thm{1} and write $t=\ord_T(g\bmod p)$. Suppose $0\le t<(p-1)^2$. Define $J_0=1$, $d_0=0$ and, for $j>0$,
+\[
+ J_j=\begin{cases} A_j&j\text{ even},\\B_j g&j\text{ odd},\end{cases}
+ \qquad d_j=\ord_T(J_j\bmod p).
+\]
+Then every layer has the same points as the base and the same analytic order. With restriction understood as inclusion, $pY_n=Y_{n-1}$ for $n\ge1$. As abelian groups,
+\[
+  \ShaN\simeq\bigoplus_{i=1}^{n-1}
+       (\Z/p^i\Z)^{\,d_{n-i}-d_{n-i-1}}\quad(n\ge1).
+\]
+In particular $\ord_p\#\ShaN=\sum_{j=1}^{n-1} d_j$, with an extra $t\lfloor n/2\rfloor$ relative to $t=0$.
+\end{theorem}
+
+\lead{Proof.} We show that multiplication by $p$ on $Y_n$ has image exactly the preceding layer. The elementary divisors then follow from the dimensions modulo $p$.
+Each factor of $A_n$ has degree at least $p(p-1)>t$ and is Eisenstein. Thus $g$ avoids all its roots. We have $d_1=p-1+t$ and $d_j=\deg f_j+d_{j-2}$ for $j\ge2$. For $n\ge2$,
+\[
+                         d_{n-1}<\deg f_n .
+\]
+This follows at $n=2$ by hypothesis. For $n\ge3$ use $d_{n-1}\le p^{n-1}-1+t$. In $R=\La/(J_{n-1})$, free of rank $d_{n-1}$ over $\Zp$ by preparation, $f_n$ is $p$ times a unit. Indeed write $f_n=pw+J_{n-1}v$ with $v(0)\equiv0\bmod p$ by reducing first modulo $p$. Evaluating at zero gives $w(0)\equiv1\bmod p$.
+
+Now $Y_n^\vee=R/(pJ_{n-2})$ and $Y_{n-1}^\vee=R/(J_{n-2})$. The kernel of the quotient map is exactly $Y_n^\vee[p]$ since $p$ is regular in $R$. By duality $pY_n=Y_{n-1}$. Finally $Y_n^\vee/p=\Fp[T]/(T^{d_{n-1}})$. Successive differences of the dimensions of the $p$-power filtration give the formula, starting with $Y_1=0$. \prf
+
+\Needspace{5\baselineskip}\subsection{The last Galois step}\label{sec:7}
+Let $\Delta_n=\gamma^{p^{n-1}}-1$. This is the difference from the identity of a generator of $\Gal(K_n/K_{n-1})$. It measures information lost on replacing the module by its order.
+
+\Needspace{6\baselineskip}\begin{theorem}[Action of the last Galois step]\label{th:3}
+Under \thm{2} the image $\Delta_n Y_n^\vee$ vanishes for odd $n$ and for $t=0$. For even $n\ge2$ and $t\ge1$ it is isomorphic to
+\[
+                         \Fp[T]/(T^{t-1}).
+\]
+In particular when $t=2$ the difference has order-$p$ image fixed by the entire Galois group. Its square is zero.
+\end{theorem}
+
+\lead{Proof.} For odd $n$ the relation $A_n=A_{n-1}$ divides $\Delta_n$. For even $n$ write $A=A_{n-2}$ and $B=B_n$. The element $\Delta_n=T A B$ is taken in $\La/(f_n A,Bg)$. For $x\in\La$ one has
+\[
+ xTAB\in (f_n A,Bg)\quad\Longleftrightarrow\quad xT\in(f_n,g).
+\]
+Indeed in $xTAB=u f_n A+v B g$ we have $B\mid u$ and $A\mid v$ by coprimality in the unique factorization domain $\La$. Cancel $AB$. The reverse implication is immediate. If $t=0$ the ideal on the right is the unit ideal. Otherwise the proof in \p{6} with $g$ in place of $J_{n-1}$ gives $(f_n,g)=(p,T^t)$. Taking the ideal quotient by $T$ proves the assertion. \prf
+
+\sub{The two extra directions at level two}
+For $t=2$ the dual is a single module of length $p+1$ over $\Fp[T]$. The last step acts as $(1+T)^p=1+T^p$. In the displayed basis only the first vector moves.
+\begin{center}
+\begin{minipage}{\linewidth}\centering\small
+\begin{tikzpicture}[x=1cm,y=1cm,>=Latex,font=\small]
+\foreach \x/\i in {0/1,1.58/T,3.16/T^2,5.25/{\cdots},7.36/{T^{p-2}},8.94/{T^{p-1}},10.52/{T^p}}{
+  \node[fill=soft,rounded corners=2pt,minimum width=1.28cm,minimum height=.72cm] at (\x,0){$\i$};}
+\foreach \u/\v in {0/1.58,1.58/3.16,3.16/5.25,5.25/7.36,7.36/8.94,8.94/10.52}
+  \draw[->,muted] (\u+.64,0)--(\v-.64,0);
+\draw[->,thick,rust] (0,.4) to[out=35,in=145] node[above]{$\Delta_2\colon 1\longmapsto T^p$}(10.52,.4);
+\draw[sea,thick](-.62,-.48)--(-.62,-.60)--(7.98,-.60)--(7.98,-.48);
+\node[sea]at(3.68,-.91){degrees present when $t=0$};
+\draw[rust,thick](8.31,-.48)--(8.31,-.60)--(11.15,-.60)--(11.15,-.48);
+\node[rust]at(9.73,-.91){two more};
+\end{tikzpicture}
+\captionof{figure}{The short arrows mean multiplication by $T$. When $t=0$ the shorter module is obtained by quotienting out the last two basis directions of the module for $t=2$.}\label{fig:7}
+\end{minipage}
+\end{center}
+
+At degree $p^3$ the group is $(\Z/p^2\Z)^{p+1}\oplus(\Z/p\Z)^{p^2-2p-1}$ in the exceptional case. Even though the last step now acts trivially, the two additional cyclic factors of order $p^2$ remain. The next even step again has a nonzero difference.
+
+\Needspace{8\baselineskip}\section{Signed heights and a CM example}\label{part:heights}
+We now give a way to detect the exceptional supersingular action using two rational points. It avoids computing the second row at every prime. The comparison uses the \emph{ratio} of two leading coefficients, for which a common scalar is harmless.
+
+\Needspace{5\baselineskip}\subsection{Two quadratic forms from one multiple}\label{sec:8}
+We now specialize to rank two and $p\ge7$. Let $X,Y$ be minimal coordinates, $\omega$ the Néron differential, $\eta=X\omega$ and $t_0=-X/Y$. Use the branch of $\log_p$ killing $p$. In the convention of \sw{13}{§4}, the two quadratic forms are
+\[
+ h_\omega(P)=\log_E(P)^2,\qquad
+ h_\eta(P)=\frac{2}{m^2}\log_p\frac{e}{\sigma(mP)},\qquad X(mP)=A/e^2
+\]
+in lowest terms. Take $m$ prime to $p$ killing the reduction at $p$ and all component groups, and $P$ of infinite order. Here $\sigma$ is Bernardi's sigma function. The sign convention in \href{https://www.persee.fr/doc/cras_0764-4442_1993_num_317_3_57329}{Bernardi--Perrin-Riou, §4, p.~229}~\cite{bp} changes both signs, leaving the rank-two determinant unchanged. Polarize with a factor $1/2$ throughout.
+\Needspace{6\baselineskip}\begin{lem}[Heights from one multiple]\label{th:4}
+Put $q_p(A)=(A^{p-1}-1)/p$. The same pair $(A,e)$ gives
+\[
+ \frac{h_\eta(P)}p\equiv-\frac{q_p(A)}{m^2},\qquad
+ \frac{h_\omega(P)}{p^2}\equiv\frac{(e/p)^2}{m^2 A}\pmod p.
+\]
+\end{lem}
+
+\lead{Proof.} One has $t_0\in p\Zp$, $X=t_0^{-2}(1-a_1t_0+\cdots)$ and $\sigma=t_0(1+a_1t_0/2+\cdots)$. In particular $\log_p(X\sigma^2)\in p^2\Zp$. To check the tail, write $\omega=w\,\dd t_0$ with integral unit $w$. Integrating $((\log\sigma)'/w)'=-Xw$ twice, with the intervening multiplication by $w$, gives denominator dividing $i\,\mathrm{lcm}(1,\ldots,i-1)$ in degree $i\ge2$ of $\log(\sigma/t_0)$. The inner residue vanishes and the integration constant is $p$-integral by the linear term. The valuation at $t_0$ is at least $i-v_p(i)-\lfloor\log_p^{\rm real}(i-1)\rfloor\ge2$.
+
+Thus $m^2h_\eta(P)\equiv\log_p A\equiv-pq_p(A)\bmod p^2$. The formal logarithm is $t_0\bmod p^2$, and $X t_0^2\equiv1\bmod p$. This proves both formulas. \prf
+
+\sub{Computing the numerator without growing the point}
+For both curves use $m=\mathrm{lcm}(4,\#E(\Fp))$, $Q=4P$, $k=m/4$, $X(Q)=a/d^2$, and $W_i=d^{i^2-1}\psi_i(Q)$ for the division polynomials. Compute modulo $p^2$.
+\[
+                  A=aW_k^2-W_{k+1}W_{k-1},\qquad e=\pm dW_k.
+\]
+At primes dividing $d$ the numerator reduces to $a^{k^2}$ by monicity. Elsewhere $Q$ is smooth. The projective pair for $X\circ[k]$ has no common divisor there, since there is none on the generic fibre and monicity excludes a vertical divisor. The map extends on the smooth locus, so a common zero would give a common local factor. This proves there is no cancellation. Use the integral division recursion with the even-index factor $\psi_2$ removed symbolically before reduction, so no division by a possible nonunit occurs.
+
+\Needspace{5\baselineskip}\subsection{The ratio of leading coefficients}\label{sec:9}
+Use the two independent points $P_i$. Let $H$ be the Gram matrix of $h_\eta/p$, $\ell=(\log_E P_1,\log_E P_2)/p$, and set
+\[
+ D_0=\det H,\qquad G=\ell\,\operatorname{adj}(H)\,\ell^{\mathsf t}.
+\]
+Thus $G$ is $H$ on $(-\ell_2,\ell_1)$. Both residues can be computed by \lmm{4} on $P_1,P_2,P_1\pm P_2$, since the other Gram matrix is $\ell^{\mathsf t}\ell$. Write $p\varphi$ for crystalline Frobenius, $\varphi\omega=a\omega+b\eta$. Then $\varphi^2=-1/p$, $a\in\Zp$ and $b\in\Zp^\times$. Indeed, crystalline Frobenius takes the Hodge line into $p$ times the de Rham lattice. Its trace is zero and determinant $p$, forcing $b$ to be a unit.
+
+\Needspace{5\baselineskip}\begin{theorem}[Ratio of the two leading coefficients]\label{th:5}
+Under the hypotheses of \thm{1} with $r=2$ and $p\ge7$, if $D_0,G$ are units then
+\[
+     \frac{V_2}{-U_2}\equiv \frac{2D_0-G/b}{D_0}\pmod p.
+\]
+\end{theorem}
+
+\lead{Proof.} Integrality of $H$ on all points and the unit determinant show that our points have index prime to $p$ modulo torsion. The kernel of the local logarithm on the completed free group is spanned by $(-\ell_2,\ell_1)$ since $G$ is a unit. The height restricted to this line is nondegenerate. In rank two the determinant of $h_{\eta+x\omega}$ divided by $p^2$ is $D_0+pxG$. Thus the vector regulator, up to a common unit, is
+\[
+ R/p^2=D_0\omega-pG\eta=d\omega+p e'\varphi\omega,\quad
+ d=D_0+paG/b,\quad e'=-G/b .
+\]
+This follows by pairing with $\eta+x\omega$ as in \cas{6}{Lemma 2.3.2}.
+
+\thm{1} supplies finiteness at the base. By \cas{6}{Theorem 2.4.1} the leading arithmetic vector is proportional to $(1-\varphi)^2R$. A single scalar relates it to the analytic vector. Indeed Definition 2.2.2 multiplies the local regulator of Kato's class by one characteristic quotient. Its two evaluations are the two analytic functions by \cas{7}{Theorem 3.2.1 and Remark 3.2.2}. The analytic vector has order two by $U_2\ne0$ and $T^2\mid V$. Thus the scalar has order zero. Equivalently see \href{https://arxiv.org/pdf/math/0109227v1\#page=11}{Perrin-Riou, §3.1.3}~\cite{pr}.
+
+For $\alpha^2=-p$ the series is $U\log^++\alpha V\log^-$, both logarithms having constant $1/p$. Thus the leading vector is $U_2\omega/p-V_2\varphi\omega$ by \sw{11}{§3.5}. Expanding $(1-\varphi)^2$ gives
+\[
+       (U_2,V_2)=s\big((p-1)d+2pe',\ 2d-(p-1)e'\big).
+\]
+The first coordinate forces $s$ to be a unit. Reduction gives the result. \prf
+
+Here $\log^+=p^{-1}\prod_{j\,\mathrm{even}}(f_j/p)$, with positive $j$, and $\log^-$ uses odd $j$. Replacing the leading vectors by two independently chosen characteristic generators would lose their ratio. The common vector is needed even modulo $p$.
+
+\Needspace{5\baselineskip}\subsection{The inert primes of a CM curve}\label{sec:10}
+For $C:y^2=x^3+39x$, take $P_1=(3,12)$ and $P_2=(27,144)$. The curve has CM by $\Z[i]$, conductor $48672$ and component groups of order two at $2,3,13$. These points form a basis modulo torsion by \cx{6}{§2.1}. At $p=4j+3\ge7$ we have $a_p=0$ and $m=p+1$. The last input to \thm{5} is a binomial coefficient.
+
+\Needspace{6\baselineskip}\begin{lem}[Frobenius for the CM curve]\label{th:6}
+In the basis $\omega=\dd x/(2y)$, $\eta=x\omega$ one has
+\[
+               b^{-1}\equiv c=\binom{2j+1}{j}39^{j+1}\pmod p .
+\]
+\end{lem}
+
+\lead{Proof.} Use the de Rham cover deleting infinity and deleting $(0,0)$ respectively. The triple $(x\omega,39\omega/x,h)$ represents $\eta$ with $h=y/x$, since the difference of the forms is $\dd h$. Modulo $p$, Frobenius takes this triple to $(0,0,h^p)$, the Čech description of \href{https://arxiv.org/pdf/1712.04921v1\#page=7}{Devalapurkar--Halliday, §3}~\cite{dh}. Split
+\[
+ h^p=y(x^3+39x)^{2j+1}/x^p=f+c\,y/x^2+\text{higher powers of }1/x\text{ times }y,
+\]
+where $f$ is the part polynomial in $x,y$. The exponent of $x$ at the term with $k$ factors $x^3$ is $2k-2j-2$, giving $c$ at $k=j$. The remainder is regular at infinity. Subtract the coboundary from $(f,f-h^p)$ to obtain the global differential $-\dd f$. Since $y/x^2=-t_0+O(t_0^2)$ and $\dd(h^p)=0$, it is $-c\omega$. Thus the top right entry of $p\varphi$ is $-c\bmod p$. Trace zero and determinant $p$ now give $bc\equiv1$. \prf
+
+\sub{The first coefficient and the two exceptions}
+For every prime $7\le p<30000$ congruent to $3\bmod4$, use $U_2$ from \cx{10}{§§4.2--4.4 and the ancillary table}. Their first coefficient is a unit at all 1,632 primes. We use their computed coefficient, with the sign convention in \p{4}. Lemmas~\ref{th:4} and~\ref{th:6} give the following checks, independently of their height calculation.
+\begin{center}
+\begin{minipage}{\linewidth}\centering\small
+\begin{tabular}{lr}
+\toprule
+Test modulo $p$ & Number passing\\\midrule
+$D_0\ne0$, $G\ne0$ and $-U_2=2D_0$ & 1,632\\
+$2D_0-cG\ne0$ & 1,630\\
+$2D_0=cG$ & 2\\\bottomrule
+\end{tabular}
+\captionof{table}{Height tests for the inert primes of $C$ in the stated range.}\label{tab:10}
+\end{minipage}
+\end{center}
+The two primes in the last row are $11$ and $503$. At the other primes $t=0$ by \thm{5}. The common factor 2 is the finite observation of \cx{5}{Observation C}. The ratio uses neither their conjectural scalar in Proposition 8.3 nor any assumption on the full order of $\Sha$.
+
+\Needspace{5\baselineskip}\subsection{The second row at 11 and 503}\label{sec:11}
+For $C$ the two exceptions have the following residues. Use the normalization of \p{3}.
+\begin{center}
+\begin{minipage}{\linewidth}\centering\small
+\begin{tabular}{rrrrrrrr}
+\toprule
+$p$ & $D_0$ & $G$ & $c$ & $-U_2$ & $V_2$ & $V_3$ & $V_4$\\
+\midrule
+11 & 7&9&4&3&0&0&8\\
+503 &78&455&374&156&0&0&205\\
+\bottomrule
+\end{tabular}
+\captionof{table}{The two exceptional supersingular rows for $C$ modulo $p$.}\label{tab:11}
+\end{minipage}
+\end{center}
+These entries give $t=2$ in both cases. We compute the last three columns exactly, including at conductor $503^3=127263527$.
+
+\sub{From continued fractions to a short list of sums}
+Following \cx{9}{§4.1}, for each bottom row $(c:d)$ in $\mathbf P^1(\Z/48672)$ lift to $\left(\begin{smallmatrix}a&b\\ c&d\end{smallmatrix}\right)\in\mathrm{SL}_2(\Z)$. Tabulate the integer $e(c,d)=2([b/d]^+-[a/c]^+)$ using plus symbols in SageMath 9.5 with eclib. The 104,832 entries are indexed independently modulo $32,9,169$. They lie between $-8$ and $8$ and obey
+\[
+ e(c,d)=-e(-d,c)=e(-c,d),\qquad e(c,d)=e(c,c+d)+e(c+d,d).
+\]
+Only a common rational factor could depend on numerical period normalization. We use the calibration of \cx{10}{§4.4}. For the degree tests alone, the agreement of the nonzero first rows modulo $p$ already forces the relative factor to be a unit.
+
+For $q=p^{n+1}$ compute $2[a/q]^+$ by adding the entries at consecutive continued-fraction denominators beginning at $(0,1)$, where the edge to zero contributes zero. The determinant sign disappears by evenness. Sum over $1\le a\le q/2$, $p\nmid a$, into row $C_{j(a)}$. This incorporates both signs. The row is exactly the coefficient vector of $\Theta_n$ in powers of $\gamma$.
+
+\sub{Why only one weighted sum over each fibre is needed}
+At $n=2$ the trace relation gives $\sum_{v=0}^{p-1} C_{u+pv}=0$ for every $0\le u<p$. Define $H_u=\sum_v vC_{u+pv}$. Since $(1+T)^p\equiv1+T^p$, for $1\le i\le p$ we obtain
+\[
+      V_i\equiv\sum_{u=0}^{p-1}\binom u{i-1}H_u\pmod p .
+\]
+This computes the desired coefficients without a Fourier transform in a degree-$p(p-1)$ field. Direct binomial moments agree through $i=7$. Both rows also satisfy $C_j=C_{j(-1/N)-j}$ by Fricke symmetry. The $V_i$ here are independent of the height test.
+
+\sub{The signed conclusion in Chang and Xiao}
+In \cx{6}{§2.2} the signs are those of \p{4}. At 11 and 503 the clause describing the signed group in \cx{3}{Theorem A} holds for the minus group, whereas the statement in arXiv:2611.38422v1 names the plus group. Indeed $X_\oo=(\La/T)^2$ but $\operatorname{char}_{\La}X_\eo=(T^2g)$ with $g$ a nonunit. Both groups are minimal at the other 1,630 primes. Base vanishing stands over $\Q$ and over $\Q(i)$ since the twist by $-1$ is $C$ itself.
+
+\Needspace{8\baselineskip}\section{Arithmetic of the rank-two curve}\label{part:points}
+We return to $F$. A small set of primes serves two purposes. It determines the rank and gives an independent period calibration at denominator $49$. We prove the required integrality before using the rounded symbols.
+
+\Needspace{5\baselineskip}\subsection{Rational points and the ten smallest good primes above five}\label{sec:12}
+We use the two points of \cite[p.~7]{s6} on the model of $F$ in the abstract,
+\[
+ \begin{aligned}P_1&=(94863145/256,3300030773845/4096),\\
+ P_2&=(44275716/25,-13131063486/125).\end{aligned}
+\]
+The substitution $x=4X+1129309$, $y=8Y+4X$ gives the minimal Weierstrass model
+\[ [1,-1,0,-59763353922,5631167740286011]. \]
+Tate's algorithm gives $N=9\cdot1105^2\cdot257$ and Tamagawa numbers $2,2,2,4,2$ at $3,5,13,17,257$. The root number is $+1$. Independence follows from $D_0\ne0$ at 7 by \lmm{4}.
+
+The table gives $a_p$, an irreducibility witness $l$, $D_0$ and $c_2=[T^2]\Theta_1$ modulo $p$. At ordinary primes $D_0$ uses the ordinary height divided by $p$, with the same residue by the integral sigma expansion in \sw{14}{§4.1}. The last two columns concern the ordinary and supersingular series respectively.
+\begin{center}
+\begin{minipage}{\linewidth}\centering\small
+\begin{tabular}{rrrrrrr}
+\toprule
+$p$&$a_p$&$l$&$D_0$&$c_2$&$c_2/a_p^2$&$V_2$\\\midrule
+7&0&23&5&3&--&1\\
+11&$-4$&23&8&10&2&--\\
+19&0&7&4&7&--&16\\
+23&0&59&13&1&--&0\\
+29&6&19&6&22&28&--\\
+31&6&7&14&20&4&--\\
+37&6&19&24&17&20&--\\
+41&2&7&25&31&18&--\\
+43&0&23&38&6&--&2\\
+47&$-2$&7&15&45&23&--\\\bottomrule
+\end{tabular}
+\captionof{table}{The first ten good primes of $F$ above five. A dash marks the other reduction type.}\label{tab:12}
+\end{minipage}
+\end{center}
+At each witness $a_l=0$ except $a_{59}=-4$, and $a_l^2-4l$ is nonsquare modulo $p$. Multiplicative reduction at $257$ with $v_{257}(\Delta_{\min})=6$ gives a transvection by Tate uniformization. Conjugate to a different fixed line using irreducibility. The two elementary subgroups and the cyclotomic determinant give the full residual image, hence full $p$-adic image by \sw{22}{Proposition 7.2}.
+
+\lead{Supersingular primes.} The pairs $(b,G)$ modulo $p$ from Frobenius and heights are $(6,1)$, $(10,13)$, $(8,1)$ and $(3,18)$ in increasing order of $p$. \thm{5} gives the last column. Direct second rows at $7,19,23$ agree and give $V_3=0$, $V_4=16$ at 23. Thus $t=2$ at 23 and $t=0$ at $7,19,43$. Theorems~\ref{th:1}--\ref{th:3} apply. In particular at 43 only the first row is needed. The identity $c_2=16(a_p-1)^2D_0\bmod p$ is a check on these ten rows, unused for the first coefficient.
+
+\Needspace{5\baselineskip}\subsection{The real period and the Manin constant}\label{sec:13}
+Write $b_0=2869809565545$ and $u_0=(2+3387930/\sqrt{b_0})/4$. The real locus is connected. The minimal differential is $\dd x/y$ on the large model. Integrating over the two branches with $x=\sqrt{b_0}\tan^2 t$ gives
+\[
+ \Omega=\frac{2\pi}{b_0^{1/4}\operatorname{AGM}(1,\sqrt{1-u_0})},
+ \qquad 0.02051609845<\Omega<0.02051609847.
+\]
+
+\lead{Period lemma.} For $(q,N)=1$ and $(a,q)=1$, $4[a/q]^+\in\Z$. \lead{Proof.} We divide the optimal parameterization by its differential factor and show that the resulting monodromy is too small to be nontrivial. For the optimal quotient $\phi:X_0(N)\to E_0$ sending infinity to zero, write $\phi^*\omega_0=c f\,\dd q'/q'$ with $q'=e^{2\pi iz}$, $c>0$. By \href{https://wstein.org/papers/ars-manin/agashe-ribet-stein-the_manin_constant.pdf\#page=3}{Agashe--Ribet--Stein, Theorems 2.2, 2.3, 2.5}~\cite{ars}, $c$ is integral and $l\mid c$ implies $l^2\mid N$ here.
+
+Use the lift argument of \href{https://arxiv.org/pdf/2610.25672v2\#page=10}{Chi--Liu--Nie, §§3--4}~\cite{cln}, with an elementary last step. On the upper half-plane divide $\phi$ by $c$, choosing the lift $\psi$ tending to zero at infinity. Its monodromy maps $\Gamma_0(N)$ onto $E_0[c]$, since the optimal quotient is onto on integral homology by connectedness of its kernel. It kills parabolics since the isogeny is étale.
+
+The formal parameter of $\phi$ is integral at infinity by smoothness of the cusp and the Néron property (\href{https://arxiv.org/pdf/1703.02951v3\#page=19}{\v{C}esnavi\v{c}ius, Remark 5.3}~\cite{ces}). Away from $c$ this also holds for $\psi$. At $l\mid c$ the reduction is additive, so $[l](t)\in l\Z_l[[t]]$. Comparing degree $i\ge2$ in $\mathcal L([l]t)=l\mathcal L(t)$ inductively gives $(l-l^i)[t^i]\mathcal L\in l\Z_l$ for the formal logarithm. Its inverse is integral too. Now $\mathcal L(t_\psi)=\sum a_m(q')^m/m$ is integral there since $a_{lm}=0$.
+
+Thus the coordinates of $\psi$ have integral Laurent series. Their interior poles lie over algebraic $j$-values. Clear these by an integral polynomial in $j$, and all cusp poles by a power of the discriminant form. By \href{https://arxiv.org/pdf/2109.09040v4\#page=2}{Calegari--Dimitrov--Tang, Theorem 1.0.1}~\cite{cdt} the resulting holomorphic forms are congruence forms. Hence monodromy factors through reduction modulo a multiple of $N$.
+
+Upper and lower elementary matrices of entries $1,N$ respectively are killed. By local elimination this leaves only the lower right unit modulo $N$ (see \p{14}). Put $r_0=\mathrm{rad}(N)$. Conjugating the upper matrix by the lower one of entry $r_0$ gives a parabolic of lower right entry $1+r_0$. This generates the kernel of reduction modulo $r_0$ since $N$ is cube-free. Among $2,4,12,16,256$ at most one is divisible by any fixed $l$ with $l^2\mid N$. The remaining group has $l$-rank at most one, whereas $E_0[l]$ has rank two. Thus $c=1$.
+
+\Needspace{5\baselineskip}\subsection{Isogenies and a certified interval bound}\label{sec:14}
+For the elimination in \p{13}, powers and the Chinese remainder theorem kill the elementary subgroups independently in each local factor. Outside $N$ these generate. At primes dividing $N$ the top left entry is a unit. Eliminate off-diagonal entries. For a diagonal $(a,a^{-1})$ with $a\equiv1\bmod N$ locally, writing $U(x),V(y)$ for upper and lower elementary matrices gives
+\[
+ U(1)V(a-1)=V((a-1)/a)\,\mathrm{diag}(a,a^{-1})\,U(1/a).
+\]
+This proves the asserted factorization.
+
+Quotienting out full multiplication kernels gives a cyclic isogeny $E_0\to F$. Its degree is at most two. Indeed an odd prime isogeny on $F$ would combine with $(0,0)$ to give degree $2l$. The \href{https://arxiv.org/pdf/1711.00412v2\#page=3}{classification in Chou, Theorem 2.1}~\cite{chou} leaves $l=3,5,7$, excluded by nonsquare Frobenius discriminants at $7,7,23$ respectively. A cyclic four-isogeny is excluded by the nonsquare discriminants $3387930^2-4b_0$ and $16b_0$ on $F$ and its two-isogenous neighbour. The differential factor divides two by the dual isogeny. Every cusp in question is equivalent to zero and $L(F,1)=0$ by \ka. Adding the conjugate of the corresponding closed period gives a real period. This proves the period lemma. \prf
+
+\sub{An explicit error bound}
+Let $z=\exp(-2\pi/(q\sqrt N))$ and $h=-(Na)^{-1}\bmod q$. Splitting the path at height $1/(q\sqrt N)$ and using the Fricke eigenvalue $-1$ gives
+\[
+ [a/q]^+=\Omega^{-1}\sum_{m\ge1}\frac{a_m z^m}{m}
+       \big(\cos(2\pi ma/q)+\cos(2\pi mh/q)\big).
+\]
+Indeed $\left(\begin{smallmatrix}Na&k\\ Nq&Nd\end{smallmatrix}\right)$ with $Nad-kq=1$ takes the point at the same height over $-d/q$ to the splitting point. The eigenvalue cancels the reversal of paths.
+
+For the ten $q=p^2$ in \p{12} and $q=7^3$ truncate at $M=217000q$. Since $|a_m|\le2m$, the tail is bounded by $4z^{M+1}/(\Omega(1-z))$. For $q=19^3,23^3$ use $M=172000q$, $H=8460q$ and $X=\sqrt{M+H}$. From $|a_m|\le\sqrt m\,\tau(m)$ with $\tau$ the divisor count, the tail is at most
+\[
+ \frac{4z^{M+1}\big(H(1+\log X)+X\big)}
+ {\sqrt M\,\Omega(1-z^H)^2}.
+\]
+Indeed in block $j\ge0$ of length $H$ after $M$ one member of each divisor pair is at most $\sqrt{j+1}\,X$. Counting multiples gives at most $2(j+1)(H(1+\log X)+X)$ ordered pairs. Sum the geometric derivative. In all thirteen sums in \p{12} the tail plus the integer rounding bound in \p{15} is less than $0.04$.
+
+\Needspace{5\baselineskip}\subsection{The ordinary unit test and the finite sums}\label{sec:15}
+\lead{Ordinary unit criterion.} For $F$ at each $p=11,29,31,37,41,47$ and every $n\ge0$,
+\[
+                 F(K_n)=F(\Q),\qquad \Sha(F/K_n)[p^\infty]=0.
+\]
+Let $\alpha$ be the unit root of $x^2-a_px+p$. The ordinary series $\mathcal L$ uses the measure of \sw{6}{§3}, assigning $\alpha^{-k}[a/p^k]^+-\alpha^{-k-1}[a/p^{k-1}]^+$ to $a+p^k\Zp$. In the first row the correction is constant in $j$, so contributes only from degree $p-1$ modulo $p$. Hence $[T^2]\mathcal L\equiv c_2/a_p^2$ is a unit by \p{12}.
+
+The dual $X$ of the ordinary Selmer group over $K_\infty$ maps onto $(\La/T)^2$ by the rational points. Restriction is injective since $F(\Q)[p]=0$ and the extension is pro-$p$. Kato's divisibility in \sw{22}{Theorem 7.3} and this quotient give $(\mathcal L)\subseteq\CT X\subseteq(T^2)$. The unit forces equality. The kernel is finite and thus zero by \href{https://arxiv.org/pdf/math/9809206v1\#page=52}{Greenberg, Proposition 4.14}~\cite{gr}. Restriction and Kummer theory now give the assertion, including equality of points by the argument in \p{6}. Again every nontrivial cyclotomic twist has nonzero central value, so the analytic order is unchanged.
+
+\sub{Reproducing the sums}
+Use the minimal curve for reduction at 2 and the short model obtained by removing the quadratic term for primes above 3. Supply the bad coefficients $0,0,0,0,-1$ at $3,5,13,17,257$. From the prime traces compute all $a_m$ by multiplicativity and $a_{lm}=a_l a_m-l a_{m/l}$ at good primes, with the last coefficient zero unless $l\mid m$.
+
+Use scale $S=2^{62}$ and block length $32768$. For $m=32768j+i$ multiply the two rounded-down integers for $S z^i$ and $S z^{32768j}$ and divide by $S$, rounding down. The error in $z^m$ is at most $3/S$. Truncating the scaled product with $a_m/m$ towards zero gives total error at most $7/S$ per term. Accumulate in signed 128-bit integers by residue modulo $q$, then take a complex interval discrete Fourier transform. Enlarge each paired real value after division by $\Omega$ by $14M/(S\Omega)$ plus the tail bound. Each interval contains one quarter-integer.
+
+\sub{Checks on arithmetic and normalization}
+The values of $[a/q]^+$ are unchanged under $a\mapsto -a$ and $a\mapsto h$. The rows have sum zero. At level two, sums over each fibre above level one vanish separately. These tests are made on integers before reducing the coefficients modulo $p$. At $11$ the first three binomial moments of the first row are $0,-5016,-21264$, giving $-21264/16\equiv2\bmod11$ for the ordinary coefficient.
+
+The accompanying calculations use PARI/GP 2.13.3, Arb via python-flint 0.9 at 144 bits and integer arithmetic. The height implementation uses $p\varphi$ and the logarithm square with the sign specified in \p{8}. The first-layer table for $C$ is an external input. Its two exceptional rows and every displayed row for $F$ are computed here. For the ordinary CM criterion see \href{https://arxiv.org/pdf/2609.08431v1\#page=3}{Banwait, Theorem A}~\cite{ban}. For a related rank-one height test see \href{https://arxiv.org/pdf/2502.16910v1\#page=16}{Chnaras, §6}~\cite{chn}.
+
+\Needspace{8\baselineskip}\section{The quadratic Galois modules}\label{part:quadratic}
+In the supersingular case a quadratic factor controls an isotropic subgroup. We now compare this subgroup with the full primary group in two ordinary towers. The distinction comes from the lattice on which the quadratic factor acts.
+
+\Needspace{5\baselineskip}\subsection{An isotropic subgroup with two generators}\label{sec:16}
+At the three supersingular exceptions of \p{1} there is a uniform description of the additional classes at every level. Write $m=\lfloor n/2\rfloor$ and $Z_n=\ShaN$. There is a unique $c\in p\Zp$ with
+\[
+           (g)=\big(T^2+c(1+T)\big).
+\]
+Indeed preparation gives a monic quadratic. By \p{3} its two roots in the coordinate $\gamma$ are stable under inversion, with multiplicities. Both reduce to $1$, so their product is $1$. This gives the asserted form.
+\Needspace{10\baselineskip}\begin{corol}[The isotropic subgroup]\label{th:7}
+In the three cases let $H_n=B_n Z_n$. Then
+\[
+ H_n\simeq(\Z/p^m\Z)^2,\qquad
+ \gamma|_{H_n}\sim
+ \begin{pmatrix}1&-c\\1&1-c\end{pmatrix}\bmod p^m.
+\]
+The subgroup is totally isotropic for Cassels--Tate. The quotient is isomorphic as a Galois module to $\La/(A_n,B_n)$.
+\end{corol}
+
+\lead{Proof.} The perfect alternating Cassels--Tate pairing on the finite primary group identifies $Z_n$ with its contragredient dual, equivariantly. See \href{https://arxiv.org/pdf/math/9911267v1\#page=14}{Poonen--Stoll, Corollary 7}~\cite{ps}. In the presentation in \p{2} the annihilator of $B_n$ as an element is $(A_n,g)$ by cancellation. Modulo $g$, every $f_j$ is $p$ times a unit by the argument in \p{6}, since $2<p-1$. Thus
+\[
+             H_n\simeq\La/(A_n,g)=\La/(p^m,g).
+\]
+Multiplication by $1+T$ in the basis $1,T$ gives the matrix. Also $B_n\bmod g$ is divisible by $p^{\lceil n/2\rceil}$, so $B_n^2 Z_n=0$. The adjoint of $B_n$ is $B_n^\iota$, a unit multiple of $B_n$. Hence the pairing vanishes on the image. Killing $B_n$ in the presentation gives the quotient. \prf
+
+\sub{The action through levels four and five}
+Let $W=2d-(p-1)e'$ in the notation of \p{9}. The scalar there satisfies $s\equiv-U_2/D_0$. Since $V_2=sW$ and $V_4$ is a unit, preparation gives $c/p\equiv s(W/p)/V_4\bmod p$. Computing the two heights and $p\varphi$ to one further digit gives
+\begin{center}
+\begin{minipage}{\linewidth}\centering\small
+\begin{tabular}{crrrrr}
+\toprule
+Curve &$p$&$s\bmod p$&$W\bmod p^2$&$V_4\bmod p$&$c/p\bmod p$\\\midrule
+$F$&23&16&115&16&5\\
+$C$&11&2&99&8&5\\
+$C$&503&2&192146&205&254\\\bottomrule
+\end{tabular}
+\captionof{table}{The quadratic coefficient in the supersingular action.}\label{tab:16}
+\end{minipage}
+\end{center}
+Thus all three quadratics are Eisenstein. The last column determines the matrix through $m=2$. Higher levels require further digits of $c$ for its entries, while the group structure and last-step image in \p{6}--\p{7} hold for every $n$.
+
+\Needspace{5\baselineskip}\subsection{A quadratic factor at an ordinary prime}\label{sec:17}
+We give a criterion that uses Kato's divisibility in one direction. Let $E/\Q$ have rank two, good ordinary reduction at $p\ge7$, full $p$-adic image and $p\nmid\#E(\Fp)$. Suppose all geometric component groups at bad primes have order prime to $p$. Keep $S_n,M,\La,\omega_n$ from \p{2}. Write $\mathcal L$ for the ordinary series of \p{15}, in the real period normalization. Put $\mathcal L_i=[T^i]\mathcal L$.
+
+\Needspace{12\baselineskip}\begin{theorem}[The ordinary quadratic case]\label{th:8}
+Let the cyclotomic height determinant on a basis modulo torsion, normalized by $\log_p(1+p)^2$, be divisible by $p$. Assume
+\[
+          v_p(\mathcal L_2)=1,\qquad
+          \mathcal L_3\equiv0,\qquad
+          \mathcal L_4\not\equiv0\pmod p .
+\]
+Then there exists $c\in p\Zp^\times$ such that, for every $n\ge0$,
+\[
+  E(K_n)=E(\Q),\qquad
+  \ShaN^\vee\simeq\La/(p^n,T^2+c(1+T)).
+\]
+In particular $\ShaN\simeq(\Z/p^n\Z)^2$ and $c/p\equiv (\mathcal L_2/p)/\mathcal L_4\bmod p$. The analytic order is unchanged throughout the tower.
+\end{theorem}
+
+\lead{Proof.} The valuation of the leading term leaves room for one power of $p$. The height determinant accounts for that power, forcing the base primary group to vanish. We then use exact control to recover the lattice inside the characteristic module.
+
+\sub{The leading term}
+Write $X=S_\infty^\vee$. The rational points, Kato's theorem and Greenberg's result in \p{15} give a surjection $X\to M^\vee$, no finite submodule and
+\[
+         \CT X=(T^2 h),\qquad T^2h\mid\mathcal L .
+\]
+In particular $h(0)\ne0$. By the algebraic leading-term theorem of Schneider and Perrin-Riou (\sw{20}{Theorem 6.1}) the base primary group is finite, the height is nondegenerate, and
+\[
+      v_p(h(0))=v_p(\text{normalized regulator})+
+                         v_p(\#\Sha(E/\Q)[p^\infty]).
+\]
+The other factors are units. In particular $1-\alpha^{-1}$ is a unit since the reduction has order prime to $p$. Thus $1\le v_p(h(0))\le1$. This proves base vanishing and equality of the characteristic and analytic ideals, since the quotient has unit constant term.
+
+The Weierstrass polynomial of $\mathcal L/T^2$ is Eisenstein of degree two. Inversion preserves its ideal. Indeed the ordinary rows are $\alpha^{-n-1}(\Theta_n-\alpha^{-1}f_n\Theta_{n-1})$. Both terms have the same Fricke multiplier from \p{3} because $\gamma^{\deg f_n} f_n=f_n$ in $R_n$. As in \p{16}, the polynomial is $g=T^2+c(1+T)$. Comparing constant and quadratic terms of $\mathcal L/T^2$ proves the formula for $c/p$.
+
+\Needspace{5\baselineskip}\subsection{Exact control and the integral module}\label{sec:18}
+\lead{Exact control.} We first check $S_n=S_\infty[\omega_n]$. There is no global $p$-torsion in the tower and global inflation--restriction gives descent. Away from $p$ the local extension is unramified. The norm on the identity component is onto by Lang's theorem over the residue field and invertibility of the degree on the formal group. Since the component orders are prime to $p$, local duality gives injectivity on $p$-primary torsors.
+
+At the prime over $p$ write $0\to D^+\to E[p^\infty]\to D^-\to0$ for the ordinary filtration. The unramified quotient has Frobenius distinct from 1 modulo $p$ and the submodule has nontrivial tame inertia. These conditions persist under the totally ramified local tower. The Kummer image is the kernel of projection to $H^1(D^-)$. Indeed, at exponent $p^k$ every point modulo $p^k$ is represented by a formal point and formal division gives containment. The kernel is $H^1(D^+[p^k])$ since $D^-[p^k]$ has no invariants. Its order is $p^{k[K_{n,p}:\Q_p]}$ by the local Euler formula and duality, equal to the order of the point image. Passing to the limit proves equality. Inflation--restriction is injective on the unramified quotient, proving control.
+
+\sub{The image of the difference operator}
+Set $N'=\ker(X\to M^\vee)$. By base vanishing and control, $TX=N'$. It has characteristic ideal $(g)$, so $gN'$ is pseudo-null by localization at height one. It is zero since $X$ has no finite submodule. The ring $\mathcal O=\La/(g)$ is a discrete valuation ring by Eisenstein. Thus $N'$ is torsion-free of rank one over $\mathcal O$, hence free. In fact
+\[
+                 X\simeq\La/(Tg)\oplus\La/(T).
+\]
+Choose two lifts of a $\Zp$-basis of $M^\vee$. Their $T$-images generate $N'$, so one generates. Subtract a multiple of that lift from the other to kill the second image. The relations displayed are complete by reducing first modulo $N'$ and then in $N'$.
+
+Each $f_j$ is $p$ times a unit in $\mathcal O$ by \p{6}. Thus $\omega_n X=p^nN'$. The kernel of $S_n^\vee\to M^\vee$ is $\mathcal O/p^n$. The finite kernel, Kummer theory and reduction on torsion prove the point and group assertions as in \p{6}. No nontrivial $p$-power root of unity has degree two over $\Q_p$ here. Interpolation gives the analytic assertion. \prf
+
+\begin{center}
+\begin{minipage}{\linewidth}\centering\small
+\begin{tikzpicture}[x=1cm,y=1cm,>=Latex,font=\small]
+\node[fill=soft,rounded corners=3pt,inner sep=6pt](a)at(0,0){$p^nN'$};
+\node[fill=pale,rounded corners=3pt,inner sep=6pt](b)at(3.2,0){$N'=TX$};
+\node[fill=soft,rounded corners=3pt,inner sep=6pt](c)at(6.5,0){$X$};
+\node[fill=pale,rounded corners=3pt,inner sep=6pt](d)at(9.8,0){$\Zp^2$};
+\draw[{Hooks[right]}->,thick,sea](a)--node[above]{inclusion}(b);
+\draw[{Hooks[right]}->,thick,sea](b)--node[above]{inclusion}(c);
+\draw[->>,thick,sea](c)--node[above]{$T=0$}(d);
+\draw[->,rust,thick](c.south)to[out=-150,in=-30]node[below]{$\omega_n$}(a.south);
+\end{tikzpicture}
+\captionof{figure}{The ordinary module and the image of $\omega_n$. On $N' /p^nN'$, the image of the last difference $\gamma^{p^{n-1}}-1$ is $p^{n-1}T\mathcal O/p^n\mathcal O$, of order $p$ for every $n\ge1$.}\label{fig:18}
+\end{minipage}
+\end{center}
+
+\Needspace{5\baselineskip}\subsection{The ordinary exceptions at 179 and 277}\label{sec:19}
+For $F$, independence and the unit at 11 in \p{15} give rank two. At $p=179$ and $277$ we have $a_p=6$. The full-image argument of \p{12} applies with witnesses $(l,a_l)=(19,0)$ at 179 and $(29,6)$ at 277. The geometric component orders divide four or six. The normalized height matrices of \p{8} modulo $p$ are
+\[
+ H_{179}=\begin{pmatrix}105&69\\69&30\end{pmatrix},\qquad
+ H_{277}=\begin{pmatrix}66&182\\182&57\end{pmatrix}.
+\]
+Their kernels are spanned by $(1,123)$ and $(1,94)$ respectively. The ordinary sigma function has the same first two terms. To establish divisibility on a basis, reduce the points at the following primes $l$. Put $h=\#F(\F_l)$, $S=(h/p)P_1$ and $(h/p)P_2=kS$. Here $p\parallel h$ and $S\ne0$.
+\begin{center}
+\begin{minipage}{\linewidth}\centering\small
+\begin{tabular}{ccc}
+\toprule
+$p$&First $(l,h,k)$&Second $(l,h,k)$\\\midrule
+179&$(691,716,121)$&$(733,716,39)$\\
+277&$(1093,1108,49)$&$(7333,7202,117)$\\\bottomrule
+\end{tabular}
+\captionof{table}{Reductions proving saturation of the two rational points.}\label{tab:191}
+\end{minipage}
+\end{center}
+Different $k$ exclude any nontrivial relation modulo $p$. This proves that the index is a unit. The height matrices alone would allow rank growth or a contribution from the base group.
+
+\sub{The additional digit}
+Let $\alpha$ be the unit root of $x^2-6x+p$. For $i<p$ the coefficient of degree $i$ in the corrected conductor-$p^3$ row gives $\mathcal L_i$ modulo $p^2$, since $\binom{p^2}i$ is divisible by $p^2$ for $0<i<p$. Specifically, use
+\[
+       \mathcal L\equiv\alpha^{-3}\Theta_2-
+                 \alpha^{-4}f_2\Theta_1\pmod{\omega_2}.
+\]
+The correction contributes zero to degree two modulo $p^2$ here, since $[T^2]\Theta_1$ is divisible by $p$, $f_2(0)=p$ and $[T]f_2\equiv0\bmod p^2$.
+\begin{center}
+\begin{minipage}{\linewidth}\centering\small
+\begin{tabular}{rrrrrrr}
+\toprule
+$p$ & $[T^4]\Theta_1$ & $\alpha$ & $\mathcal L_2$ & $\mathcal L_3$ & $\mathcal L_4$ & $c/p$\\
+\midrule
+179 &62&26677&28819&29714&131&157\\
+277 &29&12748&70358&36564&147&258\\\bottomrule
+\end{tabular}
+\captionof{table}{Ordinary exceptions. The entries $\alpha,\mathcal L_2,\mathcal L_3$ are modulo $p^2$. The other residues are modulo $p$.}\label{tab:192}
+\end{minipage}
+\end{center}
+The arguments in \p{20}--\p{22} give the integer construction of these rows.
+\thm{8} now applies. In particular the first layer has precisely two additional mod-$p$ Selmer dimensions. Both arise from the Tate--Shafarevich group and neither descends from a base class.
+
+\Needspace{8\baselineskip}\section{Exact modular symbols for the full range}\label{part:rows}
+We give the construction used in \p{19} and then apply it to all good primes in the stated range. The dimension computation isolates a line. A single value fixes its period.
+
+\Needspace{5\baselineskip}\subsection{Reduction of the level by a quartic twist}\label{sec:20}
+The two exceptional ordinary calculations use denominators $179^3$ and $277^3$. At $277^3$ the series method of \p{14} would involve trillions of coefficients. Instead we compute an exact eigensymbol at level $50115$, apply two character sums, and fix one scalar by the small denominator 49. The construction uses the twist identity in \sw{12}{§3.6} and the modular-symbol methods of \href{https://www.maths.nottingham.ac.uk/plp/pmzcw/download/modsym.pdf\#page=18}{Wuthrich, §§6--7}~\cite{wut}.
+
+\sub{Which newform is needed}
+Let $E'=F^{(-51)}$. The minimal model and conductor are
+\[
+ [1,0,0,-22977068,-42452803173],\qquad
+ N'=3257475=3\cdot5^2\cdot13^2\cdot257 .
+\]
+Tate's algorithm gives discriminant valuations $3,3,3,6$ at these primes. Choose quartic characters $\theta_5,\theta_{13}$ taking $2$ to $i$ at each prime, and set $\theta=\theta_5\theta_{13}$. It is even and primitive of conductor 65.
+
+The primitive twist $g$ of the form of $E'$ by $\theta$ has level $M_0=3\cdot5\cdot13\cdot257$ and character $\epsilon=\theta^2$. At 5 and 13, \href{https://arxiv.org/pdf/1901.02115v2\#page=11}{Roy, Theorem 2.2.1}~\cite{roy} gives principal series with inverse characters of order four on units. Twisting cancels one and leaves the other quadratic on units. The conductor exponent is one by \href{https://math.ou.edu/~rschmidt/papers/gl2.pdf\#page=8}{Schmidt's conductor table, p.~8}~\cite{sch}. Everywhere else the twist is unramified. In particular at $l=2,7,11$ the eigenvalues are $1,0,4i$, obtained from $-1,0,-4$ on $E'$.
+
+\begin{center}
+\begin{minipage}{\linewidth}\centering\small
+\begin{tikzpicture}[x=1cm,y=1cm,>=Latex,font=\small]
+\node[fill=soft,rounded corners=3pt,align=center,inner sep=6pt](a)at(0,0){$g^-$\\$50115$};
+\node[fill=pale,rounded corners=3pt,align=center,inner sep=6pt](b)at(4.6,0){$(E')^-$\\$3257475$};
+\node[fill=soft,rounded corners=3pt,align=center,inner sep=6pt](c)at(9.7,0){$F^+$\\$2824230825$};
+\draw[->,thick,sea](a)--node[above]{$\sum\theta(t)$}node[below]{$r+t/65$}(b);
+\draw[->,thick,sea](b)--node[above]{$\sum\chi_{-51}(t)$}node[below]{$r+t/51$}(c);
+\end{tikzpicture}
+\captionof{figure}{The two twists. Each arrow sums translated symbols with the displayed weight, up to a common nonzero factor. The signs denote parity under $r\mapsto-r$.}\label{fig:20}
+\end{minipage}
+\end{center}
+
+For a form $h$ let $\lambda_h$ be the cusp integral in \p{3} before taking real part or dividing by a period. Write $\lambda_h^\pm(r)=(\lambda_h(r)\pm\lambda_h(-r))/2$. Summing translates against a primitive character $\rho$ of conductor $d$ multiplies coefficient $m$ by $\tau(\rho)\bar\rho(m)$, including zero when $(m,d)>1$. Thus the first arrow recovers $E'$ since its coefficients already vanish at multiples of 5 or 13. The second recovers $F$ because its coefficients vanish at multiples of 3 or 17.
+
+\Needspace{5\baselineskip}\subsection{An exact eigensymbol from three operators}\label{sec:21}
+For $\left(\begin{smallmatrix}a&b\\ c&d\end{smallmatrix}\right)\in\mathrm{SL}_2(\Z)$ put $e(c,d)=\lambda_g^-(b/d)-\lambda_g^-(a/c)$, with the value zero at infinity. The bottom row modulo $M_0$ determines this quantity and scaling by a unit $u$ multiplies it by $\epsilon(u)$. Indeed the transformed integral over the edge picks up the character of the matrix in $\Gamma_0(M_0)$ relating the lifts. Work on 86,688 projective classes, normalizing the second entry to one whenever possible at each prime and using $(1:0)$ otherwise.
+\[
+ e(c,d)=e(d,c)=-e(-c,d),\qquad
+ e(c,d)=e(c,c+d)+e(c+d,d).
+\]
+These are reversal with odd parity, and subdivision at the mediant.
+
+\lead{The linear equations.} For each prime $l=2,7,11$ impose
+\[
+  a_l(g)e(c,d)=\sum_{A} e\big((c,d)A\big),\quad
+  A=\left(\begin{smallmatrix}a&b\\ h&k\end{smallmatrix}\right),\quad
+  ak-bh=l,\; a>b\ge0,\; k>h\ge0 .
+\]
+This is Merel's formula on $\Gamma_1(M_0)$ followed by projection to the character, as in \href{https://wstein.org/books/modform/modform/modular_symbols.html}{Stein, General Modular Symbols, (5) and Proposition 1.29}~\cite{stein}. Since $a+k\le l+1$ the sums are finite.
+
+\begin{center}
+\begin{minipage}{\linewidth}\centering\small
+\begin{tabular}{lr}
+\toprule
+Equations imposed over $\F_{65537}$, $i\mapsto-256$ & Dimension\\\midrule
+Reversal, parity and triangle relations & 7216\\
+Also $T_2=1$ & 12\\
+Also $T_7=0$ & 10\\
+Also $T_{11}=4i$ & 1\\\bottomrule
+\end{tabular}
+\captionof{table}{Dimensions of the successive solution spaces.}\label{tab:21}
+\end{minipage}
+\end{center}
+The script \texttt{manin.py} eliminates triangle relations on a spanning forest and checks the resulting basis on every equation. \texttt{hecke.cpp} computes the first nullspace in FLINT 2.8.0. \texttt{merel.py} restricts the other operators, checking each kernel on all rows.
+
+\lead{Why the answer is exact.} Reduction bounds the characteristic-zero dimension above by one. The odd period is nonzero, for example by the twist in \p{20} and the nonzero symbol in \p{22}. For reconstruction use both embeddings $i\mapsto\pm256$ and normalize at the first nonzero entry. Combining the conjugate systems and scaling by $2-i$ gives a candidate with integral real and imaginary parts of absolute value at most 54. Substitution over $\Z[i]$ verifies every displayed relation and the additional eigenvalues at $17,19,23,29$. Thus the vector spans the required line in characteristic zero. The size of an unobserved denominator plays no role.
+
+\Needspace{5\baselineskip}\subsection{Calibration of the twisted symbols}\label{sec:22}
+The first translation in \p{20} has only 48 summands. Cache the resulting odd symbol on $\mathbf P^1(\Z/N')$. For each of its 5,634,720 classes take a primitive integral bottom row $(c,d)$ and lift by Bézout to determinant one. Evaluate both endpoints after translation using consecutive denominators of the continued fraction. The edge from $0$ to the first nonzero convergent has determinant $-1$. Thus the signs begin with $-$ and alternate, by oddness. The edge from infinity to zero contributes zero.
+
+All entries lie on the rational line through $4-7i$. Dividing by this number gives integers between $-69$ and $69$ of content one. All triangle, reversal and parity relations hold on this table. Denote the resulting odd cusp function by $b(r)$. Then
+\[
+                 [r]^+_F=-\sum_{t\bmod51}\chi_{-51}(t)\,b(r+t/51).        \tag{4}\label{eq:4}
+\]
+Indeed both sides are proportional by \p{20}. At $r=1/49$ the right side is $78$, and \p{14} gives $4[1/49]^+_F=312$. This fixes the global constant exactly.
+
+\sub{Two checks of the calculation}
+Changing $\theta_5(2)$ to $-i$ changes the eigenvalues at 2 and 17 to their negatives. The same three dimension drops hold. Reconstruction with $4-3i$ gives coordinates bounded by 40 and after translation the common direction is $8-i$. The resulting integer table is identical. The sums for $179^2,179^3,277^2,277^3$ also agree entry by entry in the two runs.
+
+For a separate comparison, use the Fourier calculation in \p{13}--\p{15} at $q=p^2$ for the 46 good primes $7\le p\le233$, and at $q=p^3$ for $p=7,19,23$. For the additional squares beyond 47 take $M=184000q$ with the block tail bound of \p{14}. Across the 49 half-rows all 415,099 individual values at $1\le a\le q/2$, $p\nmid a$, agree with \eqn{4}. The large cubic rows at 179 and 277 use \eqn{4} alone.
+
+\sub{Two entries that rule out vanishing in the first layer}
+With $C_j$ defined as in \p{11}, the first row starts with $C_0=-4340$ at 179 and $C_0=2454$ at 277. In both cases $\sum C_j=0$. A primitive order-$p$ character can annihilate this rational row only when all entries coincide, by the minimal polynomial $\Phi_p$. Thus its value is nonzero. The extra precision in \p{19} separates the base group from the classes acquired upstairs.
+
+\Needspace{5\baselineskip}\subsection{All 162 good primes in the range}\label{sec:23}
+For every good $7\le p<1000$ of $F$, the computer calculation gives
+\[
+             [T^2]\Theta_1\equiv16(a_p-1)^2 D_0\pmod p.              \tag{5}\label{eq:5}
+\]
+It evaluates both sides separately. On the left use \eqn{4} and the binomial sum in \p{11}. On the right use \p{8} and ordinary sigma at the ordinary primes. At all such $p$ the multiplier $m$ there is prime to $p$, since $\#F(\Fp)$ is even by rational two-torsion and less than $2p$ by Hasse. Equation \eqn{5} is a finite identity here. No all-primes leading-term formula is assumed.
+
+\lead{The 147 ordinary primes.} Only $179,277$ give zero on the left. For all 162 good primes the file \texttt{curveF.csv} gives the residues. For each prime the calculation finds $l\ne p$ with $a_l^2-4l$ nonsquare modulo $p$ by direct point counts, recorded in \texttt{signed.txt}, \texttt{more.txt} and \texttt{last.txt}. Thus the image argument in \p{12} applies. The 145 units give the conclusion of \p{15}, and \thm{8} covers the remaining two.
+
+\sub{The 15 supersingular primes}
+All entries are residues modulo $p$. The two points give $D_0,G$ and Frobenius gives $b$. The last two columns come from \eqn{4} and \thm{5}.
+\begin{center}
+\begin{minipage}{\linewidth}\centering\small
+\begin{tabular}{rrrrrr}
+\toprule
+$p$&$D_0$&$G$&$b$&$-U_2$&$V_2$\\\midrule
+7&5&1&6&3&1\\
+19&4&13&10&7&16\\
+23&13&1&8&1&0\\
+43&38&18&3&6&2\\
+79&30&9&3&6&43\\
+101&9&21&43&43&50\\
+199&190&92&68&55&182\\
+223&84&7&212&6&83\\
+263&100&168&106&22&103\\
+269&83&263&80&252&21\\
+389&338&98&335&351&270\\
+521&240&272&500&193&494\\
+709&69&13&469&395&460\\
+719&455&571&490&90&402\\
+887&169&742&673&43&42\\
+\bottomrule
+\end{tabular}
+\captionof{table}{All fifteen supersingular primes of $F$ between $5$ and $997$.}\label{tab:23}
+\end{minipage}
+\end{center}
+At $p=23$ the second row has $V_3=0$, $V_4=16$. In Theorems~\ref{th:2}--\ref{th:3} use $t=2$ there and $t=0$ at every other prime in this table. In particular $Z_2^\vee=\Fp[T]/(T^{p+1})$ at $23$ and $\Fp[T]/(T^{p-1})$ otherwise.
+
+\Needspace{8\baselineskip}\section{The primes of bad reduction}\label{part:bad}
+The nonsplit multiplicative prime requires only the ordinary measure with its local Euler factor. At $17$ a quadratic twist gives an ordinary branch. We then prove a criterion that treats $5$, $13$ and $17$ directly on $F$.
+
+\Needspace{5\baselineskip}\subsection{Multiplicative reduction and a quadratic twist}\label{sec:24}
+\sub{Nonsplit multiplicative reduction at 257}
+The minimal discriminant has valuation six. The Frobenius discriminant at 2 is $-7$, a nonsquare modulo 257. Over the unramified quadratic extension of $\Q_{257}$, a $257$th root of the Tate parameter generates an extension of degree 257 by valuation. It cannot be Galois, since it would contain $\mu_{257}$ of degree 256. It is therefore absent from the abelian cyclotomic extension. Kummer theory on the cyclotomic kernel gives a nontrivial transvection modulo 257. As in \p{12} this suffices for full image.
+
+At nonsplit reduction $\alpha=-1$ and the measure is $\alpha^{-k}[a/p^k]^+$, by \sw{6}{§3}. The coefficient of degree two on the first row from \eqn{4} is 197 modulo 257. The semistable case of \sw{22}{Theorem 7.3} and Greenberg's Proposition 4.14 give exactly the argument in \p{15}. To exclude new prime-to-$p$ torsion, pass locally to the unramified quadratic extension. On the Tate curve, the prime-to-$p$ torsion field is tamely ramified since it is obtained by adjoining roots of unity and prime-to-$p$ roots of the parameter. Its intersection with the totally ramified $p$-tower is trivial over that unramified field.
+
+\sub{The quadratic component at 17}
+Let $B=F^{(17)}=(E')^{(-3)}$. Its minimal model has coefficients
+\[ [1,-1,0,-206793612,1146225685671]. \]
+Its conductor is $9772425$ and $a_{17}=6$. The image at 17 is full, using the discriminant $-7$ at 2 and multiplicative reduction of discriminant valuation six at 257. Put $\chi=(\cdot/17)$. The group $\Delta=\Gal(\Q(\mu_{17^\infty})/K_\infty)$ has order 16. By twisting and averaging, the $\chi$-component of the Selmer group of $B$ over the full cyclotomic field equals that of $F$ over $K_\infty$. The identification respects Kummer conditions by restriction and norm, since 16 is a unit. The residual representation of $F$ at 17 is irreducible as a quadratic twist of that of $B$.
+
+Use \href{https://www.numdam.org/item/AST_2004__295__117_0.pdf\#page=158}{Kato, §§17.3--17.5, Theorem 17.4(3)}~\cite{ka} with $T_{17}B(-1)$ and $r=1$. The Néron differential and primitive Betti generators meet §17.5. The large-image hypothesis (12.5.2) holds since the image contains $\mathrm{SL}_2(\Z_{17})$. Untwisting the dual by $\kappa^{-1}$ sends evaluation at $\kappa\chi^{-1}\rho^{-1}$ to $\chi^{-1}\rho^{-1}$ for every finite wild character $\rho$. \href{https://www.numdam.org/item/AST_2004__295__117_0.pdf\#page=154}{Kato, Theorem 16.2(i)}~\cite{ka}, with $17^k/G(\chi\rho)=G((\chi\rho)^{-1})$, gives the ordinary measure on that component up to a unit. The period is the real one since $\chi$ is even.
+
+Here $\kappa$ is the cyclotomic character. For the twist of the lattice by $-1$ in §17.3 the Pontryagin dual is twisted by $+1$, which explains this change of variable. Every character $\chi\rho$ has nontrivial conductor at 17, so no imprimitive Euler correction enters interpolation.
+
+Thus the same divisibility holds for $F$ with the $\chi$-branch of $B$. Section~\ref{sec:25} computes its quadratic coefficient and completes the proof.
+
+\Needspace{5\baselineskip}\subsection{The weighted row at 17}\label{sec:25}
+For $B$ put $b_B(r)=\sum_{t\bmod3}\chi_{-3}(t)b(r+t/3)$ in the notation of \p{22}. The odd quadratic character extracts the even symbol of $B$. The Fourier coefficients at multiples of three vanish for $B$. Moreover $\chi_{-51}=\chi_{-3}\chi$ and the Chinese remainder theorem turns (4) into
+\[
+               [r]^+_F=-\chi_{-3}(17)\chi(3)
+                    \sum_{u\bmod17}\chi(u)b_B(r+u/17).
+\]
+Twisting $B$ by $17$ gives the same formula with $[r]^+_B$ inside the sum and multiplier $\Omega_B/(\sqrt{17}\Omega_F)=1$. Indeed the positive quadratic twist scales the real differential by $1/\sqrt{17}$ and its discriminant scales by $17^6$ between these minimal models. Thus $b_B$ is the normalized $B$ symbol up to sign.
+
+The $\chi$-weighted first row using $-b_B$ starts with $328,160,-336,180$. Its zeroth and first moments vanish modulo 17, and its quadratic binomial moment is $16\bmod17$. The ordinary correction is constant in $j$, so the measure has quadratic unit $16/6^2$ up to sign. Greenberg's proposition applies to $F$ by cotorsion and the absence of rational 17-torsion. The argument in \p{15} proves vanishing, and the same twist identifies all nontrivial complex central values. At 17 the curve acquires good reduction over a ramified quadratic extension. There prime-to-17 torsion is unramified, so the 17-tower adds none. The base analytic order is computed in \p{26}.
+
+\Needspace{5\baselineskip}\subsection{A first-layer criterion at additive primes}\label{sec:27}
+At an additive prime, a zero quadratic coefficient modulo $p$ need not indicate exceptional Selmer growth. The minimal differential itself contributes to the order of the row. We isolate its exact contribution by taking the determinant of local logarithms.
+
+\Needspace{19\baselineskip}\begin{theorem}[An additive first-layer criterion]\label{th:9}
+Let $E/\Q$ be an elliptic curve with $r\ge1$ independent points. Let $p\ge5$ be an additive prime. Assume that
+\begin{itemize}\setlength\itemsep{1pt}\setlength\parskip{0pt}
+\item $E$ has good ordinary reduction over $\Q_p(\mu_p)$ and its reduction there has order prime to $p$,
+\item the image on $T_pE$ of the kernel of the cyclotomic character contains $\mathrm{SL}_2(\Zp)$.
+\end{itemize}
+Write $\beta=v_p(\Delta_{\min})/12$, $d=(p-1)\beta$, $\phi_n=p^{n-1}(p-1)$ for $n\ge1$. Good reduction over the tame extension gives $d\in\Z$. Moreover $0<\beta<1$ by the potentially good Kodaira types for $p\ge5$. Take $\Theta_n$ in the real period normalization of \p{3}. Suppose the rows are $p$-integral. Write $\lambda_n$ for the least degree with unit coefficient in the representative of degree $<p^n$ in $T$, taking $\lambda_n=\infty$ if none exists.
+
+If $\lambda_1=d+r<p-1$, then at every level
+\[
+  E(K_n)=E(\Q),\qquad \rk E(\Q)=r,\qquad \ShaN=0.
+\]
+The analytic order stays fixed. Moreover, for all $n\ge1$,
+\[
+    \lambda_n=d\,p^{n-1}+r,\qquad
+    \Sel_{p^\infty}(E/K_\infty)^\vee\simeq(\La/T)^r .
+\]
+\end{theorem}
+
+\sub{Relation to the additive growth formula}
+\lpp{17}{Theorem 4.7} gives eventual growth $\beta\phi_n+\lambda(X)$ under their hypotheses, including their Conjecture~3.7 on the leading term. The twist construction at unstable primes goes back to Delbourgo~\cite{del98}. See \lpp{18}{§4.2.1} for the period comparison. Delbourgo~\cite{del02} also uses Kato's classes to obtain cotorsion and a $p$-adic BSD inequality. For the potentially ordinary cotorsion theorem and a bounded control result see \lpp{13}{Theorems 3.14--3.15}. The extra conclusion here is an integral test on one row that forces the entire module and the growth law starting at $n=1$.
+
+\lead{Proof of \thm{9}.} We construct a series $h$ from Kato's class whose ideal is contained in the Selmer characteristic ideal. At a primitive character the valuation of the row exceeds that of $h$ by exactly $\beta$. The point quotient forces $T^r\mid h$. One evaluation then shows that $h/T^r$ is a unit.
+
+\Needspace{5\baselineskip}\subsection{A basis of local points over the group ring}\label{sec:28}
+Let $k_n=K_{n,p}$, $G_n=\Gal(k_n/\Q_p)$, $D_E=T_pE$, and let $M_n$ denote the $p$-adic completion of $E(k_n)$. Let $L=\Q_p(\mu_p)$. The connected and étale terms of the ordinary $p$-divisible group over $L$ give a sequence of free $\Zp$-modules
+\[
+          0\longrightarrow D^+\longrightarrow D_E
+                 \longrightarrow D^-\longrightarrow0
+\]
+with both end terms of rank one. The connected line is stable over $\Q_p$ because the good model over $L$ and the kernel of reduction are preserved by Galois descent. Over $L$, $D^-$ is unramified with arithmetic Frobenius acting by the unit root and $D^+=(D^-)^*(1)$ by the Weil pairing. Here $*$ denotes the $\Zp$-dual.
+
+The extension $Lk_n/L$ is totally ramified. Over $Lk_n$ both residual lines are nontrivial since $\mu_p\subset L$ and the unit root is different from $1$ modulo $p$. In particular neither line nor its Tate dual has invariants modulo $p$ over $k_n$. The same holds for $E[p]$. The local Kummer maps embed the lattices $M_n$ in cohomology and restriction is injective.
+
+\lead{The point condition.} For either line $D^\pm$, local duality gives $H^2(k_n,D^\pm)=0$. Thus $H^1(k_n,D^\pm)$ is torsion-free with reduction $H^1(k_n,D^\pm/p)$ and has $\Zp$-rank $p^n$ by the local Euler characteristic. We have
+\[
+ M_n=H^1(k_n,D^+)\subset H^1(k_n,D_E),\qquad
+ H^1(k_n,D_E)/M_n=H^1(k_n,D^-).
+\]
+Indeed over $Lk_n$ a prime-to-$p$ multiple of every point is formal, and division in the formal group puts its Kummer class in the connected line. Restriction to $Lk_n$ is injective on the cohomology of $D^-$ by corestriction. Both lattices in the first equality have rank $p^n$ and the Kummer lattice is saturated, by the Kummer sequence with quotient the Tate module of local torsors.
+
+\sub{Freeness and compatibility}
+By inflation--restriction, the $G_n$-invariants on $H^1(k_n,D^+/p)$ have dimension one. Therefore a generator acts on this $p^n$-dimensional space by one unipotent block. It is the regular module over $\Fp[G_n]$. Lifting a generator gives a basis of $M_n$ over $\Zp[G_n]$ by Nakayama and equal ranks.
+
+For the role of ramification compare \href{https://arxiv.org/pdf/1808.07726v2\#page=4}{Kim--Nakamura, Theorem 2.1}~\cite{kn} over unramified fields. Here we use freeness before applying the logarithm. Its image in a ramified layer need not be the ring of integers.
+
+The trace sends such a basis to a basis at the preceding level. Indeed modulo $p$ the trace to the base is the nonzero operator $T^{p^n-1}$, and restriction identifies the base with the invariants. A vector whose full trace is nonzero modulo $p$ generates. Rescaling by lifts of group-ring units, choose generators $x_n$ with $\Tr_{n/n-1}x_n=x_{n-1}$.
+
+\Needspace{5\baselineskip}\subsection{The valuation of a logarithmic resolvent}\label{sec:29}
+Use the minimal differential $\omega$ over $\Q$ to form $l_n=\log_\omega x_n\in k_n$. For a character $\chi$ of $G_n$ and $z\in k_n$ put
+\[
+            \traceL_\chi(z)=\sum_{\sigma\in G_n}\chi(\sigma)\sigma z .
+\]
+Here and below $v_p(p)=1$. For every character of exact order $p^n$, $n\ge1$, we claim
+\[
+            v_p\big(\traceL_\chi(l_n)\big)=\frac{n+1}{2}-\beta . \tag{6}\label{eq:6}
+\]
+
+\lead{Volume.} Let $a_n$ be the valuation of the determinant of the logarithm lattice in an integral basis of $k_n$. The logarithm is injective on $M_n$ since local $p$-torsion vanishes. For a minimal differential over $k_n$ this determinant is a unit. Indeed the reduction stays additive since $p^n v_p(\Delta_{\min})$ is nonzero modulo 12. The component group has order prime to $p$ and the nonsingular reduction group has order $p$. A sufficiently deep formal subgroup maps bijectively to the corresponding power $\mathfrak m^j$ of the maximal ideal. Its index in the completion is $p^j$, counting the reduction group and $j-1$ formal steps.
+
+With our fixed $\omega$ the lattice is scaled by a factor of $k_n$-valuation $-\lfloor p^n\beta\rfloor$. This follows by rescaling the minimal model, or by \lpp{11}{Proposition 3.12(2)}. Total ramification therefore gives
+\[
+              a_n=-\lfloor p^n\beta\rfloor=-(p^n-1)\beta .
+\]
+
+For comparison, in good reduction with $p\nmid\#\widetilde E(\F_p)$ and no local $p$-torsion the same count gives index $p^{j-1}$. The determinant valuation is then $+1$ at every level and cancels in the difference below.
+
+\lead{Character determinant.} The columns $\sigma l_n$ form a $\Zp$-basis of the lattice. Apply all embeddings to these columns. The valuation of the determinant is $a_n+\tfrac12 v_p(\operatorname{disc} k_n)$. By character diagonalization it is also the sum of the valuations of the resolvents. Indeed inverting the column indices gives a group matrix whose eigenvalues are the resolvents up to permutation.
+
+Characters factoring through $G_{n-1}$ give exactly the old resolvents by trace compatibility. The remaining $\phi_n$ valuations agree, since conjugating the character and the vector changes a resolvent only by a root of unity relative to the conjugate character. By conductor--discriminant, the increase in the discriminant exponent is $(n+1)\phi_n$. Subtract the old determinant valuation and divide by $\phi_n$ to get (6).
+
+\begin{center}
+\begin{minipage}{\linewidth}\centering\small
+\begin{tikzpicture}[x=1cm,y=.80cm,>=Latex,font=\small]
+\node[fill=soft,rounded corners=3pt,align=center,inner sep=6pt](a)at(0,0){field discriminant\\$(n+1)\phi_n/2$};
+\node[fill=pale,rounded corners=3pt,align=center,inner sep=6pt](b)at(4.5,0){lattice change\\$-\beta\phi_n$};
+\node[fill=soft,rounded corners=3pt,align=center,inner sep=6pt](c)at(9.1,0){one resolvent\\$(n+1)/2-\beta$};
+\node[sea] at(2.24,0){$+$};
+\draw[->,thick,sea](b)--node[above]{$\div\phi_n$}(c);
+\end{tikzpicture}
+\captionof{figure}{The two contributions to the determinant valuation from level $n-1$ to $n$. Divide their sum by the number of new characters. The Gauss sum cancels the field term in \p{31}.}\label{fig:29}
+\end{minipage}
+\end{center}
+
+\Needspace{5\baselineskip}\subsection{The integral bound from the zeta class}\label{sec:30}
+Write $P=\ih^1(D_E)$ and $Z=\ih^2(D_E)$ on the cyclotomic $\Zp$-extension, with the direct image from the generic point and trace transitions as in \katp{105}{§12.2}. Thus these are the inverse limits over $K_n$ with $p$ inverted. Put
+\[
+ Q=\varprojlim_n H^1(k_n,D_E)/M_n,\quad
+ X=\Sel_{p^\infty}(E/K_\infty)^\vee .
+\]
+Local Tate duality identifies the finite-level quotient at level $n$ in the definition of $Q$ with $\operatorname{Hom}_{\Zp}(M_n,\Zp)$. Indeed the Kummer conditions are self-annihilating, local $H^1$ is torsion-free with perfect integral pairing, and $M_n$ is saturated. Writing $(\ ,\ )_n$ for this pairing, the maps
+\[
+      y\longmapsto\sum_{\sigma\in G_n}(y,\sigma x_n)_n\,\sigma
+\]
+identify $Q$ with $\La$. They are linear for the left group action and turn corestriction into projection by the trace identity for $x_n$.
+
+\lead{Global duality.} Let $X'$ be the dual obtained using Kato's groups $S(K_n,D_E)$ of \katp{123}{§14.8}. There is a surjection $X'\twoheadrightarrow X$. By \katp{125}{(14.9.3)}, the Weil pairing and inverse limits give
+\[
+                 P\longrightarrow Q\longrightarrow X'\longrightarrow Z
+                     \longrightarrow0 .
+\]
+Here we use the inclusion in §14.8, so no equality of the two conditions at bad primes away from $p$ is needed. The last local $H^2$ vanishes by duality, since $E(k_n)[p]=0$. Inverse limits preserve exactness here by compactness, since every finite list of compatible lifting conditions can be met by lifting at its highest index.
+
+\lead{The integral generator.} Use \katp{106}{Theorems 12.4(3) and 12.5(1),(4)} with the lattice $D_E(-1)$ and twist back by one. Project to the trivial tame character after twisting. This is exact since $p-1$ is a unit. The large image gives residual irreducibility, and potential good reduction excludes (12.5.1). The change of twist is the automorphism of the full Iwasawa algebra induced by the cyclotomic character as in \katp{106}{12.5(1)}. Before twisting the zeta class for a plus Betti vector is on the odd branch. Thus $P$ is free of rank one, $Z$ is torsion and the projected zeta class $z$ satisfies
+\[
+       z\in P,\qquad \operatorname{char}_{\La} Z\supseteq
+                    \operatorname{char}_{\La}(P/\La z).
+\]
+More precisely, take a generator of the plus line of the Betti lattice $H^1(E(\C),\Zp)$. Its zeta class generates the projected zeta line integrally by the conjugation identity in 12.5(1), since the other sign projects to zero. The height-one inequality is \katp{107}{12.5(4)}, including the prime $(p)$. Let $h$ denote the image of $z$ in $Q=\La$. Once $h\ne0$, localization $P\to Q$ is injective. At every height-one prime subtract the length of $P/\La z$ from that of $Q/\La h$ and add the length of $Z$. This proves
+\[
+              (h)\subseteq\operatorname{char}_{\La} X'
+                    \subseteq\operatorname{char}_{\La} X .             \tag{7}\label{eq:7}
+\]
+
+\Needspace{5\baselineskip}\subsection{From a primitive value to all levels}\label{sec:31}
+Let $y_n\in k_n$ be the dual exponential of the localization of $z$ in coordinates of $\omega$. Use corestriction from the full cyclotomic field to $K_n$ for the tame projection. Replacing it by averaging costs only the unit $p-1$. The pairing of \p{30} is
+\[
+    (z_n,\sigma x_n)_n=\Tr_{k_n/\Q_p}(y_n\,\sigma l_n)
+\]
+up to a fixed sign. This is adjunction of the dual exponential with the elliptic logarithm under the trace pairing. See \href{https://arxiv.org/pdf/2504.20759v2\#page=43}{Angurel, §4.2, (25)--(26)}~\cite{ang}. Summing and setting $\rho=\tau\sigma$ in the double sum over trace indices $\tau$ and group indices $\sigma$ gives
+\[
+                 \chi(h)=\traceL_\chi(l_n)\traceL_{\bar\chi}(y_n).
+\]
+In particular there is no division by the degree of the wild layer.
+
+For $\chi$ of exact order $p^n$, \katp{106}{Theorem 12.5(1)} identifies the second factor with $L(E,\bar\chi,1)/\Omega$ up to a $p$-unit. Indeed $k=2,r_{\rm Kato}=1$ leaves no power of $2\pi i$. Use the Betti and de Rham realizations of $H^1(E)$ in \katp{47}{§6.3} and \katp{73}{§9.4}. On a primitive plus cycle the minimal differential has real period $\Omega$ up to powers of two. One may use a modular parametrization to identify both realizations with those of $E$. Scaling that identification changes the Betti and differential coordinates by the same factor. The lattice in 12.5(4) is the transported elliptic lattice, so no Manin factor remains. The Euler factor at $p$ is trivial. The trace over the tame group gives exactly the character sum of 12.5(1).
+
+The conjugates of $\tau(\chi)$ have the same valuation. Indeed all primitive wild characters are conjugate over $\Q_p$, and changing the additive root multiplies the Gauss sum by a unit. Thus $\tau(\chi)\tau(\bar\chi)=p^{n+1}$ gives valuation $(n+1)/2$. Equation \eqn{6} and the interpolation formula in \p{3} now give
+\[
+                v_p(\chi(h))=v_p(\chi(\Theta_n))-\beta .       \tag{8}\label{eq:8}
+\]
+At $n=1$ the first unit term uniquely minimizes valuation, giving $v_p(\chi(h))=r/(p-1)$. In particular $h\ne0$. The rational points give a quotient of $X$ by restriction, so (7) gives $T^r\mid h$. Thus $h/T^r$ evaluates to a unit modulo the maximal ideal, since $\chi(T)$ has positive valuation. Hence $h/T^r$ is a unit of $\La$.
+
+It follows from \eqn{7} that the quotient of $X$ supplied by the rational points has rank $r$ over $\Zp$ and finite kernel. As in \p{15}, Greenberg's Proposition 4.14~\cite{gr} kills this kernel, so $X=(\La/T)^r$. Restriction of global cohomology is injective since $E[p]$ has no invariants in the tower. Each finite Selmer group therefore embeds in the infinite group and already contains the full image of the rational points tensored with $\Q_p/\Zp$. Kummer theory gives rank $r$ and the vanishing assertion. Prime-to-$p$ torsion becomes unramified after the tame extension giving good reduction. Its field of definition meets the totally ramified $p$-tower trivially, so the Galois difference argument of \p{6} gives equality of points. By (8) every primitive row has valuation $\beta+r/\phi_n<1$, giving nonvanishing and hence unchanged analytic order. For an integral row this valuation forces $\lambda_n=\beta\phi_n+r$ by reduction modulo $p$ and $v_p(\chi(T))=1/\phi_n$. \prf
+
+\Needspace{5\baselineskip}\subsection{The potentially good additive primes of the curve}\label{sec:32}
+For $F$, equation \eqn{4} gives integral rows even when $p\mid N$. At $5,13$ use the large model of \p{1}, with minimal discriminant valuation three. Over $\Q_p(\mu_p)$ choose $u^4=-p$. Indeed $-p/(\zeta_p-1)^{p-1}$ has residue one by Wilson's theorem and $4\mid p-1$. Put $x=u^2X$, $y=u^3Y$. The reduced curve is
+\[
+                   Y^2=X^3-(2869809565545/p)X .
+\]
+The traces are $2,4$ at $5,13$. At 17 the discriminant valuation is six. Over $\Q_{17}(\mu_{17})$ the curve becomes $B$ of \p{24}, since $\sqrt{17}$ belongs to this field. The trace is six. All three reductions are ordinary of order prime to $p$.
+
+The residual representations are irreducible. At $5,13$ the trace at 7 is zero and $-28$ is nonsquare modulo both primes. At 17 use $-7$ at 2. At 257 the valuation six of the minimal discriminant yields a full upper unipotent $\Zp$ on inertia for each of the three representations, by the Tate parameter. This inertia lies in the cyclotomic kernel. Conjugate to obtain a distinct fixed line modulo $p$. In the basis given by the two primitive fixed vectors the two unipotent groups generate $\mathrm{SL}_2(\Zp)$.
+
+\sub{From the rows to the towers}
+Let $w$ be the trace after tame extension. Write $a_n$ for the first unit coefficient of $\Theta_n$ reduced modulo $p$. Direct application of \eqn{4} gives
+\begin{center}
+\begin{minipage}{\linewidth}\centering\small
+\begin{tabular}{rrrrrrr}
+\toprule
+$p$&$w$&$d$&$\lambda_1$&$a_1$&$\lambda_2$&$a_2$\\\midrule
+5&2&1&3&2&7&4\\
+13&4&3&5&6&41&11\\
+17&6&8&10&4&138&7\\\bottomrule
+\end{tabular}
+\captionof{table}{The first two rows at additive primes, with their leading units.}\label{tab:32}
+\end{minipage}
+\end{center}
+For example, the first rows at $5$ and $13$ are
+\[
+ \begin{gathered}
+  (-186,122,0,-122,186),\\
+  (666,-1092,1092,-666,-112,940,-1124,762,0,\\[-2pt]
+                        \hspace{45mm} -762,1124,-940,112).
+ \end{gathered}
+\]
+For $p=17$ the first row starts with $-528,500,776$. These rows use $F$ itself. The weighted row of $B$ in \p{25} has a different order.
+
+Each first order is $d+2<p-1$. Thus \thm{9} gives no new points and zero primary group at every level, with
+\[
+       \lambda_n=5^{n-1}+2,\quad 3\cdot13^{n-1}+2,\quad
+                     8\cdot17^{n-1}+2
+\]
+respectively. This recovers the conclusion at 17 independently of the tame projection in \p{24}. The second rows test the formula one level further. The script \texttt{tables.py} evaluates the binomial moments.
+
+\Needspace{10\baselineskip}\section{The cubic tower}\label{sec:three}
+At $3$ the curve becomes multiplicative over a quadratic extension. The discriminant alone would give the wrong correction in \eqn{8}. We compute the logarithm on a compatible family of Tate points and identify the integral series, including its distinguished polynomial. The residual input comes from the descent in \cite{s6}. A different argument in \cite[pp.~8--12]{cube} passes through a second pair of elliptic curves.
+
+\begin{proposition}
+For $p=3$ and all $n\ge0$, $F(K_n)=F(\Q)$, both ranks are two, and
+\[
+  Z_n^\vee\simeq R(c)/3^nR(c),\qquad
+  R(c)=\Z_3[T]/(T^2+cT+c),\qquad c\equiv9\pmod{27}.
+\]
+The product of the primitive values of $\Theta_n$ has valuation $4+3^{n-1}$ for $n\ge1$.
+\end{proposition}
+
+\lead{Proof.} Three operations account for the difference between the row and the group order. A quadratic twist contributes a factor of valuation $1/2$ at each primitive character. A local logarithm cancels that factor. Two point directions then remove two powers of three from each primitive norm.
+
+\subsection{An odd distribution and its even difference}\label{sec:odd}
+Put $W=1+T=[4]$, $q=3^{n+1}$, $\phi_n=2\cdot3^{n-1}$ and $s=3^{n-1}$ for $n\ge1$. With the integer symbol $b$ of \p{22} define
+\[
+ D(r)=\sum_{u\bmod17}\left(\frac{u}{17}\right)b(r+u/17),
+ \qquad
+ \mathcal R_n(W)=2\sum_{j=0}^{3^n-1}D(4^j/q) W^j .
+\]
+This is the twist by $17$ of the odd symbol for $F^{(-51)}$. Thus $D$ is a scalar multiple of the odd symbol for
+\[
+     F^{(-3)}\colon y^2=x(x^2+1129310x+318867729505).
+\]
+Indeed the Fourier twist multiplies the coefficients away from $17$ by the quadratic character up to its Gauss sum. The target has additive reduction at $17$, so the missing coefficients are zero. At $3$ the nodal reduction is nonsplit, with $a_3=-1$. The $U_3$ relation sends $\mathcal R_n$ to $-\mathcal R_{n-1}$ under projection, since the three lifted cusps sum to minus the old symbol. Hence $(-1)^n\mathcal R_n$ defines a series $\mathcal R\in\La$.
+
+Writing $t=17v+3u\bmod51$ in \eqn{4} gives $[r]^+_F=D(r-1/3)-D(r+1/3)$, since $\chi_{-3}(17)\left(\frac{3}{17}\right)=1$. As $4^s\equiv1+3^n\bmod q$ and $4^j\equiv1\bmod3$, translation by $1/3$ advances $j$ by $s$. Both signs occur in the even row. Thus
+\begin{equation}\tag{8a}\label{eq:diff}
+ \Theta_n=(W^s-W^{-s})\mathcal R_n\quad\bmod W^{3^n}-1 .
+\end{equation}
+The first two coefficient lists of $\mathcal R_n$, in increasing powers of $W$, are
+\[
+ (-12,-12,24),\qquad (-264,32,332,32,-264,-178,244,244,-178).
+\]
+At a primitive cube root $w$ the first gives $36w^2$. The second has first unit in degree four in $T$, and projection modulo three preserves all degrees below nine. At a primitive $3^n$-th root $w$ we therefore have
+\[
+ v_3(\mathcal R_n(w))=4/\phi_n,\qquad
+ v_3(\Theta_n(w))=\tfrac12+4/\phi_n .
+\]
+For $n\ge2$ the strict inequality $4<\phi_n$ gives the unique lowest term. The first level was evaluated separately. This proves nonvanishing, the norm formula and constancy of the analytic rank.
+
+\Needspace{7\baselineskip}\subsection{Control and the residual input}\label{sec:threecontrol}
+Write $k_n$ for the completion at $3$. Over $\Q_3(\sqrt3)$ we have the split Tate uniformization of the curve
+\[
+ A\colon y^2=x(x^2-1129310x+318867729505)
+\]
+transported to $F$ by $(x,y)\mapsto(3x,3\sqrt3\,y)$. The node of $A$ has two rational tangents. In the notation of \p{28}, the Tate submodule and quotient of $T_3F$ are $\Z_3(1)\chi_3$ and $\Z_3\chi_3$, where $\chi_d$ cuts out $\Q_3(\sqrt d)$. Their residual characters are $\chi_{-1}$ and $\chi_3$, both nontrivial over every $k_n$ and still nontrivial over $k_n(\mu_3)$.
+
+The proof of \p{28} applies with these lines. Over the splitting field one can divide a multiplicative representative to obtain the Kummer class in the Tate submodule. Restriction over a quadratic extension is injective at three. Saturation and the rank count give the same Kummer lattice and trace-compatible bases. The argument works modulo $3^a$ by the Euler characteristic and the vanishing of the end invariants. Inflation--restriction on the quotient proves control at $3$ as in \p{18}.
+
+Away from $3$ all component numbers are prime to three. At $5,13,17$ the geometric component groups have orders $2,2,4$, respectively. At $257$ the nonsplit torus stays nonsplit in odd residue degree and inversion on the six components has two fixed points. Thus the unramified norm argument in \p{18} proves exact control. In particular with $X$ as in \p{30},
+\[
+         X/\omega_n X\simeq\Sel_{3^\infty}(F/K_n)^\vee .
+\]
+There are no points of order three over $k_n$ or $K_n$. Consequently the three-torsion of the Selmer group on the right before dualizing is $V_n=\Sel_3(F/K_n)$.
+
+The curve $F$ occurs in the Hessian comparison for the twist by $17$ of the pair 38025.ck1 and 38025.ck2. See \href{https://arxiv.org/pdf/2602.19861v3\#page=16}{Shiga, Theorem 5.4 and its table}~\cite{shiga} for the twist and \href{https://hexagonmath.org/pdf/2612.01664v1\#page=5}{Tong, §5, (11)}~\cite{tong} for the map on flexes. Put $\xi_\pm=\delta P_1\pm\delta P_2$, with $\delta$ the Kummer map and $P_i$ as in \p{12}. By \cite[Theorems 1--3, pp.~7--15]{s6},
+\[
+ \begin{aligned}
+ V_0&=\F_3\xi_+\oplus\F_3\xi_-,&
+ \ker(\mathrm{loc}_3|V_0)&=\F_3\xi_-,\\
+ V_1&\simeq\F_3[T]/T^3\oplus\F_3,&
+ T(V_1[T^2])&=\F_3\res\xi_+ .
+ \end{aligned}
+\]
+In particular $Z_0=0$. The kernel of localization at $3$ in $V_n$ is always $\F_3\res\xi_-$. Otherwise its fixed space, which descends to $V_0$ by control and local injectivity, would have dimension greater than one, or it would contain a vector $u$ with $T^2u=0$ and $Tu\ne0$. Such a vector descends to $V_1$ since $T^3=\omega_1$ modulo three. But $Tu$ then spans the plus line and has nonzero localization.
+
+\sub{The height-one prime above three}
+Use $P,Q,Z,z,h$ as in \p{30}. To apply \eqn{7} we replace the large-image argument. First, Kato's enlarged Selmer condition in \katp{123}{§14.8} equals the usual one here. Its extra local quotient away from three is zero. Indeed the connected part of the unramified torsion has zero Frobenius coinvariants by Lang's theorem on the special fibre, and the geometric component group has no three-primary coinvariants by the preceding calculation.
+
+It follows from \katp{124}{(14.9.2)} and the Weil pairing that the dual of the degree-two group defining $Z$ at level $n$ is the kernel of localization at $3$ in this Selmer group. The initial local invariants vanish. Its three-torsion is exactly the line just computed, since local three-torsion vanishes at $3$. Thus the reductions of the degree-two groups modulo three have dimension one. Reduction of $Z$ injects into their inverse limit by compactness. This limit has dimension at most one, since a finite family of independent elements would be independent at some common level. Thus $Z/3Z$ is finite and $Z_{(3)}=0$ by Nakayama.
+
+Frobenius at seven has discriminant $-28$, a nonsquare modulo three. Complex conjugation has distinct rational eigenlines, so $F[3]$ is absolutely irreducible. Every stable lattice is homothetic to the elliptic one, by scaling to a nonzero residual map. By \katp{106}{12.4(3)} the module $P$ is free of rank one. At $(3)$ use \katp{107}{12.6} on Kato's lattice. Its finite quotient disappears upon localization, and homothety transports integrality of the zeta map to our lattice. At the other height-one primes \katp{107}{12.5(3)} supplies the length inequality. The local degree-two term vanishes by duality, since the residual lines stay nontrivial even in the full cyclotomic extension. Thus $z\in P$ by intersection, and the proof of \eqn{7} applies once $h\ne0$.
+
+\Needspace{8\baselineskip}\subsection{An explicit generator for the local logarithms}\label{sec:logthree}
+On the displayed model of $F$, the coefficients $a_2,a_4$ and the invariants $c_4,\Delta$ have valuations $1,2,2,9$ at $3$. Over $k_n$ scale $x,y$ by the second and third powers of a uniformizer raised to $(3^n-1)/2$. The new $c_4$ has valuation two, so the model is minimal. The discriminant exponent is $6+3^{n+1}$ and the reduction is still additive of potentially multiplicative type. The geometric component group has order four. The volume argument of \p{29} gives $a_n=-(3^n-1)/2$ for the logarithm determinant and hence $\beta=1/2$ in \eqn{6}. In particular the logarithm lattice at level zero is $\Z_3$.
+
+The following explicit computation with norm-compatible units is a special case of the power-series method of Coleman~\cite{cole}. Fix compatible primitive roots $\zeta_q$ as in the Gauss sums. Take $i^2=-1$ in the unramified quadratic extension of $\Q_3$. Choose $\sqrt3=(\zeta_3-\zeta_3^{-1})/i$. Set
+\[
+ u(z)=\frac{1-iz}{1+iz},\qquad r(z)=-u(z)^2,\qquad
+ H(z)=\frac{1}{3i}\log\big(u(z)^3u(z^3)\big).
+\]
+The argument of the logarithm is $1\bmod3$ in $\Z_3[i][[z-1]]$, since $i^3=-i$. Conjugating $i$ inverts the argument. Therefore $H\in\Z_3[[z-1]]$, with $H(1)=0$ and $H'(1)=-2$.
+
+Replacing $i$ by $-i$ or $\zeta_q$ by $\zeta_q^{-1}$ inverts $r(\zeta_q)$. Hence this unit is in $k_n(\sqrt3)$ and has norm one over $k_n$. Its Tate class gives a point on $F(k_n)$. Moreover $\prod_{Y^3=z}r(Y)=r(z)^{-1}$. Use $r(\zeta_q)^{(-1)^n}$ as the representative of $x_n$. These points are trace-compatible. The pulled-back differential is a fixed unit times the multiplicative differential divided by $\sqrt3$, since $A$ is minimal with split multiplicative reduction. Thus for a fixed $b_0\in\Z_3^\times$,
+\[
+       l_n=\log_\omega x_n=b_0(-1)^n\frac{2\log u(\zeta_q)}{\sqrt3}.
+\]
+At level zero $\log u(\zeta_3)=i H(\zeta_3)$ has valuation $1/2$, by the unit linear coefficient. Consequently $l_0$ generates the lattice and the trace test in \p{28} proves that every $x_n$ is a basis.
+
+\sub{Fourier transform of the generator}
+Write $\epsilon$ for the nontrivial character modulo three. Reduce $H(z)$ modulo $z^q-1$ to $\sum_{j=0}^{q-1}b_{q,j}z^j$. The reductions are compatible. In the group ring of $G_n$ put
+\[
+          U_n=\sum_{3\nmid j}\epsilon(j)b_{q,j}[j]^{-1}
+          \quad (0\le j<q),
+\]
+where $[j]$ denotes the image of $j$ in $G_n$. Their limit $U$ is a unit of $\La$, since the augmentation modulo three is $\sum j b_{q,j}\equiv H'(1)\bmod3$.
+
+Let $\chi$ have order $3^n$, $n\ge1$. In the resolvent of $l_n$ extend the sum to all units modulo $q$ and divide by two. The factor $1/\sqrt3$ introduces $\epsilon$. In $iH(\zeta_q)$ the term $\tfrac13\log u(\zeta_q^3)$ disappears under this primitive character. Fourier summation therefore gives
+\[
+ \traceL_\chi(l_n)
+ =b_0(-1)^n\frac{i}{\sqrt3}\,\tau(\chi\epsilon)\,\chi(U).
+\]
+If $\chi(W)^s=\zeta_3^b$ with $b=\pm1$, summation over the three lifts of each unit modulo $q/3$ kills every residue except $j\equiv-b\bmod3$. Indeed multiplying $j$ by $1+q/3$ multiplies the summand of $\tau(\chi)$ by $\zeta_3^{b+j}$. It follows that
+\[
+ \frac{\tau(\chi\epsilon)}{\tau(\chi)}=\epsilon(-b),\qquad
+ \chi(W^s-W^{-s})=\epsilon(b)i\sqrt3 .
+\]
+The product of these two factors with $i/\sqrt3$ is one.
+
+\Needspace{8\baselineskip}\subsection{The characteristic polynomial and the finite groups}\label{sec:threeend}
+The trace identity of \p{31} and \katp{106}{12.5(1)} give
+\[
+ \chi(h)=b_1\traceL_\chi(l_n)\,\frac{\chi(\Theta_n)}{\tau(\chi)} .
+\]
+Here $b_1$ is a fixed unit. The Betti generator and the minimal differential are fixed once, the tame projection has order two, and there is no Euler factor at three. Combining this equality with \eqref{eq:diff} yields
+\[
+                  h=b_0b_1\,U\mathcal R .
+\]
+Indeed the equality holds at every nontrivial character. A nonzero integral series has only finitely many zeros in the open unit disc by Weierstrass preparation. In particular $h$ has first unit in degree four.
+
+\begin{center}
+\begin{minipage}{.99\linewidth}
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,>=Latex,font=\small]
+\node[fill=soft,rounded corners=3pt,align=center,inner sep=6pt](a)at(0,0){odd row\\$4$};
+\node[fill=pale,rounded corners=3pt,align=center,inner sep=6pt](b)at(3.55,0){even row\\$4+s$};
+\node[fill=soft,rounded corners=3pt,align=center,inner sep=6pt](c)at(7.2,0){series $h$\\$4$};
+\node[fill=pale,rounded corners=3pt,align=center,inner sep=6pt](d)at(10.85,0){quotient $g$\\$2$};
+\draw[->,sea,thick](a)--node[above]{$+s$}node[below]{twist}(b);
+\draw[->,sea,thick](b)--node[above]{$-s$}node[below]{logarithm}(c);
+\draw[->,sea,thick](c)--node[above]{$-2$}node[below]{points}(d);
+\end{tikzpicture}
+\captionof{figure}{Valuations of the primitive norms at level $n$ of the cubic tower, with $s=3^{n-1}$. The logarithmic resolvent is divided by the Gauss sum. The last arrow divides by $T^2$.}
+\end{minipage}
+\end{center}
+
+By \eqn{7}, $X$ is torsion with characteristic ideal dividing $(h)$. By Greenberg's Proposition 4.14~\cite{gr} it has no finite submodule. Hence it is free of rank at most four over $\Z_3$. The four dimensions of $V_1$ force equality. In particular $\CT X=(h)$ and $X/3X$ is dual to $V_1$.
+
+Put $Y=TX$. Exact control and $Z_0=0$ give $X/Y\simeq\Z_3^2$, so $Y$ is saturated of rank two. Write $g(T)$ for the characteristic polynomial of $T$ on $Y$. The presentation by the action matrix gives $(h)=(T^2g)$. With $N_n=\omega_n/T$, the resultant formula gives
+\[
+ v_3\det(N_n|Y)
+    =\sum_{j=1}^n\ \sum_{\ord w=3^j}v_3(g(w-1))
+    =\sum_{j=1}^n(4-2)=2n .
+\]
+In particular $X/\omega_n X$ has rank two over $\Z_3$, with torsion $Y/N_nY$. Kummer theory now gives rank two over $K_n$ and $Z_n^\vee=Y/N_nY$. Prime-to-three torsion is tamely ramified by the split Tate description over the quadratic field. It cannot grow in this totally ramified three-extension. Galois differences of points are torsion by equality of ranks, hence define homomorphisms from a three-group to a constant group of order prime to three. They vanish.
+
+Modulo three, $T$ has blocks of lengths three and one on $X/3X$, so $Y/3Y$ is a single block of length two. For $n\ge1$, $N_n\equiv T^{3^n-1}\bmod3$, and $Z_n$ has exactly two elementary divisors. By the perfect alternating Cassels--Tate pairing they coincide. Thus $Z_n\simeq(\Z/3^n\Z)^2$ and $N_nY=3^nY$. The action of $W$ preserves a perfect alternating pairing on each quotient and has determinant one on $Y$. Hence $g=T^2+cT+c$ with $3\mid c$. A cyclic vector modulo three lifts to a basis over $R(c)$ by Nakayama and equal ranks.
+
+Finally the coefficients of $(-1)^3\mathcal R_3(1+T)$ through degree four are
+\[
+             0,\quad3024,\quad38790,\quad310392,\quad1807430 .
+\]
+Lifting modulo $\omega_3$ fixes the quadratic coefficient modulo $27$ and the quartic coefficient modulo three. Since $\mathcal R=T^2g$ times a unit, the first is $c$ times its constant term and the second is that constant term modulo three. They are $18\bmod27$ and $2\bmod3$, respectively. This proves $c\equiv9\bmod27$. \prf
+
+\Needspace{8\baselineskip}\section{Criteria and transition maps}\label{part:transition}
+The arithmetic conclusion at a good ordinary prime has a converse. We state it separately from the numerical congruences, which compare specific generators to two digits. We then give the maps between the finite modules.
+
+\Needspace{5\baselineskip}\subsection{An ordinary criterion without a prime cutoff}\label{sec:33}
+For a good ordinary prime $p\ge7$ of $F$, consider these two conditions.
+\begin{enumerate}\setlength\itemsep{1pt}\setlength\parskip{0pt}
+\item $[T^2]\Theta_1$ is a $p$-unit.
+\item $F(K_n)=F(\Q)$ and $\Sha(F/K_n)[p^\infty]=0$ for all $n\ge0$.
+\end{enumerate}
+\lead{Proposition.} Conditions \textup{(1)} and \textup{(2)} are equivalent.
+
+\lead{Proof.} Indeed an isogeny of prime degree $p$ is excluded by the argument in \p{14}. Thus, using the inertia at 257 as in \p{32}, the cyclotomic kernel contains $\mathrm{SL}_2(\Zp)$. The cyclotomic determinant gives full image. Also $257$ divides the conductor once and the residual representation is ramified there.
+
+The first implication is \p{15}. Conversely (2) makes the infinite Selmer dual exactly $(\La/T)^2$. By \href{https://www.math.columbia.edu/~urban/eurp/MC.pdf\#page=45}{Skinner--Urban, Theorem 3.6.9}~\cite{su} the ordinary characteristic ideal is generated by $\mathcal L$ integrally under the hypotheses just verified. Hence $\mathcal L/T^2$ is a unit. The measure in \p{15} proves (1). \prf
+
+The fixed-point clause is used in the converse. Vanishing of the primary groups by itself leaves open the contribution of points over higher layers.
+
+\sub{A second digit from the heights and from the rows}
+For the two points in \p{12}, let $R$ be their ordinary height determinant divided by $\log_p(1+p)^2$. The eight lines below are computed separately by the ordinary sigma height and the conductor-$p^3$ row. Entries are residues modulo $p^2$.
+\begin{center}
+\begin{minipage}{\linewidth}\centering\small
+\begin{tabular}{rrr}
+\toprule
+$p$&$R$&$\mathcal L_2$\\\midrule
+11&74&90\\
+29&528&550\\
+31&262&283\\
+37&468&20\\
+41&968&141\\
+47&1801&587\\
+179&24702&28819\\
+277&69250&70358\\\bottomrule
+\end{tabular}
+\captionof{table}{Second digits of the regulator and the ordinary coefficient.}\label{tab:33}
+\end{minipage}
+\end{center}
+At each of these primes we find
+\[
+           \mathcal L_2\equiv16(1-\alpha^{-1})^2 R\pmod{p^2}.
+\]
+For the last column use \p{19} with $a_p$ in place of 6, retaining the correction $-p\alpha^{-4}[T^2]\Theta_1$. Here $\alpha\equiv a_p-p/a_p\bmod p^2$. The files \texttt{ordinary.gp} and \texttt{tables.py} compute the columns. This finite agreement includes a specific unit, which equality of ideals alone does not determine.
+
+\Needspace{5\baselineskip}\subsection{Five quadratic actions at good primes}\label{sec:actions}
+
+Put $R(c)=\Zp[T]/(T^2+c(1+T))$. On each row below, the indicated group with its Galois action is $R(c)/p^m$. In the basis $1,T$, the matrix of $\gamma$ is the one in \p{16}.
+\begin{center}
+\begin{minipage}{\linewidth}\centering\small
+\begin{tabular}{ccccc}
+\toprule
+Curve & Prime & Group & $m$ & $c/p\bmod p$\\\midrule
+$F$&179&$Z_n$&$n$&157\\
+$F$&277&$Z_n$&$n$&258\\
+$F$&23&$B_n Z_n$&$\lfloor n/2\rfloor$&5\\
+$C$&11&$B_n Z_n$&$\lfloor n/2\rfloor$&5\\
+$C$&503&$B_n Z_n$&$\lfloor n/2\rfloor$&254\\\bottomrule
+\end{tabular}
+\captionof{table}{Galois modules with a quadratic relation in the five good-reduction examples.}\label{tab:actions}
+\end{minipage}
+\end{center}
+Here $Z_n$ denotes the primary group for the curve in the row. The same presentation for the ordinary group itself follows from its finite perfect pairing. The restriction of that pairing to each of the three supersingular subgroups is zero. Thus the comparison is one of Galois modules. It does not identify their pairings or the five values of $c$.
+
+\Needspace{5\baselineskip}\subsection{Restriction and corestriction on the quadratic modules}\label{sec:34}
+The modules in \p{actions} admit compatible coordinates through the tower. We specify the maps on duals, so the convention for the pairing cannot affect the answer. Write $D_n=Z_n^\vee$, $N_n=\omega_n/T$, and let $q_n$ be the dual of restriction from level $n-1$ to $n$. Let $i_n$ be the dual of corestriction. Then $i_nq_n=f_n$ by the norm identity. On the full duals $q_n$ is onto, which determines $i_n$.
+
+\lead{Ordinary.} At 179 and 277 use $D_n=R(c)/N_nR(c)$ by \p{18}. The fixed lattice is $TX$ and $\omega_n X=N_nTX$. Each $f_j$ acts on $R(c)$ as $p$ times a unit. Consequently $N_n R(c)=p^nR(c)$, $q_n$ is reduction and $i_n$ is multiplication by $f_n$ on any lift.
+
+\lead{Supersingular.} At 23 on $F$ and at 11 and 503 on $C$, take the image $B_nD_n$ in the presentation in \p{2}. Multiplying by $B_n$ gives coordinates $R(c)/p^{\lfloor n/2\rfloor}$ by \p{16}. For the restrictions of the two maps to these images we get
+\begin{center}
+\begin{minipage}{\linewidth}\centering\small
+\begin{tabular}{lcc}
+\toprule
+Step to level $n$ & $q_n$ & $i_n$ \\\midrule
+Even & reduction & multiply a lift by $f_n$\\
+Odd & multiply by $f_n$ & identity\\\bottomrule
+\end{tabular}
+\captionof{table}{The two maps on the supersingular images.}\label{tab:34}
+\end{minipage}
+\end{center}
+Indeed $q_n$ on the full dual is the natural quotient and $i_n$ multiplies a lift by $f_n$. At even steps $B_n=B_{n-1}$. At odd steps $B_n=f_n B_{n-1}$, putting the norm factor on the other map. In particular at odd steps the restricted $q_n$ need not be onto.
+
+\sub{Comparison with the cubic tower}
+By \p{threeend}, at three the cyclic lattice $Y=TX$ is of type $R(c)$ with $c\equiv9\bmod27$ and $D_n=Y/N_nY$ compatibly. For $f_1=3+3T+T^2=(3-c)(1+T)$ in this ring, the ideal is $(3)$. For $j>1$, $f_j(0)=3$ and $f_j\equiv T^{2\cdot3^{j-1}}\bmod3$. Since $T^2\in9R(c)$, division by three leaves a unit. Thus the ordinary transition rule holds even though $v_3(c)=2$ and the ring is not a discrete valuation ring.
+
+\begin{center}
+\begin{minipage}{\linewidth}\centering\small
+\begin{tikzpicture}[x=1.69cm,y=.84cm,>=Latex,font=\small]
+\foreach \x in {0,...,5}{
+ \pgfmathtruncatemacro{\m}{floor(\x/2)}
+ \node[muted] at (\x,0.82) {$\x$};
+ \node[fill=soft,rounded corners=2pt,minimum width=.85cm](a\x)at(\x,0){$\x$};
+ \node[fill=pale,rounded corners=2pt,minimum width=.85cm](b\x)at(\x,-1){$\m$};}
+\foreach \x/\y in {0/1,1/2,2/3,3/4,4/5}{
+ \draw[->,sea,thick] (a\x)--(a\y);
+ \ifodd\y \draw[->,muted,dashed] (b\x)--(b\y);
+ \else\draw[->,sea,thick] (b\x)--(b\y);\fi}
+\node[anchor=east,muted] at(-.43,.82){level};
+\node[anchor=east] at(-.43,0){$D_n$};
+\node[anchor=east] at(-.43,-1){$B_nD_n$};
+\end{tikzpicture}
+\captionof{figure}{Exponents $m$ in $R(c)/p^m$. The upper row shows the ordinary exceptions, the lower row the three supersingular images. Solid arrows multiply a lift by $f_n$ and dashed arrows are identities. Both represent $i_n$.}\label{fig:34}
+\end{minipage}
+\end{center}
+
+
+
+\Needspace{8\baselineskip}\section{Relative leading terms}\label{part:relative}
+We finish the proof of Theorem~A. The first step identifies the base analytic order. For the relative formula we can then divide successive leading terms, retaining only the primitive characters of the new layer.
+
+\Needspace{5\baselineskip}\subsection{The analytic rank over the ground field}\label{sec:26}
+The nontrivial twists are nonzero at the centre by interpolation, so it remains to determine the base order of $F$. The functional equation has positive sign, and \ka{} gives vanishing because the rational rank is positive. Put $c_0=2\pi/\sqrt{2824230825}$. Then
+\[
+ L''(F,1)=4\sum_{m\ge1}\frac{a_m}{m}J(c_0m),\qquad
+ J(v)=\int_1^\infty e^{-vt}\frac{\log t}{t}\,\dd t.
+\]
+Indeed split the completed Mellin integral $c_0^{-s}\Gamma(s)L(F,s)$ at $1$, obtaining powers $t^{s-1}$ and $t^{1-s}$ on the upper interval. Differentiate twice and integrate by parts once. The lower derivatives vanish. Expanding $v^{-s}\Gamma(s,v)$ at zero gives, with Euler's constant $\gamma_{\rm E}$,
+\[
+ J(v)=\tfrac12(\log v+\gamma_{\rm E})^2+\pi^2/12+
+        \sum_{k\ge1}\frac{(-v)^k}{k!\,k^2}.
+\]
+Take $R=160000$, $u=c_0(R+1)$ and cut the inner series after 116 terms. Since $c_0R<19$, the alternating series bound applies to each remainder. For the outer tail use $J(v)\le e^{-v}/v^2$ from $\log t\le t-1$ and $|a_m|\le2m$. The total error is at most
+\[
+       8R\frac{19^{117}}{117!\,117^2}+
+        \frac{8e^{-u}}{u^2(1-e^{-c_0})}<1.16\cdot10^{-6}.
+\]
+The partial sum at 152 bits with Arb is between $140.50354467$ and $140.50354468$. In particular the analytic order is two, as claimed.
+
+\Needspace{5\baselineskip}\subsection{The relative Birch and Swinnerton-Dyer formula}\label{sec:35}
+For the curve $F$ of \p{1} put $D_n^{\rm abs}=|\operatorname{disc} K_n|$ and $Z_n=\Sha(F/K_n)[p^\infty]$. Normalize the real heights by summing over places, so extension multiplies a height by the degree. Define
+\[
+ \mathfrak S_n=
+ \frac{L^{(2)}(F/K_n,1)}{2!}\,
+ \frac{\sqrt{D_n^{\rm abs}}\,\#F(K_n)_{\rm tors}^2}
+ {\Omega_n\,\operatorname{Reg}(F/K_n)\,\operatorname{Tam}(F/K_n)} .
+\]
+Here $\operatorname{Tam}$ is the product of the finite Tamagawa numbers. Use the product of the real periods and the finite differential factors for $\Omega_n$, as in \lpp{10}{Definition 3.9}. Thus the field discriminant occurs only in the numerator above.
+
+\Needspace{7\baselineskip}\begin{theorem}[Relative leading terms]\label{th:10}
+For every prime $3\le p<1000$ and every $n\ge0$,
+\[
+     \mathfrak S_n/\mathfrak S_0\in\Q_{>0},\qquad
+     v_p(\mathfrak S_n/\mathfrak S_0)=\log_p\# Z_n ,
+\]
+where the logarithm on the right counts factors of $p$.
+\end{theorem}
+
+\lead{Proof.} We compute the two sides separately. Compare the adjacent-layer formula of \lpp{17}{(4.4)}, where the leading-term conjecture is an input. In the present setting the modules and the character values have already been determined.
+
+Set $\beta=1/4$ at $5,13$, $\beta=1/2$ at $3,17$ and $\beta=0$ elsewhere, including 257. Write $\phi_n=p^{n-1}(p-1)$ for $n>0$. The fixed point group gives a regulator ratio $p^2$ per step and constant torsion. The period is
+\[
+             \Omega_n=\Omega^{p^n}p^{\beta(p^n-1)} .
+\]
+Indeed only $p$ ramifies. Use \p{29} for $5,13,17$ and \p{logthree} for $3$. Elsewhere good and multiplicative minimal differentials stay minimal. All Tamagawa factors are $p$-units. The additive geometric component groups have orders two or four. At $257$ the reduction stays nonsplit multiplicative since residue degrees are odd.
+
+Let $P_n=\prod_{\operatorname{ord}\chi=p^n}\chi(\Theta_n)$. It is a positive rational number by the rational row, nonvanishing and conjugate pairing. Artin factorization cancels the leading term over the previous field. For each conjugate pair the Gauss sums multiply to $p^{n+1}$ since the characters are even. Their product is therefore $\sqrt{D_n^{\rm abs}/D_{n-1}^{\rm abs}}$. This proves the exact identity
+\[
+ \frac{\mathfrak S_n}{\mathfrak S_{n-1}}
+   =\frac{P_n}{p^{2+\beta\phi_n}}\,
+         \frac{\operatorname{Tam}(F/K_{n-1})}{\operatorname{Tam}(F/K_n)} . \tag{9}\label{eq:9}
+\]
+
+\Needspace{5\baselineskip}\subsection{The contribution of a single layer}\label{sec:36}
+The table gives valuations for a step from $n-1$ to $n$, $n\ge1$. The last column gives the change in the logarithm of the group order. At supersingular primes $d_j$ is defined in \thm{2}. At the additive primes we use $\beta$ as in \p{35}.
+
+\begin{center}
+\begin{minipage}{\linewidth}\centering\small
+\begin{tabular}{lcc}
+\toprule
+Prime & $v_p(P_n)$ & $\log_p(\#Z_n/\#Z_{n-1})$\\\midrule
+145 ordinary unit cases & $2$ & $0$\\
+$179,277$ & $4$ & $2$\\
+15 supersingular primes & $2+d_{n-1}$ & $d_{n-1}$\\
+$5,13,17$ & $2+\beta\phi_n$ & $0$\\
+$3$ & $4+\beta\phi_n$ & $2$\\
+$257$ & $2$ & $0$\\\bottomrule
+\end{tabular}
+\captionof{table}{The primitive product and the primary growth at the step of degree $p$.}\label{tab:36}
+\end{minipage}
+\end{center}
+
+\lead{Ordinary and multiplicative.} At a primitive character the transfer term in the ordinary row has zero value. Thus $\chi(\Theta_n)$ and $\chi(\mathcal L)$ differ by a unit. The same holds at 257 with the nonsplit measure. If a series has first unit in degree $a<\phi_n$, its primitive values all have valuation $a/\phi_n$. Apply this with $a=2$ in \p{15}, \p{23} and \p{24} and $a=4$ in \p{19}. The order changes follow from the vanishing results and \thm{8}.
+
+\lead{Supersingular.} For odd $n$, equation \eqn{1} gives $A_{n-1}U$ up to sign. Its first unit is in degree $2+\deg A_{n-1}$. For even $n$ we obtain $B_{n-1}V$ up to sign, with first unit in degree $2+\deg B_{n-1}+t$. In both cases this is $2+d_{n-1}<\phi_n$, since $d_{n-1}\le p^{n-1}-1+t$, $t\le2$ and $p\ge7$. \thm{2} gives the last column independently.
+
+\lead{Potentially good additive.} Equation \eqn{8} and $h/T^2$ a unit give $v_p(P_n)=2+\beta\phi_n$. The primary group is zero by \thm{9}.
+
+\lead{The cubic tower.} By \p{odd} the primitive product contributes $4+3^{n-1}$, and \p{threeend} gives $2$ for the change in group order. The first step also gives the exact ratio. The prime $17$ splits into three places since $v_3(17^2-1)=2$, while $5,13,257$ remain inert. The component number at $3$ stays two. Indeed over the maximal unramified field the identity component is uniquely divisible by two, so the four geometric components are represented uniquely by inertia-fixed four-torsion. This torsion is tame and its inertia image is a two-group by the quadratic Tate description. The odd ramification degree preserves that image and the action of Frobenius on the invariants. Thus the Tamagawa ratio upstairs to downstairs is $4^2$. The row $(36,-36,0)$ gives $P_1=3\cdot36^2$ and $\mathfrak S_1/\mathfrak S_0=9$.
+
+Subtracting $2+\beta\phi_n$ from the middle column gives the last column in all cases. Multiply (9) through the tower and use $Z_0=0$. \prf
+
+\sub{What cancels}
+At $3,179,277$ the predicted relative order has valuation $2n$. At 23 it has valuation $\sum_{j=1}^{n-1}d_j$, which includes two additional factors of 23 at each even step. At 5 and 13 the growing contribution to the row is absorbed entirely by the change of minimal differential. The factor $\mathfrak S_0$ cancels. Its value and the finiteness of the full Tate--Shafarevich group over $\Q$ remain outside this comparison.
+
+\lead{Conclusion of Theorem A.}
+The good ordinary cases follow from \p{15}, \p{19} and \p{23}. For the supersingular cases use \thm{2} with the data in \p{23}. For the five bad primes use \p{24}, \p{32} and \p{three}. Hence the points stay fixed, and interpolation in each case excludes new zeros at the centre. Together with \p{26} this proves the rank assertions. The primary orders and the comparison of leading terms follow from \thm{10}. \prf
+
+\appendix
+\hypertarget{files}{}\section{Computations and data}\label{sec:data}
+The source archive, published at \url{https://github.com/KokunoYumeto/paper-drafts/releases/tag/relative-bsd-167-cyclotomic-towers-2026-12-14}, contains the manuscript, the scripts and their numerical inputs. Its \texttt{Read me.txt} gives the commands for checking the stored data and for regenerating them. The following files are in the \texttt{calculations} directory.
+
+\begin{center}\begin{minipage}{\linewidth}\small\raggedright
+\begin{tabularx}{\linewidth}{@{}l>{\raggedright\arraybackslash}X@{}}
+\toprule
+Claim & Files in the calculation directory\\\midrule
+Central derivative & \texttt{central.gp}, \texttt{central.py}, \texttt{central.txt}\\
+Signed heights & \texttt{signed.gp}, \texttt{more.gp}, \texttt{last.gp}, \texttt{inert.py}, \texttt{other.gp}\\
+CM rows & \texttt{edges.py}, \texttt{other.cpp}, \texttt{check.py}, \texttt{inert.csv}\\
+Ordinary input & \texttt{ordinary.gp}, \texttt{residues.py}, \texttt{twqc.py}\\
+Twisted symbols & \texttt{manin.py}, \texttt{hecke.cpp}, \texttt{merel.py}, \texttt{twist.cpp}, \texttt{tB.cpp}\\
+Cubic tower & \texttt{cubic.py}, \texttt{cubic.json}\\
+Comparison & \texttt{curvecheck.py}, \texttt{curveF.csv}, \texttt{aux.gp}, \texttt{confirm.py}\\\bottomrule
+\end{tabularx}
+\captionof{table}{Source files by calculation. The archive also contains the row data.}\label{tab:files}
+\end{minipage}\end{center}
+
+For \p{odd} the routine \texttt{cubic.py} takes the table of $b$ from the first twist, translates by $u/17$ and forms the even row independently by \eqn{4}. It checks \eqref{eq:diff}, the Taylor coefficients and the primitive norms for $1\le n\le5$. For a norm it reduces modulo $\Phi_{3^n}(W)$ and expands in $W-1$. The terms have distinct fractional valuations, so the minimum gives the answer after multiplication by $\phi_n$.
+
+The table for $F$ can be read without a computer algebra system. With Python~3.11 or later run \texttt{curvecheck.py} on the stored rows, then \texttt{confirm.py} for the ordinary and signed tests and \texttt{tables.py} for the tables in \p{23}, \p{32} and \p{33}. For $C$ use \texttt{check.py}. Its optional comparison with the $1{,}632$ published coefficients uses the ancillary file of \cite{cx}. The first set of commands checks the consequences of the supplied rows. The separate regeneration commands construct the symbols themselves.
+
+\Needspace{11\baselineskip}\section*{Contributions and provenance}
+\markboth{Contributions and references}{}
+\addcontentsline{toc}{section}{Contributions and provenance}
+Claude Fable 5.2 derived the Fermat-quotient test underlying \lmm{4}, proposed the first-row and second-digit tests and identified the additive patterns at $5$ and $13$. They also identified the cubic specialization of \eqn{9} and computed the first five valuations $5,7,13,31,85$. They wrote the separate point-counting and summation code used for the numerical comparisons. OpenAI GPT-6.3 Astra developed the module presentations, the logarithm determinant, the explicit Tate points and the relative formula, wrote the exact modular-symbol computations and prepared the integrated text.
+
+Fable independently checked the first rows at the 53 good primes through $277$, the second rows at $7,19,23,43$ and the fifteen supersingular height rows for $F$. At $179$ and $277$ the comparison at the second digit is via heights. The analytic coefficients at the two cubed conductors use the exact construction in \p{20}--\p{22}. The \texttt{descent} directory contains \cite{s6} with the code for \p{threecontrol}. The period in \cite[pp.~11--12]{cube} includes the factor $1/\sqrt{D_n^{\rm abs}}$ placed separately in \p{35}.
+
+\begingroup\linespread{1.00}\fontsize{9.65}{11.25}\selectfont
+\renewcommand{\refname}{References}
+\phantomsection\hypertarget{refs}{}\addcontentsline{toc}{section}{References}
+\begin{thebibliography}{99}
+\setlength{\itemsep}{2.1pt plus .5pt minus .9pt}\raggedright
+\setlength{\parsep}{0pt}
+\interlinepenalty=10000
+\bibitem{ars} A.~Agashe, K.~Ribet and W.~A.~Stein, \href{https://wstein.org/papers/ars-manin/agashe-ribet-stein-the_manin_constant.pdf}{The Manin constant}. \emph{Pure Appl. Math. Q.} \textbf{2} (2006), 617--636.
+\bibitem{ang} A.~Angurel, \href{https://arxiv.org/pdf/2504.20759v2}{Kolyvagin systems of rank 0 and the structure of the Selmer group of elliptic curves over abelian extensions}. \href{https://arxiv.org/abs/2504.20759v2}{arXiv:2504.20759v2} (2026).
+\bibitem{ban} B.~S.~Banwait, \href{https://arxiv.org/pdf/2609.08431v1}{Second derivatives of $p$-adic $L$-functions and the Shafarevich--Tate group of rank-two CM elliptic curves}. \href{https://arxiv.org/abs/2609.08431v1}{arXiv:2609.08431v1} (2026).
+\bibitem{bp} D.~Bernardi and B.~Perrin-Riou, \href{https://www.persee.fr/doc/cras_0764-4442_1993_num_317_3_57329}{Variante $p$-adique de la conjecture de Birch et Swinnerton-Dyer (le cas supersingulier)}. \emph{C. R. Acad. Sci. Paris Sér. I Math.} \textbf{317} (1993), 227--232. \href{https://doi.org/10.3406/cras.1993.57329}{doi:10.3406/cras.1993.57329}.
+\bibitem{cdt} F.~Calegari, V.~Dimitrov and Y.~Tang, \href{https://arxiv.org/pdf/2109.09040v4}{The unbounded denominators conjecture}. \href{https://arxiv.org/abs/2109.09040v4}{arXiv:2109.09040v4} (2024).
+\bibitem{cas} F.~Castella, \href{https://arxiv.org/pdf/2502.19618v2}{A formula of Perrin-Riou and characteristic power series of signed Selmer groups}. \href{https://arxiv.org/abs/2502.19618v2}{arXiv:2502.19618v2} (2025).
+\bibitem{ces} K.~\v{C}esnavi\v{c}ius, \href{https://arxiv.org/pdf/1703.02951v3}{The Manin constant in the semistable case}. \href{https://arxiv.org/abs/1703.02951v3}{arXiv:1703.02951v3} (2018).
+\bibitem{cx} X.~Chang and Y.~Xiao, \href{https://arxiv.org/pdf/2611.38422v1}{The $p$-primary Tate--Shafarevich groups of the rank-two CM elliptic curve $y^2=x^3+39x$ for primes $p<30000$}. \href{https://arxiv.org/abs/2611.38422v1}{arXiv:2611.38422v1} (2026). Includes the \href{https://arxiv.org/src/2611.38422v1}{ancillary data}, \texttt{anc/inert\_primes.csv}.
+\bibitem{cln} Z.~Chi, S.~Liu and P.~Nie, \href{https://arxiv.org/pdf/2610.25672v2}{On the Manin constant}. \href{https://arxiv.org/abs/2610.25672v2}{arXiv:2610.25672v2} (2026).
+\bibitem{chn} F.~Chnaras, \href{https://arxiv.org/pdf/2502.16910v1}{On the cyclotomic Iwasawa invariants of elliptic curves of rank one}. \href{https://arxiv.org/abs/2502.16910v1}{arXiv:2502.16910v1} (2025).
+\bibitem{chou} M.~Chou, \href{https://arxiv.org/pdf/1711.00412v2}{Torsion of rational elliptic curves over the maximal abelian extension of $\Q$}. \href{https://arxiv.org/abs/1711.00412v2}{arXiv:1711.00412v2} (2018).
+\bibitem{cole} R.~F.~Coleman, \href{https://doi.org/10.1007/BF01390028}{Division values in local fields}. \emph{Invent. Math.} \textbf{53} (1979), 91--116.
+\bibitem{del98} D.~Delbourgo, \href{https://doi.org/10.1023/A:1000408925932}{Iwasawa theory for elliptic curves at unstable primes}. \emph{Compos. Math.} \textbf{113} (1998), 123--153.
+\bibitem{del02} D.~Delbourgo, \href{https://doi.org/10.1006/jnth.2001.2755}{On the $p$-adic Birch, Swinnerton--Dyer conjecture for non-semistable reduction}. \emph{J. Number Theory} \textbf{95} (2002), 38--71.
+\bibitem{dh} S.~Devalapurkar and J.~Halliday, \href{https://arxiv.org/pdf/1712.04921v1}{The Dieudonné modules and Ekedahl--Oort types of Jacobians of hyperelliptic curves in odd characteristic}. \href{https://arxiv.org/abs/1712.04921v1}{arXiv:1712.04921v1} (2017).
+\bibitem{gl} R.~Gajek-Leonard, \href{https://arxiv.org/pdf/2302.05748v4}{Iwasawa invariants of modular forms with $a_p=0$}. \href{https://arxiv.org/abs/2302.05748v4}{arXiv:2302.05748v4} (2025).
+\bibitem{gr} R.~Greenberg, \href{https://arxiv.org/pdf/math/9809206v1}{Iwasawa theory for elliptic curves}. \href{https://arxiv.org/abs/math/9809206v1}{arXiv:math/9809206v1} (1998).
+\bibitem{ka} K.~Kato, \href{https://www.numdam.org/item/AST_2004__295__117_0.pdf}{$p$-adic Hodge theory and values of zeta functions of modular forms}. \emph{Astérisque} \textbf{295} (2004), 117--290.
+\bibitem{ki} C.-H.~Kim and M.~Kurihara, \href{https://kurihara.math.keio.ac.jp/RefinedConjectures\%28KimKuirhara\%29.pdf}{On the refined conjectures on Fitting ideals of Selmer groups of elliptic curves with supersingular reduction}. \emph{Int. Math. Res. Not. IMRN} \textbf{2021}, no.~14, 10559--10599. \href{https://doi.org/10.1093/imrn/rnz129}{doi:10.1093/imrn/rnz129}.
+\bibitem{kn} C.-H.~Kim and K.~Nakamura, \href{https://arxiv.org/pdf/1808.07726v2}{Remarks on Kato's Euler systems for elliptic curves with additive reduction}. \href{https://arxiv.org/abs/1808.07726v2}{arXiv:1808.07726v2} (2019).
+\bibitem{ko} T.~Kitajima and R.~Otsuki, \href{https://arxiv.org/pdf/1607.03612v1}{On the plus and the minus Selmer groups for elliptic curves at supersingular primes}. \href{https://arxiv.org/abs/1607.03612v1}{arXiv:1607.03612v1} (2016).
+\bibitem{kob} S.-i.~Kobayashi, \href{https://doi.org/10.1007/s00222-002-0265-4}{Iwasawa theory for elliptic curves at supersingular primes}. \emph{Invent. Math.} \textbf{152} (2003), 1--36.
+\bibitem{lpp} A.~Lei, R.~Pollack and N.~Pratap, \href{https://arxiv.org/pdf/2412.16629v3}{On the Iwasawa invariants of Mazur--Tate elements of elliptic curves at additive primes}. \href{https://arxiv.org/abs/2412.16629v3}{arXiv:2412.16629v3} (2026). See also \href{https://doi.org/10.1093/qmath/haag041}{\emph{Q. J. Math.}, doi:10.1093/qmath/haag041}.
+\bibitem{mt} B.~Mazur and J.~Tate, \href{https://doi.org/10.1215/S0012-7094-87-05431-7}{Refined conjectures of the ``Birch and Swinnerton-Dyer type''}. \emph{Duke Math. J.} \textbf{54} (1987), 711--750.
+\bibitem{pr} B.~Perrin-Riou, \href{https://arxiv.org/pdf/math/0109227v1}{Arithmétique des courbes elliptiques à réduction supersingulière en $p$}. \href{https://arxiv.org/abs/math/0109227v1}{arXiv:math/0109227v1} (2001).
+\bibitem{pos} R.~Pollack, \href{https://doi.org/10.1215/S0012-7094-03-11835-9}{On the $p$-adic $L$-function of a modular form at a supersingular prime}. \emph{Duke Math. J.} \textbf{118} (2003), 523--558.
+\bibitem{pol} R.~Pollack, \href{https://arxiv.org/pdf/math/0407393v1}{An algebraic version of a theorem of Kurihara}. \href{https://arxiv.org/abs/math/0407393v1}{arXiv:math/0407393v1} (2004).
+\bibitem{pru} R.~Pollack and K.~Rubin, \href{https://arxiv.org/pdf/math/0509604v1}{The main conjecture for CM elliptic curves at supersingular primes}. \emph{Ann. of Math.} (2) \textbf{159} (2004), 447--464. \href{https://arxiv.org/abs/math/0509604v1}{arXiv:math/0509604v1}.
+\bibitem{ps} B.~Poonen and M.~Stoll, \href{https://arxiv.org/pdf/math/9911267v1}{The Cassels--Tate pairing on polarized abelian varieties}. \href{https://arxiv.org/abs/math/9911267v1}{arXiv:math/9911267v1} (1999).
+\bibitem{roy} M.~Roy, \href{https://arxiv.org/pdf/1901.02115v2}{Paramodular forms coming from elliptic curves}. \href{https://arxiv.org/abs/1901.02115v2}{arXiv:1901.02115v2} (2021).
+\bibitem{sch} R.~Schmidt, \href{https://math.ou.edu/~rschmidt/papers/gl2.pdf}{Some remarks on local newforms for $\mathrm{GL}(2)$}. \emph{J. Ramanujan Math. Soc.} \textbf{17} (2002), 115--147.
+\bibitem{shiga} A.~Shiga, \href{https://arxiv.org/pdf/2602.19861v3}{Nontrivial torsion in the Tate--Shafarevich group of elliptic curves via visibility and twists}. \href{https://arxiv.org/abs/2602.19861v3}{arXiv:2602.19861v3} (2026).
+\bibitem{su} C.~Skinner and E.~Urban, \href{https://www.math.columbia.edu/~urban/eurp/MC.pdf}{The Iwasawa main conjectures for $\mathrm{GL}_2$}. \emph{Invent. Math.} \textbf{195} (2014), 1--277. \href{https://doi.org/10.1007/s00222-013-0448-1}{doi:10.1007/s00222-013-0448-1}.
+\bibitem{stein} W.~A.~Stein, \href{https://wstein.org/books/modform/modform/modular_symbols.html}{General modular symbols}. In \emph{Modular Forms, a Computational Approach}, online edition, version~0.1.
+\bibitem{tong} M.~Tong, \href{https://hexagonmath.org/2612.01664v1}{Three-torsion in the Tate--Shafarevich groups of quadratic twists of BSD twins}. Hexagon 2612.01664v1 (2026).
+\bibitem{sw} W.~Stein and C.~Wuthrich, \href{https://wstein.org/papers/shark/shark.pdf}{Algorithms for the arithmetic of elliptic curves using Iwasawa theory}. \emph{Math. Comp.} \textbf{82} (2013), 1757--1792.
+\bibitem{wut} C.~Wuthrich, \href{https://www.maths.nottingham.ac.uk/plp/pmzcw/download/modsym.pdf}{Numerical modular symbols for elliptic curves}. \emph{Math. Comp.} \textbf{87} (2018), 2393--2423. \href{https://doi.org/10.1090/mcom/3274}{doi:10.1090/mcom/3274}.
+\bibitem{s6} \emph{Three-torsion and the cubic tower}. Unpublished AI-created research note, OpenAI GPT-6.3 Astra (Codex, reasoning effort max), 13 December 2026, Theorems 1--3. Source and calculations in the directory \texttt{descent} of the source archive, \url{https://github.com/KokunoYumeto/paper-drafts/releases/tag/relative-bsd-167-cyclotomic-towers-2026-12-14}.
+\bibitem{cube} \emph{Rank two through the cubic tower}. Unpublished AI-created manuscript, OpenAI GPT-6.3 Astra (Codex, reasoning effort max), 14 December 2026, pp.~8--12.
+\end{thebibliography}
+\endgroup
+\end{document}
