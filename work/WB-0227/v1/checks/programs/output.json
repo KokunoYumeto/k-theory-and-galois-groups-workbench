@@ -1,0 +1,62 @@
+{
+  "binomial_product_identities": 121,
+  "bounded_characteristic_gm_cases": 440,
+  "lagrange_basis_identities": 90,
+  "limitations": "Finite polynomial controls only; no scheme-theoretic or human verification.",
+  "r3_obstruction": "m=1 nonintegral; m=2 integral, with coefficient 2t^2-t",
+  "scaled_integrality_cases": 650,
+  "small_bounds": [
+    {
+      "factorial_bound": 1,
+      "r": 1,
+      "sharp_lcm": 1
+    },
+    {
+      "factorial_bound": 1,
+      "r": 2,
+      "sharp_lcm": 1
+    },
+    {
+      "factorial_bound": 2,
+      "r": 3,
+      "sharp_lcm": 2
+    },
+    {
+      "factorial_bound": 6,
+      "r": 4,
+      "sharp_lcm": 6
+    },
+    {
+      "factorial_bound": 24,
+      "r": 5,
+      "sharp_lcm": 12
+    },
+    {
+      "factorial_bound": 120,
+      "r": 6,
+      "sharp_lcm": 60
+    },
+    {
+      "factorial_bound": 720,
+      "r": 7,
+      "sharp_lcm": 60
+    },
+    {
+      "factorial_bound": 5040,
+      "r": 8,
+      "sharp_lcm": 420
+    },
+    {
+      "factorial_bound": 40320,
+      "r": 9,
+      "sharp_lcm": 840
+    },
+    {
+      "factorial_bound": 362880,
+      "r": 10,
+      "sharp_lcm": 2520
+    }
+  ],
+  "status": "all exact finite controls passed",
+  "two_variable_vandermonde_cases": 91
+}

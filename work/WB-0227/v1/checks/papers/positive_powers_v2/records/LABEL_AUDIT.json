@@ -1,0 +1,189 @@
+{
+  "all_labels": 66,
+  "formal_statements": [
+    {
+      "type": "definition",
+      "label": "def-pp-quasi"
+    },
+    {
+      "type": "maintheorem",
+      "label": "thm-pp-main-existence"
+    },
+    {
+      "type": "maintheorem",
+      "label": "thm-pp-main-counterexample"
+    },
+    {
+      "type": "maintheorem",
+      "label": "thm-pp-main-descent"
+    },
+    {
+      "type": "maintheorem",
+      "label": "thm-pp-main-torsion"
+    },
+    {
+      "type": "maintheorem",
+      "label": "thm-pp-main-nilpotent"
+    },
+    {
+      "type": "maintheorem",
+      "label": "thm-pp-main-generic-rational"
+    },
+    {
+      "type": "maintheorem",
+      "label": "thm-pp-main-generic-integral"
+    },
+    {
+      "type": "corollary",
+      "label": "cor-pp-main-generic-components"
+    },
+    {
+      "type": "lemma",
+      "label": "lem-pp-vandermonde"
+    },
+    {
+      "type": "example",
+      "label": "ex-pp-dilation"
+    },
+    {
+      "type": "example",
+      "label": "ex-pp-no-common-dilation"
+    },
+    {
+      "type": "lemma",
+      "label": "lem-pp-identity-kernel"
+    },
+    {
+      "type": "lemma",
+      "label": "lem-pp-torsion-compact"
+    },
+    {
+      "type": "example",
+      "label": "ex-pp-torsion-finiteness"
+    },
+    {
+      "type": "corollary",
+      "label": "cor-pp-field"
+    },
+    {
+      "type": "lemma",
+      "label": "lem-pp-artinian-restriction"
+    },
+    {
+      "type": "proposition",
+      "label": "prop-pp-artinian"
+    },
+    {
+      "type": "example",
+      "label": "ex-pp-nonflat"
+    },
+    {
+      "type": "lemma",
+      "label": "lem-pp-rational"
+    },
+    {
+      "type": "lemma",
+      "label": "lem-pp-module"
+    },
+    {
+      "type": "example",
+      "label": "ex-pp-nonnormal"
+    },
+    {
+      "type": "lemma",
+      "label": "lem-pp-primary-denominator"
+    },
+    {
+      "type": "proposition",
+      "label": "prop-pp-primary"
+    },
+    {
+      "type": "lemma",
+      "label": "lem-pp-closed-patch"
+    },
+    {
+      "type": "proposition",
+      "label": "prop-pp-noetherian"
+    },
+    {
+      "type": "lemma",
+      "label": "lem-pp-localization"
+    },
+    {
+      "type": "remark",
+      "label": "rem-pp-constant-errors"
+    },
+    {
+      "type": "lemma",
+      "label": "lem-pp-witnesses"
+    },
+    {
+      "type": "proposition",
+      "label": "prop-pp-rational-base"
+    },
+    {
+      "type": "lemma",
+      "label": "lem-pp-generic-field"
+    },
+    {
+      "type": "lemma",
+      "label": "lem-pp-generic-dvr"
+    },
+    {
+      "type": "lemma",
+      "label": "lem-pp-generic-specialization"
+    },
+    {
+      "type": "remark",
+      "label": "rem-pp-generic-curve"
+    },
+    {
+      "type": "lemma",
+      "label": "lem-pp-generic-dilation"
+    },
+    {
+      "type": "corollary",
+      "label": "cor-pp-generic-companions"
+    },
+    {
+      "type": "example",
+      "label": "ex-pp-generic-arithmetic"
+    },
+    {
+      "type": "example",
+      "label": "ex-pp-generic-nonqc"
+    },
+    {
+      "type": "example",
+      "label": "ex-pp-generic-cyclic"
+    },
+    {
+      "type": "example",
+      "label": "ex-pp-generic-nonflat"
+    },
+    {
+      "type": "remark",
+      "label": "rem-pp-counter-controls"
+    },
+    {
+      "type": "lemma",
+      "label": "lem-pp-binomial-algebras"
+    },
+    {
+      "type": "corollary",
+      "label": "cor-pp-geometric-torsion"
+    },
+    {
+      "type": "example",
+      "label": "ex-pp-sharp-r3"
+    },
+    {
+      "type": "example",
+      "label": "ex-pp-infinite-order"
+    }
+  ],
+  "unique": true,
+  "references_resolved": true,
+  "exact_macros_once": true,
+  "blank_author": true
+}

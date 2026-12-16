@@ -1,0 +1,18 @@
+PASS pi_1 is a homomorphism (all 11 relators -> 1)
+PASS pi_2 is a homomorphism (all 11 relators -> 1)
+PASS pi_3 is a homomorphism (all 11 relators -> 1)
+PASS pi_4 is a homomorphism (all 11 relators -> 1)
+PASS pi_5 is a homomorphism (all 11 relators -> 1)
+PASS folding map is a homomorphism
+PASS pentagon commutator table
+   images: {}
+PASS zeta has order 163 in k
+PASS xi with xi^3 + xi + 1 = 0 found
+PASS c0(-u) = c0(u)
+PASS c0(2u) = c0(u)^2
+PASS all b_k lie in F_2
+   support of B: 72 terms; first: [2, 3, 5, 9, 10, 14, 15, 17, 18, 24, 29, 31]
+PASS B has a coefficient outside {0,161}
+PASS B(1) = 0 (even support size)
+PASS B(zeta) = xi^2/(zeta-1)^2
+ALL PASS 15

@@ -1,0 +1,400 @@
+{
+  "all_assertions_passed": true,
+  "characteristic_two_obstruction": {
+    "generator_is_not_killed_by_two": true,
+    "generator_square_in_G_F2": [
+      0,
+      1
+    ],
+    "identity_in_G_F2": [
+      0,
+      0
+    ],
+    "two_times_one_in_additive_F2": 0
+  },
+  "finite_ring_controls": [
+    {
+      "additive_pairs_checked": 4,
+      "all_assertions_passed": true,
+      "generator_order": 4,
+      "generator_square": [
+        0,
+        1
+      ],
+      "interpolating_value_at_one": [
+        0,
+        1
+      ],
+      "modulus": 2,
+      "point_count": 4,
+      "point_pairs_checked": 16,
+      "point_triples_checked": 64
+    },
+    {
+      "additive_pairs_checked": 9,
+      "all_assertions_passed": true,
+      "generator_order": 3,
+      "generator_square": [
+        2,
+        1
+      ],
+      "interpolating_value_at_one": [
+        2,
+        1
+      ],
+      "modulus": 3,
+      "point_count": 3,
+      "point_pairs_checked": 9,
+      "point_triples_checked": 27
+    },
+    {
+      "additive_pairs_checked": 16,
+      "all_assertions_passed": true,
+      "generator_order": 8,
+      "generator_square": [
+        2,
+        1
+      ],
+      "interpolating_value_at_one": [
+        2,
+        1
+      ],
+      "modulus": 4,
+      "point_count": 8,
+      "point_pairs_checked": 64,
+      "point_triples_checked": 512
+    },
+    {
+      "additive_pairs_checked": 25,
+      "all_assertions_passed": true,
+      "generator_order": 5,
+      "generator_square": [
+        2,
+        1
+      ],
+      "interpolating_value_at_one": [
+        2,
+        1
+      ],
+      "modulus": 5,
+      "point_count": 5,
+      "point_pairs_checked": 25,
+      "point_triples_checked": 125
+    },
+    {
+      "additive_pairs_checked": 64,
+      "all_assertions_passed": true,
+      "generator_order": 16,
+      "generator_square": [
+        2,
+        1
+      ],
+      "interpolating_value_at_one": [
+        2,
+        1
+      ],
+      "modulus": 8,
+      "point_count": 16,
+      "point_pairs_checked": 256,
+      "point_triples_checked": 4096
+    },
+    {
+      "additive_pairs_checked": 256,
+      "all_assertions_passed": true,
+      "generator_order": 32,
+      "generator_square": [
+        2,
+        1
+      ],
+      "interpolating_value_at_one": [
+        2,
+        1
+      ],
+      "modulus": 16,
+      "point_count": 32,
+      "point_pairs_checked": 1024,
+      "point_triples_checked": 32768
+    }
+  ],
+  "input": {
+    "integer_power_radius": 16,
+    "moduli": [
+      2,
+      3,
+      4,
+      5,
+      8,
+      16
+    ]
+  },
+  "integer_power_controls": [
+    {
+      "coordinates": [
+        -16,
+        136
+      ],
+      "exponent": -16
+    },
+    {
+      "coordinates": [
+        -15,
+        120
+      ],
+      "exponent": -15
+    },
+    {
+      "coordinates": [
+        -14,
+        105
+      ],
+      "exponent": -14
+    },
+    {
+      "coordinates": [
+        -13,
+        91
+      ],
+      "exponent": -13
+    },
+    {
+      "coordinates": [
+        -12,
+        78
+      ],
+      "exponent": -12
+    },
+    {
+      "coordinates": [
+        -11,
+        66
+      ],
+      "exponent": -11
+    },
+    {
+      "coordinates": [
+        -10,
+        55
+      ],
+      "exponent": -10
+    },
+    {
+      "coordinates": [
+        -9,
+        45
+      ],
+      "exponent": -9
+    },
+    {
+      "coordinates": [
+        -8,
+        36
+      ],
+      "exponent": -8
+    },
+    {
+      "coordinates": [
+        -7,
+        28
+      ],
+      "exponent": -7
+    },
+    {
+      "coordinates": [
+        -6,
+        21
+      ],
+      "exponent": -6
+    },
+    {
+      "coordinates": [
+        -5,
+        15
+      ],
+      "exponent": -5
+    },
+    {
+      "coordinates": [
+        -4,
+        10
+      ],
+      "exponent": -4
+    },
+    {
+      "coordinates": [
+        -3,
+        6
+      ],
+      "exponent": -3
+    },
+    {
+      "coordinates": [
+        -2,
+        3
+      ],
+      "exponent": -2
+    },
+    {
+      "coordinates": [
+        -1,
+        1
+      ],
+      "exponent": -1
+    },
+    {
+      "coordinates": [
+        0,
+        0
+      ],
+      "exponent": 0
+    },
+    {
+      "coordinates": [
+        1,
+        0
+      ],
+      "exponent": 1
+    },
+    {
+      "coordinates": [
+        2,
+        1
+      ],
+      "exponent": 2
+    },
+    {
+      "coordinates": [
+        3,
+        3
+      ],
+      "exponent": 3
+    },
+    {
+      "coordinates": [
+        4,
+        6
+      ],
+      "exponent": 4
+    },
+    {
+      "coordinates": [
+        5,
+        10
+      ],
+      "exponent": 5
+    },
+    {
+      "coordinates": [
+        6,
+        15
+      ],
+      "exponent": 6
+    },
+    {
+      "coordinates": [
+        7,
+        21
+      ],
+      "exponent": 7
+    },
+    {
+      "coordinates": [
+        8,
+        28
+      ],
+      "exponent": 8
+    },
+    {
+      "coordinates": [
+        9,
+        36
+      ],
+      "exponent": 9
+    },
+    {
+      "coordinates": [
+        10,
+        45
+      ],
+      "exponent": 10
+    },
+    {
+      "coordinates": [
+        11,
+        55
+      ],
+      "exponent": 11
+    },
+    {
+      "coordinates": [
+        12,
+        66
+      ],
+      "exponent": 12
+    },
+    {
+      "coordinates": [
+        13,
+        78
+      ],
+      "exponent": 13
+    },
+    {
+      "coordinates": [
+        14,
+        91
+      ],
+      "exponent": 14
+    },
+    {
+      "coordinates": [
+        15,
+        105
+      ],
+      "exponent": 15
+    },
+    {
+      "coordinates": [
+        16,
+        120
+      ],
+      "exponent": 16
+    }
+  ],
+  "purpose": "Exact algebra and finite controls for one explicit group model; not a proof of the general theorem.",
+  "runtime": {
+    "dependencies": [
+      "Python 3 standard library: itertools, json, sys"
+    ],
+    "python_version": "3.13.1"
+  },
+  "symbolic_integer_polynomial_controls": [
+    {
+      "name": "associativity_second_coordinate",
+      "nonzero_residual_coefficients": []
+    },
+    {
+      "name": "interpolating_map_addition_first_coordinate",
+      "nonzero_residual_coefficients": []
+    },
+    {
+      "name": "interpolating_map_addition_second_coordinate",
+      "nonzero_residual_coefficients": []
+    },
+    {
+      "name": "interpolating_map_satisfies_relation",
+      "nonzero_residual_coefficients": []
+    },
+    {
+      "name": "inverse_product_second_coordinate_equals_relation",
+      "nonzero_residual_coefficients": []
+    },
+    {
+      "name": "relation_preserved_by_inverse",
+      "nonzero_residual_coefficients": []
+    },
+    {
+      "name": "relation_preserved_by_product",
+      "nonzero_residual_coefficients": []
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+PASS x(2P) = (x^4-8x)/(4(x^3+1))
+PASS x(3P) = (x^9-96x^6+48x^3+64)/(9x^2(x^3+4)^2)
+PASS x(2P)-x = -3x(x^3+4)/(4(x^3+1))
+PASS cross-multiplied numerator
+PASS psi_5 = 5x^12+380x^9-240x^6-1600x^3-256
+PASS coefficient valuations 1,1,1,2,0
+PASS Newton polygon one segment of slope -1/12
+PASS derived subgroup = {1, r^4}
+PASS det(c) = -1 = t^2
+PASS det kernel = {1,r^4,r^2c,r^6c}
+PASS (r^2c)^2 = r^4
+PASS prod_{j!=i}(a_j-a_i) = 5 a_i^4
+PASS x^4+x+2 irreducible over F_3
+PASS delta^9 = -delta has solutions, all with delta^8 = -1
+PASS B alternating on samples
+PASS B skew on samples
+PASS adjoint of zeta5 is zeta5^9 = zeta5^-1
+PASS similitudes S(u)=a u^3 exist and all have a^40 = -1
+ALL PASS 18

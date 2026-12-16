@@ -1,0 +1,3 @@
+Y^2 - (X^3 - B(A^2-4B)X) mod E': 0
+E' expansion: -A*B*x + A*x**3 - B**2 + x**4
+dw/dt numerator: t*(t - 8)  w(8) = 1

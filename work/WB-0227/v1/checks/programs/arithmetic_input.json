@@ -1,0 +1,4 @@
+{
+  "moduli": [2, 3, 4, 5, 8, 16],
+  "integer_power_radius": 16
+}

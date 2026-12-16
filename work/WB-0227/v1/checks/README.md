@@ -1,0 +1,3 @@
+# Check records
+
+`REFEREE_positive_powers_v2.md` is the writing run's whole-paper review of the final manuscript; `papers/positive_powers_v2/` holds its check events (current and historical), its crosswalk from labels to check events, its account of the decisive steps, its literature additions and its reading, revision, source-access, program-run and label records (the VOL_I_A_TOWER papers run, checkpoint 35 of 4 December 2026). `programs/` holds the two programs named in the paper, with their expected outputs and README; they were rerun on 16 December 2026 with Python 3.13.1, and each output equals its file.

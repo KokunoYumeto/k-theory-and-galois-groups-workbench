@@ -1,0 +1,15 @@
+# Changes from accepted 132-page v1 to proposed 138-page v2
+
+The accepted v1 directory and historical freezes are preserved byte-for-byte. The manuscript delta is exactly paper.tex plus the two new inputs adjacent_weights.tex and step17_comparison.tex. The 41 other top-level TeX files are unchanged. All 81 earlier formal statement bodies are byte-identical under the same labels; their numbering is unchanged, while page locations reflect the new edition.
+
+Section 25 proves integral splitting of every pair of adjacent closed lower-central weights for an odd-prime finite-rank free pro-p group whose action agrees with the retained marked power action modulo Gamma_3. It proves the IA-depth induction, compact finite freeness, the integral projector, nontrivial-character uniqueness, trivial-character qualification and marking covariance. It checks the actual standard tangential action from Nakamura–Schneps. Its exact controls include p=2 failure, insufficient conjugator depth, a congruence character without a unit separator, strict weakening of the normalized group formula, and marking dependence.
+
+The original normalized rank-two statement was independently reconstructed before opening the producing proof. Root proposed the arbitrary-finite-rank/modulo-Gamma_3 refinement after that freeze. The new text credits the supplied earlier lemma and the known Koch–Kukkuk–Labute theorem. It does not assert simultaneous splitting, unmarked outer invariance or the same hypothesis for the arithmetic source H.
+
+Section 26 integrates the corrected, bounded Telegram003 comparison of raw cocycle parity, coefficient twist, split class quotient, cohomological degree and direct-limit Kummer duality. It visibly restricts the common weights to w>=3 and imports no analytic conclusion. Unaffected theorems and remaining open kernel questions are unchanged.
+
+The driver adds the adjacent result to the abstract/navigation, includes the two sections, records the post-freeze method distinction and adds three source keys. There are four new formal statements, all with valid unique type-ihara-name labels. Theorem 25.2 uses the actual historical adjacent source ID; three auxiliary labels remain LOCAL proposals. The local tables contain 85 statements and 315 events, including all 222 historical rows unchanged. Root's whole-v2 nonauthor review is pending, so no final root event is inserted.
+
+Fresh modular and standalone builds each have 138 pages. All 138 extracted texts match across forms; the two inherited one-line spacing differences remain on pages 25 and 119, with all other page RGB pixels identical at 150 dpi. Every modular page and both differing standalone lines were individually viewed by the author. The page 13–88 records transparently recover actual earlier views from the continuation summary after their session-memory timestamps were lost. The suspected Lemma 3.1 corestriction typo was a reading mistake and caused no edit.
+
+No global table, original source, accepted-v1 file or historical frozen report was modified. No mathematical program was changed or needlessly rerun, and no external publication or author notification occurred.

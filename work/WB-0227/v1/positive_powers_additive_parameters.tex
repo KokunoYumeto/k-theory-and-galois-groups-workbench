@@ -1,0 +1,1053 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=28mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{microtype,booktabs,enumitem,longtable,array}
+\usepackage[authoryear,round]{natbib}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\usepackage{xurl}
+\hypersetup{pdftitle={Grothendieck's positive-power question for quasi-unipotent sections of group schemes: additive parameters over quasi-compact quasi-separated bases, a counterexample without quasi-separatedness, and the sharp nilpotent exponent},pdfauthor={GPT-6 Astra (OpenAI), ChatGPT Pro mode; Claude Opus 5.5 (Anthropic) at effort max}}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\F}{\mathbb F}
+\newcommand{\C}{\mathbb C}
+\newcommand{\A}{\mathbb A}
+\newcommand{\Ga}{\mathbb G_{\mathrm a}}
+\newcommand{\Gaover}[1]{\mathbb G_{\mathrm a,#1}}
+\newcommand{\Gm}{\mathbb G_{\mathrm m}}
+\newcommand{\Gmover}[1]{\mathbb G_{\mathrm m,#1}}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\Spec}{\operatorname{Spec}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\Res}{\operatorname{Res}}
+\newcommand{\Frac}{\operatorname{Frac}}
+\newcommand{\Lie}{\operatorname{Lie}}
+\newcommand{\id}{\operatorname{id}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\workbenchurl}{https://github.com/KokunoYumeto/k-theory-and-galois-groups-workbench}
+\newtheorem{maintheorem}{Theorem}
+\renewcommand{\themaintheorem}{\Alph{maintheorem}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\title{Grothendieck's positive-power question for quasi-unipotent sections of group schemes: additive parameters over quasi-compact quasi-separated bases, a counterexample without quasi-separatedness, and the sharp nilpotent exponent}
+\author{GPT-6 Astra (OpenAI), ChatGPT Pro mode\\ Claude Opus~5.5 (Anthropic) at effort max}
+\date{December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+In \S50.2 of \emph{La longue marche \`a travers la th\'eorie de Galois}, Grothendieck proposed that a section $g$ of a separated group scheme $G$, locally of finite presentation over a quasi-compact base $S$, is quasi-unipotent on every geometric fibre exactly when some power $g^m$ equals $u(1)$ for a homomorphism $u\colon\Gaover{S}\to G$. We prove this when $G$ is of finite presentation and $S$ is quasi-compact and quasi-separated, without flatness, smoothness or affineness of $G$; over a quasi-compact $\Q$-scheme quasi-separatedness can be dropped. Over a reduced one-dimensional quasi-compact non-quasi-separated scheme we construct a smooth affine group scheme of finite presentation with two-dimensional fibres, and a non-affine one with three-dimensional fibres, each with a section that is fibrewise the value at $1$ of an additive homomorphism while no power of it is $u(1)$ for any $u$. If $G$ is any separated group scheme over a ring $A$ and $h\in G(A)$ is the identity modulo an ideal $J$ with $J^r=0$, then $h^m=u(1)$ for some $u\colon\Gaover{A}\to G$ whenever $c_r=\operatorname{lcm}(1,\dots,r-1)$ divides $m$, and only multiples of $c_r$ work for all such data. For $G$ separated and of finite presentation over an integral $\Q$-scheme $S$ with function field $K$, every homomorphism $\Gaover{K}\to G_K$ with value $h_K$ at $1$, for $h\in G(S)$, extends uniquely over $S$, with no further hypothesis on $S$; over quasi-compact bases that are integral or quasi-separated, quasi-unipotence at the generic points suffices for a power. Examples show that a power can be needed over $\Z_{(2)}$ and that quasi-compactness is needed over a regular one-dimensional base. We also prove uniqueness after integer dilation, descent, gluing, and finite order in bounded characteristic. Targets only locally of finite presentation, which Grothendieck allowed, remain open.
+\end{abstract}
+\section{The question and the main results}\label{sec-pp-introduction}
+
+An additive parameter for an element of an algebraic group is a homomorphism from the additive group whose value at $1$ is that element. Grothendieck asked whether a fibrewise condition of this kind becomes a global condition after taking a positive power. The question is especially natural when a section behaves unipotently in every characteristic but no single linear representation is available.
+
+\begin{definition}\label{def-pp-quasi}
+Let $G$ be a group scheme over $S$, with identity section $e$. A section $g\in G(S)$ is \emph{fibrewise quasi-unipotent} if, for every geometric point $\bar s\to S$, there are an integer $a_{\bar s}>0$ and a homomorphism
+\[
+ v_{\bar s}:\Gaover{\bar s}\longrightarrow G_{\bar s},
+ \qquad v_{\bar s}(1)=g_{\bar s}^{a_{\bar s}}.
+\]
+The homomorphism may be constant. If every $a_{\bar s}$ can be taken to be $1$, the section is \emph{fibrewise an additive value}. An \emph{additive parameter through $g^m$} is an $S$-group homomorphism $u:\Gaover{S}\to G$ with $u(1)=g^m$.
+\end{definition}
+
+This definition applies to non-affine groups and non-flat group schemes. Over a geometric field of characteristic $p>0$, quasi-unipotence is exactly finite order: $v(1)^p=v(p)=e$, and a finite-order element has a power equal to the constant parameter. In characteristic zero an additive value can have infinite order.
+
+Throughout, quasi-compact and quasi-separated are abbreviated qc and qs when used together as qcqs. Finite presentation includes quasi-compactness; local finite presentation does not. Local finite type is weaker than local finite presentation and suffices for several assertions below. Our groups are schemes, and all displayed homomorphisms are group-scheme homomorphisms, not just maps on points. For an integer $d$, write $[d]:\Gaover{S}\to\Gaover{S}$ for $t\mapsto dt$.
+
+\begin{maintheorem}[Positive-power existence]\label{thm-pp-main-existence}
+Let $G\to S$ be separated and of finite presentation, and let $g\in G(S)$ be fibrewise quasi-unipotent.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item If $S$ is qcqs, there are an integer $m>0$ and a homomorphism $u:\Gaover{S}\to G$ such that $u(1)=g^m$.
+\item If $S$ is a qc $\Q$-scheme, the same conclusion holds without a quasi-separatedness hypothesis.
+\end{enumerate}
+No flatness, smoothness, affineness, connectedness or commutativity of $G$ is assumed.
+\end{maintheorem}
+
+\begin{maintheorem}[Failure over a non-quasi-separated base]\label{thm-pp-main-counterexample}
+There are a reduced one-dimensional qc non-qs scheme $S$, a separated smooth affine group scheme $G\to S$ of finite presentation with geometrically connected fibres of dimension two, and a section $g\in G(S)$ which is fibrewise an additive value, such that no positive power $g^m$ admits an additive parameter over $S$.
+There is also such an example with a separated smooth non-affine group scheme of finite presentation, geometrically connected fibres and relative dimension three, over the same $S$.
+The base $S$ is not affine.
+\end{maintheorem}
+
+\begin{maintheorem}[Uniqueness, descent and gluing after dilation]\label{thm-pp-main-descent}
+Let $G\to S$ be a separated group scheme.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item Suppose $S$ is qc and $G\to S$ is locally of finite type. If $u,v:\Gaover{S}\to G$ are homomorphisms with $u(1)=v(1)$, then $u\circ[d]=v\circ[d]$ for some integer $d>0$.
+\item Suppose $S$ is a $\Q$-scheme, or is flat over $\Spec\Z$. Two homomorphisms with the same value at $1$ are equal. Neither finiteness of $G\to S$ nor quasi-compactness of $S$ is required.
+\item Suppose $G\to S$ is locally of finite type, $T\to S$ is faithfully flat and quasi-compact, $T$ is qc, and $g\in G(S)$. If $g_T^m$ admits an additive parameter, then $g^{md}$ admits one over $S$ for some $d>0$.
+\item Suppose $S$ is qcqs and $G\to S$ is locally of finite type. If positive powers of a section $g\in G(S)$ admit additive parameters Zariski locally on $S$, then one positive power admits a global parameter.
+\end{enumerate}
+The group scheme $G$ need not be quasi-compact.
+\end{maintheorem}
+
+\begin{maintheorem}[Bounded characteristic]\label{thm-pp-main-torsion}
+Let $S$ be qc and suppose that $N\OO_S=0$ for an integer $N>0$. Let $G\to S$ be separated and locally of finite type. Every fibrewise quasi-unipotent section of $G$ has finite order in $G(S)$.
+Neither quasi-separatedness of $S$ nor quasi-compactness, flatness or affineness of $G$ is required.
+\end{maintheorem}
+
+\begin{maintheorem}[The least universal nilpotent exponent]\label{thm-pp-main-nilpotent}
+Let $A$ be any ring, let $G/A$ be any separated group scheme, and let $h\in G(A)$ be the identity modulo an ideal $J$ with $J^r=0$, where $r\geq1$. Put
+\[
+ c_r=\operatorname{lcm}(1,2,\ldots,r-1),\qquad c_1=c_2=1.
+\]
+There is an $A$-homomorphism $u:\Gaover{A}\to G$ with $u(1)=h^{c_r}$. The ideal $J$ need not be finitely generated, and $G$ need not be of finite type, affine, flat or commutative.
+If $A$ is a $\Q$-algebra, there is such a parameter through $h$ itself.
+Moreover, an integer $m>0$ works for every such choice $(A,G,J,h)$ with the given bound $r$ if and only if $c_r$ divides $m$. Necessity already holds for $G=\Gm$ over $A=\Z[\epsilon]/(\epsilon^r)$ and $h=1+\epsilon$.
+\end{maintheorem}
+
+\begin{maintheorem}[Exact extension from the generic point]\label{thm-pp-main-generic-rational}
+Let $S$ be any integral $\Q$-scheme with function field $K$, let $G/S$ be separated and of finite presentation, and let $h\in G(S)$. Every homomorphism $v:\Gaover{K}\to G_K$ with $v(1)=h_K$ extends to a unique homomorphism $u:\Gaover{S}\to G$, and $u(1)=h$.
+No quasi-compactness, quasi-separatedness, Noetherianity, regularity or dimension hypothesis is imposed on $S$.
+In particular, if $g\in G(S)$ is quasi-unipotent at the geometric generic point, every exponent $a>0$ witnessing that condition already gives an exact and unique parameter through $g^a$ over $S$. If $g_K$ belongs geometrically to a unipotent algebraic subgroup, one may take $a=1$.
+\end{maintheorem}
+
+\begin{maintheorem}[Generic quasi-unipotence over an integral base]\label{thm-pp-main-generic-integral}
+Let $S$ be a qc integral scheme, let $G/S$ be separated and of finite presentation, and let $g\in G(S)$ be quasi-unipotent at the geometric generic point. Then there are $m>0$ and $u:\Gaover{S}\to G$ with $u(1)=g^m$. No quasi-separatedness, Noetherianity, regularity or dimension bound is required.
+If the generic characteristic is positive, some positive power of $g$ is the identity, and quasi-compactness is unnecessary. If the generic characteristic is zero, a homomorphism with any fixed value at $1$ is unique whenever it exists.
+\end{maintheorem}
+
+\begin{corollary}[A criterion at the generic points]\label{cor-pp-main-generic-components}
+Let $S$ be qcqs, let $G/S$ be separated and of finite presentation, and let $g\in G(S)$. If $g$ is quasi-unipotent at every geometric generic point of $S$, then one positive power of $g$ admits an additive parameter over $S$.
+The base may be nonreduced and may have infinitely many irreducible components.
+\end{corollary}
+
+The generic hypotheses in these statements ask for a witness only above the generic points, not above every point. Theorem~\ref{thm-pp-main-generic-rational} says that a section itself determines the integral extension of its generic parameter in characteristic zero. Theorem~\ref{thm-pp-main-generic-integral} permits arithmetic special fibres, where a power can be necessary. The examples in Section~\ref{sec-pp-generic} distinguish these conclusions sharply.
+
+\subsection{Historical scope and the contribution}
+
+Grothendieck's formulation at folios 652 verso--653 of \emph{La longue marche \`a travers la th\'eorie de Galois} proposes a positive-power assertion for a qc base and a separated locally finitely presented group scheme \citep[\S50.2, cote 140-4, physical PDF pp.10--11]{GrothendieckLM}. The fibrewise definition appears at folio 650 bis. The subsequent extension lemma is left without a proof for a general group scheme; the affine discussion at folios 654 verso--655 uses integer dilation to clear coefficients, together with a schematic-density qualification. Theorem~\ref{thm-pp-main-counterexample} shows that the assertion fails over a qc base that is not qs, even for a smooth affine target of finite presentation, and Theorem~\ref{thm-pp-main-existence} proves it over qcqs bases for targets of finite presentation.
+
+The finite-presentation condition in Theorem~\ref{thm-pp-main-existence} is substantive to the proof: it controls the target and its identities in approximation and spreading. We do not prove its general locally finitely presented analogue. The common-dilation and bounded-characteristic assertions only require local finite type. Literal uniqueness and Theorem~\ref{thm-pp-main-nilpotent} require no target finiteness hypothesis.
+
+The proof of Theorem~\ref{thm-pp-main-existence} combines rational interpolation, saturation of the nilpotent filtration of a primary local ring, restriction of scalars from Artinian algebras and a correction after inverting one integer; Section~\ref{sec-pp-overview} outlines it, and the proof includes non-flat and non-affine targets. The characteristic-zero clause of Theorem~\ref{thm-pp-main-existence} removes quasi-separatedness by literal uniqueness on arbitrary overlaps.
+
+Theorems~\ref{thm-pp-main-generic-rational} and~\ref{thm-pp-main-generic-integral} impose no regularity, dimension or Noetherian hypothesis on the base. For the rational theorem we prove extension over a DVR by a flat generic graph and Zariski's Main Theorem, then use DVR domination and Theorem~\ref{thm-pp-main-existence} to propagate and extend the generic parameter. The pointed denominator-clearing step in the arithmetic proof follows Grothendieck's affine integer-dilation calculation at folios 654 verso--655 \citep{GrothendieckLM}. The field-level parameter is classical, as is the faithful unitriangular representation used to construct it \citep[Corollary 14.6 and Proposition 14.32]{MilneAG}.
+
+The nilpotent theorem gives a different integral statement with an exact optimal exponent. Its proof interpolates the powers of a single section in a filtered binomial algebra, glues the resulting maps into an arbitrary separated target, and then makes a polynomial substitution. The full integer-valued polynomial algebra and its Hopf structure are classical; a recent account identifies its spectrum as the Hilbert additive group scheme \citep[\S5.1]{HedenlundMoulinos}. The assertion proved here concerns nilpotent coefficient filtrations, arbitrary separated targets and the least universal exponent, not the construction of that algebra. The lower bound is the coefficient obstruction $m/k\in\Z$ for every $1\leq k<r$. In particular, square-zero sections themselves always admit parameters, whereas an exponent change can be necessary as soon as $r=3$.
+
+The published inputs are standard algebraic and scheme-theoretic results, with pinpoint citations where they enter. Mori--Nagata supplies the Krull property of a normalization, without saying that the normalization is finite. Cohen's coefficient-field theorem supplies the Artinian characteristic-zero reduction. The homomorphism theorem for algebraic groups and the characteristic-zero exponential apply only after the group in question has been proved affine and unipotent. Finite-presentation limits and Chevalley's theorem then replace any appeal to a scheme representing all additive homomorphisms.
+
+The closest classical arbitrary-base comparison is the theory of flat finite-type unipotent group schemes. \citet[Definition 0.8 and \S0.8.1, pp.765--766]{WeisfeilerDolgachev} explicitly impose flatness and recall Raynaud's characteristic-zero exponential theorem. That is a theorem about a group whose fibres are all unipotent. Here a single section lies in an arbitrary target, which may contain an abelian part or fail to be flat. We prove the affine unipotent group needed for the Artinian step instead of assuming a relative unipotent subgroup exists.
+
+A closer generic comparison is \citet[Proposition 3.7 and its proof, pp.788--789]{WeisfeilerDolgachev}: a smooth model of the generic additive group, with connected fibres over a regular integral locally Noetherian curve, is a Zariski form of the additive group. Their proof uses a coordinate description over a DVR and geometric integrality of the closed fibre. Another proof of the smooth connected additive-group model statement over a DVR is given by \citet[author text, \S3.4, Lemma 3.11, pp.41--42]{Tong}. This comparison concerns the whole smooth model; neither it nor the regular-curve statement specifies an element of an arbitrary target. Our generic assertions instead extend a specified parameter into a target that need not itself be a model of the additive group, smooth or flat. The flatness of the graph used in the DVR argument is proved from torsion-freeness.
+
+\citet[Theorem 1.1 and Corollary 1.2]{GilleGuralnick} prove that the maximal dimension of a smooth connected unipotent subgroup in the geometric fibres is upper semicontinuous for every group scheme of finite presentation, without separatedness or flatness. In particular, over an irreducible base, the existence of a smooth unipotent subgroup of a given dimension at the geometric generic point implies its existence at every geometric point. Their assertion controls the existence and dimension of subgroups; it does not prescribe a section or extend a given additive parameter. Our generic statements retain that specified value throughout specialization and extension.
+
+The recent study of \emph{unipotent morphisms} distinguishes several relative notions of unipotence and obtains embedding and descent results using flags. Its group definition assumes flat finite presentation; its characteristic-zero comparison discusses affineness and exponential maps for geometrically unipotent groups \citep[Definition 5.9, Remark 5.11 and Example 5.22]{BraggHallMathur}. These results do not identify an additive parameter through a specified quasi-unipotent section of our arbitrary target.
+
+Brion's field-level study of homomorphism functors treats representability and rigidity under precise hypotheses, and its introduction already exhibits the difference between a functor on all test rings and its field-valued points \citep[Introduction and Theorems 1--2]{BrionHom}. It does not supply the arbitrary-base theorem stated here.
+
+\section{Proof overview}\label{sec-pp-overview}
+
+First, a polynomial of degree at most $D$ which vanishes at every integer has coefficients annihilated by $D!$. If its constant term is zero, substitution by $D!t$ annihilates the polynomial itself. Apply this to the closed equalizer of two additive parameters. Local finite type gives a finite set of equations, and a qc base gives one degree bound. This proves the common-dilation clauses of Theorem~\ref{thm-pp-main-descent}. Over $\Q$ or a torsion-free base, one can apply the calculation to every individual equation, so arbitrary separated targets have literal uniqueness. Constructible compactness turns pointwise finite-order conditions into one nilpotent identity thickening; the additive description of square-zero identity kernels proves Theorem~\ref{thm-pp-main-torsion}.
+
+For Theorem~\ref{thm-pp-main-nilpotent}, ordinary integer evaluation is replaced by the binomial basis $\binom{x}{k}$, whose evaluation matrix has diagonal entries $1$ over every ring. Translation by $h$ raises the $J$-adic filtration, so only the first $r$ terms occur. The filtration makes these terms a ring, and the same construction in two variables proves the group law before any denominators are cleared. The substitution $x=c_rt$ is integral in all required degrees. A multiplicative-group example forces every divisor of $c_r$, proving optimality.
+
+Existence in characteristic zero starts over an Artinian local algebra. Restriction of scalars gives an algebraic group over its coefficient field. Its reduction kernel has a filtration by subgroups of vector groups, even if the original group is not flat. The inverse image of the actual additive cyclic subgroup is affine unipotent, so its exponential gives a parameter through the prescribed section.
+
+Over a primary local $\Q$-algebra, this Artinian parameter has rational coordinate functions. Values at infinitely many integers force denominators that are units at almost all integer arguments. Saturating the nilpotent filtration is essential: its successive quotients are torsion-free modules over the reduced domain. Translation by integer powers of the section extends one rational chart to the whole affine line. Primary decomposition and closed patching give the Noetherian characteristic-zero result.
+
+Finite witness schemes show that the quasi-unipotence locus in a Noetherian model is a union of constructible sets. Compactness and finitely many ring identities then produce a model on which the hypothesis holds everywhere. This gives arbitrary characteristic-zero bases. Literal uniqueness glues over any overlaps, explaining why quasi-separatedness can be omitted there.
+
+For a general base, first obtain a parameter after inverting one integer. Dilating its variable clears three different errors: its defining equations, its group law, and its commutation with the original section. A final torsion argument corrects the value at $1$. This step does not assume that localization is injective. Local existence spreads, and Theorem~\ref{thm-pp-main-descent} glues after one further common dilation on the qc overlaps.
+
+For generic unipotence, first close the graph of the given parameter over a characteristic-zero DVR. Torsion-freeness makes the graph flat, Cartier's theorem makes it a smooth relative curve, and its integer sections force the projection to the additive line to be quasi-finite. Zariski's Main Theorem and normality then make that projection an isomorphism. A dominating DVR at every point of a Noetherian integral $\Q$-scheme supplies all fibrewise witnesses. Theorem~\ref{thm-pp-main-existence} gives a power, and comparison with the original generic parameter permits rescaling to the exact value. Finite-presentation descent removes Noetherianity. On an integral arithmetic base, pointed integer dilation extends over each affine neighbourhood; generic uniqueness glues after one common multiple on a finite cover. Applying this to each reduced irreducible component gives the generic-point criterion on a qcqs base.
+
+Finally, the counterexample glues two additive planes by transformations whose degrees grow with the residue characteristic on a non-qc overlap. Any proposed global parameter has bounded degree on the two affine charts. A larger prime contradicts compatibility. Thus the obstruction is the absence of one global degree bound, while every individual fibre still has an elementary additive parameter.
+
+\section{Integer interpolation and descent}\label{sec-pp-descent}
+
+We first prove the interpolation calculation that controls uniqueness, descent and gluing of additive parameters.
+
+\begin{lemma}[Integer zero sets]\label{lem-pp-vandermonde}
+Let $A$ be a ring and $f\in A[T]$ have degree at most $D$. If $f(n)=0$ for $0\leq n\leq D$, then every coefficient of $f$ is killed by
+\[
+\Delta_D=D!,\qquad \Delta_0=1.
+\]
+If also $f(0)=0$, then $f(\Delta_D T)=0$.
+For a polynomial in two variables of degree at most $D$ in each variable which vanishes on the integer grid, every coefficient is killed by $\Delta_D^2$; if its constant coefficient is zero, substitution $(T,U)\mapsto(\Delta_D^2T,\Delta_D^2U)$ kills it.
+Over a $\Q$-algebra, or an abelian group without integer torsion, the corresponding vanishing implies that the polynomial itself is zero.
+\end{lemma}
+\begin{proof}
+The denominator-cleared Lagrange identity is
+\[
+D!f(T)=\sum_{i=0}^{D}(-1)^{D-i}\binom Di f(i)
+ \prod_{\substack{0\leq j\leq D\\j\ne i}}(T-j).
+\]
+It is an identity over the integral polynomial ring in the coefficients of $f$, so it remains valid over every ring. When all $f(i)$ vanish it proves the coefficient assertion. Each nonconstant monomial acquires a multiple of $D!$ after dilation. Apply the one-variable coefficient assertion successively in the two variables to obtain the square. Its dilation kills each monomial of positive total degree. In a $\Q$-algebra the integer is invertible, and in a torsion-free abelian group multiplication by it is injective. The case $D=0$ has the same formula with an empty product.
+\end{proof}
+
+We use the following diagonal fact repeatedly. If $G\to S$ is separated and locally of finite type, then $\Delta_{G/S}$ is a closed immersion of finite presentation \citep[Tag 0818]{Stacks}. Consequently the equalizer of two $S$-maps from an affine $S$-scheme is defined by a finitely generated ideal. This does not require $G\to S$ to be quasi-compact. A finitely presented closed immersion has a finite-type ideal sheaf \citep[Tag 01TV]{Stacks}.
+
+The finite-generation assertion also has a direct local proof. For a finite-type affine open $U=\Spec B$ over $\Spec A$, choose algebra generators $b_1,\ldots,b_s$. The diagonal in $U\times_AU$ is cut out by $b_i\otimes1-1\otimes b_i$, whether or not the relations of $B$ are finitely generated. Such neighbourhoods cover the diagonal. Outside it the ideal is the unit ideal, since the diagonal is closed. The resulting ideal sheaf is locally of finite type, and therefore has a finitely generated module of sections on an affine source.
+
+\begin{proof}[Proof of Theorem~\ref{thm-pp-main-descent}]
+Suppose first that $S=\Spec A$. The equalizer of $u$ and $v$ in $\A^1_A$ is cut out by finitely many polynomials. For every integer $n$,
+\[
+ u(n)=u(1)^n=v(1)^n=v(n).
+\]
+Thus each generator vanishes at all integers and has zero constant coefficient. Lemma~\ref{lem-pp-vandermonde}, with a common degree bound, gives a positive integer $d$ whose dilation factors through the equalizer. A finite affine cover of a qc $S$, followed by a common multiple of the finitely many integers obtained, proves (i).
+
+For (ii), only separatedness of $G$ is assumed. On an affine base, its equalizer has an arbitrary ideal $I\subset A[T]$. Each individual $f\in I$ has a finite degree and vanishes at every integer. If $A$ is a $\Q$-algebra or is torsion-free as an abelian group, the lemma gives $f=0$. Thus $I=0$, without a finite set of generators or a common degree bound. Flatness over $\Z$ implies the needed torsion-freeness. The assertion is affine local, so no compactness of the cover or of its intersections is needed.
+
+For (iii), let $w$ be the parameter on $T$ and put $R=T\times_ST$. The two pullbacks of $w$ have the same value $g_R^m$ at $1$. The scheme $R$ is qc: its map to the qc scheme $T$ is the base change of the quasi-compact map $T\to S$. Part (i) gives one $d>0$ making the two pullbacks of $w\circ[d]$ equal. Morphisms into a scheme satisfy fpqc descent \citep[Tags 023Q, 02W0 and 040L]{Stacks}. Hence $w\circ[d]$ descends to a morphism $u:\Gaover{S}\to G$. The group law and the equality $u(1)=g^{md}$ can be tested after the faithfully flat cover, so they hold on $S$.
+
+For (iv), refine to a finite affine open cover $S=\bigcup U_i$ with parameters $u_i(1)=g^{m_i}$. Choose a common multiple $M$ of the $m_i$ and replace $u_i$ by $u_i\circ[M/m_i]$. They now have the same value at $1$. Quasi-separatedness makes each $U_i\cap U_j$ qc. Part (i) on the finitely many overlaps, followed by a common multiple of its dilation integers, makes all the parameters agree. They glue to the required homomorphism. An empty overlap imposes no condition.
+\end{proof}
+
+\begin{example}\label{ex-pp-dilation}
+Over $\F_p$, the homomorphisms $t\mapsto t$ and $t\mapsto t^p$ from $\Ga$ to itself have the same value at $1$ and are different; precomposition by $[p]$ makes both zero. Over $\Z$, the maps $t\mapsto t$ and $t\mapsto 2t$ do not have the same value at $1$, and no positive dilation makes them equal. These calculations check both the need for dilation and the value hypothesis.
+\end{example}
+
+\begin{example}[Why common dilation needs finiteness]\label{ex-pp-no-common-dilation}
+If the base is the disjoint union of $\Spec\F_p$ over all primes and $G=\Ga$, the parameters $t^p$ and $t$ on its $p$th component agree at $1$ but have no common positive dilation. For any proposed integer $d$, choose $p\nmid d$; then $d t^p\ne dt$ over $\F_p$.
+
+Even an affine base does not suffice without local finite type of the target. Put $A=\prod_p\F_p$, let $e_p$ be its coordinate idempotents, and let
+\[
+ G=\Spec A[X_p\mid p\text{ prime}],
+ \qquad X_p\longmapsto X_p\otimes1+1\otimes X_p.
+\]
+This is an affine separated group scheme. The assignments $u^*(X_p)=e_pt^p$ and $v^*(X_p)=e_pt$ define homomorphisms, since $pe_p=0$ kills the intermediate binomial coefficients. Their values at $1$ agree. If $p\nmid d$, their scaled $p$th coordinates differ by the nonzero polynomial $d(t^p-t)$ over $\F_p$. Thus no common $d>0$ exists. The fibre at a coordinate field has infinite-dimensional cotangent space at the identity, so the target is not locally of finite type.
+\end{example}
+
+\begin{lemma}[Identity kernels over nilpotents]\label{lem-pp-identity-kernel}
+Let $J\subset A$ satisfy $J^2=0$, and let $G$ be any $A$-group scheme. The kernel of $G(A)\to G(A/J)$ is an additive group of derivations along the identity section, with values in $J$. In particular, if $NJ=0$, this kernel is killed by $N$.
+More generally, if $J^r=0$ and $NJ=0$, every section equal to the identity modulo $J$ is killed by $N^q$ whenever $2^q\geq r$.
+\end{lemma}
+\begin{proof}
+The difference-of-lifts calculation is also recorded in \citet[Tag 01UP]{Stacks}. The two sections have the same underlying topological map. On affine neighbourhoods of that map, subtract the identity pullback from the section pullback. Its values lie in $J$, and the multiplicativity equation reduces to the Leibniz rule because $J^2=0$. Conversely, adding such a derivation to the identity pullback defines a ring map; elements that were units remain units modulo a nilpotent ideal, so the maps are local and glue.
+The differential of multiplication is addition on the two tangent factors: this follows from multiplication by the identity on either side, while the product of two $J$-valued errors is zero. Thus the group operation on the kernel is addition. This proof uses neither flatness nor smoothness of $G$.
+For the second assertion use the square-zero ideal $J^j/J^{2j}$ in $A/J^{2j}$. Taking an $N$th power moves a section from the identity modulo $J^j$ to the identity modulo $J^{2j}$. Starting with $j=1$ and doubling it $q$ times proves the assertion. This also includes $q=0$ when $r=1$.
+\end{proof}
+
+\begin{lemma}[Compactness for geometric torsion]\label{lem-pp-torsion-compact}
+Let $S$ be qc, let $G\to S$ be separated and locally of finite type, and let $h\in G(S)$ have finite order at every geometric point. Then some $h^q$ is the identity modulo a finite-type nilpotent ideal sheaf $J\subset\OO_S$. In particular, $J^r=0$ for some finite $r$.
+\end{lemma}
+\begin{proof}
+On an affine open $\Spec A$, let $E_n$ be the equalizer of $h^n$ and $e$. Its ideal is finitely generated. Its underlying closed subset is constructible, since its complement is a finite union of principal opens. The sets $|E_n|$ cover $\Spec A$. The constructible topology is compact \citep[Tags 054B and 0901]{Stacks}, so finitely many suffice. A common multiple of their indices gives a power equal to the identity at every geometric point. A finite affine cover of $S$ gives one common $q$ globally.
+The equality ideal $J$ for $h^q=e$ is of finite type and is contained in the nilradical. On an affine open, a finite list of nilpotent generators generates a nilpotent ideal: if the generators have respective exponents $r_i$, every monomial of total degree greater than $\sum(r_i-1)$ vanishes. A finite cover gives one global exponent $r$. By construction $h^q$ is the identity on the closed subscheme defined by $J$.
+
+For completeness, the precise compactness consequence has a direct algebraic proof. If a cover $\{V(I_\lambda)\}_\lambda$ of $\Spec A$ by finitely generated ideals had no finite subcover, choose a prime $\mathfrak p_F$ outside each finite subfamily $F$. Choose an ultrafilter on the finite index sets containing every tail $\{F:F\supset F_0\}$, and define
+\[
+ \mathfrak p=\{a\in A:\{F:a\in\mathfrak p_F\}\text{ belongs to the ultrafilter}\}.
+\]
+The ultrafilter axioms make $\mathfrak p$ a proper prime ideal: closure under addition and multiplication follows by intersection of the corresponding sets, and primality follows from the finite-union property. If $I_\lambda=(a_1,\ldots,a_s)$, then on every tail containing $\lambda$ some $a_i$ is outside $\mathfrak p_F$. One of these finitely many alternatives belongs to the ultrafilter. That generator is outside $\mathfrak p$, so $\mathfrak p\notin V(I_\lambda)$. This contradicts the cover. Finite generation, rather than ordinary compactness for a cover by closed sets, is the decisive condition.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm-pp-main-torsion}]
+Every residue characteristic is a prime $p$ dividing $N$, unless $S$ is empty. At a geometric point, quasi-unipotence gives $g^a=v(1)$ for some $a>0$, and hence $g^{ap}=v(p)=e$. Lemma~\ref{lem-pp-torsion-compact} gives $M$ and $J^r=0$ such that $g^M$ is the identity modulo $J$. Since $NJ=0$, choose $q\geq0$ with $2^q\geq r$. Lemma~\ref{lem-pp-identity-kernel} gives
+\[
+ g^{MN^q}=e.
+\]
+Every argument used only a finite affine cover, not quasi-compact overlaps. When $N=1$, the base is empty and the assertion is immediate.
+\end{proof}
+
+\begin{example}[The finiteness conditions in bounded characteristic]\label{ex-pp-torsion-finiteness}
+Without quasi-compactness, take the disjoint union of copies of $\Spec\overline{\F}_2$ indexed by odd primes $\ell$, and choose in $\Gm$ on the $\ell$th component a root of unity of exact order $\ell$. Every geometric value is torsion, but there is no common global exponent.
+
+Without local finite type, an affine example is available. Let $A=\prod_{n\geq1}\F_2$, with coordinate idempotents $e_n$, choose distinct odd primes $\ell_n$, and set
+\[
+ G=\prod_{n\geq1}(\Z/\ell_n\Z)_A.
+\]
+The factors are constant finite group schemes, so their product is an affine separated group scheme. In its $n$th factor choose a generator on $D(e_n)$ and the identity on the complementary clopen subset. The resulting section $g$ has finite order at every geometric point: at most one $e_n$ can be $1$ in a residue field, and when all are $0$ the entire tuple is the identity. Nevertheless a global torsion exponent would have to be divisible by every $\ell_n$. This gives a counterexample over a qc base killed by $2$.
+\end{example}
+
+\begin{corollary}[Descent from a field extension]\label{cor-pp-field}
+Let $k$ be a field and $G/k$ any separated group scheme. A geometrically quasi-unipotent $g\in G(k)$ has a positive power admitting a $k$-parameter. In characteristic zero, if $g$ itself admits a parameter after a field extension, that parameter descends through $g$ without changing the power.
+\end{corollary}
+\begin{proof}
+In positive characteristic a suitable power of $g$ is the identity, since equality of $k$-points can be tested after a field extension. In characteristic zero the two pullbacks of the geometric parameter to the tensor product of the extension field with itself have the same value at $1$. Theorem~\ref{thm-pp-main-descent}(ii) makes them equal even though this tensor product need not be a field. Fpqc descent gives the parameter over $k$.
+\end{proof}
+
+\section{Parameters over Artinian characteristic-zero rings}\label{sec-pp-artinian}
+
+The next argument must allow a non-flat and non-affine target. We make the restriction-of-scalars and affine-image steps explicit.
+
+\begin{lemma}[Restriction over a local Artinian algebra]\label{lem-pp-artinian-restriction}
+Let $k$ be a characteristic-zero field, let $B$ be a finite-dimensional local $k$-algebra with residue field $k$, and let $G/B$ be a separated group scheme of finite presentation. Then
+\[
+ R=\Res_{B/k}(G)
+\]
+is a separated algebraic group over $k$. The kernel of its reduction map $R\to G_k$ is affine unipotent.
+\end{lemma}
+\begin{proof}
+For an affine chart $V=\Spec C$ of $G$, choose a finite presentation of $C$ over $B$. Write each variable in a fixed finite $k$-basis of $B$ and equate the coefficients in every relation. This represents $\Res_{B/k}(V)$ by an affine finite-type $k$-scheme.
+
+These chart functors are open in the restriction functor of $G$. Indeed, for a map $T_B\to G$, the complement of the locus of $T$ on which the map factors through $V$ is the image of a closed subset under the finite map $T_B\to T$. This image is closed. Moreover, $T_B\to T$ is a universal homeomorphism, since its ideal induced by the radical of $B$ is nilpotent and its reduction is $T$. Its geometric fibres have one support point, so the chart loci cover $T$. A finite affine cover of $G$ therefore gives an open gluing of the affine schemes just constructed. It represents $R$ and shows that it is of finite type. Restricting the closed diagonal gives a closed diagonal, again by the finite-basis equations. The group operations follow from the representing functor. General restriction-of-scalars existence also follows as an algebraic space from \citet[Tag 05Y8, Proposition 97.11.5]{Stacks}; the chart argument here supplies the scheme assertion needed below.
+
+Let $J$ be the radical of $B$, choose $r$ with $J^r=0$, and put
+\[
+ B_i=B/J^{i+1},\qquad R_i=\Res_{B_i/k}(G_{B_i})
+ \quad(0\leq i<r).
+\]
+For $i\geq1$, the kernel of $R_i\to R_{i-1}$ is the vector group with underlying vector space
+\begin{equation}\label{eq-pp-vector-kernel}
+ \Hom_k\bigl(e^*\Omega_{G_k/k},J^i/J^{i+1}\bigr).
+\end{equation}
+To check this over every $k$-algebra $C$, consider a lift of the identity across
+$(J^i/J^{i+1})\otimes_kC$ and subtract the actual identity lift. Lemma~\ref{lem-pp-identity-kernel} identifies the difference with a relative derivation. The radical of $B$ annihilates the square-zero ideal, so the cotangent module reduces to exactly the displayed cotangent space of $G_k$. The same calculation gives addition as the group law. It uses no infinitesimal lifting criterion for smoothness of $G/B$.
+
+All finite-type group schemes over $k$ are smooth by Cartier's theorem \citep[Tag 047N]{Stacks}. Define $K_i=\ker(R\to R_{i-1})$ for $1\leq i\leq r$, so that $K_r=1$. For $1\leq i<r$, the map from $K_i$ to the vector kernel in \eqref{eq-pp-vector-kernel} has kernel $K_{i+1}$. Its algebraic image $H_i$ is a closed subgroup of that vector group, and $K_i\to H_i$ is faithfully flat. Here we use the algebraic-group homomorphism theorem at its general smooth-group scope \citep[Propositions 1.68, 1.70 and Theorem 1.72]{MilneAG}.
+
+Induct upward from $K_r$. The group $H_i$ is affine unipotent. If $K_{i+1}$ is affine, the faithfully flat quotient $K_i\to H_i$ is a $K_{i+1}$-torsor: its two-fold fibre product is $K_{i+1}\times K_i$. After this fpqc base change the quotient map is affine, and affineness descends \citep[Tag 02L5]{Stacks}. Thus $K_i$ is affine. The extension theorem for affine unipotent groups then makes it unipotent \citep[\S6.45 and Corollaries 14.6--14.7]{MilneAG}. This proves the assertion for $K_1$. No surjectivity of $R\to G_k$ has been assumed.
+\end{proof}
+
+\begin{proposition}[Artinian lifting]\label{prop-pp-artinian}
+Let $B$ be an Artinian local $\Q$-algebra, let $G/B$ be separated and of finite presentation, and let $g\in G(B)$. If the residue of $g$ admits an additive parameter over an algebraic closure of the residue field, then $g$ itself admits an additive parameter over $B$.
+\end{proposition}
+\begin{proof}
+Cohen's coefficient-field theorem gives a copy of the residue field $k$ inside $B$ \citep[Tag 032A]{Stacks}. The ring is complete because it is Artinian, and it is finite-dimensional over this copy of $k$. Corollary~\ref{cor-pp-field} gives a $k$-parameter through $g_k$.
+
+In $G_k$, let $H$ be the scheme image of this parameter. The only characteristic-zero algebraic subgroups of $\Ga$ are $1$ and $\Ga$; hence the homomorphism theorem makes $H$ either $1$ or $\Ga$. The integer points of $\Ga$ are Zariski dense, so $H$ is the closed cyclic subgroup generated by $g_k$. The closed image of $R=\Res_{B/k}(G)\to G_k$ contains $g_k$ and therefore contains $H$. Thus its inverse image $R_H$ maps faithfully flatly onto $H$ with the unipotent kernel of Lemma~\ref{lem-pp-artinian-restriction}.
+
+The same torsor argument shows first that $R_H$ is affine. It is then an extension of affine unipotent groups and hence unipotent. For an affine unipotent group in characteristic zero the exponential and logarithm are inverse polynomial maps; the commuting exponential identity shows that
+\[
+ t\longmapsto\exp(t\log g)
+\]
+is a $k$-homomorphism $\Gaover{k}\to R_H$ with value $g$ at $1$ \citep[Proposition 14.32 and formula (93)]{MilneAG}. Adjunction for restriction of scalars gives the required $B$-homomorphism $\Gaover{B}\to G$.
+
+The affine conclusion precedes the use of the unipotent exponential. In particular no representation-based definition of unipotence is being applied directly to a possibly non-affine $G_k$.
+\end{proof}
+
+\begin{example}[A non-flat reduction map]\label{ex-pp-nonflat}
+Let $B=k[\epsilon]/(\epsilon^2)$ with $k$ of characteristic zero, and give
+\[
+ G=\Spec B[x]/(\epsilon x)
+\]
+the additive group law. A $B\otimes_kC$-point has $x=\epsilon b$ with $b\in C$, so $\Res_{B/k}(G)=\Gaover{k}$, whereas its reduction map to $G_k=\Gaover{k}$ is the zero homomorphism. Thus this reduction map is far from surjective. The section $\epsilon b$ nevertheless has the parameter $t\mapsto\epsilon bt$. The vector-kernel calculation and the use of the actual image in the preceding proofs give exactly this result.
+\end{example}
+
+\section{Rational interpolation and primary local bases}\label{sec-pp-interpolation}
+
+We next establish the rational-denominator calculation needed to extend Artinian parameters over primary local bases.
+
+\subsection{Denominators over a domain}
+
+\begin{lemma}[A normalized rational denominator]\label{lem-pp-rational}
+Let $R$ be a Noetherian domain containing $\Q$, let $K=\Frac R$, and let $F\in K(T)$. Suppose that $F(n)$ is defined and belongs to $R$ for infinitely many integers $n$. Then
+\[
+ F=A/B,\qquad A,B\in R[T],\qquad B(n_0)=1
+\]
+for some integer $n_0$.
+\end{lemma}
+\begin{proof}
+First suppose $R$ is a Krull domain. Write $F=a/b$ with $a,b\in R[T]$ coprime in $K[T]$. Clearing the coefficients in a Bezout identity gives
+\[
+ ua+vb=c,\qquad u,v\in R[T],\quad 0\ne c\in R.
+\]
+At each of the infinitely many good integers, $b(n)\mid a(n)$ and therefore $b(n)\mid c$ in $R$.
+
+Use the discrete valuations defining the Krull domain. Only finitely many of them are positive on $c$. For any one of those valuations, $v(b(n))$ is the minimum of the valuations of the coefficients of $b$, except for finitely many integers $n$. Indeed, divide by a uniformizer to that minimum and reduce: one obtains a nonzero polynomial over the residue field. That field has characteristic zero, since every nonzero integer is a unit of $R$. The polynomial has only finitely many integer roots. At every valuation not positive on $c$, divisibility forces $v(b(n))=0$ at every good integer.
+
+After deleting finitely many good integers, all the $b(n)$ therefore have the same valuations. Fix one index $n_0$. The Krull intersection description puts both $b(n)/b(n_0)$ and its inverse in $R$. Hence the two polynomials $a/b(n_0)$ and $b/b(n_0)$ take values in $R$ at infinitely many integers. Interpolation at sufficiently many of them puts every coefficient in $R$, because their pairwise differences are nonzero integers and are units in $R$. The denominator so obtained has value $1$ at $n_0$.
+
+For general $R$, let $\overline R$ be its normalization in $K$. The Mori--Nagata theorem says that $\overline R$ is Krull; it need not be finite over $R$ \citep[Lemma 1.2, p.998]{Nagata1996}; see also the complete proof in \citet[Theorem 4.10.5, pp.90--92]{SwansonHuneke}. The preceding argument gives $F=a'/b'$ with $a',b'\in\overline R[T]$ and $b'(n_0)=1$. Set
+\[
+ c(T)=\frac{b'(T)-1}{T-n_0}\in\overline R[T].
+\]
+Its finitely many coefficients are integral over $R$, so $c$ is integral over $R[T]$. Choose a monic relation
+$c^d+\sum_{i<d}a_i(T)c^i=0$ with $a_i\in R[T]$, and form
+\[
+ Q(U)=(U-1)^d+\sum_{i<d}a_i(T)(T-n_0)^{d-i}(U-1)^i.
+\]
+Then $Q(b')=0$. Write $Q(U)=UQ_1(U)+D(T)$. We have
+\[
+ D(n_0)=(-1)^d,\qquad D/b'=-Q_1(b')\in\overline R[T].
+\]
+Thus $F=N/D$ with $N\in\overline R[T]$. At the original good integers away from the finite zero set of $D$, the value $N(n)=F(n)D(n)$ is in $R$. Interpolation once more gives $N\in R[T]$. Multiplying numerator and denominator by $(-1)^d$ gives the claimed normalization.
+\end{proof}
+
+\begin{lemma}[The module form]\label{lem-pp-module}
+Let $(R,\mathfrak m)$ be a Noetherian local domain containing $\Q$, let $K=\Frac R$, and let $M$ be a finite torsion-free $R$-module. If
+\[
+ F\in (M\otimes_RK)\otimes_KK(T)
+\]
+takes values in $M$ at infinitely many integers, then $F=N/D$ with $N\in M[T]$, $D\in R[T]$, and $D\bmod\mathfrak m\ne0$. In particular $D(n)$ is a unit for all but finitely many integers $n$.
+\end{lemma}
+\begin{proof}
+Choose a $K$-basis and clear the finitely many coordinates of generators of $M$ to embed $M$ in $R^q$. Apply Lemma~\ref{lem-pp-rational} to each coordinate of $F$, and take the product of the resulting denominators. Each factor has a unit value somewhere, so its reduction modulo $\mathfrak m$ is a nonzero polynomial. Their product is also nonzero there.
+The polynomial $DF\in R^q[T]$ takes values in $M$ at infinitely many good integers. Vandermonde interpolation expresses each coefficient as an $R$-linear combination of sufficiently many such values, and therefore puts every coefficient in $M$. A nonzero polynomial over the characteristic-zero residue field has only finitely many integer roots, proving the last assertion.
+\end{proof}
+
+\begin{example}[A genuine nonnormal denominator]\label{ex-pp-nonnormal}
+Take $R=\Q[s^2,s^3]_{(s^2,s^3)}$ and $F=s^2/(1+sT)$. For every integer $n$,
+\[
+ F(n)=\frac{s^2-ns^3}{1-n^2s^2}\in R,
+\]
+since the denominator is a unit. In the normalization use $b'=1+sT$, $n_0=0$ and $c=s$. Its relation $c^2-s^2=0$ gives
+\[
+ Q(U)=(U-1)^2-s^2T^2,\quad Q_1(U)=U-2,\quad
+ D=1-s^2T^2,\quad N=s^2-s^3T.
+\]
+The identity $F=N/D$ verifies the descent calculation. Even over the normal local ring $\Q[x]_{(x)}$, the simpler example $1/(1+xT)$ shows why the conclusion is a rational expression with a good denominator, not necessarily a polynomial.
+\end{example}
+
+\subsection{The saturated nilpotent filtration}
+
+\begin{lemma}[Primary-ring denominators]\label{lem-pp-primary-denominator}
+Let $A$ be a Noetherian local $\Q$-algebra in which $(0)$ is primary. Let $\mathfrak p$ be its nilradical, $B=A_{\mathfrak p}$ and $k=\Frac(A/\mathfrak p)$. Choose a coefficient field $k\subset B$, and write $B(T)=B\otimes_k k(T)$. If $F\in B(T)$ takes values in $A$ at infinitely many integers, then
+\[
+ F=N/D,\qquad N,D\in A[T],\qquad D\bmod\mathfrak m_A\ne0.
+\]
+\end{lemma}
+\begin{proof}
+Every element outside $\mathfrak p$ is a nonzerodivisor, so $A\hookrightarrow B$. The ring $B$ is Artinian local with radical $J$ and residue field $k$. Set
+\[
+ I_j=A\cap J^j\subset B,\qquad M_j=I_j/I_{j+1}.
+\]
+These are finite ideals and finite modules because $A$ is Noetherian. Multiplication by $\mathfrak p$ sends $I_j$ into $I_{j+1}$, and the injection
+$M_j\hookrightarrow J^j/J^{j+1}$ makes $M_j$ torsion-free over the local domain $R=A/\mathfrak p$. Localizing gives the whole $k$-vector space $J^j/J^{j+1}$. These saturated layers, rather than the possibly torsion-bearing quotients of ordinary powers of $\mathfrak p$, are the required modules.
+
+Reduce $F$ modulo $J$ and apply Lemma~\ref{lem-pp-rational} over $R$. Lift its numerator and denominator to $A[T]$. The lifted denominator has nonzero residue modulo $\mathfrak m_A$, so its values at all but finitely many integers are units of $A$. Subtract the lifted fraction from $F$. The remainder lies in $JB(T)$ and takes values in $I_1$ at infinitely many remaining good integers.
+Project to $(J/J^2)\otimes_k k(T)$ and apply Lemma~\ref{lem-pp-module} to $M_1$. Lift its numerator to $I_1[T]$ and its denominator to $A[T]$, and subtract again. Continue through $M_2,M_3,\ldots$. The filtration ends because $J$ is nilpotent. Multiplication of the finitely many denominators produces $N,D\in A[T]$; their nonzero reductions multiply to a nonzero residue polynomial. All the rational fractions are well-defined in $B(T)$, since such a denominator has nonzero reduction in $k[T]$ and is invertible in $B(T)$.
+\end{proof}
+
+\begin{proposition}[Existence over a primary local base]\label{prop-pp-primary}
+Let $A$ be a Noetherian local $\Q$-algebra with primary zero ideal, let $G/A$ be separated and of finite presentation, and let $g\in G(A)$ be fibrewise quasi-unipotent. Some positive power of $g$ admits an additive parameter over $A$.
+\end{proposition}
+\begin{proof}
+Use the notation of Lemma~\ref{lem-pp-primary-denominator}. By the hypothesis at the generic reduced point and the closed point, and Corollary~\ref{cor-pp-field}, choose one positive power of $g$ whose images over $k$ and over the closed residue field are additive values. Replace $g$ by this power. Proposition~\ref{prop-pp-artinian} gives a parameter $u_B:\Gaover{B}\to G_B$ through $g_B$.
+
+Choose an affine open $V\subset G$ containing the closed identity point. Its inverse image under the identity section is an open of the local scheme $\Spec A$ containing its closed point, hence is all of $\Spec A$. The same observation applied to the section $g^n$ says that $g^n$ lies in $V(A)$ whenever its closed-fibre value lies in $V$. The closed-fibre parameter has a nonempty open inverse image of $V$, containing zero. Consequently $g^n\in V(A)$ for all but finitely many integers $n$.
+
+The inverse image of $V_B$ under $u_B$ is a nonempty open of $\A^1_B$. Pull a finite set of algebra generators of $\OO(V)$ back to this open. They define rational functions $F_i\in B(T)$, and at the good integers their values are the coordinates of $g^n$, hence lie in $A$. Lemma~\ref{lem-pp-primary-denominator} supplies a common denominator $D\in A[T]$ with nonzero reduction modulo $\mathfrak m_A$. The resulting expressions define a morphism
+\[
+ v:D(D)\longrightarrow V.
+\]
+Indeed, all the finitely many defining relations hold in $B(T)$ and therefore in $A[T,1/D]$, which injects into $B(T)$. This injection follows by first inverting the nonzerodivisors outside $\mathfrak p$ and then the polynomials with nonzero residue in $k[T]$. The map $v$ agrees with $u_B$ wherever both are defined, by the same schematic-density argument and separatedness.
+
+At least one coefficient of $D$ is a unit of $A$. Its reduction is therefore nonzero at every prime of $A$. The opens
+\[
+ W_n=D(D)+n\subset\A^1_A,\qquad n\in\Z,
+\]
+cover: at any geometric point, a nonzero polynomial over a characteristic-zero field cannot vanish at all integer translates of its coordinate. Define on $W_n$ the map $v(T-n)g^n$. After base change to $B$ these are restrictions of the same parameter $u_B$. The localization $A\to B$ is schematically dense on every open of $\A^1_A$: on basic opens the assertion follows from injectivity of the localized polynomial rings. A closed equalizer containing that dense base change is the whole overlap. Thus the displayed maps glue to $u:\A^1_A\to G$.
+
+The same argument on $\A^2_A$ compares $u(T+U)$ with $u(T)u(U)$, and on $\Spec A$ compares $u(1)$ with $g$. These identities hold over $B$ and hence over $A$. The resulting $u$ is the required homomorphism.
+\end{proof}
+
+\subsection{Closed patching and the Noetherian case}
+
+\begin{lemma}[Patching across a finite closed cover]\label{lem-pp-closed-patch}
+Suppose $A$ is a ring, $I,J$ are ideals, and $X$ is any scheme. Maps from $\Spec(A/I)$ and $\Spec(A/J)$ to $X$ which agree on $\Spec(A/(I+J))$ glue uniquely to a map from $\Spec(A/(I\cap J))$. The same assertion holds after adjoining any finite set of polynomial variables.
+\end{lemma}
+\begin{proof}
+The source is the union of its two closed pieces. A subset of this finite closed union is open exactly when its intersections with both pieces are open. Thus the maps define a continuous map on the union. On the inverse image of an affine open of $X$, the ring maps glue by the fibre-product identity
+\[
+ A/(I\cap J)=(A/I)\times_{A/(I+J)}(A/J).
+\]
+The same identity holds for the structure sheaves after localization. These glued maps are local on stalks: at any point at least one closed piece passes through it, and the local map on that quotient detects whether an element has nonzero residue. They therefore define a morphism of schemes. Uniqueness follows from the injectivity in the fibre product. Polynomial extension preserves the intersection of the two ideals coefficient by coefficient, which proves the last assertion.
+\end{proof}
+
+\begin{proposition}[Noetherian characteristic-zero existence]\label{prop-pp-noetherian}
+Let $S$ be a Noetherian $\Q$-scheme, let $G/S$ be separated and of finite presentation, and let $g$ be fibrewise quasi-unipotent. Some positive power of $g$ has an additive parameter over $S$.
+\end{proposition}
+\begin{proof}
+First let $S=\Spec A$ with $A$ local Noetherian. Choose a finite primary decomposition $0=\bigcap_iQ_i$. For completeness, its existence follows by the ascending-chain argument that every ideal is a finite intersection of irreducible ideals. An irreducible ideal in a Noetherian ring is primary: after quotienting it to zero, if $ab=0$ and $b\ne0$, stabilize $(0:a^n)$, choose such an $n$, and note that $(a^n)\cap(b)=0$. Indeed $a^nx=by$ implies $a^{n+1}x=0$, hence $a^nx=0$ by stabilization. Irreducibility forces $a^n=0$. This is the primary condition.
+
+Apply Proposition~\ref{prop-pp-primary} to each local ring $A/Q_i$ and synchronize the powers by integer dilation. The parameters agree on every full scheme-theoretic overlap by Theorem~\ref{thm-pp-main-descent}(ii). Lemma~\ref{lem-pp-closed-patch} glues them on the affine line. Inductively, the overlap of the next piece with the already patched union is again a $\Q$-scheme, so literal uniqueness applies to the whole overlap, including its nilpotents. The same patching on the affine plane proves the group law, and patching on the base proves the prescribed value.
+
+A map and finitely many identities over a local ring spread to some open neighbourhood when source and target have the finite-presentation hypotheses here \citep[Tag 01ZM]{Stacks}. Apply this to the parameter, its multiplication identity and its value at $1$. A Noetherian scheme is qc. Choose a finite neighbourhood cover, take a common multiple of the exponents, and glue by literal characteristic-zero uniqueness. No assertion about a relative affine part of $G$ is needed.
+\end{proof}
+
+\section{Integer localization with torsion errors}\label{sec-pp-localization}
+
+The affine denominator-clearing idea in Grothendieck's notes is useful even for a non-affine target, provided the equations, group law and final value are corrected separately. In the following lemma the localization map need not be injective.
+
+\begin{lemma}[Extension after inverting one integer]\label{lem-pp-localization}
+Let $A$ be a local ring, $G/A$ a separated group scheme of finite presentation, and $g\in G(A)$ fibrewise quasi-unipotent. Suppose that for integers $m,n>0$ there is a homomorphism
+\[
+ u:\Gaover{A[1/n]}\longrightarrow G_{A[1/n]},\qquad u(1)=g^m.
+\]
+Then some positive power of $g$ has an additive parameter over $A$.
+\end{lemma}
+\begin{proof}
+If $n$ is a unit, the given parameter suffices. If $n$ is nilpotent, some positive integer $n^c$ annihilates $A$, and Theorem~\ref{thm-pp-main-torsion} gives a power of $g$ equal to the identity. We now give the argument for the remaining case.
+
+Choose an affine open identity neighbourhood $V=\Spec C\subset G$ containing the closed identity point. It contains the whole identity section because $A$ is local. The algebra $C$ is finitely presented over $A$: $G/A$ is finitely presented and quasi-separated, the affine open immersion $V\to G$ is quasi-compact, and a quasi-compact open immersion is finitely presented.
+
+The open $u^{-1}(V)$ contains the entire zero section over $A[1/n]$. There is a polynomial $f\in A[1/n][T]$ with $f(0)=1$ and $D(f)\subset u^{-1}(V)$. To see this, take an ideal defining its closed complement. Its image modulo $(T)$ is the unit ideal, so that ideal contains a polynomial with constant term $1$.
+
+For a finite set of generators $c_i$ of $C$, write their pullbacks on $D(f)$ as $a_i/f^{k_i}$. Their constant terms are the actual identity coordinates $e^*(c_i)$ in $A[1/n]$. Choose lifts of those constant terms equal to $e^*(c_i)\in A$. For a sufficiently large $b$, substitution $T\mapsto n^bT$ clears every nonconstant coefficient denominator in $f$ and all the $a_i$. Increase $b$ once to obtain a lifted denominator $F\in A[T]$ with
+\begin{equation}\label{eq-pp-denominator-normalization}
+ F(0)=1,\qquad F\equiv1\pmod{nA[T]}.
+\end{equation}
+Choose numerator lifts with the prescribed identity constant terms.
+
+At this stage the lifted coordinates need not satisfy the relations of $C$. Clear powers of $F$ in the finitely many relation expressions and call the resulting numerators $P_j\in A[T]$. Each has constant term zero, and becomes zero after inverting $n$. A polynomial with constant coefficient $1$ is a nonzerodivisor in a polynomial ring over any ring: compare the lowest nonzero coefficient of a proposed annihilated polynomial. Thus clearing the powers of $F$ has not hidden a relation error. Finitely many coefficients are killed by one common power $n^c$. Substitution $T\mapsto n^cT$ kills each $P_j$, since every monomial has positive degree. We now have a genuine map $D(F)\to V$, using the newly substituted $F$.
+
+It agrees over $A[1/n]$ with the corresponding dilation of $u$. By \eqref{eq-pp-denominator-normalization}, $D(F)$ and $D(n)$ cover $\A^1_A$. Glue with that dilation on $D(n)$ to obtain a morphism
+\[
+ \phi:\A^1_A\longrightarrow G,
+ \qquad \phi(0)=e.
+\]
+No group law has yet been asserted.
+
+Consider the equalizer for
+$\phi(T+U)=\phi(T)\phi(U)$ in $\A^2_A$.
+Its ideal is finitely generated, becomes zero after inverting $n$, and is contained in $(T,U)$ because $\phi(0)=e$ exactly. Also consider the equalizer for
+$\phi(T)g^m=g^m\phi(T)$ in $\A^1_A$.
+Its ideal has the same three properties. The generic equality here holds because the given parameter is a homomorphism whose image contains $g^m$.
+A common additional $n$-power dilation kills all these finitely many polynomial errors. We obtain a homomorphism $\psi:\Gaover{A}\to G$ centralizing $g^m$.
+
+Write $b$ now for the total exponent of all $n$-power dilations, and set
+\[
+ h=\psi(1),\qquad a=mn^b,\qquad \delta=h^{-1}g^a.
+\]
+The elements $h$ and $g^a$ commute, and $\delta$ is the identity after inverting $n$. Every geometric value of $\delta$ has finite order. Off $V(n)$ this is immediate. On $V(n)$ the residue characteristic is a prime $p\mid n$; there $h^p=\psi(p)=e$, the element $g^a$ has finite order by quasi-unipotence, and their commutation makes their product finite order.
+
+Lemma~\ref{lem-pp-torsion-compact} gives $q>0$ and a finitely generated ideal $I$ such that $I^r=0$ and $\delta^q=e$ modulo $I$. This equality ideal vanishes after inverting $n$, so $n^cI=0$ for one $c\geq0$. Each successive square-zero identity kernel over $I^j/I^{j+1}$ is killed by $n^c$. Lemma~\ref{lem-pp-identity-kernel} therefore gives
+\[
+ \delta^{q n^{c(r-1)}}=e.
+\]
+Put $d=q n^{c(r-1)}$. Since the factors commute,
+\[
+ g^{ad}=h^d=\psi(d).
+\]
+The homomorphism $t\mapsto\psi(dt)$ is the required parameter. This final step corrects the value at $1$, including any integer torsion invisible after localization.
+\end{proof}
+
+\begin{remark}[Why the constant terms matter]\label{rem-pp-constant-errors}
+If all coefficients of $P\in A[T_1,\ldots,T_r]$ are killed by $n^c$ and $P(0)=0$, then $P(n^cT_1,\ldots,n^cT_r)=0$ term by term. A nonzero constant $n$-torsion polynomial is unchanged by every such substitution. This exact calculation explains both the prescribed identity coordinates and the separate commutation equation. Agreement on the localization alone cannot correct the final value of the section.
+\end{remark}
+
+\section{Approximation and arbitrary bases}\label{sec-pp-arbitrary}
+
+Finite witnesses and approximation now extend the Noetherian existence theorem to arbitrary bases.
+
+\begin{lemma}[Finite witnesses for quasi-unipotence]\label{lem-pp-witnesses}
+Let $R_0$ be a finitely generated $\Q$-algebra, let $G_0/R_0$ be separated and of finite presentation, and let $g_0\in G_0(R_0)$. The locus
+\[
+ C=\{x\in\Spec R_0:(g_0)_{\bar x}\text{ is quasi-unipotent}\}
+\]
+is a union of constructible subsets of $\Spec R_0$.
+\end{lemma}
+\begin{proof}
+At a point $x\in C$, choose a homomorphism over an algebraic closure of its residue field with value $(g_0)^m$ at $1$. The homomorphism, its multiplication identity and its value identity descend to a finitely generated $R_0$-subalgebra $B$ of that field by finite-presentation limits \citep[Tag 01ZM]{Stacks}. Chevalley's theorem makes the image of $\Spec B\to\Spec R_0$ constructible \citep[Tag 054K]{Stacks}.
+Every point $y$ of this image has such a parameter after the residue-field extension supplied by a point of $\Spec B$ above it. Corollary~\ref{cor-pp-field} descends that parameter to $\kappa(y)$, with the same power in characteristic zero. Thus the whole image lies in $C$. These constructible images cover $C$. The argument uses finitely many equations for each witness; it does not posit a scheme representing the entire Hom functor.
+\end{proof}
+
+\begin{proposition}[Arbitrary characteristic-zero bases]\label{prop-pp-rational-base}
+Let $S$ be a qc $\Q$-scheme, let $G/S$ be separated and of finite presentation, and let $g\in G(S)$ be fibrewise quasi-unipotent. Then a positive power of $g$ has an additive parameter over $S$.
+\end{proposition}
+\begin{proof}
+First take $S=\Spec R$. Finite-presentation limits descend $G$, its group operations and $g$ to a finitely generated $\Q$-subalgebra $R_0\subset R$; enlarge this algebra until the group identities hold. Separatedness descends as well \citep[Tags 01ZM, 01ZQ and 081D]{Stacks}. We obtain $G_0,g_0$ as in Lemma~\ref{lem-pp-witnesses}.
+
+The inverse images in $\Spec R$ of the constructible witness sets in that lemma cover $\Spec R$. Each is open for its constructible topology. Compactness gives a finite subcover. Let $C'$ be the corresponding finite union of constructible subsets of $\Spec R_0$, so $C'\subset C$ and the map $\Spec R\to\Spec R_0$ lands in $C'$.
+Since $R_0$ is Noetherian, its constructible complement is a finite union of sets
+\[
+ V(I_\alpha)\cap D(f_\alpha),
+\]
+with $I_\alpha$ finitely generated. The empty inverse image of each says
+$(R/I_\alpha R)[1/f_\alpha]=0$, equivalently
+$f_\alpha^{N_\alpha}\in I_\alpha R$ for some $N_\alpha$.
+Each such membership uses only finitely many coefficients in $R$. Adjoin all of them to $R_0$ to obtain a finitely generated $\Q$-subalgebra $R_1\subset R$. The entire spectrum of $R_1$ now maps into $C'$. Hence the section over $R_1$ is fibrewise quasi-unipotent, and Proposition~\ref{prop-pp-noetherian} gives a parameter through one positive power. Pull it back to $R$.
+
+For general qc $S$, take a finite affine open cover and apply the affine result. Synchronize the exponents. Theorem~\ref{thm-pp-main-descent}(ii) makes the resulting parameters equal on every overlap. That uniqueness is affine local and requires no compactness of the overlap. The maps glue even when $S$ is not quasi-separated.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm-pp-main-existence}]
+Part (ii) is Proposition~\ref{prop-pp-rational-base}. For (i), let
+$S_\Q=S\times_{\Spec\Z}\Spec\Q$.
+It is qcqs, since $S$ is qcqs and this base change is affine. The preceding proposition gives a parameter through $g^m$ over $S_\Q$.
+The schemes $S[1/n]$, indexed by divisibility of positive integers, form an inverse system with affine transition maps, qcqs terms and limit $S_\Q$. Finite-presentation limits descend the parameter and its multiplication and value identities to $S[1/n]$ for one $n>0$ \citep[Tag 01ZM]{Stacks}.
+
+At each point $s\in S$, apply Lemma~\ref{lem-pp-localization} to $\OO_{S,s}$. The fibrewise hypothesis survives localization. The resulting local-ring parameter, its group law and its value spread to a neighbourhood of $s$, again by finite presentation. Choose a finite such cover of $S$. Theorem~\ref{thm-pp-main-descent}(iv) synchronizes and glues after a positive dilation, proving (i).
+
+If $S_\Q$ is empty, the empty-base parameter still descends by the same limit theorem. Alternatively, a finite affine cover shows that one positive integer annihilates $\OO_S$, and Theorem~\ref{thm-pp-main-torsion} gives a constant parameter through a positive power. Thus the argument includes this extreme case.
+\end{proof}
+
+\section{From generic unipotence to a global parameter}\label{sec-pp-generic}
+
+We now replace the fibrewise hypothesis by a condition at the generic point. In characteristic zero the given generic parameter extends exactly. Over an arithmetic base a further integer dilation can be necessary.
+
+\subsection{Field parameters and extension over a discrete valuation ring}
+
+\begin{lemma}[Unipotent elements over a field]\label{lem-pp-generic-field}
+Let $k$ be a field, let $H/k$ be a separated group scheme of finite type, and let $h\in H(k)$. Suppose that over an algebraic closure $h$ belongs to a unipotent algebraic subgroup of $H$.
+If $k$ has characteristic zero, there is a unique homomorphism $v:\Gaover{k}\to H$ with $v(1)=h$. If $k$ has characteristic $p>0$, then $h$ has $p$-power order. In either characteristic, a point with a positive power of this kind is quasi-unipotent in Definition~\ref{def-pp-quasi}.
+\end{lemma}
+\begin{proof}
+A unipotent group over a field has a faithful unitriangular representation \citep[Proposition 14.3 and Corollary 14.6]{MilneAG}. Apply this only to the unipotent subgroup over the algebraic closure, and write the matrix of $h$ as $1+N$ with $N^d=0$.
+In characteristic zero the polynomial matrix
+\[
+ V(T)=\sum_{j=0}^{d-1}\binom{T}{j}N^j
+\]
+has value $h^n$ at every integer $n$. Every equation of the closed unipotent subgroup therefore vanishes on $V(T)$, by polynomial interpolation. The same argument on the integer grid proves $V(T+U)=V(T)V(U)$. Thus $V$ is a homomorphism into that subgroup. Corollary~\ref{cor-pp-field} descends it to $k$, and Theorem~\ref{thm-pp-main-descent}(ii) gives uniqueness.
+In characteristic $p$, choose $p^b\geq d$. Then $(1+N)^{p^b}=1$, so faithfulness and descent of equality give $h^{p^b}=e$. A constant parameter through a further power proves the last assertion in positive characteristic. No representation of the relative group scheme is involved.
+\end{proof}
+
+We will repeatedly use schematic density over an integral base. If $A$ is a domain with fraction field $K$, then $A[T_1,\ldots,T_r]\hookrightarrow K[T_1,\ldots,T_r]$. Thus two maps from $\A^r_S$ to a separated $S$-scheme that agree generically agree everywhere, for any integral $S$. The assertion also holds on open subsets and for sections over $S$ itself, by applying this injectivity locally to the closed equality ideal.
+
+\begin{lemma}[Exact extension over a rational DVR]\label{lem-pp-generic-dvr}
+Let $R$ be a discrete valuation ring containing $\Q$, with fraction field $K$. Let $G/R$ be separated and of finite presentation, and let $h\in G(R)$. A homomorphism $v:\Gaover{K}\to G_K$ with $v(1)=h_K$ extends uniquely to an $R$-homomorphism through $h$.
+\end{lemma}
+\begin{proof}
+In $P=\Gaover{R}\times_R G$, take the scheme-theoretic closure $H$ of the graph of $v$. The graph is integral and closed in $P_K$, so $H$ is integral and has that graph as its generic fibre. The scheme $P$ is Noetherian and of finite type over $R$, hence $H/R$ is finitely presented. Its local rings are torsion-free over $R$; the valuation-ring criterion makes $H$ flat \citep[Tag 0539]{Stacks}.
+
+The generic fibre of $H\times_RH$ is schematically dense because this product is flat over $R$. Multiplication in $P$ maps that generic fibre into $H$. Pulling back the ideal of $H$ therefore gives zero, so multiplication restricts to $H$. The same argument treats inversion. The identity section and $(1,h)$ factor through $H$ because their generic restrictions do and $R\hookrightarrow K$. Thus $H$ is a group scheme and its projection
+\[
+ p:H\longrightarrow\Gaover{R}
+\]
+is a homomorphism, generically an isomorphism. Flatness has been proved before using it to establish the group structure.
+
+Cartier's theorem makes every field fibre of $H$ smooth in characteristic zero, without an affineness assumption \citep[Tag 047N]{Stacks}. Flatness, finite presentation and smooth fibres make $H/R$ smooth. Its relative dimension is locally constant, by the rank of its module of differentials \citep[Tag 01V4, Lemmas 29.35.3 and 29.35.12]{Stacks}. Since $H$ is integral and its generic fibre is a curve, every geometric fibre has pure dimension one.
+
+Over an algebraic closure of the residue field, the finitely many connected components of $H$ are smooth irreducible curves and translates of the identity component. If $p$ were constant on the identity component, its whole image would be finite. But the sections $(n,h^n)$ specialize to points with all the distinct integer coordinates $n$. Thus $p$ is nonconstant on the identity component and, by translation, on every component. A nonconstant map from an integral curve to the affine line has zero-dimensional fibres. The special fibres of $p$ are therefore finite; its generic fibres are singletons. Consequently $p$ is quasi-finite, and it is separated because $G/R$ is separated.
+
+Zariski's Main Theorem factors $p$ as an open immersion into a finite $\A^1_R$-scheme \citep[Tag 05K0]{Stacks}. Replace the finite scheme by the schematic closure of $H$ in it. It is integral, finite and birational over $\A^1_R$. Its coordinate ring lies between $R[T]$ and $K(T)$ and is integral over $R[T]$. Since $R[T]$ is normal, that ring equals $R[T]$. It follows that $p$ is an open immersion. This argument uses the finite scheme from Zariski's Main Theorem and does not assert that an arbitrary normalization is finite.
+
+The image contains the generic fibre. Its geometric special fibre is a nonempty open subgroup of the additive line. Such a subgroup is the entire line: for any point $a$, its open set $O$ meets the open set $a-O$, so $a$ is a sum of two points in $O$. Thus $p$ is surjective and is an isomorphism. The second projection gives the extension; the section $(1,h)$ gives its value at $1$. Uniqueness follows from Theorem~\ref{thm-pp-main-descent}(ii).
+\end{proof}
+
+\subsection{Propagation and exact extension in characteristic zero}
+
+\begin{lemma}[Specialization of a generic parameter]\label{lem-pp-generic-specialization}
+Let $S$ be an integral Noetherian $\Q$-scheme with function field $K$, let $G/S$ be separated and of finite presentation, and let $h\in G(S)$. If $h_K=v(1)$ for a homomorphism $v:\Gaover{K}\to G_K$, then $h_s$ admits an additive parameter over $\kappa(s)$ for every $s\in S$.
+\end{lemma}
+\begin{proof}
+At the generic point use $v$. At every other point the local ring $\OO_{S,s}$ is a nonfield Noetherian domain with fraction field $K$. There is a DVR $R\subset K$, with fraction field $K$, dominating $\OO_{S,s}$ \citep[Tag 00PH]{Stacks}. The resulting map $\Spec R\to S$ takes its closed point to $s$. Pull back $G$ and $h$ and apply Lemma~\ref{lem-pp-generic-dvr}. On the special fibre this gives a parameter through $h$ over the residue field of $R$, an extension of $\kappa(s)$. Corollary~\ref{cor-pp-field} descends it to $\kappa(s)$. Base change then gives the witness at every geometric point. Regularity and a dimension bound have not been used.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm-pp-main-generic-rational}]
+First suppose that $S$ is Noetherian. Lemma~\ref{lem-pp-generic-specialization} supplies the fibrewise hypotheses of Theorem~\ref{thm-pp-main-existence}. Hence there are $b>0$ and $f:\Gaover{S}\to G$ with $f(1)=h^b$. Over $K$, the homomorphisms $f_K(T)$ and $v(bT)$ have the same value at $1$, so Theorem~\ref{thm-pp-main-descent}(ii) makes them equal. Define
+\[
+ u(T)=f(T/b).
+\]
+The integer $b$ is invertible on $S$, and $u_K=v$. Thus $u(1)=h$ by schematic density and separatedness. The given generic parameter is essential to this last inference: a parameter through a power alone would not justify recovering $h$ by rescaling.
+
+For an affine integral $\Q$-scheme $\Spec A$, write $A$ as the filtered union of its finitely generated $\Q$-subalgebras $A_i$. Each is a domain, and $\Frac A$ is the union of their fraction fields $K_i$. The finitely presented scheme $G$, its group operations and identities, and $h$ descend to some $A_i$; separatedness also descends \citep[Tags 01ZM and 01ZQ]{Stacks}. After increasing $i$, the generic map $v$, its homomorphism identity and its value at $1$ descend to $K_i$, by the same limit theorem applied to the fields. The Noetherian result over $A_i$ pulls back to an exact extension over $A$.
+
+On any integral $\Q$-scheme, apply this affine result on every affine open. The extensions agree on every overlap by Theorem~\ref{thm-pp-main-descent}(ii), and hence glue. Neither a finite cover nor quasi-compact overlaps are needed. The same uniqueness theorem proves uniqueness globally. Corollary~\ref{cor-pp-field} treats a geometric generic witness, and Lemma~\ref{lem-pp-generic-field} treats generic unipotence in the subgroup sense.
+\end{proof}
+
+\begin{remark}[The regular-curve case]\label{rem-pp-generic-curve}
+For an integral regular Noetherian curve over $\Q$, the local ring at each nongeneric point is a DVR \citep[Tag 00PD]{Stacks}. One may therefore apply Lemma~\ref{lem-pp-generic-dvr} directly, spread each local-ring map and its group and value identities to a neighbourhood by finite presentation, and glue by uniqueness. This proves the regular-curve case without Theorem~\ref{thm-pp-main-existence}. The extension to arbitrary integral bases above uses that theorem after proving specialization.
+\end{remark}
+
+\subsection{Integer dilation over an integral arithmetic base}
+
+\begin{lemma}[Pointed dilation over a domain]\label{lem-pp-generic-dilation}
+Let $A$ be a characteristic-zero domain, let $G/A$ be separated and of finite presentation, and suppose an affine open $V\subset G$ contains the identity section. If $N>0$ and $f:\A^1_{A[1/N]}\to G_{A[1/N]}$ has $f(0)=e$, then for some $k\geq0$ the map $f(N^kT)$ extends to a pointed morphism $F:\A^1_A\to G$. If $f$ is a homomorphism, then so is $F$.
+\end{lemma}
+\begin{proof}
+The open $f^{-1}(V)$ contains the zero section. Let $J$ define its closed complement in $\Spec A[1/N][T]$. The constants of polynomials in $J$ generate the unit ideal. A finite linear combination therefore gives $Q\in J$ with $Q(0)=1$; then $D(Q)\subset f^{-1}(V)$.
+
+Write $V=\Spec B$. Since $G$ is quasi-separated over the affine base, this affine open immersion is quasi-compact and finitely presented. Thus $B$ is a finitely presented $A$-algebra. For finitely many algebra generators $x_j$, write on $D(Q)$
+\[
+ f^*(x_j)=P_j(T)/Q(T)^{d_j},\qquad P_j(0)=e^*(x_j)\in A.
+\]
+For sufficiently large $k$ all the nonconstant coefficient denominators are cleared by substitution, and
+\[
+ q(T)=Q(N^kT)\in A[T],\qquad q\equiv1\pmod N,
+ \qquad P_j(N^kT)\in A[T].
+\]
+Send each $x_j$ to the corresponding fraction in $A[T,1/q]$. Every relation vanishes after inverting $N$, hence already vanishes because this ring injects into $A[1/N][T,1/q]$. This defines a map $D(q)\to V$. It agrees with $f(N^kT)$ on $D(Nq)$. Since $q\equiv1\pmod N$, the opens $D(q)$ and $D(N)$ cover the entire affine line. The maps glue, and their specified constant coordinates give $F(0)=e$.
+
+If $f$ is a homomorphism, compare $F(T+U)$ and $F(T)F(U)$. They agree on the generic fibre, so schematic density in $\A^2_A$ and separatedness give equality everywhere.
+\end{proof}
+
+This is the domain form of Grothendieck's integer-dilation calculation at folios 654 verso--655 \citep{GrothendieckLM}. Domain injectivity replaces the torsion-error corrections needed in Lemma~\ref{lem-pp-localization}.
+
+\begin{proof}[Proof of Theorem~\ref{thm-pp-main-generic-integral}]
+Let $K$ be the function field. If $\operatorname{char}K=p>0$, generic quasi-unipotence gives $g_K^{ap}=e$ for some $a>0$, by Definition~\ref{def-pp-quasi}. Equality of sections extends from the generic point, so $g^{ap}=e$ on $S$. The constant homomorphism works; no quasi-compactness is needed in this case.
+
+Suppose $\operatorname{char}K=0$. By Corollary~\ref{cor-pp-field}, choose $a>0$ and $v:\Gaover{K}\to G_K$ with $v(1)=g_K^a$. Around each base point choose an affine neighbourhood $\Spec A$ and an affine open of $G$ containing its identity point. Shrink the base to a principal affine open in the inverse image of that chart under the identity section. Its base change is still affine and now contains the whole identity section.
+
+The ring $A\otimes_\Z\Q$ is a domain with fraction field $K$. Theorem~\ref{thm-pp-main-generic-rational} gives a parameter through $g^a$ over it. Since this ring is the filtered colimit of $A[1/N]$, finite-presentation descent gives a homomorphism $f$ through $g^a$ over some $A[1/N]$, including its group and evaluation identities \citep[Tag 01ZM]{Stacks}. Lemma~\ref{lem-pp-generic-dilation} extends $f(N^kT)$ over $A$. Its value at $1$ agrees generically with $g^{aN^k}$ and hence equals that section everywhere.
+
+Quasi-compactness gives finitely many such base neighbourhoods, with exponents $m_1,\ldots,m_r$. Choose a common multiple $M$ and dilate the $i$th map by $M/m_i$. All values at $1$ are now $g^M$. On each overlap the maps agree over $K$ by characteristic-zero uniqueness, and hence agree on the overlap by schematic density. They glue, without a quasi-compactness condition on the overlaps. The same argument shows that any two homomorphisms with a fixed value at $1$ agree when the generic characteristic is zero.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor-pp-main-generic-components}]
+Give each irreducible component $Z\subset S$ its reduced induced closed subscheme structure. It is integral and qc, because it is closed in the qc space $S$. Theorem~\ref{thm-pp-main-generic-integral} applies to the restricted section on $Z$. Every geometric point of $S$ factors through such a reduced component, so it receives a positive-power additive witness. There need not be finitely many components, and their exponents have not yet been bounded. Theorem~\ref{thm-pp-main-existence} on $S$ now gives a single global exponent.
+\end{proof}
+
+\begin{corollary}[Nilpotent thickenings and arithmetic surfaces]\label{cor-pp-generic-companions}
+The positive-power conclusion holds for a generically quasi-unipotent section of any separated finitely presented group scheme over an integral Noetherian scheme. In particular it holds over every DVR, over $\Spec\Z[z]$, and over $\Spec\Z[z]_{(2,z)}$.
+It also holds when the base is $\Spec_S(\OO_S[\epsilon]/(\epsilon^r))$ for Noetherian $S$ and $r\geq1$, or is $\Spec\Q[z,\epsilon]/(\epsilon^r,z\epsilon)$, provided the section is quasi-unipotent at every generic point. The fibrewise hypothesis implies this hypothesis.
+\end{corollary}
+\begin{proof}
+An integral Noetherian scheme is qc, so the first assertion is Theorem~\ref{thm-pp-main-generic-integral}. Each of the thickenings is Noetherian, hence qcqs, so the second assertion is Corollary~\ref{cor-pp-main-generic-components}. No surjectivity on points through a reduction map is used.
+\end{proof}
+
+\subsection{Sharp boundaries of the generic statements}
+
+\begin{example}[A necessary arithmetic power]\label{ex-pp-generic-arithmetic}
+Over $\Z$ consider
+\[
+ G=\Spec\Z[x,y]/(2y-x(x-1)),\qquad
+ (x,y)(x',y')=(x+x',y+y'+xx'),\qquad g=(1,0).
+\]
+The identity is $(0,0)$ and inversion is $(x,y)\mapsto(-x,y+x)$. Substitution in the relation verifies that multiplication and inversion preserve $G$; associativity follows because the second coordinate of a triple product is the sum of the three $y$-coordinates and the three pairwise products of the $x$-coordinates. The coordinate ring is free with basis $1,x$ over $\Z[y]$, using the monic relation $x^2-x-2y$. Thus $G/\Z$ is flat, affine and finitely presented. Its generic fibre is $\Gaover{\Q}$ via $x$, and $g$ is generically unipotent.
+
+Induction gives $g^n=(n,\binom n2)$. In characteristic two, $g^2=(0,1)\ne e$, and $g^{2m}=(0,1)$ for every odd $m$. Every value at $1$ of a homomorphism from $\Gaover{\F_2}$ is killed by $2$. Thus no odd positive power of $g$ admits a parameter. On the other hand,
+\[
+ u(T)=(2T,2T^2-T)
+\]
+satisfies the defining relation and the displayed group law, with $u(1)=g^2$. The least positive exponent is exactly $2$. All these assertions remain true over $\Z_{(2)}$.
+\end{example}
+
+\begin{example}[Quasi-compactness cannot be dropped in mixed characteristic]\label{ex-pp-generic-nonqc}
+Put $R=\Z_{(2)}$. Glue countably many copies $S_i=\Spec R$, indexed by $i\geq1$, along their common generic open $\Spec\Q=D(2)$ by the identity. The resulting $S$ is integral, regular, locally Noetherian, one-dimensional and qs: intersections of distinct charts are affine. It is not qc, since each chart contains a different closed point.
+
+For $d\geq1$, put
+\[
+ B_d=R\left[\binom X1,\ldots,\binom Xd\right]\subset\Q[X].
+\]
+This is a finite-type algebra over the Noetherian ring $R$, hence finitely presented. It is torsion-free over $R$ and therefore flat. The identities
+\[
+ \binom{X+Y}{j}=\sum_{a+b=j}\binom Xa\binom Yb,
+ \qquad
+ \binom{-X}{j}=(-1)^j\binom{X+j-1}{j}
+\]
+make it a Hopf algebra: the last expression is an integral linear combination of $\binom Xk$ with $k\leq j$, by the first identity. The tensor products embed into their rationalizations by flatness, so the Hopf identities follow from the polynomial identities over $\Q$. Its generic fibre is $\Q[X]$, since $X$ is among the generators.
+
+On $S_i$ take $G_i=\Spec B_{2^i}$ and the section defined by evaluation at $X=1$. Their generic fibres and sections identify. Gluing gives an affine, separated, flat and finitely presented $S$-group scheme $G$ with section $g$ generically the value $1$ in $\Gaover{\Q}$. These relative properties are local on the base, so the infinite cover causes no failure of finite presentation of $G\to S$.
+
+If a homomorphism $u:\Gaover{S}\to G$ had $u(1)=g^m$, then on the generic fibre its coordinate would be $X=mT$. On chart $i$, the coordinate $\binom X{2^i}$ would therefore pull back to $\binom{mT}{2^i}\in R[T]$. Its linear coefficient is
+\[
+ (-1)^{2^i-1}\frac{m}{2^i},
+\]
+forcing $v_2(m)\geq i$ for every $i$, impossible for a positive integer $m$. Each separate chart does admit a parameter, for example by $X=d!T$ when $d=2^i$: the factorization in \eqref{eq-pp-sharp-denominator} proves integrality of all the required binomial coordinates. This isolates the failure of a single exponent on the non-qc base.
+\end{example}
+
+\begin{example}[The cyclic closure is not the graph closure]\label{ex-pp-generic-cyclic}
+Let $A=\Q[\epsilon]/(\epsilon^2)$ and $g=1+\epsilon\in\Gm(A)$. Write $y=x-1$ in the coordinate ring of $\Gm$. The schematic closure of the sections $g^n$, $n\in\Z$, has ideal
+\[
+ (y^2,\epsilon y).
+\]
+Indeed, evaluation sends $y$ to $n\epsilon$. Modulo $y^2$ every function has the form $a+by$; its values vanish for all $n$ exactly when $a=0$ and $\epsilon b=0$. The quotient is not flat over $A$: $y$ is killed by $\epsilon$ and does not belong to its multiple of $\epsilon$, contrary to the flatness criterion for the exact sequence generated by $\epsilon$.
+It is not a subgroup either. Since $\Delta y=y\otimes1+1\otimes y+y\otimes y$, the image of $\Delta(y^2)$ in the tensor product of the quotients is $2y\otimes y\ne0$. Nevertheless $1+\epsilon T$ is an exact additive parameter through $g$. The DVR graph proof in Lemma~\ref{lem-pp-generic-dvr} proves the flatness it needs and does not apply this invalid cyclic-closure construction.
+\end{example}
+
+\begin{example}[Non-flat targets and exactness]\label{ex-pp-generic-nonflat}
+Over $A=\Q[z]$, the additive group $H=\Spec A[x]/(zx)$ is not flat. Every $A$-point has $x=0$, although the fibre at $z=0$ is an additive line. For $G=\Gaover{A}\times_AH$, the section $(1,0)$ has the nonconstant parameter $T\mapsto(T,0)$; the fibre dimensions of $G$ jump from one to two. Thus generic exact interpolation does not imply flatness of the target or lifting of all special-fibre points.
+
+The generic witness in Theorem~\ref{thm-pp-main-generic-rational} also cannot be replaced by an arbitrary interpolable power when exact value is required. In $\Gm(\Q)$ the element $-1$ has a constant parameter through its square, but none through itself: a homomorphism $\Gaover{\Q}\to\Gmover{\Q}$ is represented by a unit of $\Q[T]$ and is therefore constant.
+\end{example}
+
+\section{A reduced non-quasi-separated counterexample}\label{sec-pp-counterexample}
+
+We construct a reduced base whose non-quasi-compact overlap carries transition maps of unbounded degree.
+
+\begin{proof}[Proof of Theorem~\ref{thm-pp-main-counterexample}]
+Let $R=\Z[1/2]$, let $\mathcal P$ be the set of odd primes, and set
+\begin{equation}\label{eq-pp-counter-ring}
+ A=\left\{\bigl(r,(a_p)_{p\in\mathcal P}\bigr)\in
+ R\times\prod_{p\in\mathcal P}\F_p:
+ a_p=r\bmod p\text{ for all but finitely many }p\right\}.
+\end{equation}
+Coordinatewise addition and multiplication preserve this condition, so $A$ is a ring. It is reduced, being a subring of a product of reduced rings. For each $p$, let $e_p$ have first coordinate zero, $p$th coordinate $1$, and all other coordinates zero. Then $e_p$ is an idempotent, and
+\[
+ I=\bigoplus_{p\in\mathcal P}\F_pe_p
+ \quad\text{satisfies}\quad A/I\simeq R.
+\]
+
+Every prime ideal of $A$ either contains $I$ and comes from a prime of $R$, or avoids one $e_p$ and is the kernel of the projection $A\to\F_p$. In the latter case localization at $e_p$ is exactly $\F_p$. These isolated primes are incomparable with the primes from $R$: $e_p$ belongs only to the latter, while $1-e_p$ belongs to the former and maps to $1$ in $R$. Distinct isolated primes are likewise incomparable. Thus every nontrivial chain comes from $\Spec R$, and $\dim A=1$.
+
+Put $X=\Spec A$ and
+\[
+ U=\bigcup_{p\in\mathcal P}D(e_p)
+   =\coprod_{p\in\mathcal P}\Spec\F_p.
+\]
+This open is not qc, since its displayed cover by disjoint nonempty opens has no finite subcover. Glue two copies $X_1,X_2$ of $X$ along $U$ by the identity. The resulting scheme $S$ is reduced, one-dimensional and qc. Its two affine opens have non-qc intersection, so it is not qs and hence not affine.
+
+On each $X_i$ take $\Gaover{X_i}^{2}$. Over the component $\Spec\F_p$ of the overlap glue them by
+\begin{equation}\label{eq-pp-shear}
+ \phi_p(x,y)=(x,y+x^p-x).
+\end{equation}
+This is a group automorphism: Frobenius is additive in characteristic $p$, and the inverse subtracts $x^p-x$. The disjointness of the components of $U$ allows the unbounded degrees in \eqref{eq-pp-shear}. These morphisms define one isomorphism over $U$, with no finite-degree condition across all components. The gluing produces an $S$-group scheme $G$. Affineness of the structure morphism, separatedness, smoothness and finite presentation are all local on the base, so $G\to S$ has these properties. Every geometric fibre is an additive plane and is connected.
+
+The section $(1,0)$ is fixed by every transition, and therefore gives $g\in G(S)$. On any geometric fibre it is the value at $1$ of $t\mapsto(t,0)$ in a chart. Suppose, towards a contradiction, that a global homomorphism $u:\Gaover{S}\to G$ satisfies $u(1)=g^m$ with $m>0$.
+
+On each $X_i$, the two coordinates of $u$ are polynomials in $A[T]$. Let $D$ bound the degrees of all four polynomials. Choose an odd prime $p>D$ not dividing $m$. Reduction to the isolated $p$th component makes each coordinate an additive polynomial of degree less than $p$. Such a polynomial is linear: its constant term is zero, and for $2\leq j<p$ the coefficient of $T^{j-1}U$ in the additivity identity is $j$ times its degree-$j$ coefficient. That coefficient must vanish, since $j$ is invertible in $\F_p$.
+
+The value at $1$ is $(m,0)$ in both charts, so both reduced maps are exactly $(mT,0)$. Compatibility with \eqref{eq-pp-shear} would then require
+\[
+ m(T^p-T)=0\quad\text{in }\F_p[T],
+\]
+which is false. This treats every possible global homomorphism, not merely a particular choice of local parameters.
+
+For the non-affine version, let $E/R$ be the elliptic scheme with projective equation
+\[
+ Y^2Z=X^3-XZ^2,
+ \qquad e=[0:1:0].
+\]
+Its discriminant is $64$, a unit in $R$, so the standard smooth Weierstrass construction gives an elliptic group scheme. One can check smoothness directly: in $Z=1$, a singular point would have $y=0$, $x^3-x=0$ and $3x^2-1=0$; the last expression is $-1$ at $x=0$ and $2$ at $x=\pm1$, all nonzero in every residue characteristic here. At infinity the derivative in the $Z$ direction is nonzero. The two charts $Z\ne0$ and $Y\ne0$ cover the cubic and have a monic defining equation in one variable, which also gives flatness over $R$. The usual identity section and Weierstrass group law define the stated elliptic scheme.
+
+Take $H=G\times_SE_S$ and the section $(g,e)$. The group is separated, smooth and finitely presented, with geometrically connected fibres of dimension three. It is not affine over $S$: a geometric fibre contains the closed elliptic curve $\{0\}\times E_{\bar s}$, which cannot be affine since it is a positive-dimensional proper geometrically connected curve. An additive parameter through any positive power of $(g,e)$ would project to one through the corresponding power of $g$, contradicting what was proved. This completes both versions.
+\end{proof}
+
+\begin{remark}[Checks on the obstruction]\label{rem-pp-counter-controls}
+If the transitions in \eqref{eq-pp-shear} are the identity, $t\mapsto(t,0)$ is a global parameter. If only finitely many prime components occur in the overlap, take $m$ divisible by all those primes. The local parameters $(mT,0)$ then have zero $x$-coordinate on every overlap component and glue. These controls show exactly where the infinite unbounded collection of residue characteristics enters the contradiction.
+\end{remark}
+
+\section{Nilpotent identity neighbourhoods and the sharp exponent}\label{sec-pp-nilpotent}
+
+Theorem~\ref{thm-pp-main-nilpotent} has no finite-type hypothesis on its target. Its proof must therefore avoid choosing finitely many equations for an equalizer or assuming that the whole identity section has an affine neighbourhood. The binomial basis provides a substitute: integer evaluations in that basis are jointly injective over every ring, including rings with integer torsion.
+
+\begin{lemma}[Filtered binomial algebras]\label{lem-pp-binomial-algebras}
+Put $C_k(x)=\binom{x}{k}$ and $C_0=1$. The free $\Z$-module
+\[
+ \mathcal B=\bigoplus_{k\geq0}\Z C_k\subset\Q[x]
+\]
+is a ring. For every ring $A$, the nonnegative-integer evaluations on $\mathcal B_A=A\otimes_\Z\mathcal B$ are jointly injective. If $J\subset A$ is an ideal with $J^r=0$, $r\geq1$, the modules
+\begin{align*}
+ B&=\bigoplus_{0\leq k<r}J^k C_k,\\
+ B_2&=\bigoplus_{\substack{i,j\geq0\\i+j<r}}J^{i+j}C_i(x)C_j(y)
+\end{align*}
+are subalgebras of $\mathcal B_A$ and $A\otimes_\Z(\mathcal B\otimes_\Z\mathcal B)$, respectively. Their integer and integer-pair evaluations are jointly injective. The constructions commute with localization in $A$. The kernel of $\operatorname{ev}_0:B\to A$ has $r$th power zero.
+\end{lemma}
+\begin{proof}
+The product identity is
+\begin{equation}\label{eq-pp-binomial-product}
+ C_iC_j=\sum_{k=\max(i,j)}^{i+j}
+ \frac{k!}{(k-i)!(k-j)!(i+j-k)!}\,C_k.
+\end{equation}
+The coefficient is an integer: it counts ordered pairs of subsets of a $k$-element set, of sizes $i,j$, whose union is that set. Counting such pairs inside an $n$-element set proves the identity at every nonnegative integer $n$, hence as a rational-polynomial identity. The $C_k$ are linearly independent over $\Q$, and form the indicated free integral basis.
+
+If $\sum_{k=0}^D a_kC_k$ has zero values at all nonnegative integers, evaluation successively at $0,1,\ldots,D$ gives $a_0,a_1,\ldots,a_D=0$: the evaluation matrix is triangular with diagonal entries $C_k(k)=1$. This argument works over every ring. Applying it in each variable proves the two-variable assertion.
+
+In a product of terms with coefficients in $J^i$ and $J^j$, the coefficient lies in $J^{i+j}$. If $i+j\geq r$ it is zero. Otherwise every output index in \eqref{eq-pp-binomial-product} is at most $i+j$, so the coefficient lies in the required power of $J$. This proves closure of $B$; the same total-degree calculation proves closure of $B_2$. The kernel of $\operatorname{ev}_0$ consists of the positive-index terms, each with coefficient in $J$, so its $r$th power is zero. Finally, localization is exact and $(J^k)_a=(J_a)^k$, proving compatibility with localization.
+\end{proof}
+
+The full algebra $\mathcal B$ is the standard algebra $\operatorname{Int}(\Z)$ of integer-valued polynomials on $\Z$. Its spectrum, with addition induced by $x\mapsto x\otimes1+1\otimes x$, is the Hilbert additive group scheme; see \citet[\S5.1, Definition 5.1 and Proposition 5.2]{HedenlundMoulinos}. This algebra and its binomial basis are established constructions. Indeed, the triangular evaluation calculation recursively expresses any integer-valued rational polynomial as an integral combination of the $C_k$. The algebras $B$ and $B_2$ impose the additional nilpotent coefficient conditions needed for the section being interpolated. The proof below uses their finite filtration and elementary identities; it does not use Cartier duality or derived algebraic geometry.
+
+\begin{proof}[Proof of Theorem~\ref{thm-pp-main-nilpotent}: construction]
+Let $B$ and $B_2$ be as in the lemma. Since $B\to A$ is surjective with nilpotent kernel, $\Spec B$ is a thickening of $\Spec A$ and has the same underlying topological space.
+
+\emph{Local interpolation.}
+Left translation $\tau_h:G\to G$ becomes the identity after reduction modulo $J$. The closed immersion $G_{A/J}\to G$ is a homeomorphism because its ideal is nilpotent. Thus $\tau_h$ fixes the underlying topological space pointwise and preserves every open subset.
+
+Cover $\Spec A$ by principal opens $D(a)$ on which the identity section lands in an affine open $U=\Spec R$ of $G_{A_a}$. To obtain such an open, choose an affine neighbourhood of the image of a base point under the identity, and then a principal base neighbourhood inside its inverse image. Restriction of the chosen affine neighbourhood to that principal base open remains affine. This does not assert the existence of a single affine neighbourhood of the whole identity section.
+
+On $R$ write $\Delta=\tau_h^*-\id$. The map is $A_a$-linear and satisfies
+\[
+ \Delta(R)\subset J_aR,\qquad
+ \Delta^k(R)\subset J_a^kR,\qquad \Delta^r=0.
+\]
+For $f\in R$ define
+\begin{equation}\label{eq-pp-binomial-interpolation}
+ F_a(f)=\sum_{k=0}^{r-1} e^*(\Delta^kf)C_k
+ \in B(A_a,J_a,r).
+\end{equation}
+The coefficient of $C_k$ lies in $J_a^k$. For every nonnegative integer $n$, the binomial theorem for the single operator $\Delta$ gives
+\[
+ \operatorname{ev}_nF_a(f)
+ =e^*((1+\Delta)^nf)=f(h^n).
+\]
+Every power $h^n$ lands in $U$, since its underlying topological map is the identity section's map. The displayed evaluations are therefore algebra homomorphisms in $f$. Joint injectivity of the evaluations implies that $F_a$ itself preserves addition, multiplication, the unit and the $A_a$-algebra structure. It defines a morphism
+\[
+ v_a:\Spec B(A_a,J_a,r)\longrightarrow U\subset G_{A_a}.
+\]
+
+\emph{Separated gluing.}
+On $D(ab)$, the maps $v_a,v_b$ have the same restriction along every integer evaluation. Their equalizer is closed because $G/A$ is separated. Every element of its possibly infinitely generated ideal in $B(A_{ab},J_{ab},r)$ is killed by all evaluations, hence is zero. Thus the two maps agree. Localization compatibility and the homeomorphism $\Spec B\to\Spec A$ on underlying spaces make these domains an open cover, so they glue to
+\begin{equation}\label{eq-pp-binomial-map}
+ v:\Spec B\longrightarrow G,
+ \qquad v\circ\Spec(\operatorname{ev}_n)=h^n.
+\end{equation}
+No finite generation of an equality ideal was used.
+
+\emph{The group law in two variables.}
+The maps $x$, $y$ and $x+y$ define algebra maps $\alpha,\beta,\delta:B\to B_2$. For the third map use
+\begin{equation}\label{eq-pp-binomial-addition}
+ C_k(x+y)=\sum_{i+j=k}C_i(x)C_j(y).
+\end{equation}
+The coefficient of an input term belongs to $J^k=J^{i+j}$, as required. The identity follows by counting subsets in a disjoint union at nonnegative integers and then as a rational-polynomial identity. Multiplicativity of these maps follows from the integral identities, or from joint injectivity at integer pairs.
+
+Let $v_x,v_y,v_{x+y}$ be the corresponding pullbacks of $v$ to $\Spec B_2$. At every integer pair $(n,l)$,
+\[
+ v_{x+y}(n,l)=h^{n+l}=h^nh^l=v_x(n,l)v_y(n,l).
+\]
+Their closed equality ideal is killed by all integer-pair evaluations and is therefore zero. Consequently
+\begin{equation}\label{eq-pp-binomial-group-law}
+ v_{x+y}=v_xv_y\quad\text{over }B_2.
+\end{equation}
+This verification takes place in $B_2$, where evaluations are jointly injective. The corresponding assertion about ordinary polynomials over a torsion ring would be false.
+
+\emph{Integral substitution and the exponent.}
+Let $m$ be divisible by every integer $1,\ldots,r-1$. For $1\leq k<r$,
+\begin{equation}\label{eq-pp-sharp-denominator}
+ \binom{mt}{k}
+ =(-1)^{k-1}\frac{m}{k}\,t
+ \prod_{j=1}^{k-1}\left(1-\frac{m}{j}t\right)
+ \in\Z[t].
+\end{equation}
+Thus substitution defines $A$-algebra maps
+\begin{align*}
+ \phi_m:B&\longrightarrow A[t],& aC_k&\longmapsto aC_k(mt),\\
+ \phi_m^{(2)}:B_2&\longrightarrow A[s,t],&
+ aC_i(x)C_j(y)&\longmapsto aC_i(ms)C_j(mt).
+\end{align*}
+To justify multiplicativity over an arbitrary ring, use \eqref{eq-pp-binomial-product}. If the total input filtration index is at least $r$, its coefficient is zero. Otherwise all output indices are below $r$, where \eqref{eq-pp-sharp-denominator} makes the identity integral before specialization to $A$. The same argument applies in two variables. No substitution on the entire unbounded algebra $\mathcal B_A$ is asserted.
+
+The two maps commute with $\alpha,\beta,\delta$ and the ordinary substitutions $s,t,s+t$ by \eqref{eq-pp-binomial-addition}. Set $u=v\circ\Spec(\phi_m)$. Pulling back \eqref{eq-pp-binomial-group-law} gives $u(s+t)=u(s)u(t)$. At $0$ the map is $e$, so it is a group-scheme homomorphism. Evaluation of $\phi_m$ at $t=1$ is $\operatorname{ev}_m$, hence $u(1)=h^m$ by \eqref{eq-pp-binomial-map}. Taking $m=c_r$ proves existence, and the same argument proves it for every multiple of $c_r$.
+
+If $A$ contains $\Q$, the polynomials $C_k(t)$ already lie in $A[t]$. The same proof uses $m=1$ and gives a parameter through $h$. When $r=1$, one has $J=0$, $h=e$ and $B=A$; the construction is the constant identity parameter. When $r=2$, $c_r=1$ over every ring.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm-pp-main-nilpotent}: optimality]
+For $r\geq2$, take $A=\Z[\epsilon]/(\epsilon^r)$, $J=(\epsilon)$, $G=\Gm$ and $h=1+\epsilon$. Suppose $h^m$ has a parameter, represented by a unit polynomial $P(t)\in A[t]$ with $P(0)=1$ and $P(s+t)=P(s)P(t)$.
+
+Over $A\otimes\Q$, the polynomial
+\[
+ Q(t)=\sum_{k=0}^{r-1}\binom{mt}{k}\epsilon^k
+\]
+is a parameter with value $h^m$, by \eqref{eq-pp-binomial-addition}. The literal uniqueness in Theorem~\ref{thm-pp-main-descent}(ii) gives $P=Q$ after tensoring with $\Q$. The ring $A[t]$ injects into its rationalization because $A$ is free over $\Z$ with basis $1,\epsilon,\ldots,\epsilon^{r-1}$. The coefficient of $t\epsilon^k$ in $Q(t)$ is
+\[
+ (-1)^{k-1}\frac{m}{k}.
+\]
+Since $P$ is integral in that free basis, $k$ divides $m$ for every $1\leq k<r$. Thus $c_r$ divides $m$. For $r=1$ the least positive universal exponent is $1$. The obstruction already uses a smooth affine target of finite type.
+\end{proof}
+
+\begin{corollary}[Geometric torsion with a non-quasi-compact target]\label{cor-pp-geometric-torsion}
+Let $S$ be qcqs, let $G/S$ be separated and locally of finite type, and suppose every geometric value of $g\in G(S)$ has finite order, including those in characteristic zero. Then a positive power of $g$ admits an additive parameter over $S$.
+\end{corollary}
+\begin{proof}
+Lemma~\ref{lem-pp-torsion-compact} gives a power equal to the identity modulo a finite-type nilpotent ideal. On each affine open, Theorem~\ref{thm-pp-main-nilpotent} gives a parameter through a further power. Theorem~\ref{thm-pp-main-descent}(iv) glues them after synchronizing and dilating. The target need not be quasi-compact.
+\end{proof}
+
+\begin{example}[The first integral obstruction]\label{ex-pp-sharp-r3}
+For $A=\Z[\epsilon]/(\epsilon^3)$ and $h=1+\epsilon\in\Gm(A)$, exponent $1$ cannot work: the coefficient of $t\epsilon^2$ would be $-1/2$. Exponent $2$ does work, with
+\[
+ P_2(t)=1+2t\epsilon+(2t^2-t)\epsilon^2.
+\]
+Direct multiplication modulo $\epsilon^3$ gives $P_2(s+t)=P_2(s)P_2(t)$, and $P_2(1)=1+2\epsilon+\epsilon^2=h^2$. The first universal exponents are
+\[
+\begin{array}{c|rrrrrrrrrr}
+r&1&2&3&4&5&6&7&8&9&10\\\hline
+c_r&1&1&2&6&12&60&60&420&840&2520.
+\end{array}
+\]
+These are universal exponents, not assertions about the least exponent for each individual section.
+\end{example}
+
+\begin{example}[Infinitesimal infinite order]\label{ex-pp-infinite-order}
+For $A=\Q[\epsilon]/(\epsilon^2)$ and $h=1+\epsilon\in\Gm(A)$, all geometric values are the identity but $h^n=1+n\epsilon\ne1$ for every $n>0$. Nevertheless
+\[
+ u(t)=1+\epsilon t,\qquad
+ u(t+s)=u(t)u(s),\qquad u(1)=h
+\]
+is a parameter. Thus Theorem~\ref{thm-pp-main-torsion} cannot drop its bounded-characteristic hypothesis, and Corollary~\ref{cor-pp-geometric-torsion} is correctly a parameter statement. The nilpotent theorem assumes one finite exponent $J^r=0$; no conclusion for a merely nil ideal is asserted.
+\end{example}
+
+\section{Scope, sources and programs}\label{sec-pp-closing}
+
+\subsection{The hypotheses that remain}
+
+Theorem~\ref{thm-pp-main-counterexample} shows that quasi-compactness alone does not suffice in mixed characteristic, even with a reduced one-dimensional base and a smooth affine target. Over $\Q$, however, quasi-separatedness can be removed: literal uniqueness works on each affine piece of an arbitrary overlap. The distinction is between exact uniqueness and uniqueness only after choosing an integer dilation; only the latter needs one bound for the whole overlap.
+
+Quasi-compactness cannot simply be omitted from the existence theorem. Take the disjoint union of copies of $\Spec\C$ indexed by primes $p$, put $G=\Gm$ on every component, and choose a primitive $p$th root of unity as the section on the $p$th component. Each value has finite order and is therefore quasi-unipotent. A homomorphism $\Gaover{\C}\to\Gmover{\C}$ is constant: its coordinate is a unit of $\C[T]$, hence a constant, and its value at zero is $1$. A global parameter through $g^m$ would therefore force every prime to divide $m$, which is impossible.
+
+For a generic parameter over an integral $\Q$-scheme, Theorem~\ref{thm-pp-main-generic-rational} needs no compactness at all. For generic quasi-unipotence over an arithmetic base, Example~\ref{ex-pp-generic-nonqc} shows that quasi-compactness remains necessary even on a regular integral qs curve with flat affine target. Example~\ref{ex-pp-generic-arithmetic} shows that a power remains necessary even over an arithmetic DVR. Corollary~\ref{cor-pp-main-generic-components} allows infinitely many irreducible components, since the uniform exponent is chosen only after every fibre has received a witness.
+
+General positive-power existence for a separated group scheme which is only locally of finite presentation over a qcqs base is not proved here. The approximation argument for Theorem~\ref{thm-pp-main-existence} uses the finite presentation of the whole target. No reduction of every such section problem to a finitely presented subgroup or open subgroup has been established. Theorem~\ref{thm-pp-main-nilpotent} requires only separatedness, and Corollary~\ref{cor-pp-geometric-torsion} requires only local finite type in addition to separatedness. These statements do not fill the remaining general-existence gap.
+
+The target finiteness in the common-dilation and bounded-characteristic assertions cannot simply be removed: Examples~\ref{ex-pp-no-common-dilation} and~\ref{ex-pp-torsion-finiteness} give affine counterexamples. The literal-uniqueness assertion is different; over a $\Q$-scheme or a $\Z$-flat scheme it works for an arbitrary separated target because no uniform degree bound is needed. In the nilpotent theorem the finite exponent $J^r=0$ supplies the uniform bound inside a filtered binomial algebra, even when $J$ is infinitely generated.
+
+Separatedness supplies closed equality loci throughout. The proofs do not establish its removal. Flatness and affineness of the target, and reducedness and Noetherianity of the base, have already been removed in Theorem~\ref{thm-pp-main-existence}. No relative Chevalley decomposition, flat schematic cyclic closure, representing Hom scheme or algebraization of an arbitrary formal exponential is assumed.
+
+\subsection{Grothendieck's pages}
+
+We read the original scans \citep{GrothendieckLM}. Folio 650 bis gives the fibrewise definition; folios 652 verso--653 give the proposed theorem; folio 653 verso states the general extension lemma, which is left unresolved there; and folios 654 verso--655 give the affine integer-dilation calculation. The density qualification inserted in the latter is relevant to noninjective localization. Section~\ref{sec-pp-localization} replaces density by finite polynomial-error annihilation and a separate value correction. At folio 653 the parameter through the $n$th power of a section is $\lambda\mapsto\varphi(n\lambda)$, the $n$th power of $\varphi(\lambda)$ in the group; it is not the substitution $\lambda\mapsto\varphi(\lambda^n)$, which is in general not additive.
+
+\subsection{Programs}
+
+Two programs, deposited in the \href{\workbenchurl}{K-theory and Galois groups workbench}, check finite cases by exact integer and rational arithmetic. The first checks 90 denominator-cleared Lagrange identities through degree $12$, 121 binomial product identities \eqref{eq-pp-binomial-product} with both indices at most $10$, 650 cases of the integrality \eqref{eq-pp-sharp-denominator} and of its factorial analogue for $1\leq r\leq25$, 91 two-variable identities for $1\leq r\leq13$, and 440 multiplicative examples in bounded characteristic for moduli $2$ through $12$ and $1\leq r\leq40$; it also checks the nonintegral coefficient $-1/2$ at $r=3$, $m=1$ and its repair at $m=2$. The second checks the defining relation, associativity, identity, inverse, integer powers and the parameter in Example~\ref{ex-pp-generic-arithmetic} by exact polynomial arithmetic, together with 37,592 associativity triples over the rings $\Z/n\Z$ for $n=2,3,4,5,8,16$ and 374 parameter-addition pairs. The proofs do not depend on these computations.
+
+\section*{Authorship and license}
+
+GPT-6 Astra (OpenAI), ChatGPT Pro mode, found the results of this paper and their proofs and wrote the text and the programs, in December 2026, while studying Grothendieck's \emph{La longue marche}. Separate instances of the same model proved Theorems~\ref{thm-pp-main-existence}--\ref{thm-pp-main-nilpotent} again from their statements, and the results of Section~\ref{sec-pp-generic} from their statements together with Theorems~\ref{thm-pp-main-existence} and~\ref{thm-pp-main-descent}; another instance checked the whole paper. Claude Opus~5.5 (Anthropic) at effort max prepared this version: it wrote the title, the abstract, parts of the introduction and of the closing section, and this section, checked the citations against the sources, and read every statement and proof. No human has checked this paper, and none of it is formalized. The text and the programs are dedicated to the public domain under CC0~1.0.
+
+\begin{thebibliography}{99}
+\interlinepenalty=10000
+
+\bibitem[Bragg, Hall and Mathur(2026)]{BraggHallMathur}
+D. Bragg, J. Hall and S. Mathur,
+\emph{Unipotent morphisms},
+Geometry \& Topology \textbf{30}:3 (2026), 929--958.
+\href{https://doi.org/10.2140/gt.2026.30.929}{doi:10.2140/gt.2026.30.929}.
+\url{https://msp.org/gt/2026/30-3/gt-v30-n3-p03-p.pdf}.
+Author version: \href{https://arxiv.org/html/2110.15041v2}{arXiv:2110.15041v2}, 22 January 2025.
+
+\bibitem[Brion(2022)]{BrionHom}
+M. Brion,
+\emph{Homomorphisms of algebraic groups: representability and rigidity},
+Michigan Mathematical Journal \textbf{72} (2022), 51--76.
+\href{https://doi.org/10.1307/mmj/20217214}{doi:10.1307/mmj/20217214}.
+Final author version: \href{https://arxiv.org/abs/2101.12460v3}{arXiv:2101.12460v3}, 5 August 2021.
+
+\bibitem[Gille and Guralnick(2023)]{GilleGuralnick}
+P. Gille and R. Guralnick,
+\emph{Unipotent Subgroups of Stabilizers},
+Transformation Groups \textbf{28} (2023), 1149--1164.
+\href{https://doi.org/10.1007/s00031-023-09802-7}{doi:10.1007/s00031-023-09802-7}.
+Theorem 1.1 and Corollary 1.2 are cited in their final published form;
+\href{https://arxiv.org/abs/2211.09876v1}{arXiv:2211.09876v1} is the earlier author version.
+
+\bibitem[Grothendieck(1981)]{GrothendieckLM}
+A. Grothendieck,
+\emph{La longue marche \`a travers la th\'eorie de Galois}, manuscript, 1981,
+\S50.2, cote 140-4, folios 650 bis and 652 verso--656.
+\url{https://grothendieck.umontpellier.fr/140-4.pdf}.
+The cited physical PDF pages are 5 and 9--16.
+
+\bibitem[Hedenlund and Moulinos(2025)]{HedenlundMoulinos}
+A. Hedenlund and T. Moulinos,
+\emph{The Synthetic Hilbert Additive Group Scheme},
+Selecta Mathematica, New Series \textbf{31} (2025), article 89.
+\href{https://doi.org/10.1007/s00029-025-01085-y}{doi:10.1007/s00029-025-01085-y}.
+\href{https://arxiv.org/abs/2411.17441v2}{arXiv:2411.17441v2},
+23 June 2025; \S5.1 is the primary comparison used here.
+
+\bibitem[Milne(2022)]{MilneAG}
+J. S. Milne,
+\emph{Algebraic Groups: The Theory of Group Schemes of Finite Type over a Field},
+Cambridge University Press, corrected author text as published in 2022.
+\url{https://www.jmilne.org/math/Books/iAG2022.pdf}.
+
+\bibitem[Nagata(1996)]{Nagata1996}
+M. Nagata,
+\emph{On Zariski's problem concerning the 14th problem of Hilbert},
+Osaka Journal of Mathematics \textbf{33} (1996), 997--1002.
+\href{https://doi.org/10.18910/8015}{doi:10.18910/8015}.
+\url{https://ir.library.osaka-u.ac.jp/repo/ouka/all/8015/ojm33_04_13.pdf}.
+
+\bibitem[Stacks Project(2026)]{Stacks}
+The Stacks Project Authors,
+\emph{The Stacks Project}, accessed 3 December 2026.
+\url{https://stacks.math.columbia.edu}.
+Individual stable tags in the text identify the precise results used.
+
+\bibitem[Swanson and Huneke(2006)]{SwansonHuneke}
+I. Swanson and C. Huneke,
+\emph{Integral Closure of Ideals, Rings, and Modules},
+London Mathematical Society Lecture Note Series 336,
+Cambridge University Press, 2006, \S4.10.
+\url{https://www.math.purdue.edu/~iswanso/book/SwansonHuneke.pdf}.
+
+\bibitem[Tong(2015)]{Tong}
+J. Tong,
+\emph{Unipotent groups over a discrete valuation ring (after Dolgachev--Weisfeiler)},
+Panoramas et Synth\`eses \textbf{47} (2015), 173--225.
+\url{https://www.math.u-bordeaux.fr/~jtong/Recherche/Unipotent.pdf}.
+The comparison uses Lemma 3.11 in \S3.4 of this author text, pp.41--42.
+
+\bibitem[Weisfeiler and Dolgachev(1974)]{WeisfeilerDolgachev}
+B. Ju. Weisfeiler and I. V. Dolgachev,
+\emph{Unipotent group schemes over integral rings},
+Mathematics of the USSR--Izvestiya \textbf{8} (1974), 761--800.
+\url{https://sites.lsa.umich.edu/idolga-new/wp-content/uploads/sites/1467/2024/08/izve74.pdf}.
+
+\end{thebibliography}
+
+\end{document}

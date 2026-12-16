@@ -1,0 +1,9 @@
+PASS S = <2> in (Z/33)^x is {1,2,4,8,16,17,25,29,31,32}
+PASS 32 = 2^5 and 17 = 2^9 mod 33
+PASS numerators (11+3k) mod 33 meeting S: {2,8,17,29,32}
+PASS k mod 3 counts for 0 <= k < 11: 4, 4, 3
+PASS Riemann-Hurwitz genus 10
+PASS A0 = <3> mod 11 and 6 A0 = A1 = -A0, 6 A1 = A0
+PASS order of 17 mod 11 is 10; 289 = 3 mod 11
+PASS duplication identity mod 2 on the sample denominators
+ALL PASS 8

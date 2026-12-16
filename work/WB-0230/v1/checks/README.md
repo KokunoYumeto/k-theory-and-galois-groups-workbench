@@ -1,0 +1,3 @@
+# Check records
+
+`REFEREE_anderson_ihara.md` and `REFEREE_anderson_ihara_v2.md` are the writing run's reviews of the whole manuscript (both editions); `papers/anderson_ihara_v2/` holds its change list, crosswalk, check events (`run_CHECK_EVENTS.tsv`), statement evidence, source verification and dependency map (the VOL_I_A_TOWER papers run, checkpoint 35 of 4 December 2026). The manuscript is longer than this paper: its Sections 1-13, 15 and 19-21 are hexagon:2611.00939v4, so many of these records concern statements of that paper. `programs/` holds nine programs written by Claude Opus 5.5 (Anthropic) at effort max, the S6 session, on 16 December 2026, with their outputs, the Pratt certificates and a README.

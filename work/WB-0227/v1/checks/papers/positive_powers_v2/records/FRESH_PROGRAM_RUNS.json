@@ -1,0 +1,36 @@
+[
+  {
+    "name": "binomial",
+    "command": [
+      "python3",
+      "verify_binomial.py"
+    ],
+    "initial_directory_empty": true,
+    "files_before_execution": [
+      "verify_binomial.py"
+    ],
+    "returncode": 0,
+    "stderr": "",
+    "stdout_bytes": 1227,
+    "stdout_sha256": "71ad287cf50c7990c3b986143da1d8e2e4e0eb96d06daa756f0e213f1bbb1101",
+    "full_stdout_equals_delivered": true
+  },
+  {
+    "name": "arithmetic",
+    "command": [
+      "python3",
+      "arithmetic_model_control.py",
+      "arithmetic_input.json"
+    ],
+    "initial_directory_empty": true,
+    "files_before_execution": [
+      "arithmetic_input.json",
+      "arithmetic_model_control.py"
+    ],
+    "returncode": 0,
+    "stderr": "",
+    "stdout_bytes": 6581,
+    "stdout_sha256": "f71c79ad3762748fe85bc35fde7ede41f983417577988755bb407dba90907e47",
+    "full_stdout_equals_delivered": true
+  }
+]

@@ -1,0 +1,6 @@
+primes checked: 76 failures: []
+7 sum a z^a = p/(z-1): True  iota(Theta)v1 = (z+1)/(z-1): True
+11 sum a z^a = p/(z-1): True  iota(Theta)v1 = (z+1)/(z-1): True
+13 sum a z^a = p/(z-1): True  iota(Theta)v1 = (z+1)/(z-1): True
+e_p formula agrees with the orbit count for p < 60
+ALL PASS
