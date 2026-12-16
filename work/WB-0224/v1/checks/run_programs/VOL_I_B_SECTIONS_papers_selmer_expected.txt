@@ -1,0 +1,4 @@
+37-adic Bernoulli valuations: 1 at weight 32, 2 at 284. Delta=21. Vandiver witness=(87,6).
+Affine fixed-point proportions enumerated for eight squarefree moduli.
+1176 pairs of halves verified in finite elliptic curves. Four orbits give 21 parameters and v2(j)=(6,6,4,2).
+611 primes independently initialized, 1833 local fourth-power tests per witness family; nine Hilbert rows and available alternative sheets verified.

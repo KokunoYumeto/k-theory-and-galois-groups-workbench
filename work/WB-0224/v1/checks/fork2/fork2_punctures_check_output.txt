@@ -1,0 +1,102 @@
+A. common fields
+  1 ok  Theorem A: the recursion equals the all-stabilizer classifier at n = 4, 8, 16, 32  [890 random cases, 151 with B_8 larger than K]
+  2 ok  Theorem A: a negative integral relation gives Q(mu_2n) at every level; otherwise stable from 2^(a+2)  [70 unbounded, 144 stabilization cases with at least two levels]
+  3 ok  quartic and octic formulas against the classifier  [150 cases, 64 in the third octic case]
+  4 ok  example (-14, 7/2, 7): B_8 = Q(mu_16, sqrt 7), degree 16; B_4 = K of degree 8
+  5 ok  example (-9, 625, 2): B_8 = Q(i, sqrt 2, sqrt 3, sqrt 5), degree 16; B_4 of degree 8
+  6 ok  example (1/5, -1/5), n = 4: Q(mu_8, sqrt 5)
+  7 ok  B_nv = B_n for odd v (degrees, through the classifier)  [32 cases]
+B. joint characters
+  8 ok  joint quartic: radicands -11/4, 79/64, 1/869 with product -1/256
+  9 ok  joint quartic: fourth powers 16, 1/16, 4341/869; 4341/869 = 1 mod 16; new value 5; (5,2)_2 nonsplit
+ 10 ok  joint quartic: the affine change
+ 11 ok  joint quartic: every factor of the fibre contains Q(mu_8)
+ 12 ok  boundary constants of the Jacobian proposition
+ 13 ok  factorizations and the two-adic classes
+ 14 ok  (1+4w)^4 = 1 + 16(w + 6w^2 + 16w^3 + 16w^4); 4341/869 = 1 + 16*217/869
+ 15 ok  every odd unit b has (r, b) = 0 for r = 1, 5 mod 8
+ 16 ok  higher characters: construction (4)-(13) executed, and every number of the instance n = 8  [n = [4, 8, 12, 16, 20, 24, 28, 40]]
+C. local evaluations (random, seeded)
+ 17 ok  odd-place quartic subset norms: (x, 2r)_p = 0  [960 configurations at eight primes, 370 with x not a square]
+ 18 ok  the harmonic dyadic triple: ((T-c)/(R-c), 2r)_2 = 0  [400 pairs, 2038 values of c, 241 with a nonsquare quotient]
+ 19 ok  the cubic-source dyadic subsets, all nonempty subsets  [250 pairs, 19864 relations, 1484 with a nonsquare quotient]
+ 20 ok  the deep boundary disc at two  [2508 relations, 407 with a nonsquare quotient]
+ 21 ok  the negative fourth-power triple at two: Psi_r vanishes (order four)  [250 pairs, 834 values of c, 133 with a nontrivial quotient]
+ 22 ok  the negative fourth-power triple at odd primes  [540 configurations, 60 with odd valuation of the quotient]
+ 23 ok  all mixed relations of exponent eight at odd places  [728 relations, 464 with a nonsquare x]
+ 24 ok  two quartic coordinates: the explicit constants at local points  [6041 local points at 2, 3, 5, 7, 13]
+ 25 ok  the cyclotomic norm family  [2311 local points]
+ 26 ok  Theorem C at two, exponent eight: the reciprocity image of (T-c)/(R-c) lies in the subgroup fixing the whole common field  [harmonic 1026 cases, 901 with B_8 larger than K; cubic 66, 59; B_8 containing Q(mu_16): 56, 7]
+D. the elliptic factor
+ 27 ok  E_138: P_R = (150, 720), Q = (162, 1080), rho = 3/2, y_0^2 = d^3 u(u^2-1)
+ 28 ok  the quartic is z^2 = -m^4 + 972 m^2 + 8640 m + 2556
+ 29 ok  and it has no point over Q_3 (units, multiples of three, infinity)
+ 30 ok  the quartic's discriminant identity (8) against (26) for random values
+ 31 ok  the product-of-roots map from C_2 lands in 2E + P_R (all points modulo five primes)  [536 points]
+ 32 ok  differentials: eigenvalues -1, i, i: det(1-a) on H_1 = 2^2 (1-i)^2 (1+i)^2 = 16
+ 33 ok  the half by [1+i] of a point with square abscissa
+E. escaping support
+ 34 ok  the pointed coefficients and the boundary radicands
+ 35 ok  f(T) = 4T(1-T): 1 - f = 4(T-1/2)^2, f + 8 = -4(T-2)(T+1), f(1/4) = 3/4, f(2+p)+8 = -4p(p+3)
+ 36 ok  the conic parametrization, the factorization and the norm 35(t+8)
+ 37 ok  (t+8, -6) = (35, -6) at local points of 3x^4 + y^4 = 4  [9881 points]
+F. the harmonic twist
+ 38 ok  numbers of the twist
+ 39 ok  radicands
+ 40 ok  exactly two negative-square subsets, with extra characters 52/23 ~ 299 and 2 rho ~ d
+ 41 ok  -1, 6, 299, d independent modulo squares
+ 42 ok  the nine centres: fourth powers in each coordinate
+ 43 ok  the data file has one centre at every prime up to 4500 and at r: 611
+ 44 ok  every centre is a local point (three fourth powers) and avoids 0, 1, 1/2, c
+ 45 ok  invariants of (T-c, d): 1/2 at two, zero at the 610 other primes
+ 46 ok  the dyadic value 6597/382, d = 5 mod 8; residues 2, 9, 7 at 7, 17, 139; (d/191) = 1; (1146/r) = 1
+ 47 ok  r is a square modulo the odd primes of S; the two quartics split at r; 5, 29, 41, 233
+ 48 ok  299 good primes up to 4500 congruent to 1 mod 4, less four: 295
+ 49 ok  my own search: the nonsquare unit twist has a local point at every good prime up to 4500 congruent to 1 mod 4 except 5, 29, 41, 233
+ 50 ok  (4500-63)^2 - 66^2*4500 = 84969 > 0; genus 33
+ 51 ok  boundary quadratic fields
+ 52 ok  at two the normalized units are 17 mod 32; roots 5, 3, 5 mod 8
+ 53 ok  the symbol table at two and at infinity
+ 54 ok  at 3 and 191 a root of square residue exists (3 mod 4)
+ 55 ok  the unramified root symbols: 3040 checks
+G. finite quotients
+ 56 ok  P = (C4 x C4) : C8 has order 128 and class 3; its boundary matrix has rank 127, so 129 cycles
+ 57 ok  the weight-four commutators lie in the cycle group
+ 58 ok  dimensions of the lower central series 4..17: 124, 121, 115, 107, 97, 85, 71, 55, 41, 29, 19, 11, 5, 2
+ 59 ok  the weight-seventeen commutator is the sum of all x-edges
+ 60 ok  augmentation powers 128, 127, 125, 121, 115, 107, 97, 85, 71, 57, 43, 31, 21, 13, 7, 3, 1, 0
+ 61 ok  the word has 196606 letters and traces all x-edges and no y-edge
+ 62 ok  orders: 2^129 * 128 = 2^136, 2^129 * 64 = 2^135, rank 1 + 64*2 = 129
+ 63 ok  the group (Z/2)^8 : Z/16 has order 4096 and is generated by the images of x and y
+ 64 ok  its lower central series has orders 4096, 2^7, ..., 2: class eight
+ 65 ok  [x, y, y, y, y, y, y, y] = u_0 + ... + u_7
+ 66 ok  boundary words x^4, y x^4 y^-1, y^8, (xy)^8
+ 67 ok  their normal closure has order 8: the quotient has order 512
+ 68 ok  the quotient has class six (orders 512, 32, 16, 8, 4, 2, 1)
+ 69 ok  the weight-six commutator is u_0 + u_1 + u_4 + u_5, not in the closure
+ 70 ok  genus 3 with four boundary points: -16 + 2*3 + 7 + 7 = 4; orders of 2, 1, 3 mod 8
+ 71 ok  a = a_0 a_1 a_h
+ 72 ok  F(1-T) = -F(T); F(c)/a = -rho^2; d/(2 rho) = (7Q/2)^2; 7Q = 1088951437
+ 73 ok  all supports lie in S, and S is exactly their union
+ 74 ok  W^8 = t^2(1-t)/(64 a^2) with t = 4T(1-T), W^4 = F/a, and the inverse T = 1/2 - 4aW^4/t
+ 75 ok  residues at 17 and r on both sheets
+ 76 ok  -1 is a fourth power in Q_p exactly for p = 1 mod 8 (odd p), not at 2
+ 77 ok  both sheets at the primes of S congruent to 1 mod 8: 17 and r only
+ 78 ok  the boundary values (338/191, d), (529/191, d), (867/382, d), (1/a, d) are unit symbols outside S
+ 79 ok  the class (T-c, d) vanishes at points of the genus-three curve over good primes  [2029 points]
+ 80 ok  at two the evaluation on the quartic cover is constant 1/2
+ 81 ok  a rational number that is a fourth power at the primes 3, 5 mod 8 is a fourth power (integers up to 400)
+H. reciprocity
+ 82 ok  numbers of the reciprocity theorem
+ 83 ok  4T(1-T) - b = -4(T-c)(T-c')
+ 84 ok  no centre is c'; the three lists of nonzero symbols are {2}, {2, 7, 139}, {7, 139}; the total vanishes at all 611 places
+ 85 ok  radicands at c': 2, 676/147, 867/(2(13Q)^2), with fourth roots 2304, 2961, 4466 modulo 4679
+ 86 ok  at 4679: d a nonsquare unit, T_* an ordinary point, the value of valuation one, invariant 1/2
+ 87 ok  the differences i - c' are supported in {2, 3, 13, 17, 23, 191}
+ 88 ok  the mixed-cover bound (8D+8)^2 for exponents up to 24
+I. cover fibres
+ 89 ok  cubic cover: f = 27/4 T^2(1-T), 1 - f = 27/4 (T-2/3)^2 (T+1/3), the pulled-back symbols
+ 90 ok  discriminant of T^3 - T^2 + 4t/27: 16/27 t(1-t) = (4/9)^2 * 3t(1-t)
+ 91 ok  Q(sqrt((-1)^((l-1)/2) l)) lies in Q(mu_l): the splitting depends on p mod l
+
+91 checks, all pass

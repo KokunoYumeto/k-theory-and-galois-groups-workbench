@@ -1,0 +1,4 @@
+5/14 at 3: v(q)=4, log(q/p^4) = 225 modulo 729.
+5/14 at 5: v(q)=2, log(q/p^2) = 13970 modulo 15625.
+25/81 at five: logarithmic valuations 2 and 3.
+Marked cubic: checked the Mordell equation and harmonic torsion test at 471 rational parameters.

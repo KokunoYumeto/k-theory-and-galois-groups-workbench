@@ -1,0 +1,39 @@
+{
+  "date": "2026-12-03",
+  "reviewer": "GPT-6 Astra (OpenAI), ChatGPT Pro mode; stage2/review_s6_123",
+  "mode": "fresh execution of existing checking programs from a clean scratch copy; not independent program implementations",
+  "runs": [
+    {
+      "script": "VOL_I_B_SECTIONS_papers_selmer_checks.py",
+      "returncode": 0,
+      "stdout_matches_expected": true,
+      "stdout_sha256": "f140fefaf935588ca5c4af3207f984ccb89488679ef22a7f794a0b8399b367f6",
+      "stdout": "37-adic Bernoulli valuations: 1 at weight 32, 2 at 284. Delta=21. Vandiver witness=(87,6).\nAffine fixed-point proportions enumerated for eight squarefree moduli.\n1176 pairs of halves verified in finite elliptic curves. Four orbits give 21 parameters and v2(j)=(6,6,4,2).\n611 primes independently initialized, 1833 local fourth-power tests per witness family; nine Hilbert rows and available alternative sheets verified.\n",
+      "stderr": ""
+    },
+    {
+      "script": "VOL_I_B_SECTIONS_papers_selmer_contact_checks.py",
+      "returncode": 0,
+      "stdout_matches_expected": true,
+      "stdout_sha256": "743ec4cf74ffc96fdf84cedb95a1e4f905780c5eaf03d183d08b01aa03620802",
+      "stdout": "5/14 at 3: v(q)=4, log(q/p^4) = 225 modulo 729.\n5/14 at 5: v(q)=2, log(q/p^2) = 13970 modulo 15625.\n25/81 at five: logarithmic valuations 2 and 3.\nMarked cubic: checked the Mordell equation and harmonic torsion test at 471 rational parameters.\n",
+      "stderr": ""
+    },
+    {
+      "script": "VOL_I_B_SECTIONS_papers_selmer_congruence_checks.py",
+      "returncode": 0,
+      "stdout_matches_expected": true,
+      "stdout_sha256": "36cf0bdf10d3e5bae3415e1f290266a13c35dab6e5428fd4c0cc0f73763d6132",
+      "stdout": "level 16: |H|=256, |[H,H]|=4, |H^ab|=64\nlevel 32: |H|=2048, |[H,H]|=32, |H^ab|=64\nlevel 3: |H|=24, |[H,H]|=8, |H^ab|=3\nlevel 5: |H|=120, |[H,H]|=120, |H^ab|=1\nlevel 7: |H|=336, |[H,H]|=336, |H^ab|=1\n",
+      "stderr": ""
+    },
+    {
+      "script": "VOL_I_B_SECTIONS_papers_selmer_quartic.py",
+      "returncode": 0,
+      "stdout_matches_expected": true,
+      "stdout_sha256": "526f88c6de24675844cef7cc4f02d343369d4c0053a76373d6ea435c6268772d",
+      "stdout": "two old marks, asymmetric new mark rows 232 old rows 165 constant True\nharmonic configuration rows 280 old rows 224 constant True\nthree-mark counterexample rows 296 old rows 246 constant False\n  distinguishing centres, subset indices, Hilbert argument: (Fraction(13, 64), Fraction(61, 4), (0, 1, 2), (3, 3))\npointed negative example rows 296 old rows 246 constant False\n  distinguishing centres, subset indices, Hilbert argument: (Fraction(9, 64), Fraction(137, 4), (0, 1, 2), (3, 1))\nthree consecutive old marks rows 280 old rows 224 constant True\n",
+      "stderr": ""
+    }
+  ]
+}

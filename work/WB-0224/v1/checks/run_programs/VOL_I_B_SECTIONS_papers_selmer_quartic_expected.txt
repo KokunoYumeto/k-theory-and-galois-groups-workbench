@@ -1,0 +1,7 @@
+two old marks, asymmetric new mark rows 232 old rows 165 constant True
+harmonic configuration rows 280 old rows 224 constant True
+three-mark counterexample rows 296 old rows 246 constant False
+  distinguishing centres, subset indices, Hilbert argument: (Fraction(13, 64), Fraction(61, 4), (0, 1, 2), (3, 3))
+pointed negative example rows 296 old rows 246 constant False
+  distinguishing centres, subset indices, Hilbert argument: (Fraction(9, 64), Fraction(137, 4), (0, 1, 2), (3, 1))
+three consecutive old marks rows 280 old rows 224 constant True

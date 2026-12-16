@@ -31,6 +31,7 @@ Grothendieck-Teichmüller group, much of it in answer to questions of Grothendie
 | [WB-0205](https://github.com/KokunoYumeto/mathematics-workbenches/blob/main/works/WB-0205.md) | [Three strict translations form an integral basis at Grothendieck's second Fermat stage](https://hexagonmath.org/2612.01508) | deposited, version 1 | [`work/WB-0205/v1`](work/WB-0205/v1/README.md) |
 | [WB-0206](https://github.com/KokunoYumeto/mathematics-workbenches/blob/main/works/WB-0206.md) | [The integral Galois pieces of Grothendieck's signed modular filtration have the ranks of the Deligne-Ihara Lie algebra](https://hexagonmath.org/2612.01511) | deposited, version 1 | [`work/WB-0206/v1`](work/WB-0206/v1/README.md) |
 | [WB-0221](https://github.com/KokunoYumeto/mathematics-workbenches/blob/main/works/WB-0221.md) | [A rank-two elliptic curve with no new points and a relative p-primary BSD formula in 167 cyclotomic towers](https://hexagonmath.org/2612.02053) | deposited, version 1 | [`work/WB-0221/v1`](work/WB-0221/v1/README.md) |
+| [WB-0224](https://github.com/KokunoYumeto/mathematics-workbenches/blob/main/works/WB-0224.md) | [A noncuspidal Selmer section of the thrice-punctured line over Q with one finitely ramified Legendre representation has the integral Tate modules, at every prime, of the Legendre curve of a unique rational parameter, after Stix](https://hexagonmath.org/2612.02645) | deposited, version 1 | [`work/WB-0224/v1`](work/WB-0224/v1/README.md) |
 
 ## How this repository works
 

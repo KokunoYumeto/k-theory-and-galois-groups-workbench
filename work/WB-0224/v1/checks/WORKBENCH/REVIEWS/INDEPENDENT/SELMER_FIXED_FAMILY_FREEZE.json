@@ -1,0 +1,11 @@
+{
+  "frozen_at_utc": "2026-12-03T10:54:12.763224+00:00",
+  "reviewer": "GPT-6 Astra (OpenAI), ChatGPT Pro mode; review_s6_123",
+  "statement": "cor-sel-fixed-pair-finite-tests",
+  "record_sha256": "34cd46e3005b2904dd677f93b326761dc871068ed8fc0a17f45fb4217cfe64a7",
+  "new_corollary_proof_seen": false,
+  "prior_exposure": "Earlier Paper01 body and current-stage Harari\u2013Stix primary-source interfaces already read. New corollary received as statement only; scratch refinements unread.",
+  "initial_freeze_utc": "2026-12-03T10:52:59.050348+00:00",
+  "initial_record_sha256": "438fb32af2a0e905a4d2420cae8f91cb756f144ea8fddb6b484e86068995424f",
+  "later_statement_exposure": "Exact corollary statement only extracted; no proof. Added Q valuation/sign injectivity and direct joint-quotient implications."
+}

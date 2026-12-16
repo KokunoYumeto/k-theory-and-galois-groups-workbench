@@ -1,0 +1,12 @@
+1 B_32 and the residues of B_2, ..., B_34 modulo 37: 32 is the only irregular index
+2 certificate: V = 87, V^4 = 6 modulo 149
+3 Delta_(37,32) = 21; v_37(B_w/w) for w = 32, ..., 428: {32: 1, 68: 1, 104: 1, 140: 1, 176: 1, 212: 1, 248: 1, 284: 2, 320: 1, 356: 1, 392: 1, 428: 1}
+4 Witt rank 134215680; residue classes 1, 6, 31, 36; 2^31 = 22, 3^31 = 30 modulo 37
+5 norm of 1 - zeta is 37
+6 leading words for w <= 10
+7 the integral class-two primitive at two: 400 random values
+8 primitives of the two positive patterns
+9 the class-three group of order 5^5: associative, exponent 5; the centralizer of x has zero Y- and C-coordinates
+10 the shell valuations
+11 the shell map is a bijection onto its coset modulo p^(W+3): p = 2, 3, 5, d = 2, 3
+all checks passed

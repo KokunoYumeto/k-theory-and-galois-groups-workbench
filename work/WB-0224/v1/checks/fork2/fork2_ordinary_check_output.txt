@@ -1,0 +1,17 @@
+ok   signs of sigma_u on sqrt(3) = zeta_12 + zeta_12^-1 and sqrt(-2) = zeta_8 + zeta_8^3
+ok   the commutator subgroup is the whole kernel over Q(mu_h): h = 24, 48, 72, 120, 240, 360, both radicands
+ok   several radicals (m = 8, 12, 24, 20; radicands 2, (2,3), (2,5)): the commutator subgroup is the whole radical part
+ok   N_p >= p - 2 - 3(d-1) - (d-1)(d-2) sqrt p (13 primes, 7 exponents, 3 coefficient pairs)
+ok   the quadratic at T = (m+1)^2 is m^2 (5m+9)
+ok   the bound B_k(m) = ((k+1)m^k + 3)^2 and T_0 - 2g
+ok   p + 1 - (D+2) sqrt p - 3D at sqrt p = 4D + 10 is 12 D^2 + 59 D + 81
+ok   2g - 2 = (k-1)m^k - (k+1)m^(k-1): (2,2) genus 0, (3,2) genus 1, (2,3) genus 1
+ok   fixed-point fraction of the affine group is phi(N)/N (primes to 11 and N = 6, 10, 15, 30)
+ok   Newton iteration from 1 has the stated displacement (400 cases)
+ok   the precision inequalities of the induction (j < 12)
+ok   toy update with exponents 2 -> 4: q and r found (after 25 and 13 candidates); a+b = 1 at the controlled primes, (1,1) at q, an m-th power at r
+ok   Legendre at t = 3: discriminant 576
+ok   16 is an eighth power modulo every odd prime below 400
+ok   24 = 4 modulo 5: the first valuation of the noncompactness argument
+ok   the exponent of (Z/8)^2 + Z/3 is 24
+all checks passed
